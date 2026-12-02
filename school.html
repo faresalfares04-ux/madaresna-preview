@@ -1519,7 +1519,7 @@ const T = {
   mnBody:{ar:'المحضر',en:'Minute'},
   mnNoBody:{ar:'لم يُدوَّن نص المحضر',en:'No minute text recorded'}, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (c); A-22, B-8, Q142 (a)): «بعد» / "yet" dropped. Was: «…بعد» / "…yet"
   mnNoAttendees:{ar:'لم يُسجَّل حضور',en:'No attendance recorded'},
-  mnRecordedBy:{ar:'سجّله',en:'Recorded by'},
+  mnRecordedBy:{ar:'سجّله',arF:'سجّلته',en:'Recorded by'}, // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q181 (a), as C14): arF beside a woman recorder — t('mnRecordedBy', genderOf(recordedBy)), as mrvDoneBy. Was: {ar:'سجّله',en:'Recorded by'}
   mnNoRecords:{ar:'لا محاضر مسجّلة',en:'No minutes recorded'},
   mnPick:{ar:'اختر محضرًا لعرضه',en:'Select a minute to view'},
   mnPrint:{ar:'طباعة نسخة',en:'Print a copy'},
@@ -1702,7 +1702,7 @@ const T = {
   absHistory:{ar:'سجل الغياب',en:'Absence records'},
   absRecords:{ar:'السجلات',en:'Records'}, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): a label before the number. Was: «سجل» / "records" after it
   absNoRecords:{ar:'لا سجلات غياب',en:'No absence records'},
-  absRecordedBy:{ar:'سجّله',en:'Recorded by'},
+  absRecordedBy:{ar:'سجّله',arF:'سجّلته',en:'Recorded by'}, // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q181 (a), as C14): arF beside a woman recorder — t('absRecordedBy', genderOf(recordedBy)), as mrvDoneBy. Was: {ar:'سجّله',en:'Recorded by'}
   absCovRows:{ar:'حصص التغطية',en:'Coverage slots'}, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): a label before the number. Was: «حصة تغطية» / "coverage slots" after it
   auditCoverageAssign:{ar:'تعيين بديل',en:'Assigned substitute'},
   auditCoverageUnassign:{ar:'إلغاء تعيين بديل',en:'Unassigned substitute'},
@@ -1772,6 +1772,12 @@ const T = {
   /* 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q155 (a), Q159 (a), Q173 (a)): the confirm dialog's «تأكيد» (§confirm) beside «إلغاء» (cancel, as
      the teacher's key). The teacher's portal has no confirm key (its deletes ask through the browser's own confirm). Was: none */
   confirm:{ar:'تأكيد',en:'Confirm'},
+  /* 2026-12-02 SC3 (DECISIONS-SC3 §0 the copy rule, §1 stage 1; Q118 (a)): the leave notice a back from the first screen shows when this page
+     changed something (navAsk → navNotice, §nav): the parent's three keys byte for byte (they are the student's and the teacher's too). «إلغاء»
+     is t('cancel') above; «مغادرة» is drawn as btn-danger. Was: none. Backend: none — per-device view. */
+  leaveTitle:{ar:'مغادرة البوابة؟',en:'Leave the portal?'},
+  leaveBody:{ar:'إذا غادرت الآن فستضيع التغييرات التي أُجريت في هذه الجلسة — النسخة التجريبية تحتفظ بها في هذه الصفحة فقط.',en:'If you leave now, the changes made in this session will be lost — the demo keeps them on this page only.'},
+  leaveGo:{ar:'مغادرة',en:'Leave'},
   add:{ar:'إضافة',en:'Add'},
   edit:{ar:'تعديل',en:'Edit'},
   delete:{ar:'حذف',en:'Delete'},
@@ -5386,12 +5392,19 @@ function setSession(role,id){
      'الحساب غير موجود':'Account not found','err'); return false; } and no notice. Backend: none — per-device view. */
   if(!u){ authNoteSet({email:(document.getElementById('au_email')||{}).value||''}); return false; }
   AUTH_NOTE=false;
-  DB.currentUser={role,id:u.id}; DB.view='dashboard'; render();
+  DB.currentUser={role,id:u.id}; DB.view='dashboard'; navStart(); render(); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1; Q116 (a), Q121 (a)): navStart — inside the sign-in tap (the form, loginByEmail, and the demo chip; both through here, on success only) the current entry becomes the guard and the first screen goes above it, as the parent's PA (§nav): a sign-in starts a fresh back trail. Was: no history step (a back from any screen left the portal). Backend: none — per-device view.
   toast(DB.lang==='ar'?'مرحباً '+u.name:'Welcome \u2068'+personName(u)+'\u2069'); return true; // 2026-11-20 P11c (DECISIONS-P11c §1 welcome toasts; C17, QS8): only the name swaps, isolated in English; the Arabic toast is byte-identical. Was: (DB.lang==='ar'?'مرحباً ':'Welcome ')+u.name
 }
 
 // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review N3): the drafts are cleared only where they exist, so a sign-out with none makes no new DB.ui key (SC2-S1-4's rule). Was: DB.ui.drafts=null; DB.ui.dlgDraft=null; (both made by every sign-out)
-function logout(){ DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; if(DB.ui.drafts) DB.ui.drafts=null; if(DB.ui.dlgDraft) DB.ui.dlgDraft=null; render(); } // the drawer never survives a sign-out; 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q129 (a)): nor do the drafts (§drafts — the next account starts with empty fields). Was: no draft
+/* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1; Q121 (a); plan-SC3 §1): a sign-out resets the trail (navReset, §nav) — the dialog closes; every
+   NAV_UI item, selection, filter, reveal and picker returns to its sign-in default; the searches (qBy), the drafts, the pickers' opener (PICK)
+   and a report print (REPPRINT) reset; the theme and the language stay — and navOut, inside the sign-out tap, turns the current entry into a
+   signed-out guard with the sign-in screen above it, as the parent's PA (§nav): a back from the sign-in page leaves, no signed-in screen is
+   drawn again, and the next sign-in never walks this trail. Was: logout cleared the user, the view, the drawer and the drafts only, so MODAL,
+   every selection, filter and reveal, DB.ui.qBy, PICK and REPPRINT were kept for the next sign-in; no history step. Backend: none —
+   per-device view. */
+function logout(){ DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; if(DB.ui.drafts) DB.ui.drafts=null; if(DB.ui.dlgDraft) DB.ui.dlgDraft=null; navReset(); navOut(); render(); } // the drawer never survives a sign-out; 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q129 (a)): nor do the drafts (§drafts — the next account starts with empty fields). Was: no draft
 
 function me(){
   const cu=DB.currentUser; if(!cu)return null;
@@ -6099,6 +6112,86 @@ const A={
   },
 };
 
+/* ===== §session changed — 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1; Q118 (a), Q119 (a); plan-SC3 §1), copied from parent.html's §session
+   changed (PA; the student's ST and the teacher's P8; a copy, no shared block) — whether this page has changed anything the school would lose
+   by leaving it. The writes are wrapped HERE, after the A object and outside every gated block (the confirms, the pickers and every screen
+   reach the writes through A, and A.markTeacherAbsent and A.decideLeave reach A.recordAbsence through A, so the wrappers see them too). Only
+   a success sets SESSION_CHANGED; a refusal does not; the wrapper changes nothing else and hands back the member's own answer.
+   Wrapped (37), every A.* write a screen calls:
+   • 30 that answer {ok:true} on success (0): publishSchoolAnnouncement, setTimetableSlot, saveMinute, addAgendaItem, removeAgendaItem,
+     distributeMinute, saveCalendar, assignDuty, removeDuty, submitLeave, decideLeave, markMsgReviewed, markReportReviewed, referReport,
+     cancelLeave, recordAbsence, clearAbsenceRecord, markTeacherAbsent, assignSubstitute, unassignSubstitute, saveStaffFile, addStaffEntry,
+     removeStaffEntry, resetPassword, inviteTeacher, sendFamilyActivation, approveJoinRequest, rejectJoinRequest, revokeAccess,
+     generateStudentSlips;
+   • 7 that answer nothing either way (Q119 (a)): saveUser, deleteUser, saveClass, setClassSubjectTeacher, addSubject, addUnit, editUnit —
+     their success is read by the student's fingerprint form (fp, sesWrap's how.fp): the audit log's newest row before and after the call
+     (sesAudit). Each of the seven writes exactly one audit row when it succeeds (logAudit, a new id each time) and none when it refuses (not
+     signed in as the school, an empty unit title), so the fingerprint differs exactly on a success — an edit that leaves the record as it was
+     counts too, as the parent's msgEdit (ST's Q24). The writes themselves are unchanged.
+   Not wrapped: requestPasswordReset (before a sign-in; it records nothing), markRead and markAllRead (the read receipts); setGrade,
+   setAttendance, addAssignment and deleteAssignment (no screen calls them; teacher-role members kept from the shared model); a typed draft
+   (§drafts), a «طُبع» mark (DB.ui.repPrinted) and every view change (per-device view state).
+   The flag is never cleared while the page lives: what an earlier sign-in changed is still on this page, and leaving loses it too. The FIRST
+   change calls navRearm (§nav), which puts the first screen back above the guard when the user is on it. The §nav guard reads the flag
+   (navPop, navDeadPop). Was: none (no write was tracked). Backend: none — per-device view (the connected platform stores each write as it is
+   made, so it has no such flag). */
+let SESSION_CHANGED=false;
+function sesAudit(){ const L=(DB.accounts&&DB.accounts.audit)||[]; return L.length+'|'+(L[0]?L[0].id:''); } // the audit log's newest row: a write's stored change, or a refusal / no change
+const SES_WRITES={ // member → how its success shows (0: the answer is {ok:true}; fp: the audit log before and after differs)
+  publishSchoolAnnouncement:0, setTimetableSlot:0, saveMinute:0, addAgendaItem:0, removeAgendaItem:0, distributeMinute:0, saveCalendar:0,
+  assignDuty:0, removeDuty:0, submitLeave:0, decideLeave:0, markMsgReviewed:0, markReportReviewed:0, referReport:0, cancelLeave:0,
+  recordAbsence:0, clearAbsenceRecord:0, markTeacherAbsent:0, assignSubstitute:0, unassignSubstitute:0, saveStaffFile:0, addStaffEntry:0,
+  removeStaffEntry:0, resetPassword:0, inviteTeacher:0, sendFamilyActivation:0, approveJoinRequest:0, rejectJoinRequest:0, revokeAccess:0,
+  generateStudentSlips:0,
+  saveUser:{fp:sesAudit}, deleteUser:{fp:sesAudit}, saveClass:{fp:sesAudit}, setClassSubjectTeacher:{fp:sesAudit}, addSubject:{fp:sesAudit},
+  addUnit:{fp:sesAudit}, editUnit:{fp:sesAudit}
+};
+/* The wrappers are installed one by one through sesWrap, not by a loop over A[k]: the manual's checker (tools/manualqa.mjs) reads static A.x
+   members only (the teacher's P8 review). A member that is not a function is left as it is. sesWrap is the student's and the parent's byte
+   for byte. */
+function sesWrap(f,how){ if(typeof f!=='function') return f; how=how||{};
+  return function(...a){ const was=how.fp?how.fp(a[0]):null, r=f.apply(this,a);
+    if(how.fp?how.fp(a[0])!==was:!!(r&&r.ok===true)){ const first=!SESSION_CHANGED; SESSION_CHANGED=true; if(first) navRearm(); }
+    return r; }; }
+A.publishSchoolAnnouncement=sesWrap(A.publishSchoolAnnouncement,SES_WRITES.publishSchoolAnnouncement);
+A.setTimetableSlot=sesWrap(A.setTimetableSlot,SES_WRITES.setTimetableSlot);
+A.saveMinute=sesWrap(A.saveMinute,SES_WRITES.saveMinute);
+A.addAgendaItem=sesWrap(A.addAgendaItem,SES_WRITES.addAgendaItem);
+A.removeAgendaItem=sesWrap(A.removeAgendaItem,SES_WRITES.removeAgendaItem);
+A.distributeMinute=sesWrap(A.distributeMinute,SES_WRITES.distributeMinute);
+A.saveCalendar=sesWrap(A.saveCalendar,SES_WRITES.saveCalendar);
+A.assignDuty=sesWrap(A.assignDuty,SES_WRITES.assignDuty);
+A.removeDuty=sesWrap(A.removeDuty,SES_WRITES.removeDuty);
+A.submitLeave=sesWrap(A.submitLeave,SES_WRITES.submitLeave);
+A.decideLeave=sesWrap(A.decideLeave,SES_WRITES.decideLeave);
+A.markMsgReviewed=sesWrap(A.markMsgReviewed,SES_WRITES.markMsgReviewed);
+A.markReportReviewed=sesWrap(A.markReportReviewed,SES_WRITES.markReportReviewed);
+A.referReport=sesWrap(A.referReport,SES_WRITES.referReport);
+A.cancelLeave=sesWrap(A.cancelLeave,SES_WRITES.cancelLeave);
+A.recordAbsence=sesWrap(A.recordAbsence,SES_WRITES.recordAbsence);
+A.clearAbsenceRecord=sesWrap(A.clearAbsenceRecord,SES_WRITES.clearAbsenceRecord);
+A.markTeacherAbsent=sesWrap(A.markTeacherAbsent,SES_WRITES.markTeacherAbsent);
+A.assignSubstitute=sesWrap(A.assignSubstitute,SES_WRITES.assignSubstitute);
+A.unassignSubstitute=sesWrap(A.unassignSubstitute,SES_WRITES.unassignSubstitute);
+A.saveStaffFile=sesWrap(A.saveStaffFile,SES_WRITES.saveStaffFile);
+A.addStaffEntry=sesWrap(A.addStaffEntry,SES_WRITES.addStaffEntry);
+A.removeStaffEntry=sesWrap(A.removeStaffEntry,SES_WRITES.removeStaffEntry);
+A.resetPassword=sesWrap(A.resetPassword,SES_WRITES.resetPassword);
+A.inviteTeacher=sesWrap(A.inviteTeacher,SES_WRITES.inviteTeacher);
+A.sendFamilyActivation=sesWrap(A.sendFamilyActivation,SES_WRITES.sendFamilyActivation);
+A.approveJoinRequest=sesWrap(A.approveJoinRequest,SES_WRITES.approveJoinRequest);
+A.rejectJoinRequest=sesWrap(A.rejectJoinRequest,SES_WRITES.rejectJoinRequest);
+A.revokeAccess=sesWrap(A.revokeAccess,SES_WRITES.revokeAccess);
+A.generateStudentSlips=sesWrap(A.generateStudentSlips,SES_WRITES.generateStudentSlips);
+A.saveUser=sesWrap(A.saveUser,SES_WRITES.saveUser);
+A.deleteUser=sesWrap(A.deleteUser,SES_WRITES.deleteUser);
+A.saveClass=sesWrap(A.saveClass,SES_WRITES.saveClass);
+A.setClassSubjectTeacher=sesWrap(A.setClassSubjectTeacher,SES_WRITES.setClassSubjectTeacher);
+A.addSubject=sesWrap(A.addSubject,SES_WRITES.addSubject);
+A.addUnit=sesWrap(A.addUnit,SES_WRITES.addUnit);
+A.editUnit=sesWrap(A.editUnit,SES_WRITES.editUnit);
+/* ===== §session changed end ===== */
+
 /* session F part F3 (plan §B8; session B's tidy-up): the demo school's e-mail domain, read from its record — never typed.
    Every «…@domain» address and placeholder on the sign-in and activation screens uses it. */
 function mailDomain(){ const s=(SAMPLE.schools||[]).find(x=>x.id===SAMPLE.meta.demoSchoolId); return s&&s.emailDomain||''; }
@@ -6339,9 +6432,209 @@ function draftPut(o){ Object.assign(DB.ui.drafts||(DB.ui.drafts={}),o); }
 /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; stage 2's flag): a page change also closes an open trend tooltip (DB.ui.trendPt, only when one is open), so the document's
    click listener (boot: a click outside the plot closes it) has nothing to close and no second render drops the new heading's focus. Was:
    the tooltip left open, then closed by that listener's render after a nav click */
+/* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1; Q117 (a)): setView and navTo are unchanged — the school now has history (§nav, below), and a new
+   screen's entry is made by render() itself (navNote), which sees setView's new views as it sees the record openers that call render() alone.
+   Was: no entry (the note above: "The school has no history"). Backend: none — per-device view. */
 function setView(v){ const was=RENDERED_VIEW; if(MODAL){ MODAL=null; DB.ui.dlgDraft=null; } if(DB.ui.trendPt!=null) DB.ui.trendPt=null; DB.view=v; DB.ui.sbOpen=false; render();
   if(DB.currentUser&&was!==DB.view&&!drawerAbove()) drawerArrive(); }
 function navTo(v){ const d=drawerSnap(); RENDERED_VIEW=null; setView(v); window.scrollTo(0,0); drawerAfterNav(d); } // NAV-TAB clicks only — resets PAGE scroll; other setView callers untouched
+/* ===== §nav — 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1; plan §2.6, plan-SC3 §1; Q116 (a), Q117 (a), Q120 (a), Q121 (a), Q122 (a); SC3-D1) —
+   browser history for this single-page portal. Measured: the school had none (no pushState, replaceState, popstate or pageshow), so any back
+   from any screen left the portal at once, a write made included, with no notice. The parent's §nav (parent.html, PA, with PV's fix for the
+   reload trap) copied by convention (not a gated block), app tag 'sch', adapted only in the school's own names:
+   • Every change of view, or of the item a view shows (navKey), is ONE history entry holding a snapshot of the screen (navSnap: the view,
+     NAV_UI's 39 items, the page scroll). The items: users — the tab and the person (userTab, dirSel); classes — classSel; curriculum — curSel;
+     reports — the section as the view draws it (repSection; unset or gone, the first) and the student whose card is shown (repStudent while
+     repView is 'report'); schedules — the mode and its section or teacher (ttMode, ttSection, ttTeacher); accounts — acctSel; minutes —
+     mnSel; leave — lvSel; staff — stSel; workload — wlSel; every other view — the view alone. So each view change, each of the 9 record
+     openers (a record opened, switched or closed), each target picker (SC3-D1: the reports' section, the timetable's mode, section and
+     teacher, the users' tab) and each cross-view jump makes an entry. Every other NAV_UI item — the stages, terms, views, sorts, filters,
+     dates, folds, attRange and the searches (qBy, copied by value) — is an in-screen switch that rewrites the current entry (navSync, 150 ms
+     after a render or a scroll); a switch that also closes the record on show (a stage, a term, a filter, the staff search, the records
+     fold) changes the item, so that one makes an entry. The URL never changes (file:// too).
+   • The screen being LEFT is the one last drawn (NAV.cur, taken by navDrawn at the end of every render), as the parent's. The school's record
+     openers set DB.ui and call render() alone (dirSelect, clsSelect, curSelectCell, curSelectGrade, repOpenStudent, acctSelect, mnSelect,
+     lvSelect, stSelect, wlSelect, the reports' side list) and its jumps set DB.ui before setView, so the one place that sees every new screen
+     is render(): navNote, before the page is drawn, compares the screen about to be drawn (navSnap) with the one last drawn (navCur) and adds
+     the entry (navPush) when their keys differ; a redraw of the same screen adds none, and navApply's own render is never an entry
+     (NAV.apply). setView, navTo and the openers are unchanged.
+   • Never an entry, and never surviving a back (navLayersClose, the teacher's in the school's form; Q120 (a): a back with a dialog open closes
+     the dialog first): the dialog and its draft (as closeModal does; the report prints' question with it — render's repPrintSweep then
+     empties the print container), the drawer, the four pickers and the coverage grid (classAssign, ttCell, dutyPick, covPick, covGrid), the
+     reveals (dirReveal, qReveal, acctReveal, stReveal), the invite form (acctInvite), the trend tooltip (trendPt) and a minute's print
+     (mnPrint). A back, a forward or a «رجوع» that changes the view is an arrival: focus goes to the new page's main heading (drawerArrive;
+     with the drawer open, drawerAfterNav does it), the teacher's navApply line, as SC2's setView.
+   • «رجوع للقائمة» (repBackList, the report card) goes through navBack, the parent's: when the entry just below is the section's list, it is
+     re-applied at once and history.back() moves the browser onto it (that popstate is then skipped: NAV.skip); otherwise the list opens as a
+     new entry. The reset screen's «العودة لتسجيل الدخول» keeps showSignin: a signed-out screen is never an entry of its own (the parent's
+     rule), so the entry below it is never the sign-in page.
+   • The guard, the sign-in (setSession → navStart), the sign-out (logout → navReset, navOut) and PV's reload-trap fix (navPidOf, navDeadOf,
+     navDeadPop, NAV.base) are the parent's line for line but for the app tag, with their known limits (Q122 (a): a jump into a life two
+     reloads back, and Chrome's 50 entries). A back onto the guard while signed in: if this page changed nothing (SESSION_CHANGED, §session
+     changed) the portal steps back past all of this page life's entries in ONE traversal (navLeave), so the browser shows whatever came
+     before; if it changed something, it steps onto the first screen again (navFirst) and shows the notice «مغادرة البوابة؟» (navAsk):
+     «إلغاء» closes it and stays, «مغادرة» leaves the same way in one step (navLeaveGo), another back asks again; with nothing before the
+     portal a changed page stays on its first screen with no notice, and an unchanged one goes to this page life's first entry (navBottom,
+     navGuardStay). While signed out every entry of this page life shows the sign-in page only, a back from it leaves this page life, a
+     forward stays, and before any sign-in a back is the browser's own.
+   • The notice is a school dialog on the MODAL host (navNotice, on §dialog, SC2): role dialog, aria-modal, named by its title (#modalT) and
+     described by its text (#leaveP), the page behind it inert, Tab and Shift+Tab kept inside and Escape as «إلغاء» (dlgKey → closeModal),
+     drawn again in the current language (MODAL.from), focus on «إلغاء» when it opens and on the page's main heading when it closes (its
+     opener's mark is cleared, so dlgClose ends in drawerArrive). Not copied: the parent's navAskDlg, navAskDrawn and navAskKey (the dialog
+     helper does their work), navView (the school has no view alias), and the parent's setView and navTo (the school's own stay).
+   Was: none. Backend: none — per-device view (history entries are UI state on this device; nothing is sent, no Q/A seam, no clock). ===== */
+const NAV={ready:false,sid:'',n:0,pid:Math.random().toString(36).slice(2),depth:0,stack:[],cur:null,skip:null,t:0,pos:0,top:0,g:0,ask:false,base:null,deadAt:null,leaving:false,apply:false}; // the parent's NAV, and apply: navApply's own render is under way (navNote adds no entry)
+const NAV_UI=['dirSel','classSel','curSel','repStudent','acctSel','mnSel','lvSel','stSel','wlSel',
+  'userTab','classStage','classMatrix','curStage','curTerm','curView','curSub','repSection','repView','repSort','ttMode','ttSection','ttTeacher','covDate',
+  'dutyDate','dutyKind','lvFilter','mrvFilter','mrvRepFilter','acctFilter','acctRecOpen','acctAwaitOpen','acctAuditOpen','stDesig','stDept','stSort','stQ',
+  'wlSort','attRange','qBy']; // the 39 screen items (plan-SC3 §1): the 9 selections, then the 30 view keys; qBy {view: text} is copied (navClone)
+function navClone(v){ return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v; }
+function navSnap(){ const o={app:'sch',sid:NAV.sid,view:DB.view,scrollY:Math.round(window.scrollY||0)}; NAV_UI.forEach(k=>{ if(DB.ui[k]!==undefined) o[k]=navClone(DB.ui[k]); }); return o; } // an item never set (qBy before the first search typed) is left out of the snapshot
+/* which screen a snapshot shows: the view + its item (two snapshots with the same key are the same screen) */
+function navKey(s){ const v=s.view, sec=s.repSection&&Q.cls(s.repSection)?s.repSection:(DB.classes[0]||{}).id;
+  const it={users:((s.userTab==='teachers'||s.userTab==='guardians')?s.userTab:'students')+'/'+(s.dirSel==null?'':s.dirSel),classes:s.classSel,curriculum:s.curSel,
+    reports:sec+'/'+(s.repView==='report'&&s.repStudent!=null?s.repStudent:''),schedules:s.ttMode==='teacher'?'teacher/'+s.ttTeacher:'grid/'+s.ttSection,
+    accounts:s.acctSel,minutes:s.mnSel,leave:s.lvSel,staff:s.stSel,workload:s.wlSel}[v];
+  return v+'|'+(it==null?'':it); }
+/* the screen on show as it was last drawn, with the scroll of this moment */
+function navCur(){ return Object.assign({},NAV.cur||navSnap(),{scrollY:Math.round(window.scrollY||0)}); }
+/* after every render: the drawn screen is the current entry (its depth kept); the browser entry follows 150 ms later */
+function navDrawn(){ if(!DB.currentUser) return; NAV.cur=navSnap(); NAV.stack[NAV.depth]=Object.assign({},NAV.cur,{depth:NAV.depth}); navSoon(); }
+/* before every signed-in render draws the page: a new screen (navKey) becomes a history entry — the screen left as it was last drawn, the
+   new one above it (navPush); the school's single place for an entry, as the parent's setView */
+function navNote(){ if(!DB.currentUser||!NAV.cur||NAV.apply) return; const leaving=navCur(), next=navSnap(); if(navKey(next)!==navKey(leaving)) navPush(leaving,next); }
+function navSync(){ if(!DB.currentUser||!NAV.cur) return; const s=Object.assign(navCur(),{depth:NAV.depth}); NAV.stack[NAV.depth]=s;
+  try{ const st=history.state; if(st&&st.app==='sch'&&!st.guard&&st.sid===NAV.sid&&st.depth===NAV.depth) history.replaceState(Object.assign(s,{pos:st.pos}),''); }catch(e){} } // only a screen entry of this sign-in at the router's depth (never a guard), and it keeps its pos
+function navSoon(){ clearTimeout(NAV.t); NAV.t=setTimeout(navSync,150); }
+/* the sign-in (setSession, inside the sign-in tap): the current entry becomes the guard, the first screen goes above it */
+function navStart(){ NAV.sid=NAV.pid+'.'+(++NAV.n); NAV.depth=0; NAV.stack=[]; NAV.cur=null; NAV.skip=null; NAV.ask=false; NAV.g=NAV.pos;
+  try{ history.replaceState({app:'sch',sid:NAV.sid,guard:true,pos:NAV.g},''); history.pushState(Object.assign(navSnap(),{depth:0,pos:NAV.g+1}),''); }catch(e){} navAt(NAV.g+1); }
+/* the sign-out (logout, inside the sign-out tap): the current entry becomes a signed-out guard and the sign-in screen goes above it
+   (the forward entries go) */
+function navOut(){ clearTimeout(NAV.t); NAV.depth=0; NAV.stack=[]; NAV.cur=null; NAV.skip=null; NAV.ask=false; const p=NAV.pos;
+  try{ history.replaceState({app:'sch',sid:NAV.sid,guard:true,out:true,pos:p},''); history.pushState({app:'sch',sid:NAV.sid,out:true,pos:p+1},''); }catch(e){} navAt(p+1); }
+/* a new screen's entry (navNote): the screen left and the new one carry depth and pos; on the guard (navGuardStay) the first screen goes
+   back above it first; when the browser refuses the entry (its rate limit on state changes) the mirror stays true to the history */
+function navPush(leaving,next){ const s0=history.state, onG=navOnGuard(s0);
+  leaving.depth=NAV.depth; next.depth=NAV.depth+1; next.scrollY=0; leaving.pos=onG?s0.pos+1:NAV.pos; next.pos=leaving.pos+1;
+  try{ if(onG) history.pushState(leaving,''); else history.replaceState(leaving,''); history.pushState(next,''); }catch(e){}
+  const st=history.state; if(!(st&&st.app==='sch'&&st.sid===next.sid&&st.depth===next.depth)){ if(onG&&navAt(leaving.pos)){ NAV.g=s0.pos; NAV.stack=[leaving]; } return; }
+  if(onG) NAV.g=s0.pos;
+  NAV.pos=NAV.top=next.pos; NAV.stack.length=NAV.depth; NAV.stack.push(leaving,next); NAV.depth++; NAV.skip=null; }
+/* what never survives a back (Q120 (a); the §nav note above): the dialog and its draft, the drawer, the pickers and the coverage grid, the
+   reveals, the invite form, the trend tooltip and a minute's print — each only set, so no new DB.ui key is made (all are in the DB literal;
+   the draft only when a dialog is open, as setView) */
+function navLayersClose(){ const u=DB.ui; if(MODAL){ MODAL=null; u.dlgDraft=null; } u.sbOpen=false;
+  u.classAssign=null; u.ttCell=null; u.dutyPick=false; u.covPick=null; u.covGrid=null;
+  u.dirReveal=null; u.qReveal=null; u.acctReveal=null; u.stReveal=null; u.acctInvite=false; u.trendPt=null; u.mnPrint=null; }
+/* re-apply a snapshot: the screen, its items and its scroll (the entry's own, so «رجوع» and the browser's back land at the same place); the
+   layers above close first (navLayersClose); a snapshot taken before the first search was typed holds no qBy, so the searches go back to
+   empty (qBy null where it exists: no new DB.ui key); a view change is an arrival (the teacher's line) */
+function navApply(st){
+  const d=drawerSnap(), was=RENDERED_VIEW; navLayersClose();
+  DB.view=st.view; NAV_UI.forEach(k=>{ if(k in st) DB.ui[k]=navClone(st[k]); else if(k==='qBy'&&DB.ui.qBy) DB.ui.qBy=null; }); NAV.depth=st.depth||0;
+  NAV.apply=true; try{ render(); }finally{ NAV.apply=false; }
+  const y=st.scrollY||0; window.scrollTo(0,y); if(NAV.cur) NAV.cur.scrollY=y; if(NAV.stack[NAV.depth]) NAV.stack[NAV.depth].scrollY=y; // render's navDrawn took the scroll before this scrollTo
+  drawerAfterNav(d);
+  // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D17; Q130 (a)'s principle): a view change by back or forward lands on the new view's heading (drawerArrive), as setView does since SC2; not with a drawer open or above, nor signed out. Was (the parent's): its thread arrival, if(DB.currentUser&&DB.view==='thread') msgThreadArrive();
+  if(!d&&was!==DB.view&&DB.currentUser&&!drawerAbove()) drawerArrive(); }
+/* the guard's helpers, the parent's (the §nav note above):
+   • navStay: the first screen pushed again on the entry the browser stands on, which becomes this sign-in's guard.
+   • navLife: an entry this page life wrote (its pid, a pos). navAt: the browser took the entry at p (else the counts stay).
+   • navBefore: the entries below this page life (history.length counts every entry; NAV.top is this page life's last).
+   • navLeave: step back past every entry of this page life (p + 1 of them) in ONE traversal; false when nothing lies below.
+   • navFirst: back onto this sign-in's first screen (NAV.g + 1); ask = show the notice once it is re-applied; navStay when the
+     browser could not step there. navAsk: the notice (navNotice, below). navLeaveGo: «مغادرة».
+   • navShow: a page the browser brings back from its cache onto the guard, or onto an older entry, steps onto the first screen. */
+function navStay(){ const s=history.state, p=navLife(s)?s.pos:NAV.pos, f=Object.assign({},NAV.stack[0]||navSnap(),{app:'sch',sid:NAV.sid,depth:0,pos:p+1}); delete f.guard; delete f.out;
+  try{ history.replaceState({app:'sch',sid:NAV.sid,guard:true,pos:p},''); history.pushState(f,''); }catch(e){} NAV.g=p; navAt(p+1); NAV.stack=[f]; navApply(f); }
+function navLife(s){ return !!(s&&s.app==='sch'&&typeof s.sid==='string'&&s.sid.indexOf(NAV.pid+'.')===0&&typeof s.pos==='number'); }
+function navAt(p){ const s=history.state; if(s&&s.app==='sch'&&s.sid===NAV.sid&&s.pos===p){ NAV.pos=NAV.top=p; return true; } return false; }
+function navBefore(){ return history.length-(NAV.top+1); }
+function navLeave(p){ if(navBefore()<=0) return false; NAV.leaving=true; try{ history.go(-(p+1)); }catch(e){ NAV.leaving=false; return false; } return true; }
+function navFirst(p,ask){ NAV.ask=!!ask; NAV.depth=0; try{ history.go(NAV.g+1-p); }catch(x){}
+  setTimeout(()=>{ const s=history.state; if(DB.currentUser&&!(s&&s.app==='sch'&&s.sid===NAV.sid&&!s.guard)){ navStay(); navAsk(); } },250); }
+function navAsk(){ if(!NAV.ask) return; NAV.ask=false; if(!DB.currentUser) return; navNotice(); }
+/* the notice «مغادرة البوابة؟»: the parent's title, text and two buttons (its three T keys, byte for byte) in the school's dialog markup
+   (.modal-acts, as the confirms); MODAL.from names this opener, so render() draws it again in the current language (dlgRedraw); when it opens,
+   focus goes to «إلغاء» and its opener's mark is cleared, so closing it puts focus on the page's main heading (dlgClose → drawerArrive) */
+function navNotice(){ openModal(t('leaveTitle'),`<p id="leaveP">${esc(t('leaveBody'))}</p><div class="modal-acts"><button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button><button class="btn btn-danger" onclick="navLeaveGo()">${t('leaveGo')}</button></div>`,'leaveP',['navNotice']);
+  if(DLG.redraw) return; DLG.opener=null; const d=dlgTop(), c=d&&d.querySelector('.modal-acts .btn-ghost'); if(c) c.focus({preventScroll:true}); }
+function navLeaveGo(){ closeModal(); navLeave(NAV.pos); }
+function navShow(e){ if(!e.persisted) return; const s=history.state; NAV.ask=false; if(!navLife(s)) return; NAV.pos=s.pos;
+  if(DB.currentUser&&!(s.sid===NAV.sid&&!s.guard)) navFirst(s.pos,false); }
+/* as the parent's:
+   • navOnGuard: the current entry is this sign-in's guard with the first screen drawn on it.
+   • navBottom: nothing lies below this page life — step to its first entry (pos 0) in one traversal (false when already there).
+   • navGuardStay: the first screen drawn on the entry the browser stands on, which becomes this sign-in's guard (no step forward).
+   • navRearm: the page's first change while the user is on the guard (sesWrap) — the first screen goes back above it. */
+function navOnGuard(s){ return !!(DB.currentUser&&s&&s.app==='sch'&&s.guard&&!s.out&&s.sid===NAV.sid&&typeof s.pos==='number'); }
+function navBottom(p){ if(!(p>0)) return false; try{ history.go(-p); }catch(e){ return false; } return true; }
+function navGuardStay(){ const s=history.state; if(!navLife(s)) return; const f=Object.assign({},NAV.stack[0]||navSnap(),{app:'sch',sid:NAV.sid,depth:0}); delete f.guard; delete f.out; delete f.pos;
+  try{ history.replaceState({app:'sch',sid:NAV.sid,guard:true,pos:s.pos},''); }catch(e){} NAV.pos=s.pos; NAV.stack=[f]; navApply(f); }
+function navRearm(){ const s=history.state; if(!navOnGuard(s)) return; const f=Object.assign(navCur(),{app:'sch',sid:NAV.sid,depth:0,pos:s.pos+1}); delete f.guard; delete f.out;
+  try{ history.pushState(f,''); }catch(e){} if(navAt(s.pos+1)){ NAV.g=s.pos; NAV.depth=0; NAV.stack=[f]; } }
+/* entries an EARLIER page life of this address left in the tab (a reload, or a load of the same address), the parent's with PV's fix:
+   • navDeadOf: an entry of an earlier page life (this portal's state, another pid). navPidOf: its pid.
+   • navDeadPop: a BACK onto one steps past the whole of that life in one traversal (history.go(−(pos + 1))), or, when nothing lies below
+     it, after 300 ms to that life's first entry; a FORWARD onto one moves nothing (direction: its pos against NAV.deadAt, else NAV.base,
+     the entry this page was reloaded onto, read at load). A back that JUMPS past the guard onto an entry of NAV.base's life while this page
+     changed something comes back to the first screen WITH the notice and keeps the trail (navFirst(s.pos − NAV.base.pos, …): the reload
+     trap fixed); a jump into a life two reloads back still falls to navStay — the first screen with no notice (the known limit, Q122 (a)). */
+function navPidOf(s){ return String(s.sid).split('.')[0]; }
+function navDeadOf(s){ return !!(s&&s.app==='sch'&&typeof s.sid==='string'&&typeof s.pos==='number'&&!navLife(s)); }
+function navDeadPop(s){ const pid=navPidOf(s), b=NAV.base;
+  if(b&&navPidOf(b)===pid&&s.pos===b.pos){ NAV.deadAt=null; return; } // this page's own first entry, not yet rewritten by a sign-in
+  const was=NAV.deadAt||(b&&navPidOf(b)===pid?{pid,pos:b.pos}:null), back=!(was&&was.pid===pid&&s.pos>=was.pos);
+  NAV.deadAt={pid,pos:s.pos};
+  if(!back) return; // a forward: nothing moves
+  if(DB.currentUser&&SESSION_CHANGED&&!NAV.leaving){ // jumped past the guard with a change on the page
+    if(b&&navPidOf(b)===pid){ navFirst(s.pos-b.pos,navBefore()>0); return; } // NAV.base's life — the first screen with the notice, the trail kept (above)
+    navStay(); NAV.ask=navBefore()>0; navAsk(); return; } // an older life: the known limit (above)
+  NAV.leaving=true; const at=pid+'#'+s.pos;
+  try{ history.go(-(s.pos+1)); }catch(e){}
+  setTimeout(()=>{ const h=history.state; if(!(navDeadOf(h)&&navPidOf(h)+'#'+h.pos===at)||!(s.pos>0)) return; // it stepped (or the page is gone), or already at the bottom
+    try{ history.go(-s.pos); }catch(e){} },300); }
+/* the popstate handler, the parent's navPop: an entry of this sign-in re-applies its screen (navApply) and shows the notice when navFirst
+   asked for it — unless «رجوع» has already drawn it (NAV.skip); the guard, or an entry of an earlier sign-in, is a step out of the portal; an
+   entry of an earlier page life is navDeadPop's; while signed out nothing is drawn */
+function navPop(e){
+  const st=e.state, life=navLife(st), back=life&&st.pos<NAV.pos; if(life){ NAV.pos=st.pos; NAV.deadAt=null; NAV.leaving=false; }
+  if(navDeadOf(st)){ navDeadPop(st); return; } // an entry of an earlier page life (above)
+  if(!DB.currentUser){ // signed out
+    if(!NAV.n||!life) return; // no sign-in yet in this page life: the browser's own back
+    if(back&&!navLeave(st.pos)) navBottom(st.pos); // after a sign-out every entry shows the sign-in page, and a back from it leaves this page life (nothing below: its first entry, then the browser's own)
+    return; } // a forward stays on the sign-in page
+  const sk=NAV.skip; NAV.skip=null;
+  if(life&&st.sid===NAV.sid&&!st.guard){ if(sk&&sk.depth===st.depth&&sk.key===navKey(st)) return; // «رجوع» has already drawn this screen
+    NAV.stack[st.depth]=st; navApply(st); navAsk(); return; }
+  if(life){ // the guard, or an entry of an earlier sign-in of this page life: a step out of the portal
+    if(back&&!SESSION_CHANGED){ if(!navLeave(st.pos)&&!navBottom(st.pos)) navGuardStay(); return; } // this page changed nothing: leave (nothing below: the first screen on the page life's first entry; the next back is the browser's own)
+    navFirst(st.pos,back&&SESSION_CHANGED&&navBefore()>0); return; } // changed: the first screen again, with the notice; nothing below: no notice (it could not leave)
+  navStay(); }
+function navInit(){ if(NAV.ready) return; NAV.ready=true;
+  { const s0=history.state; NAV.base=navDeadOf(s0)?{sid:s0.sid,pos:s0.pos}:null; } // the entry this page was reloaded onto (navDeadPop)
+  try{ history.scrollRestoration='manual'; }catch(e){}
+  window.addEventListener('popstate',navPop);
+  window.addEventListener('pageshow',navShow); // a page brought back from the browser's cache (navShow)
+  window.addEventListener('scroll',navSoon,{passive:true}); }
+/* «رجوع» — the parent's navBack in the school's form: back to the screen `to` names (its DB.ui items over the screen on show) — through history
+   when the entry just below is that screen, drawn at once (so the page is on screen, and the focus can be set, when navBack returns), else by
+   drawing it here (render's navNote makes it a new entry). Its one caller: the report card's «رجوع للقائمة» (repBackList). */
+function navBack(to){ const p=NAV.depth>0?NAV.stack[NAV.depth-1]:null;
+  if(DB.currentUser&&p&&navKey(p)===navKey(Object.assign(navSnap(),to))){ NAV.skip={depth:p.depth,key:navKey(p)}; navApply(p); try{ history.back(); }catch(e){} return; }
+  Object.assign(DB.ui,to); render(); }
+/* the sign-out's reset (logout, Q121 (a)), so the next sign-in never walks the earlier trail: the dialog closes; NAV_OUT — NAV_UI's items
+   but the searches, then the reveals, the pickers and the coverage grid, the invite form, the absence dialog's scope, a minute's print and
+   the trend tooltip — goes back to its sign-in default (NAV_UI0, read from the DB literal when the page loads: nothing writes DB.ui before);
+   the searches (qBy), the pickers' opener (PICK) and a report print under way (REPPRINT, its print container and the body's mark) reset;
+   logout clears the drafts itself. The theme (DB.ui.theme), the language (DB.lang) and the «طُبع» marks (DB.ui.repPrinted) stay. No new
+   DB.ui key is made (qBy only where it exists, as the drafts). */
+const NAV_OUT=NAV_UI.filter(k=>k!=='qBy').concat(['dirReveal','qReveal','acctReveal','stReveal','classAssign','ttCell','dutyPick','covPick','covGrid','acctInvite','absScope','mnPrint','trendPt']);
+const NAV_UI0=navClone(Object.fromEntries(NAV_OUT.map(k=>[k,DB.ui[k]])));
+function navReset(){ MODAL=null; NAV_OUT.forEach(k=>{ DB.ui[k]=navClone(NAV_UI0[k]); }); if(DB.ui.qBy) DB.ui.qBy=null; PICK.fk=null;
+  if(REPPRINT.ids){ Object.assign(REPPRINT,{ids:null,cid:null,note:null,asked:false}); const box=document.getElementById('print-cards'); if(box) box.innerHTML=''; document.body.classList.remove('pc-on'); } }
+/* ===== §nav end ===== */
 /* ===== §drawer — the menu drawer at 860px and below (2026-10-07; the same block in all five portals) ===============
    ☰ opens and closes the drawer IN PLACE: the class flips on the same <aside> and nothing is re-rendered, so the .25s
    ease-out slide plays both ways from the start side (right in Arabic, left in English) and the drawer's markup is
@@ -7065,7 +7358,10 @@ function skipToMain(e){ if(e) e.preventDefault();
    puts focus on its field — the e-mail (#au_email), the reset e-mail (#rs_email). The page's first load takes no focus (AUTH_KEY undefined).
    The same screen drawn again (the language) keeps focus on the control that had it, by its id (#au_lang, SC1's line). Not copied: the
    teacher's AUTH_KEY=null on a signed-in render (a sign-out's sign-in page taking focus) — sign-out is SC3's (DECISIONS-SC2 §0), so the
-   sign-in page after ⏻ draws as before. Backend: none — per-device view. */
+   sign-in page after ⏻ draws as before. Backend: none — per-device view.
+   2026-12-02 SC3 (DECISIONS-SC3 §13, SC3-D11, undoing SC3-D2): still not copied. SC3-D2 copied it, and the measure showed the focused
+   address field painting in the 8 sign-in captures, an image change outside the owner's list (Q164 (a)); the sign-in page after ⏻ again
+   takes no focus (focus falls to the page body), as before SC3. Was (SC3-D2): copied, a sign-out's sign-in page focusing #au_email. */
 let AUTH_KEY;
 function authArrive(fk){
   const k=AUTH_SCREEN;
@@ -7115,6 +7411,33 @@ function fkFocus(k){ const el=fkEl(k); if(el) el.focus({preventScroll:true}); re
    — ‹student›»). x is text already escaped for an attribute. Backend: none — per-device view. */
 function delName(x){ return x?`${t('delete')} — ${x}`:t('delete'); }
 function actName(k,x){ return x?`${t(k)} — ${x}`:t(k); }
+/* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): actNo(keys) — what keeps a row button's spoken name unique however the data looks.
+   keys holds, for the list being drawn, what each row's button reads after its words (actName's x, its item's identifying fields joined by
+   « · »), or null for a row that draws no such button; where two rows read the same, each of them gains its number (N2 below), « (٢)» /
+   " (2)" (N), at the end of its name; every other row gains nothing. Was: none (two items of one name read alike). Backend: none — per-device
+   view. */
+/* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): actNo(keys, ranks) — the numbers are counted among the rows that share a name only, in a stable
+   record order: ranks[i] is the record's place in its stored list (recIx) or its id, and the row's place when ranks is left out (a list
+   drawn in its stored order); so two colliding rows read « (١)» and « (٢)» in both languages, whatever else the list holds, whatever a
+   language's sort did. vhNth(htmls, ranks) is the same rule for buttons whose name is their whole text in several parts (a directory row,
+   a file, a minute, a picker's teacher): where two buttons' text reads the same, the number is drawn at the end of each as visually hidden
+   text (.vh), so nothing seen moves and every other row's markup stays as it was. Was: none (base/SC3 had no actNo; two items of one name read alike) */
+function actNo(keys,ranks){ const g=new Map(); keys.forEach((k,i)=>{ if(k!=null){ if(!g.has(k)) g.set(k,[]); g.get(k).push(i); } });
+  const out=keys.map(()=>''), rk=i=>ranks?ranks[i]:i;
+  g.forEach(ix=>{ if(ix.length>1) ix.sort((a,b)=>{ const x=rk(a), y=rk(b); return x<y?-1:x>y?1:a-b; }).forEach((i,n)=>{ out[i]=` (${N(n+1)})`; }); });
+  return out; }
+function recIx(list,r){ const i=(list||[]).findIndex(x=>x===r||(!!r&&x.id!=null&&x.id===r.id)); return i<0?1e9:i; }
+function vhNth(hs,ranks){ const end=h=>h.lastIndexOf('</button>');
+  const no=actNo(hs.map(h=>{ const a=h.indexOf('>'), b=end(h); return h.startsWith('<button')&&b>a?h.slice(a+1,b).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim():null; }),ranks);
+  return hs.map((h,i)=>no[i]?h.slice(0,end(h))+`<span class="vh">${no[i]}</span>`+h.slice(end(h)):h); }
+/* 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, the second review N7): tchOptNo(list, txt) — the numbers for a select's teacher options, by actNo's rule (by the
+   teacher's place in DB.teachers): an option holds no hidden text, so where two options would read the same (namesake teachers of one
+   subject) the number is written into each of their texts, « (٢)», on those options only; every other option reads as before. Was: none */
+/* 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D9; Q178 (a), SC3-D7's rule): optNo(list, txt, store) — tchOptNo's rule for any select: the numbers for options that would read the
+   same, by each record's place in its stored list (store; the option's place when store is left out, for a list built in stored order),
+   written into those options' texts only. tchOptNo is optNo over DB.teachers. Was: none (base/SC3 had no option numbers; two choices of one name read alike) */
+function optNo(list,txt,store){ return actNo(list.map(txt),store?list.map(r=>recIx(store,r)):undefined); }
+function tchOptNo(list,txt){ return optNo(list,txt,DB.teachers); }
 /* 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S5): cfArg(s) — a browser confirm()'s text written as a quoted argument inside an onclick
    ('…'): a backslash doubled and a straight quote written \x27, then escaped for the attribute (esc), so a typed name can never close the
    string; the walk's confirm('…') pattern still holds. Was: none (the two texts held no name). Backend: none — per-device view. */
@@ -7194,6 +7517,7 @@ function render(){
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (c); B-11, Q149 (a)) — the view is drawn first; an arrival at the notifications page is marked read
      once (ntfAfterDraw → A.markRead) before the chrome (appShell) reads the counts, as the student's ST. Was: $app().innerHTML=appShell(APP.portal());
      with the mark inside notificationsView. Backend: none — per-device view. */
+  navNote(); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1; Q117 (a)): before the page is drawn, a new screen (navKey: a view, or the item it shows) becomes a history entry — the screen left as it was last drawn (§nav). The school's one place for an entry: its record openers call render() alone. Was: none. Backend: none — per-device view.
   const body=APP.portal(); ntfAfterDraw();
   dlgRedraw(); // SC2 stage 1: an open modal drawn again by its opener, in the current language
   $app().innerHTML=appShell(body);
@@ -7203,8 +7527,10 @@ function render(){
   renderFocusBack(fk); // 2026-12-01 SC2 stage 2: the focused control by its key, the caret where it was — after the drafts (their values move the caret) and before the dialog helper (its focus wins while a dialog is open)
   dlgAfterDraw(dk); // SC2 stage 1: a dialog opened, redrawn or closed — focus in, kept, or back on its opener
   repPrintSweep(); // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; B-17; Q154 (a)): once the print question has ended (answered, closed, or its page left), the print-only container is emptied (§report prints). Was: none
+  navDrawn(); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1; Q117 (a)): the screen as drawn is the current entry; the browser entry follows 150 ms later (§nav, the parent's). Was: none. Backend: none — per-device view.
 }
-function boot(){ restoreLang(); applyTheme(); render();
+// 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1): navInit — the popstate, pageshow and scroll listeners and NAV.base (§nav), as the parent's boot. Was: no navInit. Backend: none — per-device view.
+function boot(){ restoreLang(); applyTheme(); navInit(); render();
   /* ONE document-level listener, attached once at boot (never per-render): a tap anywhere outside
      the plot dismisses an open trend tooltip. Taps ON a point stopPropagation, so switching points
      does not self-dismiss; taps inside the plot but off a point are handled by .trend-plot itself. */
@@ -7271,7 +7597,8 @@ function admDashboard(){
   const maxAvg=gradedVals.length?Math.max(...gradedVals.map(x=>x.avg)):null;
   const closest=gradedVals.filter(x=>x.avg>=TH).sort((a,b)=>a.avg-b.avg)[0];
 
-  const classRows=DB.classes.map(c=>{
+  const dashNo=actNo(DB.classes.map(c=>clsLabel(c.name))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): two sections of one name — each «فتح» ends with its number among them (actNo's N2) («فتح — ‹section› (٢)», actNo). Was: «فتح — ‹section›» on both
+  const classRows=DB.classes.map((c,ci)=>{
     const roster=Q.classStudents(c.id);
     const rec=DB.attendance[schoolDay+'|'+c.id]||{};
     let present=0; roster.forEach(s=>{if((rec[s.id]||'a')!=='a')present++;});
@@ -7282,7 +7609,7 @@ function admDashboard(){
       <td class="num">${N(roster.length)}</td>
       <td class="num">${N(present)}/${N(roster.length)}</td>
       <td>${avg!=null?`<div class="cell-bar">${progressBar(avg,'var(--brand)')}<span class="num">${pct2(avg)}</span></div>`:'<span class="muted">—</span>'}</td>
-      <td style="white-space:nowrap"><button class="link-open" aria-label="${esc(actName('open',clsLabel(c.name)))}" onclick="dashOpenClass('${c.id}')">${t('open')} ${chevronInline()}</button></td></tr>`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-21; Q159 (a), Q174 (a)): «فتح» opens Classes on this row's section (dashOpenClass) and its name says which («فتح — ‹section›», actName). Was: onclick="setView('classes')", named «فتح» only
+      <td style="white-space:nowrap"><button class="link-open" aria-label="${esc(actName('open',clsLabel(c.name)+dashNo[ci]))}" onclick="dashOpenClass('${c.id}')">${t('open')} ${chevronInline()}</button></td></tr>`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-21; Q159 (a), Q174 (a)): «فتح» opens Classes on this row's section (dashOpenClass) and its name says which («فتح — ‹section›», actName). Was: onclick="setView('classes')", named «فتح» only
   }).join('');
 
   const subjTableRows=subjRows.map(x=>{
@@ -7308,6 +7635,10 @@ function admDashboard(){
   const grid='<svg class="qa-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>';
   const dl='<svg class="qa-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
 
+  /* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S2): each attention item's action is named by the item's title («فتح المنهج — ‹title›», actName), so two
+     «فتح التحليلات» or «فتح المنهج» are told apart by their subject; the name draws nothing (aria-label); two items that still read the
+     same end with their number among them (actNo, the ranked order, which reads only figures). Was: «فتح المنهج» / «فتح التحليلات» / «فتح الصفوف» alone */
+  const attnNo=actNo(insights.map(it=>actName(it.action,it.title)));
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the «يحتاج انتباهك» chip's count after a colon («البنود: ٥»). Was: ${N(insights.length)} ${t('itemsWord')} («٥ بنود») */
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-21, A-29; Q159 (a)): the classes table's «فتح» column head is named «إجراءات» / "Actions", visually hidden (.vh), as every
      empty table head (§1 stage 3, the empty <th>). Was: <th></th> */
@@ -7329,7 +7660,7 @@ function admDashboard(){
       <div class="attn-list">${insights.map((it,i)=>`<div class="attn-row">
         <span class="attn-rank num">${N(String(i+1).padStart(2,'0'))}</span>
         <div class="attn-grow"><div class="attn-title">${esc(it.title)}</div><div class="attn-ctx">${esc(it.context)}</div></div>
-        <button class="btn btn-ghost btn-sm attn-act" onclick="setView('${it.route}')">${t(it.action)}</button>
+        <button class="btn btn-ghost btn-sm attn-act" aria-label="${esc(actName(it.action,it.title+attnNo[i]))}" onclick="setView('${it.route}')">${t(it.action)}</button>
       </div>`).join('')||emptyState()}</div>
     </div>
 
@@ -7473,11 +7804,12 @@ function admUsers(){
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; Q172 (a)): the avatar letters are hidden from screen readers (aria-hidden), the name beside them is read, as SC1's four ink sites
      (Q150). Was: <span class="dir-av"> read aloud */
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): the row whose record is shown says so (aria-current="true", the teacher's thread-list form). Was: the choice seen only (.on)
-  const rows=list.map(p=>`<button class="dir-row${sel&&p.key===sel.key?' on':''}" data-fk="dir:${p.key}"${sel&&p.key===sel.key?' aria-current="true"':''} onclick="dirSelect('${p.key}')">
+  // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1, t3): two rows that read the same (a guardian of two namesake children, two namesakes of one username) end with their number among them, visually hidden (vhNth, by the record's key, not the sort by name). Was: alike
+  const rows=vhNth(list.map(p=>`<button class="dir-row${sel&&p.key===sel.key?' on':''}" data-fk="dir:${p.key}"${sel&&p.key===sel.key?' aria-current="true"':''} onclick="dirSelect('${p.key}')">
     <span class="dir-av" aria-hidden="true">${esc(initials(personName(p.rec)))}</span>
     <span class="dir-row-main"><span class="dir-name">${esc(personName(p.rec))}</span>
       <span class="dir-sub">${p.username?`<span dir="ltr">@${esc(p.username)}</span> · `:''}${dirRoleLabel(p.role,p.id)} · ${p.role==='guardian'?nameBdi(personName(p.child)):esc(p.ctx)}</span></span>
-    ${dirTag(p.state,genderOf(p.id))}</button>`).join('')||`<div class="card-pad">${emptyState(q?t('noMatch'):'')}</div>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (c); B-8, Q142 (a)): a search that finds no one says so (noMatch); an empty tab keeps noData. Was: emptyState() (noData) for both
+    ${dirTag(p.state,genderOf(p.id))}</button>`),list.map(p=>p.key)).join('')||`<div class="card-pad">${emptyState(q?t('noMatch'):'')}</div>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (c); B-8, Q142 (a)): a search that finds no one says so (noMatch); an empty tab keeps noData. Was: emptyState() (noData) for both
   const cov=`${t('stateActive')}: ${N(cnt.active)} · ${t('statePendingInvite')}: ${N(cnt.pending)} · ${t('stateNotInvited')}: ${N(cnt.notinvited)}${cnt.suspended?` · ${t('stateRevokePending')}: ${N(cnt.suspended)}`:''}`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): each number after a colon. Was: ${N(cnt.active)} ${t('stateActive')} · …
   return `<div class="dir-top">
     <div class="dir-title"><h1>${t('users')}</h1><span class="dash-demo">${t('demoData')}</span></div>
@@ -7505,8 +7837,9 @@ function admUsers(){
    section */
 function modalUser(role,editId,preCls){
   const u=editId?(role==='student'?Q.stu(editId):Q.tch(editId)):null;
-  const clsSel=DB.classes.map(c=>`<option value="${c.id}" ${u?(u.classId===c.id?'selected':''):(preCls&&preCls===c.id?'selected':'')}>${esc(clsLabel(c.name))}</option>`).join('');
-  const subSel=DB.subjects.map(s=>`<option value="${s.id}" ${u&&u.subjectId===s.id?'selected':''}>${esc(subjectName(s))}</option>`).join('');
+  const ucNo=optNo(DB.classes,c=>clsLabel(c.name)), usNo=optNo(DB.subjects,s=>subjectName(s)); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D9; Q178 (a), SC3-D7's rule): two sections or two subjects of one name — each option ends with its number (optNo, the stored order). Was: alike
+  const clsSel=DB.classes.map((c,i)=>`<option value="${c.id}" ${u?(u.classId===c.id?'selected':''):(preCls&&preCls===c.id?'selected':'')}>${esc(clsLabel(c.name))}${ucNo[i]}</option>`).join('');
+  const subSel=DB.subjects.map((s,i)=>`<option value="${s.id}" ${u&&u.subjectId===s.id?'selected':''}>${esc(subjectName(s))}${usNo[i]}</option>`).join('');
   openModal((editId?t('edit'):t('add'))+' — '+(role==='student'?t('student'):t('teacher',editId?genderOf(editId):null)),`
     <div class="field"><label for="mu_name">${t('name')}</label><input id="mu_name" value="${u?esc(u.name):''}" placeholder="${role==='teacher'?'أ. ':''}الاسم الثلاثي"></div>
     <div class="field"><label for="mu_user">${DB.lang==='ar'?'اسم المستخدم':'Username'}</label><input id="mu_user" value="${u?esc(u.username):''}" dir="ltr" style="text-align:start"></div>
@@ -7582,10 +7915,11 @@ function clsHit(c,q){ return !q||c.name.toLowerCase().includes(q)||c.subjects.so
    their pop is open. Was: one id for both pops; clsCommit('‹cid›','‹sid›') */
 function clsAssignPop(cid,subId,where){
   const elig=DB.teachers.filter(tt=>tt.subjectId===subId), sid=`cls_asg_${cid}_${subId}${where==='d'?'_d':''}`;
+  const popNo=tchOptNo(elig,tt=>personName(tt)); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, N7): two namesake teachers of the subject — each option ends with its number (tchOptNo). Was: the name alone on both
   if(!elig.length)return `<div class="cls-pop" onclick="event.stopPropagation()"><span class="muted small">${t('clsNoTeacherFor')}</span> <button class="btn btn-ghost btn-sm" onclick="pickClose()">${t('cancel')}</button></div>`;
   return `<div class="cls-pop" onclick="event.stopPropagation()">
     <label class="small muted" for="${sid}">${t('clsChooseTeacher')}</label>
-    <select id="${sid}">${elig.map(tt=>`<option value="${tt.id}">${esc(personName(tt))}</option>`).join('')}</select>
+    <select id="${sid}">${elig.map((tt,i)=>`<option value="${tt.id}">${esc(personName(tt))}${popNo[i]}</option>`).join('')}</select>
     <button class="btn btn-primary btn-sm" onclick="clsCommit('${cid}','${subId}',this)">${t('clsAddMissing')}</button>
     <button class="btn btn-ghost btn-sm" onclick="pickClose()">${t('cancel')}</button></div>`;
 }
@@ -7608,22 +7942,26 @@ function clsRanked(list){
    onchange="A.setClassSubjectTeacher(…)" (every arrow key wrote, toasted and redrew) */
 function clsDetail(c){
   const stus=Q.classStudents(c.id);
-  const stuChips=stus.map(s=>`<span class="cls-stu-chip"><span class="cls-stu-av" aria-hidden="true">${esc(initials(personName(s)))}</span>${esc(personName(s))}
-    <button class="cls-stu-move" title="${t('transferSection')}" aria-label="${esc(actName('transferSection',personName(s)))}" onclick="modalUser('student','${s.id}')">${t('transferSection')}</button></span>`).join('')
+  // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): numbered among the namesakes, by their place in the stored list
+  const stuNo=actNo(stus.map(s=>personName(s)),stus.map(s=>recIx(DB.students,s))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): two students of one name — each «نقل إلى شعبة أخرى» ends with its number among them («نقل إلى شعبة أخرى — ‹student› (٢)», actNo). Was: «… — ‹student›» on both
+  const stuChips=stus.map((s,si)=>`<span class="cls-stu-chip"><span class="cls-stu-av" aria-hidden="true">${esc(initials(personName(s)))}</span>${esc(personName(s))}
+    <button class="cls-stu-move" title="${t('transferSection')}" aria-label="${esc(actName('transferSection',personName(s)+stuNo[si]))}" onclick="modalUser('student','${s.id}')">${t('transferSection')}</button></span>`).join('')
     ||`<span class="muted small">—</span>`;
-  const subRows=DB.subjects.map(s=>{
+  const asgNo=actNo(DB.subjects.map(s=>c.subjects.some(x=>x.subjectId===s.id)?null:subjectName(s))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q179 (a), Q178 (a)'s rule): two missing subjects of one name (addSubject takes any name) — each «إسناد معلّم» ends with its number among them (actNo). Was: none
+  const subRows=DB.subjects.map((s,sj)=>{
     const cur=c.subjects.find(x=>x.subjectId===s.id);
     const dot=`<span class="cls-dot" style="background:${s.color}"></span>`;
     let ctrl;
     if(cur){
-      const elig=DB.teachers.filter(tt=>tt.subjectId===s.id);
+      const elig=DB.teachers.filter(tt=>tt.subjectId===s.id), eligNo=tchOptNo(elig,tt=>personName(tt)); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, N7): the subject's teacher select, as the class pop's (tchOptNo). Was: the name alone on both
       ctrl=`<div class="cls-asg-wrap"><select data-fk="cls:tch:${c.id}:${s.id}" aria-label="${esc(t('assignTeacher'))} — ${esc(subjectName(s))}" onkeydown="clsTchKey(event,this,'${c.id}','${s.id}')" onchange="clsTchChange(this,'${c.id}','${s.id}')" onblur="clsTchBlur(this,'${c.id}','${s.id}')" style="border:1.5px solid var(--line);border-radius:8px;padding:.35rem .5rem;font:inherit;background:var(--surface);color:var(--ink)">
         <option value="">— ${t('clsUnassigned')} —</option>
-        ${elig.map(tt=>`<option value="${tt.id}" ${cur.teacherId===tt.id?'selected':''}>${esc(personName(tt))}</option>`).join('')}
+        ${elig.map((tt,i)=>`<option value="${tt.id}" ${cur.teacherId===tt.id?'selected':''}>${esc(personName(tt))}${eligNo[i]}</option>`).join('')}
       </select></div>`;
     }else{
       const open=DB.ui.classAssign===c.id+':'+s.id;
-      ctrl=`<div class="cls-asg-wrap"><button class="cls-miss" data-fk="cls:dmiss:${c.id}:${s.id}" aria-expanded="${open}" onclick="clsOpenAssign('${c.id}','${s.id}',this)">${icon('plus',{size:14})} ${t('clsAssignTeacherBtn')}</button></div>${open?clsAssignPop(c.id,s.id,'d'):''}`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead): the detail's own pop ids ('d'). Was: clsAssignPop(c.id,s.id)
+      // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q179 (a)): «إسناد معلّم» is named by its subject («إسناد معلّم — ‹subject›», actName; the detail is one section's, so the subject alone), so a section missing two subjects draws two names. Was: «إسناد معلّم» on every button (no aria-label)
+      ctrl=`<div class="cls-asg-wrap"><button class="cls-miss" aria-label="${esc(actName('clsAssignTeacherBtn',subjectName(s)+asgNo[sj]))}" data-fk="cls:dmiss:${c.id}:${s.id}" aria-expanded="${open}" onclick="clsOpenAssign('${c.id}','${s.id}',this)">${icon('plus',{size:14})} ${t('clsAssignTeacherBtn')}</button></div>${open?clsAssignPop(c.id,s.id,'d'):''}`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead): the detail's own pop ids ('d'). Was: clsAssignPop(c.id,s.id)
     }
     /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): the subject's teacher select (cls:tch:…) and «إسناد معلّم» (cls:dmiss:…)
        keep focus across the render they make (data-fk, §focus; the register's and the matrix's own «إسناد» take cls:miss / cls:mx, so no key
@@ -7645,7 +7983,14 @@ function clsDetail(c){
   </div>`;
 }
 function clsRegister(list){
-  const rows=clsRanked(list).map(c=>{
+  /* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D3): two sections of one name (saveClass takes any name), or two missing subjects of
+     one name, draw two «إسناد» chips that read the same — each of them ends with its number among them
+     («إسناد — ‹subject› · ‹section› (٤)», actNo). Was: «إسناد — ‹subject› · ‹section›» on both */
+  const ranked=clsRanked(list), missK=[];
+  ranked.forEach(c=>clsMissing(c).forEach(s=>missK.push([c.id+':'+s.id,subjectName(s)+' · '+clsLabel(c.name),recIx(DB.classes,c)*1e4+recIx(DB.subjects,s)])));
+  const missNo=new Map(actNo(missK.map(x=>x[1]),missK.map(x=>x[2])).map((n,i)=>[missK[i][0],n])); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): numbered among the chips that read the same, by the section's and the subject's place in their stored lists. Was: alike, no number
+  const rowNo=actNo(ranked.map(c=>clsLabel(c.name)),ranked.map(c=>recIx(DB.classes,c))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): two sections of one name — the row's name button gains aria-label «‹section› (٢)», on those rows only. Was: the section's name on both
+  const rows=ranked.map((c,ci)=>{
     const stus=Q.classStudents(c.id);
     const miss=clsMissing(c);
     const sel=DB.ui.classSel===c.id;
@@ -7654,7 +7999,7 @@ function clsRegister(list){
       // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S1; Q159 (a)'s principle): each missing-subject chip is named by its subject and section («إسناد — ‹subject› · ‹section›», actName clsAddMissing; the chip shows the subject only). Was: named by the subject alone, the same in every section
       const chips=miss.map(s=>{
         const open=DB.ui.classAssign===c.id+':'+s.id;
-        return `<button class="cls-miss" aria-label="${esc(actName('clsAddMissing',subjectName(s)+' · '+clsLabel(c.name)))}" data-fk="cls:miss:${c.id}:${s.id}" aria-expanded="${open}" onclick="event.stopPropagation();clsOpenAssign('${c.id}','${s.id}',this)">${icon('plus',{size:14})} ${esc(subjectName(s))}</button>${open?clsAssignPop(c.id,s.id):''}`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): keeps focus across the render it makes (data-fk, §focus). Was: no key
+        return `<button class="cls-miss" aria-label="${esc(actName('clsAddMissing',subjectName(s)+' · '+clsLabel(c.name)+missNo.get(c.id+':'+s.id)))}" data-fk="cls:miss:${c.id}:${s.id}" aria-expanded="${open}" onclick="event.stopPropagation();clsOpenAssign('${c.id}','${s.id}',this)">${icon('plus',{size:14})} ${esc(subjectName(s))}</button>${open?clsAssignPop(c.id,s.id):''}`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): keeps focus across the render it makes (data-fk, §focus). Was: no key
       }).join('');
       asgCell=`<div class="cls-asg-wrap">${chips}</div>`;
     }else{
@@ -7664,7 +8009,7 @@ function clsRegister(list){
        keyed (cls:row:‹id›), saying whether the section's detail is open (aria-expanded); the row keeps its click for the pointer; each «إسناد»
        chip says whether its pop is open (aria-expanded, §pickers). Was: the <tr>'s click only, no Tab stop */
     return `<tr class="cls-row ${sel?'on':''} ${miss.length?'':'done'}" onclick="clsSelect('${c.id}')">
-      <td><button class="row-go" data-fk="cls:row:${c.id}" aria-expanded="${sel}" onclick="event.stopPropagation();clsSelect('${c.id}')"><span class="cls-chev">${chevronInline()}</span> <span class="cls-secname">${esc(clsLabel(c.name))}</span></button><div class="cls-secstage">${esc(tx(c.stage))}</div></td>
+      <td><button class="row-go" data-fk="cls:row:${c.id}"${rowNo[ci]?` aria-label="${esc(clsLabel(c.name)+rowNo[ci])}"`:''} aria-expanded="${sel}" onclick="event.stopPropagation();clsSelect('${c.id}')"><span class="cls-chev">${chevronInline()}</span> <span class="cls-secname">${esc(clsLabel(c.name))}</span></button><div class="cls-secstage">${esc(tx(c.stage))}</div></td>
       <td><span class="cls-count">${N(stus.length)}</span></td>
       <td>${asgCell}</td>
     </tr>`;
@@ -7683,6 +8028,11 @@ function clsRegister(list){
 function clsMatrix(list){
   const gapNote=c=>{const m=clsMissing(c).length;return m?`<div class="cls-mx-note">${t('clsMatrixGap')}: ${N(m)}</div>`:'';}; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the number after a colon. Was: ${N(m)} ${t('clsMatrixGap')}
   const head=`<tr><th><span class="vh">${t('subject')}</span></th>${list.map(c=>`<th>${esc(clsLabel(c.name))}${gapNote(c)}</th>`).join('')}</tr>`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-21; Q159 (a)): the subjects column's empty head is named «المادة» / "Subject", visually hidden (.vh). Was: <th></th>
+  /* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D3): two sections (columns) or two subjects (rows) of one name draw two «إسناد معلّم»
+     that read the same — each of them ends with its number among them («إسناد معلّم — ‹subject› · ‹section›
+     (٣)», actNo). Was: «إسناد معلّم — ‹subject› · ‹section›» on both */
+  const mxK=[]; DB.subjects.forEach(s=>list.forEach(c=>{ if(!c.subjects.some(x=>x.subjectId===s.id)) mxK.push([c.id+':'+s.id,subjectName(s)+' · '+clsLabel(c.name),recIx(DB.classes,c)*1e4+recIx(DB.subjects,s)]); }));
+  const mxNo=new Map(actNo(mxK.map(x=>x[1]),mxK.map(x=>x[2])).map((n,i)=>[mxK[i][0],n])); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): numbered among the buttons that read the same, by the section's and the subject's place in their stored lists. Was: alike, no number
   const body=DB.subjects.map(s=>{
     const dot=`<span class="cls-dot" style="background:${s.color}"></span>`;
     // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S1; Q159 (a)'s principle): each «إسناد معلّم» is named by its subject and section («إسناد معلّم — ‹subject› · ‹section›», actName). Was: the same words in every empty cell
@@ -7690,7 +8040,7 @@ function clsMatrix(list){
       const cur=c.subjects.find(x=>x.subjectId===s.id);
       if(cur){const tt=Q.tch(cur.teacherId);return `<td><span class="cls-mx-cell">${tt?esc(personName(tt)):'—'}</span></td>`;}
       const open=DB.ui.classAssign===c.id+':'+s.id;
-      return `<td><button class="cls-miss" aria-label="${esc(actName('clsAssignTeacherBtn',subjectName(s)+' · '+clsLabel(c.name)))}" data-fk="cls:mx:${c.id}:${s.id}" aria-expanded="${open}" onclick="clsOpenAssign('${c.id}','${s.id}',this)">${icon('plus',{size:14})} ${t('clsAssignTeacherBtn')}</button>${open?clsAssignPop(c.id,s.id):''}</td>`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): keeps focus across the render it makes (data-fk, §focus). Was: no key
+      return `<td><button class="cls-miss" aria-label="${esc(actName('clsAssignTeacherBtn',subjectName(s)+' · '+clsLabel(c.name)+mxNo.get(c.id+':'+s.id)))}" data-fk="cls:mx:${c.id}:${s.id}" aria-expanded="${open}" onclick="clsOpenAssign('${c.id}','${s.id}',this)">${icon('plus',{size:14})} ${t('clsAssignTeacherBtn')}</button>${open?clsAssignPop(c.id,s.id):''}</td>`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): keeps focus across the render it makes (data-fk, §focus). Was: no key
     }).join('');
     return `<tr><td class="cls-mx-sub">${dot}${esc(subjectName(s))}</td>${cells}</tr>`;
   }).join('');
@@ -7830,13 +8180,21 @@ function curLedger(){
   units.sort((a,b)=>a.lessons.length-b.lessons.length||a.title.localeCompare(b.title,'ar'));
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): each subject chip keeps focus across the render it makes (data-fk cur:sub:‹id›, §focus). Was: no key
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; Q159 (a)): each chip says whether it is chosen (aria-pressed, the teacher's T-91; the .cls-chip rule's principle); the actions column's empty head is named «إجراءات» / "Actions" (.vh). Was: no aria-pressed; <th></th>
-  const subChips=[`<button class="cur-chip ${subF==='all'?'on':''}" aria-pressed="${subF==='all'}" data-fk="cur:sub:all" onclick="curSetSub('all')">${t('curLedgerAll')}</button>`]
-    .concat(DB.subjects.map(s=>`<button class="cur-chip ${subF===s.id?'on subj-ink subj-ink-t':''}" aria-pressed="${subF===s.id}" data-fk="cur:sub:${s.id}" onclick="curSetSub('${s.id}')" style="${subF===s.id?`--c:${s.color};border-color:${s.color};color:${s.color}`:''}"><span class="cur-dot" style="background:${s.color}"></span>${esc(subjectName(s))}</button>`)).join('');
-  const rows=units.map(u=>{const s=Q.sub(u.subjectId);
+  /* 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D16; SC3-D5's form): the ledger draws two «الكل» chips at once (the subjects' and the stages'), so
+     each is named by its group, in a name that draws nothing: «‹the chip's words› — ‹its group›» (aria-label). Neither chip row has a visible
+     label, so the group is named by the words the ledger's table heads draw for it: «الكل — المادة» / "All — Subject" (subject), «الكل —
+     المرحلة» / "All — Stage" (stage). Was: «الكل» / "All" on both */
+  const subChips=[`<button class="cur-chip ${subF==='all'?'on':''}" aria-pressed="${subF==='all'}" aria-label="${esc(t('curLedgerAll')+' — '+t('subject'))}" data-fk="cur:sub:all" onclick="curSetSub('all')">${t('curLedgerAll')}</button>`]
+    .concat(vhNth(DB.subjects.map(s=>`<button class="cur-chip ${subF===s.id?'on subj-ink subj-ink-t':''}" aria-pressed="${subF===s.id}" data-fk="cur:sub:${s.id}" onclick="curSetSub('${s.id}')" style="${subF===s.id?`--c:${s.color};border-color:${s.color};color:${s.color}`:''}"><span class="cur-dot" style="background:${s.color}"></span>${esc(subjectName(s))}</button>`))).join(''); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, the second review X2): two subjects of one name (addSubject accepts it) — each chip ends with its number among them, visually hidden (vhNth, the stored order). Was: alike
+  /* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): each «تعديل» names its unit by the title, the subject, the grade and the term, as the
+     row reads them (one title can repeat in a grade's two terms) — «تعديل — ‹unit› · ‹subject› · ‹grade› · ‹term›» — and two rows that still
+     read the same end with their number among them (actNo). Was: «تعديل — ‹unit› · ‹subject› · ‹grade›» */
+  const curKeys=units.map(u=>u.title+' · '+subjectName(Q.sub(u.subjectId))+' · '+tx(u.grade)+' · '+tx(u.term)), curNo=actNo(curKeys,units.map(u=>recIx(DB.units,u))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): numbered among the namesakes, by the unit's place in the stored list (the ledger's own sort reads the Arabic title)
+  const rows=units.map((u,ui)=>{const s=Q.sub(u.subjectId);
     /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (d); B-12, A-31): the stage, grade and term in the reader's language (tx), the lessons joined by joinBi. Was:
        esc(gs[u.grade]||''), esc(u.grade), esc(u.term), .join('، ') */
     const lz=u.lessons.length?`${t('curLessonOne')}: ${N(u.lessons.length)} — ${joinBi(u.lessons.map(l=>esc(l.title)))}` /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the number after a colon, then the titles. Was: ${N(u.lessons.length)} ${t('curLessonOne')}: ${joinBi(…)} */:`<span class="cur-nolesson-tag">${t('curNoLessons')}</span>`;
-    return `<tr><td class="small">${esc(tx(gs[u.grade]||''))}</td><td>${esc(tx(u.grade))}</td><td><span class="cur-dot" style="background:${s.color}"></span>${esc(subjectName(s))}</td><td class="small">${esc(tx(u.term))}</td><td><b>${esc(u.title)}</b></td><td class="small">${lz}</td><td><button class="btn btn-ghost btn-sm" aria-label="${esc(actName('curEdit',u.title+' · '+subjectName(s)+' · '+tx(u.grade)))}" onclick="modalEditUnit('${u.id}')">${t('curEdit')}</button></td></tr>`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): each row's «تعديل» is named by its unit — the title, the subject and the grade, as the row reads them (titles repeat across subjects and grades) — «تعديل — ‹unit› · ‹subject› · ‹grade›» (actName). Was: «تعديل» in every row
+    return `<tr><td class="small">${esc(tx(gs[u.grade]||''))}</td><td>${esc(tx(u.grade))}</td><td><span class="cur-dot" style="background:${s.color}"></span>${esc(subjectName(s))}</td><td class="small">${esc(tx(u.term))}</td><td><b>${esc(u.title)}</b></td><td class="small">${lz}</td><td><button class="btn btn-ghost btn-sm" aria-label="${esc(actName('curEdit',curKeys[ui]+curNo[ui]))}" onclick="modalEditUnit('${u.id}')">${t('curEdit')}</button></td></tr>`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): each row's «تعديل» is named by its unit — the title, the subject and the grade, as the row reads them (titles repeat across subjects and grades) — «تعديل — ‹unit› · ‹subject› · ‹grade›» (actName). Was: «تعديل» in every row
   }).join('')||`<tr><td colspan="7"><div class="muted small" style="padding:.8rem 0">${t('curEmptyLedger')}</div></td></tr>`;
   return `<div class="cur-chips cls-chips" style="margin-bottom:.9rem">${subChips}</div>
     <div class="t-wrap"><table class="cur-ledger"><thead><tr><th>${t('stage')}</th><th>${t('cls')}</th><th>${t('subject')}</th><th>${t('termL')}</th><th>${t('unit')}</th><th>${t('curColLessons')}</th><th><span class="vh">${t('actions')}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -7852,7 +8210,8 @@ function admCurriculum(){
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; Q159 (a), Q133 (a), Q134 (a), A-20): the stage chips and the term tabs say which is chosen (aria-pressed, the .cls-chip rule's
      principle); the list's search reads and writes the curriculum's own text, is named by its placeholder's words and keeps focus and its
      caret by its key (cur:search, §search). Was: no aria-pressed; DB.ui.q, no name, the refocus at the end after render() */
-  const stageChips=[`<button class="cur-chip ${stage==='all'?'on':''}" aria-pressed="${stage==='all'}" data-fk="cur:stage:all" onclick="curSetStage('all')">${t('curLedgerAll')}</button>`]
+  // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D16): the stages' «الكل» named by its group, as the subjects' in curLedger («الكل — المرحلة» / "All — Stage", aria-label). Was: «الكل» / "All"
+  const stageChips=[`<button class="cur-chip ${stage==='all'?'on':''}" aria-pressed="${stage==='all'}" aria-label="${esc(t('curLedgerAll')+' — '+t('stage'))}" data-fk="cur:stage:all" onclick="curSetStage('all')">${t('curLedgerAll')}</button>`]
     .concat(usedStages.map(st=>`<button class="cur-chip ${stage===st?'on':''}" aria-pressed="${stage===st}" data-fk="cur:stage:${esc(st)}" onclick="curSetStage('${esc(st)}')">${esc(tx(st))}</button>`)).join('');
   const termTabs=DB.terms.map(tm=>`<button class="cur-term ${term===tm?'on':''}" aria-pressed="${term===tm}" data-fk="cur:term:${esc(tm)}" onclick="curSetTerm('${esc(tm)}')">${esc(tx(tm))}</button>`).join('');
   const isLedger=DB.ui.curView==='ledger';
@@ -7894,8 +8253,9 @@ function modalSubject(){
 function modalUnit(pre){
   pre=pre||{};
   const grades=DB.stages.flatMap(st=>st.grades);
+  const munNo=optNo(DB.subjects,s=>subjectName(s)); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D9; Q178 (a), SC3-D7's rule): two subjects of one name — each option ends with its number (optNo). Was: alike
   openModal(DB.lang==='ar'?'إضافة وحدة دراسية':'Add unit',`
-    <div class="field"><label for="mun_sub">${t('subject')}</label><select id="mun_sub">${DB.subjects.map(s=>`<option value="${s.id}" ${pre.subjectId===s.id?'selected':''}>${esc(subjectName(s))}</option>`).join('')}</select></div>
+    <div class="field"><label for="mun_sub">${t('subject')}</label><select id="mun_sub">${DB.subjects.map((s,i)=>`<option value="${s.id}" ${pre.subjectId===s.id?'selected':''}>${esc(subjectName(s))}${munNo[i]}</option>`).join('')}</select></div>
     <div class="grid g2"><div class="field"><label for="mun_grade">${t('cls')}</label><select id="mun_grade">${grades.map(g=>`<option value="${esc(g)}" ${pre.grade===g?'selected':''}>${esc(tx(g))}</option>`).join('')}</select></div>
     <div class="field"><label for="mun_term">${t('termL')}</label><select id="mun_term">${DB.terms.map(x=>`<option value="${esc(x)}" ${pre.term===x?'selected':''}>${esc(tx(x))}</option>`).join('')}</select></div></div>
     <div class="field"><label for="mun_title">${DB.lang==='ar'?'عنوان الوحدة':'Unit title'}</label><input id="mun_title" placeholder="الوحدة الأولى: …"></div>
@@ -7960,7 +8320,11 @@ function repSetSort(v){ DB.ui.repSort=v; render(); }
    script's call (a check's setup), move no focus, as before. Was: repOpenStudent(sid) and repBackList() with no focus step (focus fell to
    another keyed control, the first section chip, or to the page body) */
 function repOpenStudent(sid,el){ DB.ui.repStudent=sid; DB.ui.repView='report'; render(); if(el&&!fkFocus('rep:side:'+sid)) drawerArrive(); }
-function repBackList(el){ DB.ui.repView='list'; render(); if(el&&!fkFocus('rep:row:'+DB.ui.repStudent)) drawerArrive(); }
+/* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1; plan §2.6): «رجوع للقائمة» goes through navBack (§nav) — back through history when the entry just
+   below is the section's list (re-applied as it was left: its search, sort and scroll), else the list opens as a new entry; focus goes to the
+   roster row's button of the student whose card was shown (sid, noted first: the list's entry may hold another repStudent), else the heading,
+   as SC2's. Was: DB.ui.repView='list'; render(); and the row of DB.ui.repStudent. Backend: none — per-device view. */
+function repBackList(el){ const sid=DB.ui.repStudent; navBack({repView:'list'}); if(el&&!fkFocus('rep:row:'+sid)) drawerArrive(); }
 function repShowStudents(){ DB.ui.repView='list'; DB.ui.repSort='priority'; render(); }
 /* ===== §report prints — 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; B-17; Q154 (a), the owner's change: "a browser cannot tell a print from a
    cancel, so after the print dialog closes, ask whether the cards printed, and mark «طُبع» only on yes"). The five print buttons — the
@@ -8067,10 +8431,11 @@ function repSplit(cls){
   const studs=Q.classStudents(cls.id);
   const sel=(DB.ui.repStudent&&studs.some(x=>x.id===DB.ui.repStudent))?DB.ui.repStudent:studs[0].id;
   const s=Q.stu(sel);
-  const side=studs.map(x=>{ const d=repStudentData(x);
+  // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, the second review X1): two students who read the same in the side list (one name, one average, one print state) end with their number among them, visually hidden (vhNth, by the student's place in the stored list). Was: alike
+  const side=vhNth(studs.map(x=>{ const d=repStudentData(x);
     return `<button class="rep-side ${x.id===sel?'on':''}" data-fk="rep:side:${x.id}"${x.id===sel?' aria-current="true"':''} onclick="DB.ui.repStudent='${x.id}';render()">
       <span class="rep-side-av" style="${avStyle(x.id)}" aria-hidden="true">${esc(initials(personName(x)))}</span>
-      <span class="rep-side-m"><b>${esc(personName(x))}</b><small class="num muted">${d.avg!=null?pct2(d.avg):'—'}${d.printed?'':' · '+t('repNotPrinted')}</small></span></button>`; }).join('');
+      <span class="rep-side-m"><b>${esc(personName(x))}</b><small class="num muted">${d.avg!=null?pct2(d.avg):'—'}${d.printed?'':' · '+t('repNotPrinted')}</small></span></button>`; }),studs.map(x=>recIx(DB.students,x))).join('');
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): each student in the side list keeps focus across the render it makes (data-fk rep:side:‹id›, §focus); «رجوع للقائمة» leaves the split (no key). Was: no key
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): the student whose card is shown says so (aria-current="true", the teacher's thread-list form). Was: the choice seen only (.on)
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-18; Q159 (a)): «رجوع للقائمة» passes itself (repBackList(this)), so focus returns to the roster row's button. Was: repBackList()
@@ -8087,22 +8452,27 @@ function repMatrix(cls){
   const q=viewQ('reports').trim();
   const subs=Q.classSubjects(cls), studs=Q.classStudents(cls.id).filter(s=>!q||s.name.includes(q)||(personHit(s,q)));
   const head=`<tr><th class="rep-mx-name">${t('name')}</th>${subs.map(su=>`<th><span class="cls-dot" style="background:${su.color}"></span> ${esc(subjectName(su))}</th>`).join('')}<th>${t('avgScore')}</th><th>${t('finalGrade')}</th><th class="no-print"><span class="vh">${t('actions')}</span></th></tr>`;
-  const body=studs.map(s=>{ const cells=subs.map(su=>{ const p=Q.studentSubjectPct(s,su.id);
+  // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): by the student's place in the stored list
+  const mxNo=actNo(studs.map(s=>personName(s)),studs.map(s=>recIx(DB.students,s))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): two students of one name — each print button ends with its number among them («طباعة الكشف — ‹student› (٢)», actNo). Was: «… — ‹student›» on both
+  const body=studs.map((s,si)=>{ const cells=subs.map(su=>{ const p=Q.studentSubjectPct(s,su.id);
       return p==null?'<td class="rep-em">—</td>':`<td class="num${kitGrade(p)<MASTERY_THRESHOLD?' rep-weak':''}">${pct2(p)}</td>`; }).join('');
     const avg=Q.studentAvg(s);
     return `<tr><td class="rep-mx-name"><b>${esc(personName(s))}</b></td>${cells}
       <td class="num${avg!=null&&avg<MASTERY_THRESHOLD?' rep-weak':''}">${avg!=null?pct2(avg):'<span class="rep-em">—</span>'}</td>
       <td class="small">${avg!=null?Q.gradeWord(avg):'<span class="rep-em">—</span>'}</td>
-      <td class="no-print"><button class="btn btn-ghost btn-sm" title="${t('printReport')}" aria-label="${esc(actName('printReport',personName(s)))}" data-fk="rep:mxprint:${s.id}" onclick="repMarkPrinted('${s.id}')">${icon('printer',{size:13})}</button></td></tr>`; }).join(''); // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): the row's print button keeps focus across the render it makes (data-fk, §focus). Was: no key
+      <td class="no-print"><button class="btn btn-ghost btn-sm" title="${t('printReport')}" aria-label="${esc(actName('printReport',personName(s)+mxNo[si]))}" data-fk="rep:mxprint:${s.id}" onclick="repMarkPrinted('${s.id}')">${icon('printer',{size:13})}</button></td></tr>`; }).join(''); // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): the row's print button keeps focus across the render it makes (data-fk, §focus). Was: no key
   return `<div class="acx-info">${t('repMatrixLegend').replace('{m}',N(MASTERY_THRESHOLD))}</div>
     <div class="card"><div class="t-wrap"><table class="rep-matrix"><thead>${head}</thead><tbody>${body}</tbody></table></div></div>`;
 }
 /* 2a queue — computed export-blockers, ranked, zero colour */
 function repQueue(cls){
   const subs=Q.classSubjects(cls), studs=Q.classStudents(cls.id), items=[];
-  subs.forEach(sub=>{ if(studs.some(s=>Q.studentSubjectPct(s,sub.id)==null))
+  // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, the second review X2): two subjects of one name — each «فتح سجلّ المعلّم/ة — ‹subject›» ends with its number among the rows that read the same (actNo, by the subject's place in DB.subjects). Was: alike
+  const remNm=sub=>t('repRemind',sub.teacher?genderOf(sub.teacher.id):null)+' — '+subjectName(sub);
+  const remNo=actNo(subs.map(sub=>studs.some(s=>Q.studentSubjectPct(s,sub.id)==null)?remNm(sub):null),subs.map(sub=>recIx(DB.subjects,sub)));
+  subs.forEach((sub,ri)=>{ if(studs.some(s=>Q.studentSubjectPct(s,sub.id)==null))
     items.push({w:100,glyph:icon('alert',{size:14}),title:t('repUngraded').replace('{s}',esc(subjectName(sub))),
-      act:`<button class="btn btn-ghost btn-sm" aria-label="${esc(t('repRemind',sub.teacher?genderOf(sub.teacher.id):null)+' — '+subjectName(sub))}" onclick="repRemindTeacher('${sub.teacher?sub.teacher.id:''}')">${t('repRemind',sub.teacher?genderOf(sub.teacher.id):null)}</button>`}); }); // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): one per ungraded subject, so each is named by its subject («فتح سجلّ المعلّم — ‹subject›», the item's title; the teacher's gender kept). Was: «فتح سجلّ المعلّم» in every item
+      act:`<button class="btn btn-ghost btn-sm" aria-label="${esc(remNm(sub)+remNo[ri])}" onclick="repRemindTeacher('${sub.teacher?sub.teacher.id:''}')">${t('repRemind',sub.teacher?genderOf(sub.teacher.id):null)}</button>`}); }); // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): one per ungraded subject, so each is named by its subject («فتح سجلّ المعلّم — ‹subject›», the item's title; the teacher's gender kept). Was: «فتح سجلّ المعلّم» in every item
   const below=studs.filter(s=>{const a=Q.studentAvg(s);return a!=null&&a<MASTERY_THRESHOLD;}).length;
   if(below)items.push({w:80,glyph:icon('users',{size:14}),title:t('repBelowN').replace('{n}',N(below)).replace('{m}',N(MASTERY_THRESHOLD)),
     act:`<button class="btn btn-ghost btn-sm" data-fk="rep:q:students" onclick="repShowStudents()">${t('repViewStudents')}</button>`}); // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): this and «طباعة الكل» keep focus across the render they make, a gone one hands it on (data-fk, §focus); «فتح سجلّ المعلّم» goes to Users (the arrival). Was: no key
@@ -8132,13 +8502,15 @@ function repRoster(cls){
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): the sort chips (rep:sort:‹v›) and each row's print button (rep:print:‹id›; once printed it is gone and hands focus on) keep focus across the render they make (data-fk, §focus). Was: no key
   const seg=`<div class="cls-chips">${[['priority','repSortPriority'],['name','repSortName'],['avg','repSortAvg']].map(([v,k])=>`<button class="cls-chip ${sort===v?'on':''}" aria-pressed="${sort===v}" data-fk="rep:sort:${v}" onclick="repSetSort('${v}')">${t(k)}</button>`).join('')}</div>`;
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the subjects column's figures after a colon. Was: ${N(d.graded)} / ${N(d.total)} ${t('repSubjectsN')} («٣ / ٦ مواد») */
-  const rows=list.map(({s,d})=>{ const heavy=(d.below>0||d.graded<d.total);
+  // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2, B1): numbered by the student's place in the stored list, not the roster's sort (by name in the reader's language); two students of one name — the row's name button gains aria-label «‹student› (٢)», on those rows only (rgNo). Was: no number; the name on both
+  const rosNo=actNo(list.map(({s,d})=>d.printed?null:personName(s)),list.map(({s})=>recIx(DB.students,s))), rgNo=actNo(list.map(({s})=>personName(s)),list.map(({s})=>recIx(DB.students,s))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): two unprinted rows of one name — each «طباعة الكشف» ends with its number among them («طباعة الكشف — ‹student› (٢)», actNo; a printed row draws no button). Was: «… — ‹student›» on both
+  const rows=list.map(({s,d},si)=>{ const heavy=(d.below>0||d.graded<d.total);
     return `<tr class="rep-row${heavy?' rep-heavy':''}" onclick="repOpenStudent('${s.id}')">
-      <td><button class="row-go" data-fk="rep:row:${s.id}" onclick="event.stopPropagation();repOpenStudent('${s.id}',this)"><b>${esc(personName(s))}</b></button></td>
+      <td><button class="row-go" data-fk="rep:row:${s.id}"${rgNo[si]?` aria-label="${esc(personName(s)+rgNo[si])}"`:''} onclick="event.stopPropagation();repOpenStudent('${s.id}',this)"><b>${esc(personName(s))}</b></button></td>
       <td class="num">${d.avg!=null?pct2(d.avg):'<span class="rep-em">—</span>'}</td>
       <td class="num">${N(d.below)}</td>
       <td class="small num">${t('repSubjectsN')}: ${N(d.graded)} / ${N(d.total)}</td>
-      <td>${d.printed?`<span class="acx-tag acx-tag-none">${t('repPrinted')}</span>`:`<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('printReport',personName(s)))}" data-fk="rep:print:${s.id}" onclick="event.stopPropagation();repMarkPrinted('${s.id}')">${t('printReport')}</button>`}</td></tr>`; }).join('');
+      <td>${d.printed?`<span class="acx-tag acx-tag-none">${t('repPrinted')}</span>`:`<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('printReport',personName(s)+rosNo[si]))}" data-fk="rep:print:${s.id}" onclick="event.stopPropagation();repMarkPrinted('${s.id}')">${t('printReport')}</button>`}</td></tr>`; }).join('');
   const table=list.length?`<div class="t-wrap"><table class="rep-roster"><thead><tr><th>${t('name')}</th><th>${t('avgScore')}</th><th>${t('repColBelow')}</th><th>${t('repColComplete')}</th><th>${t('repColReport')}</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="card-pad muted">${t('noResults')}</div>`;
   return `<div class="card"><div class="card-h" style="flex-wrap:wrap;gap:.5rem"><h3>${esc(clsLabel(cls.name))}</h3>${seg}</div>${table}</div>`;
 }
@@ -8150,7 +8522,8 @@ function repToolbar(cls){
      (aria-pressed); the search reads and writes the reports' own text, is named by its placeholder's words and keeps focus and its caret by
      its key (rep:search, §search) — its refocus of the removed input is gone; «تصدير CSV» draws the teacher's download icon. Was: no
      aria-pressed; DB.ui.q, no name, i=event.target refocused after render() (one letter kept); icon('clipboard') */
-  const chips=DB.classes.map(c=>`<button class="cls-chip ${cls.id===c.id?'on':''}" aria-pressed="${cls.id===c.id}" data-fk="rep:sec:${c.id}" onclick="repSetSection('${c.id}')">${esc(clsLabel(c.name))}</button>`).join('');
+  const secNo=actNo(DB.classes.map(c=>clsLabel(c.name))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): two sections of one name — the chip gains aria-label «‹section› (٢)», on those chips only (the stored order). Was: the section's name on both
+  const chips=DB.classes.map((c,ci)=>`<button class="cls-chip ${cls.id===c.id?'on':''}" aria-pressed="${cls.id===c.id}"${secNo[ci]?` aria-label="${esc(clsLabel(c.name)+secNo[ci])}"`:''} data-fk="rep:sec:${c.id}" onclick="repSetSection('${c.id}')">${esc(clsLabel(c.name))}</button>`).join('');
   const view=DB.ui.repView==='matrix'?'matrix':'list';
   return `<div class="page-head"><div><h1>${t('reports')}</h1><p class="muted">${esc(clsLabel(cls.name))} · ${esc(tx(DB.currentTerm))} · ${repYear()}</p></div><span class="dash-demo">${t('demoData')}</span></div>
     <div class="rep-toolbar no-print">
@@ -8346,7 +8719,8 @@ function distStateTag(state){
    script's call moves no focus). Was: the labels not tied; onclick="DB.ui.acctInvite=false;render()" (focus fell to the page body) */
 function acctInviteClose(){ DB.ui.acctInvite=false; render(); fkFocus('acct:invite'); }
 function acctInviteForm(){
-  const subOpts=DB.subjects.map(s=>`<option value="${s.id}">${esc(subjectName(s))}</option>`).join('');
+  const ivNo=optNo(DB.subjects,s=>subjectName(s)); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D9; Q178 (a), SC3-D7's rule): two subjects of one name — each option ends with its number (optNo). Was: alike
+  const subOpts=DB.subjects.map((s,i)=>`<option value="${s.id}">${esc(subjectName(s))}${ivNo[i]}</option>`).join('');
   return `<div class="acx-form card card-pad">
     <div class="grid g2">
       <div class="field"><label for="inv_name">${t('name')}</label><input id="inv_name" placeholder="أ. الاسم الثلاثي"></div>
@@ -8401,33 +8775,42 @@ function qCivilField(civil,key,nm){
    Was: no key */
 /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): each row's action is named by its item — the join request, the
    guardian, the section or the teacher, as the row's context names them («قبول — ‹name›», actName). Was: the same words in every row */
+/* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): a guardian's row names the guardian and the child («إرسال رمز التفعيل — ‹guardian› ·
+   ‹child›», its «إظهار» / «إخفاء» and «إعادة الإرسال» alike; one guardian of two children draws two rows); each item carries what its buttons
+   read after their words (an) and the words' key (vk), and once the list is sorted, two rows of one group whose buttons still read the same end
+   with their number among them (actNo, by the stored order), so context and actions are drawn then. Was: the guardian alone; the strings drawn as each
+   item was pushed */
 function acctQueue(){
   const items=[];
-  Q.joinRequests().forEach(r=>items.push({group:'decide',glyph:{ar:'؟',en:'?'},weight:100,kind:'join',name:r.name,sortKey:kitNameKey(SAMPLE,r,'en'),sample:true,title:t('qJoinReq',genderOf(r.id)),
-    context:qField(t('teacher',genderOf(r.id)),esc(personName(r)))+qField(t('schoolCode'),`<span dir="ltr">${esc(r.schoolCode)}</span>`)+qField(t('subject'),esc(subjectName(Q.sub(r.subjectId))))+qCivilField(r.civil,'q:join:'+r.id,personName(r)),
-    actions:`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('approve',personName(r)))}" data-fk="acq:approve:${r.id}" onclick="A.approveJoinRequest('${r.id}')">${t('approve')}</button> <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('reject',personName(r)))}" data-fk="acq:reject:${r.id}" onclick="A.rejectJoinRequest('${r.id}')">${t('reject')}</button>`}));
+  Q.joinRequests().forEach(r=>items.push({group:'decide',glyph:{ar:'؟',en:'?'},weight:100,kind:'join',name:r.name,sortKey:kitNameKey(SAMPLE,r,'en'),sample:true,title:t('qJoinReq',genderOf(r.id)),vk:'approve',an:personName(r),
+    context:x=>qField(t('teacher',genderOf(r.id)),esc(personName(r)))+qField(t('schoolCode'),`<span dir="ltr">${esc(r.schoolCode)}</span>`)+qField(t('subject'),esc(subjectName(Q.sub(r.subjectId))))+qCivilField(r.civil,'q:join:'+r.id,x),
+    actions:x=>`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('approve',x))}" data-fk="acq:approve:${r.id}" onclick="A.approveJoinRequest('${r.id}')">${t('approve')}</button> <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('reject',x))}" data-fk="acq:reject:${r.id}" onclick="A.rejectJoinRequest('${r.id}')">${t('reject')}</button>`}));
   Q.familyAccounts().forEach(f=>{ const cls=Q.cls(f.student.classId);
-    f.guardians.forEach((g,idx)=>{ if(g.state==='notsent') items.push({group:'decide',glyph:{ar:'و',en:'G'},weight:80,kind:'guardian',name:g.name,sortKey:kitNameKey(SAMPLE,g,'en'),sample:!!g.sample,title:t('qGuardianUnsent'),
-      context:qField(t('roleGuardian'),esc(personName(g)))+qField(t('student'),esc(personName(f.student)))+qField(t('cls'),esc(cls?clsLabel(cls.name):'—'))+qCivilField(g.civil,'q:g:'+f.student.id+':'+idx,personName(g)),
-      actions:`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('sendActivation',personName(g)))}" data-fk="acq:send:${f.student.id}:${idx}" onclick="A.sendFamilyActivation('${f.student.id}',${idx})">${t('sendActivation')}</button>`}); });
+    f.guardians.forEach((g,idx)=>{ if(g.state==='notsent') items.push({group:'decide',glyph:{ar:'و',en:'G'},weight:80,kind:'guardian',name:g.name,sortKey:kitNameKey(SAMPLE,g,'en'),sample:!!g.sample,title:t('qGuardianUnsent'),vk:'sendActivation',an:personName(g)+' · '+personName(f.student),
+      context:x=>qField(t('roleGuardian'),esc(personName(g)))+qField(t('student'),esc(personName(f.student)))+qField(t('cls'),esc(cls?clsLabel(cls.name):'—'))+qCivilField(g.civil,'q:g:'+f.student.id+':'+idx,x),
+      actions:x=>`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('sendActivation',x))}" data-fk="acq:send:${f.student.id}:${idx}" onclick="A.sendFamilyActivation('${f.student.id}',${idx})">${t('sendActivation')}</button>`}); });
   });
-  Q.studentAccounts().forEach(x=>{ if(x.dist==='notgenerated') items.push({group:'decide',glyph:{ar:'ص',en:'S'},weight:70,kind:'section',name:clsLabel(x.cls.name),sortKey:clsLabel(x.cls.name),sample:false,title:t('qSectionUngenerated'),
+  Q.studentAccounts().forEach(x=>{ if(x.dist==='notgenerated') items.push({group:'decide',glyph:{ar:'ص',en:'S'},weight:70,kind:'section',name:clsLabel(x.cls.name),sortKey:clsLabel(x.cls.name),sample:false,title:t('qSectionUngenerated'),vk:'generateSlips',an:clsLabel(x.cls.name),
     context:qField(t('cls'),esc(clsLabel(x.cls.name)))+qField(t('stage'),esc(tx(x.cls.stage)))+qField(t('students'),`${N(x.count)}`),
-    actions:`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('generateSlips',clsLabel(x.cls.name)))}" data-fk="acq:slips:${x.cls.id}" onclick="A.generateStudentSlips('${x.cls.id}')">${t('generateSlips')}</button>`}); });
-  Q.staffAccounts().forEach(s=>{ if(s.acctState==='notinvited') items.push({group:'decide',glyph:{ar:'م',en:'T'},weight:60,kind:'teacher',name:s.name,sortKey:kitNameKey(SAMPLE,s,'en'),sample:false,title:t('qTeacherUninvited',genderOf(s.id)),
+    actions:y=>`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('generateSlips',y))}" data-fk="acq:slips:${x.cls.id}" onclick="A.generateStudentSlips('${x.cls.id}')">${t('generateSlips')}</button>`}); });
+  Q.staffAccounts().forEach(s=>{ if(s.acctState==='notinvited') items.push({group:'decide',glyph:{ar:'م',en:'T'},weight:60,kind:'teacher',name:s.name,sortKey:kitNameKey(SAMPLE,s,'en'),sample:false,title:t('qTeacherUninvited',genderOf(s.id)),vk:'sendInvite',an:personName(s),
     context:qField(t('teacher',genderOf(s.id)),esc(personName(s)))+qField(t('subject'),esc(subjectName(Q.sub(s.subjectId)))),
-    actions:`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('sendInvite',personName(s)))}" data-fk="acq:invite:${s.id}" onclick="qInviteTeacher('${s.id}')">${t('sendInvite')}</button>`}); });
+    actions:x=>`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('sendInvite',x))}" data-fk="acq:invite:${s.id}" onclick="qInviteTeacher('${s.id}')">${t('sendInvite')}</button>`}); });
   // AWAITING SERVER — already-initiated; only delivery is blocked. Quieter group; the
   // context drops the per-row pending chip (the group header + legend say it once).
-  Q.staffAccounts().forEach(s=>{ if(s.acctState==='pending') items.push({group:'await',glyph:{ar:'م',en:'T'},weight:40,kind:'teacher',name:s.name,sortKey:kitNameKey(SAMPLE,s,'en'),sample:false,title:t('qStaleInvite'),
+  Q.staffAccounts().forEach(s=>{ if(s.acctState==='pending') items.push({group:'await',glyph:{ar:'م',en:'T'},weight:40,kind:'teacher',name:s.name,sortKey:kitNameKey(SAMPLE,s,'en'),sample:false,title:t('qStaleInvite'),vk:'resend',an:personName(s),
     context:qField(t('teacher',genderOf(s.id)),esc(personName(s)))+qField(t('subject'),esc(subjectName(Q.sub(s.subjectId)))),
-    actions:`<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('resend',personName(s)))}" data-fk="acq:reinvite:${s.id}" onclick="qInviteTeacher('${s.id}')">${t('resend')}</button>`}); });
+    actions:x=>`<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('resend',x))}" data-fk="acq:reinvite:${s.id}" onclick="qInviteTeacher('${s.id}')">${t('resend')}</button>`}); });
   Q.familyAccounts().forEach(f=>{ const cls=Q.cls(f.student.classId);
-    f.guardians.forEach((g,idx)=>{ if(g.state==='pending') items.push({group:'await',glyph:{ar:'و',en:'G'},weight:40,kind:'guardian',name:g.name,sortKey:kitNameKey(SAMPLE,g,'en'),sample:!!g.sample,title:t('qStalePending'),
+    f.guardians.forEach((g,idx)=>{ if(g.state==='pending') items.push({group:'await',glyph:{ar:'و',en:'G'},weight:40,kind:'guardian',name:g.name,sortKey:kitNameKey(SAMPLE,g,'en'),sample:!!g.sample,title:t('qStalePending'),vk:'resend',an:personName(g)+' · '+personName(f.student),
       context:qField(t('roleGuardian'),esc(personName(g)))+qField(t('student'),esc(personName(f.student)))+qField(t('cls'),esc(cls?clsLabel(cls.name):'—')),
-      actions:`<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('resend',personName(g)))}" data-fk="acq:resend:${f.student.id}:${idx}" onclick="A.sendFamilyActivation('${f.student.id}',${idx})">${t('resend')}</button>`}); });
+      actions:x=>`<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('resend',x))}" data-fk="acq:resend:${f.student.id}:${idx}" onclick="A.sendFamilyActivation('${f.student.id}',${idx})">${t('resend')}</button>`}); });
   });
-  return items.sort((a,b)=> b.weight-a.weight || (DB.lang==='ar'?a.name.localeCompare(b.name,'ar'):a.sortKey.localeCompare(b.sortKey,'en')));
+  items.forEach((it,i)=>{ it.ord=i; }); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): the stored order (the reads' own), before the sort by name in the reader's language
+  items.sort((a,b)=> b.weight-a.weight || (DB.lang==='ar'?a.name.localeCompare(b.name,'ar'):a.sortKey.localeCompare(b.sortKey,'en')));
+  ['decide','await'].forEach(gr=>{ const L=items.filter(it=>it.group===gr), no=actNo(L.map(it=>it.vk+'|'+it.an),L.map(it=>it.ord));
+    L.forEach((it,i)=>{ const x=it.an+no[i]; if(typeof it.context==='function') it.context=it.context(x); it.actions=it.actions(x); }); });
+  return items;
 }
 
 /* unified record objects across audiences — presentation join of existing Q.* reads (no writes) */
@@ -8452,7 +8835,7 @@ function acctRecords(){
       lastHtml:lastEventFor('invite:'+iv.id),needs:true,searchStr:iv.name+' '+(iv.civil?iv.civil.h+iv.civil.t:''),hay:kitNameHay(SAMPLE,iv)}); });
   Q.familyAccounts().forEach(f=>{ const cls=Q.cls(f.student.classId);
     f.guardians.forEach((g,idx)=>{ const key='guardian:'+f.student.id+':'+idx;
-      recs.push({audience:'guardians',key,name:personName(g),
+      recs.push({audience:'guardians',key,name:personName(g),child:personName(f.student), // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review B1): the child, for the row's name where two rows read the same. Was: none
         roleHtml:`${t('roleGuardian')} · <span class="muted">${nameBdi(personName(f.student))}</span>`,
         scopeHtml:esc(cls?clsLabel(cls.name):'—'), // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (d); B-33): clsLabel. Was: cls.name
         stateHtml:famStateTag(g.state),
@@ -8580,11 +8963,17 @@ function acctRecordsSection(){
     <button class="btn btn-ghost btn-sm" data-fk="acct:invite" aria-expanded="${!!DB.ui.acctInvite}" onclick="DB.ui.acctInvite=!DB.ui.acctInvite;render()">${icon('plus',{size:14})} ${t('addTeacherInvite')}</button></div>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (a); A-7, Q147 (a)): the ＋ glyph is gone from the words; the button draws icon('plus') before them. Was: ${t('addTeacherInvite')} (its ＋ in the words)
   const groups=[['teachers',t('grpTeachers')],['guardians',t('grpGuardians')],['sections',t('grpSections')]];
   const sel=DB.ui.acctSel;
+  /* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review B1, S1): the records' name buttons on the page that read the same (two teachers, guardians or sections
+     of one name, a guardian of two children) are named on those rows only (aria-label): a guardian by the guardian and the child, as
+     acctQueue («‹guardian› · ‹child›»), and rows that still read the same end with their number among them, by the record's place in
+     acctRecords (actNo); every other row keeps its text alone, with no aria-label. Was: the name on every row */
+  const acDup=actNo(list.map(r=>r.name)), acX=list.map((r,i)=>acDup[i]&&r.audience==='guardians'?r.name+' · '+r.child:r.name);
+  const acNo=actNo(acX,list.map(r=>all.indexOf(r))), acLbl=new Map(list.map((r,i)=>[r.key,acDup[i]||acNo[i]?acX[i]+acNo[i]:'']));
   const groupHtml=groups.map(([aud,label])=>{
     const g=list.filter(r=>r.audience===aud); if(!g.length)return '';
     const needs=g.filter(r=>r.needs).length;
     const rows=g.map(r=>`<tr class="acct-row${sel===r.key?' on':''}" onclick="acctSelect('${r.key}')">
-      <td><button class="row-go" data-fk="acct:row:${r.key}" aria-expanded="${sel===r.key}" onclick="event.stopPropagation();acctSelect('${r.key}')"><b>${esc(r.name)}</b></button></td><td>${r.roleHtml}</td><td class="small">${r.scopeHtml}</td>
+      <td><button class="row-go" data-fk="acct:row:${r.key}"${acLbl.get(r.key)?` aria-label="${esc(acLbl.get(r.key))}"`:''} aria-expanded="${sel===r.key}" onclick="event.stopPropagation();acctSelect('${r.key}')"><b>${esc(r.name)}</b></button></td><td>${r.roleHtml}</td><td class="small">${r.scopeHtml}</td>
       <td>${r.stateHtml}</td><td class="small" style="white-space:nowrap">${r.lastHtml}</td></tr>`).join('');
     return `<tbody class="acct-grp"><tr class="acct-grp-h"><td colspan="5"><b>${label}</b> <span class="muted small">· ${t('itemsN')}: ${N(g.length)}${needs?` · ${t('filterNeedsAction')}: ${N(needs)}`:''}</span></td></tr>${rows}</tbody>`;
   }).join('');
@@ -8848,8 +9237,9 @@ function minutesViewer(){
 function mnAgendaList(m,canEdit){
   const list=m.agenda||[];
   if(!list.length) return `<div class="st-empty muted">${t('mnNoAgenda')}</div>`;
+  const agNo=actNo(list.map(a=>a.item)); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): two items that read the same — each ✕ ends with its number among them («حذف — ‹item› (٢)», actNo). Was: «حذف — ‹item›» on both
   return `<ol class="mn-agenda">${list.map((a,i)=>`<li><span class="mn-ag-t">${esc(a.item)}</span>
-    ${canEdit?`<button class="x no-print" title="${t('delete')}" aria-label="${esc(delName(a.item))}" onclick="modalConfirm('agendaDel','${m.id}',${i})">${icon('x',{size:14})}</button>`:''}</li>`).join('')}</ol>`;
+    ${canEdit?`<button class="x no-print" title="${t('delete')}" aria-label="${esc(delName(a.item+agNo[i]))}" onclick="modalConfirm('agendaDel','${m.id}',${i})">${icon('x',{size:14})}</button>`:''}</li>`).join('')}</ol>`;
 } // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q159 (a)): the ✕ asks first, naming the item (modalConfirm 'agendaDel' → A.removeAgendaItem). Was: onclick="A.removeAgendaItem('${m.id}',${i})"
 // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-39, B-29; Q159 (a)): the ✕ is named by its item («حذف — ‹item›», the teacher's delName). Was: «حذف» in every row
 /* 2026-11-20 P11c (DECISIONS-P11c §1; plan §8 school, Minutes): the attendees as shown (Q.minuteAttendees), the recorder through
@@ -8862,6 +9252,7 @@ function mnDetail(id){
   const canEdit=leaveApprover().can;
   const att=Q.minuteAttendees(m);
   const by=m.recordedBy?(adminNameOf(m.recordedBy,m.recordedBy)||m.recordedBy):'—';
+  // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q181 (a), as C14): the footer's «سجّله» agrees with the recorder — t('mnRecordedBy', genderOf(recordedBy)): «سجّلته» beside a woman (ad1), the masculine for a person not found; English unchanged. Was: t('mnRecordedBy') («سجّله» beside every recorder)
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a); the SC1 review): the attendees section's count after a colon
      («الحضور: ٥» / "Attendees: 5"); the number keeps its place at the head's end (.st-sec-h spaces its two parts apart). Was:
      ${t('mnAttendees')} <span class="num">${N(att.length)}</span> («الحضور ٥») */
@@ -8883,7 +9274,7 @@ function mnDetail(id){
         ${mnAgendaList(m,canEdit)}</div>
       <div class="st-sec"><div class="st-sec-h">${t('mnBody')}</div>
         <div class="mn-body">${m.body?esc(m.body):`<span class="muted">${t('mnNoBody')}</span>`}</div></div>
-      <div class="mn-foot muted">${t('mnRecordedBy')} ${nameBdi(by)} · ${fmtAt(m.recordedAt)}</div>
+      <div class="mn-foot muted">${t('mnRecordedBy',genderOf(m.recordedBy))} ${nameBdi(by)} · ${fmtAt(m.recordedAt)}</div>
       <div class="acx-note no-print"><span>${t('mnPrintNote')}</span></div>
       <div class="mn-dist no-print">${acxPending()}
         <button class="btn btn-ghost btn-sm" data-fk="mn:dist:${m.id}" onclick="A.distributeMinute('${m.id}')">${t('mnDistribute')}</button></div>
@@ -8903,12 +9294,14 @@ function modalMinute(editId){
   const m=editId?Q.minuteById(editId):null;
   const kOpts=MN_KINDS.map(([v,k])=>`<option value="${v}" ${m&&m.kind===v?'selected':''}>${t(k)}</option>`).join('');
   const kind=m?m.kind:'heads';
-  const boxes=Q.staffAll().map(r=>{
+  // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, the second review N7, one found): the attendees are people too — two staff files that read the same (one name, one designation) end their box's label with their number among them, visually hidden (.vh, by the file's place in DB.staff); every other box reads as before. Was: alike
+  const mnAll=Q.staffAll(), mnBoxNo=actNo(mnAll.map(r=>{ const d=desigOf(r.designation); return personName(Q.staffPerson(r))+' | '+(d?desigName(d,staffGender(r.id)):'—'); }),mnAll.map(r=>recIx(DB.staff,r)));
+  const boxes=mnAll.map((r,ri)=>{
     const p=Q.staffPerson(r), d=desigOf(r.designation);
     const inDefault=mnDefaultDesigs(kind).includes(r.designation);
     const on=m&&(m.attendees||[]).includes(r.id);
     return `<label class="mn-cb ${inDefault?'':'off-kind'}"><input type="checkbox" class="mn-att-cb" value="${r.id}" ${on?'checked':''}>
-      <span>${esc(personName(p))} <span class="muted tiny">${esc(d?desigName(d,staffGender(r.id)):'—')}</span></span></label>`;
+      <span>${esc(personName(p))} <span class="muted tiny">${esc(d?desigName(d,staffGender(r.id)):'—')}</span>${mnBoxNo[ri]?`<span class="vh">${mnBoxNo[ri]}</span>`:''}</span></label>`;
   }).join('');
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-20; Q159 (a)): each label is tied to its field (for); the attendees are a group of boxes, a fieldset named by its legend
      (drawn as the label was). Was: the labels not tied; <div class="field"><label>الحضور</label> over the boxes */
@@ -8963,7 +9356,7 @@ function admMinutes(){
   if(!v.can) return `${head}${band}<div class="card"><div class="card-pad muted">${t('mnNoAccess')}</div></div>`;
   const list=Q.minutes();
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the attendee and item counts after a colon. Was: <span class="num">${N(att)}</span> ${t('mnAttShort')} · <span class="num">${N(ag)}</span> ${t('mnAgShort')} («٥ حاضرًا», «٣ بندًا») */
-  const rows=list.map(m=>{
+  const rows=vhNth(list.map(m=>{
     const on=DB.ui.mnSel===m.id, att=(m.attendees||[]).length, ag=(m.agenda||[]).length;
     // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): the record shown says so (aria-current="true", the teacher's thread-list form). Was: the choice seen only (.on)
     // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): each record (mn:‹id›), and in its detail the print (mn:print:‹id›) and the distribute (mn:dist:‹id›) buttons, keep focus across the render they make (data-fk, §focus); «تعديل», «إضافة بند» and each item's ✕ open a dialog (no key). Was: no key
@@ -8973,7 +9366,7 @@ function admMinutes(){
       <span class="st-r-no num">${D(m.date)}</span>
       <span class="dir-tag" aria-hidden="true">${esc(mnKindLabel(m.kind))}</span>
     </button>`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; B-30; Q159 (a)): the kind is read once — its tag, the same words as the line above it, is hidden from screen readers (aria-hidden); nothing seen changes. Was: read twice
-  }).join('')||`<div class="card-pad">${emptyState(t('mnNoRecords'))}</div>`;
+  }),list.map(m=>recIx(DB.minutes,m))).join('')||`<div class="card-pad">${emptyState(t('mnNoRecords'))}</div>`; // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): two minutes that read the same (title, kind, counts and date; saveMinute allows it) end with their number among them, visually hidden (vhNth, by the stored order). Was: alike
   return `${head}${band}
     <div class="mn-bar no-print">${canEdit?`<button class="btn btn-primary" onclick="modalMinute()">${icon('plus',{size:15})} ${t('mnNew')}</button>`:`<span class="muted tiny">${t('mnAuthorOnly')}</span>`}</div>
     <div class="st-layout">
@@ -9002,7 +9395,7 @@ function dutyKindLabel(k){ return t(k==='supervision'?'dutyKindSup':'dutyKindDut
 function dutyPicker(date,kind){
   const cands=Q.dutyCandidates(date,kind);
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the duty and load counts after a colon. Was: ${N(c.count)} ${t('dutyCountLbl')}, ${N(c.load)} ${t('schedLoadN')} */
-  const rows=cands.map(c=>{
+  const rows=vhNth(cands.map(c=>{
     if(c.blocked){
       const why=c.blocked.reason==='absent'?t('dutyBlockedAbsent',genderOf(c.teacher.id)):t('dutyBlockedAlready',genderOf(c.teacher.id));
       return `<div class="tt-opt off"><span class="tt-opt-m">${esc(personName(c.teacher))}${noLoginMark(c.teacher.id)}</span>
@@ -9012,7 +9405,7 @@ function dutyPicker(date,kind){
       <span class="tt-opt-m">${esc(personName(c.teacher))}${noLoginMark(c.teacher.id)}${c.teacher.sample?' '+acxSample():''}</span>
       <span class="duty-n num">${t('dutyCountLbl')}: ${N(c.count)}</span>
       <span class="tt-load num">${t('schedLoadN')}: ${N(c.load)}</span></button>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the number after a colon. Was: ${N(c.load)} ${t('schedLoadN')}
-  }).join('');
+  }),cands.map(c=>recIx(DB.teachers,c.teacher))).join(''); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): two teachers whose options read the same end with their number among them, visually hidden (vhNth, by the stored order, not the picker's sort). Was: alike
   return `<div class="tt-pop duty-pop"><div class="tt-pop-h">${t('dutyPickTitle')} — ${esc(dutyKindLabel(kind))}</div>
     ${rows}<div class="cov-pop-note">${t('dutySortNote')}</div></div>`;
 }
@@ -9040,14 +9433,16 @@ function admDuty(){
     <div style="height:1.1rem"></div>${tally}`;
   const list=Q.dutiesOnDate(date);
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): each «إزالة» is named by its teacher («إزالة — ‹teacher›», actName). Was: «إزالة» in every row
-  const rows=list.length?list.map(x=>{
+  // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): … and by the duty's kind, as the row's tag reads it («إزالة — ‹teacher› · مناوبة» / "Remove — ‹teacher› · Duty", dutyKindLabel; a teacher can hold a duty and a supervision on one date), and two rows that still read the same end with their number among them (actNo). Was: «إزالة — ‹teacher›»; plain «إزالة» for a teacher not found
+  const dutyKeys=list.map(x=>{ const tt=Q.tch(x.personRef.id); return (tt?personName(tt):'—')+' · '+dutyKindLabel(x.kind); }), dutyNo=actNo(dutyKeys,list.map(x=>recIx(DB.duty,x))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): by the duty's place in the stored list
+  const rows=list.length?list.map((x,xi)=>{
     const tt=Q.tch(x.personRef.id);
     return `<div class="acct-q-row">
       <div class="acct-q-main"><div class="acct-q-title">${esc(tt?personName(tt):'—')} ${x.sample?acxSample():''}</div>
         <div class="acct-q-ctx">${esc(dutyKindLabel(x.kind))}${x.note?' · '+esc(x.note):''}</div></div>
       <span class="dir-tag">${esc(dutyKindLabel(x.kind))}</span>
       <div class="acct-q-act">${acxPending()}
-        <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('dutyRemove',tt?personName(tt):''))}" data-fk="duty:rm:${x.id}" onclick="A.removeDuty('${x.id}')">${t('dutyRemove')}</button></div>
+        <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('dutyRemove',dutyKeys[xi]+dutyNo[xi]))}" data-fk="duty:rm:${x.id}" onclick="A.removeDuty('${x.id}')">${t('dutyRemove')}</button></div>
     </div>`;
   }).join(''):`<div class="card-pad">${emptyState(t('dutyNone'))}</div>`;
   const kindSeg=[['duty','dutyKindDuty'],['supervision','dutyKindSup']]
@@ -9089,7 +9484,8 @@ function lvStatusLabel(s){ return {pending:t('lvStPending'),approved:t('lvStAppr
    (an option holds no <bdi>); the options keep their order. Was: tt.name */
 // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-20; Q159 (a)): each label is tied to its field (for). Was: not tied
 function modalRecordLeave(){
-  const tOpts=DB.teachers.map(tt=>`<option value="${tt.id}">${esc(nameIso(personName(tt)))} — ${esc(subjectName(Q.sub(tt.subjectId)))}</option>`).join('');
+  const lvOptNo=tchOptNo(DB.teachers,tt=>personName(tt)+' — '+subjectName(Q.sub(tt.subjectId))); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, N7): two namesake teachers of one subject — each option ends with its number (tchOptNo). Was: alike
+  const tOpts=DB.teachers.map((tt,i)=>`<option value="${tt.id}">${esc(nameIso(personName(tt)))} — ${esc(subjectName(Q.sub(tt.subjectId)))}${lvOptNo[i]}</option>`).join('');
   const kOpts=ABS_KINDS.filter(k=>k.leave).map(k=>`<option value="${k.id}">${t(k.k)}</option>`).join('');
   openModal(t('lvRecordTitle'),`
     <div class="acx-note"><span>${t('lvOfficeNote')}</span></div>
@@ -9156,7 +9552,12 @@ function mrvCtxRow(x,hit,g){
 function lineSender(x){ return DB.lang==='ar'?x.sender:(personName(personById(x.senderId))||x.sender); }
 /* one report row: who reported and their role, who wrote and their role, when, reason, note, the saved
    copy with its context. Actions by state; a referred row still shows who reviewed it before, if anyone. */
-function mrvReportRow(r){
+/* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): mrvActKey(p, at) — what a review button reads after its words: the person (the
+   report's reporter, the blocked attempt's sender) and the date and time as the row draws them («‹person› · ١٤ يونيو ٢٠٢٦ · ٠٩:٣٥»; «—» for a
+   person not found). mrvReportRow(r, noM, noR) takes the numbers (actNo) its «تمت المراجعة» and «إحالة إلى المنطقة التعليمية» end with where
+   two rows still read the same. Was: the person alone (one reporter or sender can have several rows). Backend: none — per-device view. */
+function mrvActKey(p,at){ return (p?p.name:'—')+' · '+D(at.slice(0,10))+' · '+N(at.slice(11,16)); }
+function mrvReportRow(r,noM,noR){
   const rep=mrvPerson(r.reporter,true), wr=mrvPerson(r.writer,true); // 2026-11-20 P11c (DECISIONS-P11c §1): as shown. Was: mrvPerson(r.reporter), mrvPerson(r.writer)
   /* 2026-10-22 session D part D3 (DECISIONS-D3 §0/§7, English bidi): every person's name on this row is isolated in <bdi>
      — the reporter, the writer, a guardian's child (mrvRoleHTML), the reviewer and the referrer — and the notes take a
@@ -9171,11 +9572,11 @@ function mrvReportRow(r){
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): «تمت المراجعة» and «إحالة إلى المنطقة التعليمية» are named by
      the row's reporter, the row's title («تمت المراجعة — ‹reporter›», actName); the blocked attempts' «تمت المراجعة» by the sender, theirs.
      Was: the same words in every row */
-  const rn=rep?rep.name:'';
+  const rn=mrvActKey(rep,r.reportedAt); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): the reporter · the report's date and time («تمت المراجعة — ‹reporter› · ‹date› · ‹time›»), then its number where two rows still read the same (noM, noR). Was: rep?rep.name:''
   const acts=r.status==='new'
-    ? `<button class="btn btn-primary btn-sm" aria-label="${esc(actName('mrvMark',rn))}" data-fk="mrv:rmark:${r.id}" onclick="A.markReportReviewed('${r.id}')">${t('mrvMark')}</button><button class="btn btn-ghost btn-sm" aria-label="${esc(actName('mrvRefer',rn))}" onclick="modalReferReport('${r.id}')">${t('mrvRefer')}</button>`
+    ? `<button class="btn btn-primary btn-sm" aria-label="${esc(actName('mrvMark',rn+(noM||'')))}" data-fk="mrv:rmark:${r.id}" onclick="A.markReportReviewed('${r.id}')">${t('mrvMark')}</button><button class="btn btn-ghost btn-sm" aria-label="${esc(actName('mrvRefer',rn+(noR||'')))}" onclick="modalReferReport('${r.id}')">${t('mrvRefer')}</button>`
     : r.status==='reviewed'
-    ? `${reviewed}<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('mrvRefer',rn))}" onclick="modalReferReport('${r.id}')">${t('mrvRefer')}</button>`
+    ? `${reviewed}<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('mrvRefer',rn+(noR||'')))}" onclick="modalReferReport('${r.id}')">${t('mrvRefer')}</button>`
     : `${reviewed}<span class="muted tiny">${t('mrvReferredBy',genderOf(r.referredBy))} <bdi>${esc(rpReferrer(r))}</bdi> · <span class="num">${D((r.referredAt||'').slice(0,10))}</span></span>`;
   const state=r.status==='referred'?acxPending(t('mrvStReferred')):`<span class="dir-tag">${rpStateLabel(r.status)}</span>`;
   return `<div class="acct-q-row mrv-row">
@@ -9206,15 +9607,34 @@ function admMsgReview(){
   const f=DB.ui.mrvFilter||'new';
   let rows=Q.msgReviews();
   if(f!=='all') rows=rows.filter(m=>m.status===f);
+  /* 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D5; Q159 (a)'s principle): the two lists' filter chips share their words («تمت المراجعة: ١» in
+     both on the sample), so each chip of both groups is named by its list, always, in a name that draws nothing: «‹the chip's words as
+     drawn› — ‹the list's heading›» (aria-label; mrvBlockedTitle, mrvReportsTitle) — «تمت المراجعة: ١ — محاولات محجوبة» / "Reviewed: 1 —
+     Blocked attempts", «تمت المراجعة: ١ — البلاغات» / "Reviewed: 1 — Reports". Was: the chip's words alone, alike in the two groups */
+  const mrvChipNm=(k,n,h)=>`${t(k)}${n==null?'':': '+N(n)} — ${t(h)}`;
   const chips=[['new','mrvStNew'],['reviewed','mrvStReviewed'],['all','mrvStAll']]
-    .map(([v,k])=>`<button class="cls-chip ${f===v?'on':''}" aria-pressed="${f===v}" data-fk="mrv:flt:${v}" onclick="mrvSetFilter('${v}')">${t(k)}${v!=='all'?`: <span class="num">${N(Q.msgReviewCount(v))}</span>`:''}</button>`).join(''); // 2026-11-28 SC1 (DECISIONS-SC1 §13, Q141 (a)'s principle; the capB agent's flag): the count after a colon, as the leave chips («بانتظار المراجعة: ٢»). Was: ${t(k)}${v!=='all'?` <span class="num">…
-  const list=rows.map(m=>{
+    .map(([v,k])=>`<button class="cls-chip ${f===v?'on':''}" aria-pressed="${f===v}" aria-label="${esc(mrvChipNm(k,v!=='all'?Q.msgReviewCount(v):null,'mrvBlockedTitle'))}" data-fk="mrv:flt:${v}" onclick="mrvSetFilter('${v}')">${t(k)}${v!=='all'?`: <span class="num">${N(Q.msgReviewCount(v))}</span>`:''}</button>`).join(''); // 2026-11-28 SC1 (DECISIONS-SC1 §13, Q141 (a)'s principle; the capB agent's flag): the count after a colon, as the leave chips («بانتظار المراجعة: ٢»). Was: ${t(k)}${v!=='all'?` <span class="num">…
+  // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): each blocked attempt's «تمت المراجعة» names the sender and the attempt's date and time («تمت المراجعة — ‹sender› · ‹date› · ‹time›», mrvActKey), then its number where two buttons still read the same (actNo). Was: the sender alone
+  const rf=DB.ui.mrvRepFilter||'new';
+  let reps=Q.msgReports(); if(rf!=='all') reps=reps.filter(r=>r.status===rf); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D3, SC3-D4): read before the blocked list, for the numbers and the reason below. Was: after the blocked list
+  /* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): each list is numbered alone, among its own rows that read the same, by the record's place in the
+     stored list (blkNo, repNoM, repNoR); and the two lists never read alike: a new report whose «تمت المراجعة» would read as a blocked
+     attempt's on the page (its reporter and minute the same as the attempt's sender and minute) names its own field too, the report's reason
+     («تمت المراجعة — ‹reporter› · ‹date› · ‹time› · ‹reason›», rpReasonLabel; its «إحالة» alike), so the page's two lists differ by the
+     list's own field. Was: alike, no number (each list's names the person alone, SC2's) */
+  const blkKeys=rows.map(m=>mrvActKey(mrvPerson(m.from,true),m.at)), blkSeen=new Set(blkKeys.filter((k,i)=>rows[i].status==='new'));
+  const repBase=reps.map(r=>mrvActKey(mrvPerson(r.reporter,true),r.reportedAt)), repEx=reps.map((r,i)=>r.status==='new'&&blkSeen.has(repBase[i])?' · '+rpReasonLabel(r.reason):'');
+  const repKeys=repBase.map((k,i)=>k+repEx[i]), repRk=reps.map(r=>recIx(DB.msgReports,r));
+  const blkNo=actNo(rows.map((m,i)=>m.status==='new'?blkKeys[i]:null),rows.map(m=>recIx(DB.msgReview,m)));
+  const repNoM=actNo(reps.map((r,i)=>r.status==='new'?repKeys[i]:null),repRk).map((n,i)=>repEx[i]+n);
+  const repNoR=actNo(reps.map((r,i)=>r.status==='new'||r.status==='reviewed'?repKeys[i]:null),repRk).map((n,i)=>repEx[i]+n);
+  const list=rows.map((m,mi)=>{
     const from=mrvPerson(m.from,true), to=mrvPerson(m.to,true); // 2026-11-20 P11c (DECISIONS-P11c §1): as shown. Was: mrvPerson(m.from), mrvPerson(m.to)
     /* 2026-10-22 session D part D3 (DECISIONS-D3 §7): «راجعها» agrees with the reviewer — «راجعتها» beside a woman (ad1) */
     /* 2026-10-22 session D part D3 (DECISIONS-D3 §0/§7, English bidi): every name in <bdi> — the sender, a guardian's child
        (mrvRoleHTML), the recipient, the reviewer — and the blocked text in a dir="auto" span; the words are unchanged */
     const acts=m.status==='new'
-      ? `<button class="btn btn-primary btn-sm" aria-label="${esc(actName('mrvMark',from?from.name:''))}" data-fk="mrv:mark:${m.id}" onclick="A.markMsgReviewed('${m.id}')">${t('mrvMark')}</button>`
+      ? `<button class="btn btn-primary btn-sm" aria-label="${esc(actName('mrvMark',blkKeys[mi]+blkNo[mi]))}" data-fk="mrv:mark:${m.id}" onclick="A.markMsgReviewed('${m.id}')">${t('mrvMark')}</button>`
       : `<span class="muted tiny">${t('mrvDoneBy',genderOf(m.reviewedBy))} <bdi>${esc(mrvReviewer(m))}</bdi> · <span class="num">${D((m.reviewedAt||'').slice(0,10))}</span></span>`;
     return `<div class="acct-q-row mrv-row">
       <div class="acct-q-main">
@@ -9229,11 +9649,11 @@ function admMsgReview(){
       <span class="dir-tag">${mrvStateLabel(m.status)}</span>
       <div class="acct-q-act">${acts}</div></div>`;
   }).join('')||`<div class="card-pad">${emptyState(t('mrvNone'))}</div>`;
-  const rf=DB.ui.mrvRepFilter||'new';
-  let reps=Q.msgReports(); if(rf!=='all') reps=reps.filter(r=>r.status===rf);
+  // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D5): the reports' chips named by their list as the blocked attempts' above («‹words› — البلاغات», mrvChipNm). Was: the chip's words alone
   const rchips=[['new','mrvStNew'],['reviewed','mrvStReviewed'],['referred','mrvReferredChip'],['all','mrvStAll']]
-    .map(([v,k])=>`<button class="cls-chip ${rf===v?'on':''}" aria-pressed="${rf===v}" data-fk="mrv:rflt:${v}" onclick="mrvSetRepFilter('${v}')">${t(k)}${v!=='all'?`: <span class="num">${N(Q.msgReportCount(v))}</span>`:''}</button>`).join(''); // 2026-11-28 SC1 (DECISIONS-SC1 §13, Q141 (a)'s principle; the capB agent's flag): the count after a colon, as the leave chips («بانتظار المراجعة: ٢»). Was: ${t(k)}${v!=='all'?` <span class="num">…
-  const rlist=reps.map(mrvReportRow).join('')||`<div class="card-pad">${emptyState(t('mrvNone'))}</div>`;
+    .map(([v,k])=>`<button class="cls-chip ${rf===v?'on':''}" aria-pressed="${rf===v}" aria-label="${esc(mrvChipNm(k,v!=='all'?Q.msgReportCount(v):null,'mrvReportsTitle'))}" data-fk="mrv:rflt:${v}" onclick="mrvSetRepFilter('${v}')">${t(k)}${v!=='all'?`: <span class="num">${N(Q.msgReportCount(v))}</span>`:''}</button>`).join(''); // 2026-11-28 SC1 (DECISIONS-SC1 §13, Q141 (a)'s principle; the capB agent's flag): the count after a colon, as the leave chips («بانتظار المراجعة: ٢»). Was: ${t(k)}${v!=='all'?` <span class="num">…
+  // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): each report row takes what its names end with (repNoM, repNoR, above: the reason where the page needs it, then the number). Was: reps.map(mrvReportRow)
+  const rlist=reps.map((r,i)=>mrvReportRow(r,repNoM[i],repNoR[i])).join('')||`<div class="card-pad">${emptyState(t('mrvNone'))}</div>`;
   return `<div class="page-head"><div><h1>${t('msgReviewTitle')}</h1><p class="muted">${t('mrvPageLead')}</p></div>
       <span class="dash-demo">${t('demoData')}</span></div>
     <div class="acx-note"><span>${t('mrvPolicy')}</span></div>
@@ -9264,20 +9684,29 @@ function admLeave(){
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): «اعتماد», «رفض» and «إلغاء الاعتماد» are named by their teacher
      («اعتماد — ‹teacher›», actName) and described by the request's line (the dates, the type, the source: aria-describedby lvc_‹id›, as the
      row's name button), for two requests of one teacher. Was: «اعتماد» / «رفض» / «إلغاء الاعتماد» in every row */
-  const list=rows.map(l=>{
+  /* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): … and by the leave itself, in the words and form «إلغاء الاعتماد»'s question names it
+     (Q173: kindLabel, the teacher as shown, the date or the range with its arrow) — «اعتماد — ‹teacher› · ‹type› · ‹date›» / "Approve —
+     ‹teacher› · ‹type› · ‹date›" — and two rows whose buttons still read the same end with their number among them (actNo; «اعتماد» and «رفض»
+     over the pending rows, «إلغاء الاعتماد» over the approved). Was: «اعتماد — ‹teacher›»; plain «اعتماد» for a teacher not found */
+  const lvKeys=rows.map(l=>{ const tt=Q.tch(l.personRef.id); return (tt?personName(tt):'—')+' · '+kindLabel(l.type)+' · '+(l.from===l.to?D(l.from):rangeBi(D(l.from),D(l.to),arrowSep())); });
+  const lvRk=rows.map(l=>recIx(DB.leave,l)); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): numbered by the request's place in the stored list
+  const lvNoD=actNo(rows.map((l,i)=>l.status==='pending'&&ap.can?lvKeys[i]:null),lvRk), lvNoC=actNo(rows.map((l,i)=>l.status==='approved'&&ap.can?lvKeys[i]:null),lvRk);
+  // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D3): two requests of one teacher (or two teachers of one name) — each row's name button is named by its text and ends with its number among them (aria-label «‹teacher› (٢)», actNo; the line still describes it); a name no other row shares keeps its text alone, with no aria-label. Was: the teacher's name on both
+  const lvGoNo=actNo(rows.map(l=>{ const tt=Q.tch(l.personRef.id); return tt?personName(tt):'—'; }),lvRk);
+  const list=rows.map((l,li)=>{
     const tt=Q.tch(l.personRef.id), on=DB.ui.lvSel===l.id;
     const acts=l.status==='pending'
-      ? (ap.can?`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('lvApprove',tt?personName(tt):''))}" aria-describedby="lvc_${l.id}" data-fk="lv:approve:${l.id}" onclick="event.stopPropagation();A.decideLeave('${l.id}','approve')">${t('lvApprove')}</button>
-          <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('lvReject',tt?personName(tt):''))}" aria-describedby="lvc_${l.id}" data-fk="lv:reject:${l.id}" onclick="event.stopPropagation();A.decideLeave('${l.id}','reject')">${t('lvReject')}</button>`
+      ? (ap.can?`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('lvApprove',lvKeys[li]+lvNoD[li]))}" aria-describedby="lvc_${l.id}" data-fk="lv:approve:${l.id}" onclick="event.stopPropagation();A.decideLeave('${l.id}','approve')">${t('lvApprove')}</button>
+          <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('lvReject',lvKeys[li]+lvNoD[li]))}" aria-describedby="lvc_${l.id}" data-fk="lv:reject:${l.id}" onclick="event.stopPropagation();A.decideLeave('${l.id}','reject')">${t('lvReject')}</button>`
         : `<span class="muted tiny">${t('lvNotApprover')}</span>`)
       : (l.status==='approved'&&ap.can
-        ? `<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('lvCancel',tt?personName(tt):''))}" aria-describedby="lvc_${l.id}" onclick="event.stopPropagation();modalConfirm('lvCancel','${l.id}')">${t('lvCancel')}</button>`:''); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q173 (a)): «إلغاء الاعتماد» asks first, naming the leave and what goes with it (modalConfirm 'lvCancel' → A.cancelLeave). Was: A.cancelLeave('${l.id}')
+        ? `<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('lvCancel',lvKeys[li]+lvNoC[li]))}" aria-describedby="lvc_${l.id}" onclick="event.stopPropagation();modalConfirm('lvCancel','${l.id}')">${t('lvCancel')}</button>`:''); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q173 (a)): «إلغاء الاعتماد» asks first, naming the leave and what goes with it (modalConfirm 'lvCancel' → A.cancelLeave). Was: A.cancelLeave('${l.id}')
     /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-18, B-18; Q159 (a)): the teacher's name is a real button (.row-go, drawn as the text was), keyed (lv:row:‹id›), saying
        whether the request's detail is open (aria-expanded) and described by its line (the dates, the type, the source: aria-describedby,
        the teacher's form for two rows that read alike); the row keeps its click for the pointer; the filter chips say which is chosen
        (aria-pressed). Was: the row's div click only, no Tab stop; no aria-pressed */
     return `<div class="acct-q-row lv-row ${on?'on':''}" onclick="lvSelect('${l.id}')">
-      <div class="acct-q-main"><div class="acct-q-title"><button class="row-go" data-fk="lv:row:${l.id}" aria-expanded="${on}" aria-describedby="lvc_${l.id}" onclick="event.stopPropagation();lvSelect('${l.id}')">${esc(tt?personName(tt):'—')}</button> ${l.sample?acxSample():''}</div>
+      <div class="acct-q-main"><div class="acct-q-title"><button class="row-go" data-fk="lv:row:${l.id}"${lvGoNo[li]?` aria-label="${esc((tt?personName(tt):'—')+lvGoNo[li])}"`:''} aria-expanded="${on}" aria-describedby="lvc_${l.id}" onclick="event.stopPropagation();lvSelect('${l.id}')">${esc(tt?personName(tt):'—')}</button> ${l.sample?acxSample():''}</div>
         <div class="acct-q-ctx" id="lvc_${l.id}"><span class="num">${l.to!==l.from?rangeBi(D(l.from),D(l.to),arrowSep()):D(l.from)}</span>
           · ${esc(kindLabel(l.type))} · ${l.source==='teacher'?t('lvSourceTeacher',genderOf(l.personRef.id)):t('lvSourceOffice')}</div></div>
       ${kindConsumesTag(l.type)}<span class="dir-tag">${lvStatusLabel(l.status)}</span>
@@ -9404,9 +9833,10 @@ function stEntryText(rec,kind,cols,e){
 function stEntryList(rec,kind,cols){
   const list=rec[kind]||[];
   if(!list.length) return `<div class="st-empty muted">${t('stNoEntries')}</div>`;
+  const stKeys=list.map(e=>stEntryText(rec,kind,cols,e).replace(/<[^>]*>/g,'')), stNo=actNo(stKeys); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): two entries that read the same — each ✕ ends with its number among them («حذف — ‹entry› (٢)», actNo). Was: «حذف — ‹entry›» on both
   return `<div class="st-entries">${list.map((e,i)=>`<div class="st-entry">
     <span class="st-e-m">${stEntryText(rec,kind,cols,e)}</span>
-    <button class="x" title="${t('delete')}" aria-label="${delName(stEntryText(rec,kind,cols,e).replace(/<[^>]*>/g,''))}" onclick="modalConfirm('staffEntryDel','${rec.id}','${kind}',${i})">${icon('x',{size:14})}</button>
+    <button class="x" title="${t('delete')}" aria-label="${delName(stKeys[i]+stNo[i])}" onclick="modalConfirm('staffEntryDel','${rec.id}','${kind}',${i})">${icon('x',{size:14})}</button>
   </div>`).join('')}</div>`;
 }
 /* 2026-11-20 P11c (DECISIONS-P11c §1; plan §8 school, Staff): the person and the emergency contact as shown (personName; a contact
@@ -9473,7 +9903,8 @@ function modalStaffFile(id){
   const rec=Q.staffById(id); if(!rec)return;
   const p=Q.staffPerson(rec), em=rec.emergency||{};
   const desigSel=STAFF_DESIGS.map(d=>`<option value="${d.id}" ${rec.designation===d.id?'selected':''}>${esc(desigName(d))}</option>`).join('');
-  const deptSel=staffDepts().map(d=>`<option value="${d.id}" ${rec.dept===d.id?'selected':''}>${esc(d.name)}</option>`).join('');
+  const sdL=staffDepts(), sdNo=optNo(sdL,d=>d.name); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D9; Q178 (a), SC3-D7's rule): the departments come from the subjects, so two subjects of one name give two departments of one name — each option ends with its number (optNo, the subjects' stored order). Was: alike
+  const deptSel=sdL.map((d,i)=>`<option value="${d.id}" ${rec.dept===d.id?'selected':''}>${esc(d.name)}${sdNo[i]}</option>`).join('');
   // 2026-11-20 P11c (DECISIONS-P11c §1; plan §8 school, Staff 8048): the title names the person as shown, isolated in English (a title is plain text). The name inputs keep the record's Arabic (Q-forms). Was: p.name
   openModal(t('stEditFile')+' — '+nameIso(personName(p)),`
     ${!rec.link?`<div class="field"><label for="sf_name">${t('stFName')}</label><input id="sf_name" value="${esc(rec.name||'')}"></div>`:''}
@@ -9544,8 +9975,9 @@ function admStaff(){
 
   const desigChips=[['all',t('stAllDesig')]].concat(STAFF_DESIGS.map(d=>[d.id,desigName(d)]))
     .map(([v,l])=>`<button class="cls-chip ${desig===v?'on':''}" aria-pressed="${desig===v}" data-fk="st:desig:${v}" onclick="stSetDesig('${v}')">${esc(l)}</button>`).join('');
+  const sfL=staffDepts(), sfNo=optNo(sfL,d=>d.name); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D9; Q178 (a), SC3-D7's rule): the department filter (st:dept), as the file dialog's (optNo). Was: alike
   const deptOpts=[`<option value="all">${t('stAllDept')}</option>`]
-    .concat(staffDepts().map(d=>`<option value="${d.id}" ${dept===d.id?'selected':''}>${esc(d.name)}</option>`)).join('');
+    .concat(sfL.map((d,i)=>`<option value="${d.id}" ${dept===d.id?'selected':''}>${esc(d.name)}${sfNo[i]}</option>`)).join('');
   const sortChips=[['name','stSortName'],['desig','stSortDesig']]
     .map(([v,k])=>`<button class="cls-chip ${(DB.ui.stSort||'name')===v?'on':''}" aria-pressed="${(DB.ui.stSort||'name')===v}" data-fk="st:sort:${v}" onclick="stSetSort('${v}')">${t(k)}</button>`).join('');
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): the designation chips (st:desig:‹v›), the sort chips (st:sort:‹v›), the
@@ -9557,7 +9989,7 @@ function admStaff(){
      trimmed text: a typed space dropped), no names, no aria-pressed */
 
   /* LIST ROWS CARRY NO SENSITIVE FIELDS — civil/phone live in the detail pane only. */
-  const list=rows.map(r=>{
+  const list=vhNth(rows.map(r=>{
     const p=Q.staffPerson(r), d=desigOf(r.designation), on=DB.ui.stSel===r.id;
     const tier=!r.link&&d&&d.tier==='none'; // linkage is fact, designation is policy — see stAccountBlock
     // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): the file shown says so (aria-current="true", the teacher's thread-list form). Was: the choice seen only (.on)
@@ -9567,7 +9999,7 @@ function admStaff(){
       <span class="st-r-no num" dir="ltr"><bdi>${esc(r.empNo||'—')}</bdi></span>
       <span class="dir-tag">${tier?t('stAcctNoneByDesign'):(r.link?dirStateLabel(r.link.kind==='teacher'?dirCanonState('teacher',Q.tch(r.link.id)||{}):'active'):t('stAcctUnlinked'))}</span>
     </button>`;
-  }).join('')||`<div class="card-pad">${emptyState(t('stNoMatch'))}</div>`;
+  }),rows.map(r=>recIx(DB.staff,r))).join('')||`<div class="card-pad">${emptyState(t('stNoMatch'))}</div>`; // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): two files that read the same end with their number among them, visually hidden (vhNth, by the stored order). Was: alike
 
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the staff count after a colon. Was: ${N(rows.length)} ${t('stCount')} («٢٥ موظف») */
   return `<div class="page-head"><div><h1>${t('staffAffairs')}</h1><p class="muted">${t('stLead')}</p></div>
@@ -9702,10 +10134,11 @@ function admWorkload(){
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-18, B-18; Q159 (a)): the teacher's name is a real button (.row-go, drawn as the text was), keyed (wl:row:‹id›), saying
      whether the teacher's detail is open (aria-expanded); the row keeps its click for the pointer; the sort chips say which is chosen
      (aria-pressed). Was: the <tr>'s click only, no Tab stop; no aria-pressed */
-  const body=rows.map(r=>{
+  const wlNo=actNo(rows.map(r=>personName(r.tt)),rows.map(r=>recIx(DB.teachers,r.tt))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): two teachers of one name — the row's name button gains aria-label «‹teacher› (٢)», on those rows only. Was: the name on both
+  const body=rows.map((r,ri)=>{
     const on=DB.ui.wlSel===r.tt.id;
     return `<tr class="wl-row ${on?'on':''}" onclick="wlSelect('${r.tt.id}')">
-      <td><button class="row-go" data-fk="wl:row:${r.tt.id}" aria-expanded="${on}" onclick="event.stopPropagation();wlSelect('${r.tt.id}')"><b>${esc(personName(r.tt))}</b></button></td>
+      <td><button class="row-go" data-fk="wl:row:${r.tt.id}"${wlNo[ri]?` aria-label="${esc(personName(r.tt)+wlNo[ri])}"`:''} aria-expanded="${on}" onclick="event.stopPropagation();wlSelect('${r.tt.id}')"><b>${esc(personName(r.tt))}</b></button></td>
       <td>${r.sub?`<span class="cls-dot" style="background:${r.sub.color}"></span>${esc(subjectName(r.sub))}`:'—'}</td>
       <td class="num wl-strong">${N(r.load)}</td>
       <td class="num">${N(r.unscheduled)}</td>
@@ -9742,12 +10175,13 @@ function admTimetable(){
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): the two modes (tt:mode:‹m›), the section chips (tt:sec:‹id›) and the teacher chips (tt:tch:‹id›) keep focus across the render they make (data-fk, §focus). Was: no key
   let body;
   if(mode==='grid'){
-    const secChips=DB.classes.map(c=>`<button class="cls-chip ${DB.ui.ttSection===c.id?'on':''}" aria-pressed="${DB.ui.ttSection===c.id}" data-fk="tt:sec:${c.id}" onclick="ttSetSection('${c.id}')">${esc(clsLabel(c.name))}</button>`).join('');
+    const ttSecNo=actNo(DB.classes.map(c=>clsLabel(c.name))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): two sections of one name — the chip gains aria-label «‹section› (٢)», on those chips only (the stored order). Was: the name on both
+    const secChips=DB.classes.map((c,ci)=>`<button class="cls-chip ${DB.ui.ttSection===c.id?'on':''}" aria-pressed="${DB.ui.ttSection===c.id}"${ttSecNo[ci]?` aria-label="${esc(clsLabel(c.name)+ttSecNo[ci])}"`:''} data-fk="tt:sec:${c.id}" onclick="ttSetSection('${c.id}')">${esc(clsLabel(c.name))}</button>`).join('');
     const total=SCHED_DAYS*SCHED_PERIODS, filled=Q.timetableFilled(DB.ui.ttSection);
     const complete=`<div class="acx-info">${t('schedComplete')}: ${N(filled)} ${t('coverageOf')} ${N(total)}</div>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the figures after a colon. Was: ${N(filled)} ${t('coverageOf')} ${N(total)} ${t('schedComplete')}
     body=`<div class="cls-chips">${secChips}</div>${complete}${ttSectionGrid(DB.ui.ttSection)}`;
   } else {
-    const tchChips=DB.teachers.map(tt=>`<button class="cls-chip ${DB.ui.ttTeacher===tt.id?'on':''}" aria-pressed="${DB.ui.ttTeacher===tt.id}" data-fk="tt:tch:${tt.id}" onclick="ttSetTeacher('${tt.id}')">${esc(personName(tt))} <span class="tt-chip-n num">${N(Q.teacherLoad(tt.id))}</span></button>`).join('');
+    const tchChips=vhNth(DB.teachers.map(tt=>`<button class="cls-chip ${DB.ui.ttTeacher===tt.id?'on':''}" aria-pressed="${DB.ui.ttTeacher===tt.id}" data-fk="tt:tch:${tt.id}" onclick="ttSetTeacher('${tt.id}')">${esc(personName(tt))} <span class="tt-chip-n num">${N(Q.teacherLoad(tt.id))}</span></button>`)).join(''); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): two teachers whose chips read the same (name and load) end with their number among them, visually hidden (vhNth, the stored order). Was: alike
     body=`<div class="cls-chips">${tchChips}</div><div class="acx-info">${nameBdi(personName(Q.tch(DB.ui.ttTeacher)))} · ${t('schedLoadN')}: ${N(Q.teacherLoad(DB.ui.ttTeacher))}</div>${ttTeacherGrid(DB.ui.ttTeacher)}`;
   }
   return `<div class="page-head"><div><h1>${t('schedules')}</h1><p class="muted">${t('schedLead')}</p></div><span class="dash-demo">${t('demoData')}</span></div>
@@ -9785,7 +10219,8 @@ function modalRecordAbsence(preselectId){
      can never miss. If that ever stops holding, `selected` simply matches nothing and the select
      falls back to its first option — the old behaviour, not a failure. */
   // 2026-11-20 P11c (DECISIONS-P11c §1; plan §8 school, Coverage 8319): the teacher as shown, isolated in English (an option holds no <bdi>). Was: tt.name
-  const tOpts=DB.teachers.map(tt=>`<option value="${tt.id}"${tt.id===preselectId?' selected':''}>${esc(nameIso(personName(tt)))} — ${esc(subjectName(Q.sub(tt.subjectId)))}</option>`).join('');
+  const absOptNo=tchOptNo(DB.teachers,tt=>personName(tt)+' — '+subjectName(Q.sub(tt.subjectId))); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, N7): the absence dialog's teachers (abs_teacher), as the leave dialog's (tchOptNo). Was: alike
+  const tOpts=DB.teachers.map((tt,i)=>`<option value="${tt.id}"${tt.id===preselectId?' selected':''}>${esc(nameIso(personName(tt)))} — ${esc(subjectName(Q.sub(tt.subjectId)))}${absOptNo[i]}</option>`).join('');
   const rOpts=ABS_REASONS.map(([v,k])=>`<option value="${v}">${t(k)}</option>`).join('');
   const pBoxes=Array.from({length:SCHED_PERIODS},(_,p)=>
     `<label class="abs-p"><input type="checkbox" class="abs-p-cb" value="${p}"> ${t('schedPeriodN')} ${periodOrd(p)}</label>`).join('');
@@ -9819,18 +10254,21 @@ function submitRecordAbsence(){
    adminNameOf, in <bdi> in English. Was: tt.name, the admin's name as written */
 function absHistoryCard(){
   const list=Q.absences();
-  const rows=list.map(a=>{
+  // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D3): two teachers of one name absent on the same date or range — each record's «إلغاء الغياب» ends with its number among them («إلغاء الغياب — ‹teacher› · ‹date› (٢)», actNo; the groups' buttons above name the teacher alone, so the two lists never read alike). Was: «إلغاء الغياب — ‹teacher› · ‹date›» on both
+  const ahNo=actNo(list.map(a=>{ const tt=Q.tch(a.personRef.id); return (tt?personName(tt):'—')+' · '+(a.from===a.to?D(a.from):rangeBi(D(a.from),D(a.to),arrowSep())); }),list.map(a=>recIx(DB.staffAbsence,a))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): by the record's place in the stored list (the history is sorted by date)
+  const rows=list.map((a,ai)=>{
     const tt=Q.tch(a.personRef.id), n=Q.absenceCoverage(a.id).length;
     const span=a.from===a.to?D(a.from):rangeBi(D(a.from),D(a.to),arrowSep());
     const scope=a.scope==='periods'?`${t('absScopePeriods')} (${joinBi((a.periods||[]).map(p=>N(p+1)))})`:t('absScopeFull'); // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (d); A-31): joinBi. Was: .join('، ')
     const by=a.recordedBy?(adminNameOf(a.recordedBy,a.recordedBy)||a.recordedBy):'—';
+    // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q181 (a), as C14): «سجّله» agrees with the recorder — t('absRecordedBy', genderOf(recordedBy)): «سجّلته» beside a woman (ad1), the masculine for a person not found; English unchanged. Was: t('absRecordedBy') («سجّله» beside every recorder)
     return `<div class="acct-q-row">
       <div class="acct-q-main"><div class="acct-q-title">${esc(tt?personName(tt):'—')} ${a.sample?acxSample():''}</div>
         <div class="acct-q-ctx"><span class="num">${span}</span> · ${esc(scope)} · ${t('absCovRows')}: ${N(n)}
           ${a.note?' · '+esc(a.note):''}</div></div>
       <span class="dir-tag">${esc(absReasonLabel(a.reason))}</span>
-      <div class="acct-q-act"><span class="muted tiny">${t('absRecordedBy')} ${nameBdi(by)}</span>
-        <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covClearAbs',(tt?personName(tt):'—')+' · '+span))}" onclick="modalConfirm('absClear','${a.id}')">${t('covClearAbs')}</button></div>
+      <div class="acct-q-act"><span class="muted tiny">${t('absRecordedBy',genderOf(a.recordedBy))} ${nameBdi(by)}</span>
+        <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covClearAbs',(tt?personName(tt):'—')+' · '+span+ahNo[ai]))}" onclick="modalConfirm('absClear','${a.id}')">${t('covClearAbs')}</button></div>
     </div>`; // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; A-32, Q155 (a)): «إلغاء الغياب» asks first (modalConfirm 'absClear' → A.clearAbsenceRecord). Was: onclick="A.clearAbsenceRecord('${a.id}')"
     // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S1; Q159 (a)'s principle): each record's «إلغاء الغياب» is named by the teacher and the date or range («إلغاء الغياب — ‹teacher› · ‹date›», actName). Was: the same words in every record
   }).join('');
@@ -9875,14 +10313,16 @@ function covPicker(entry){
     return `<div class="tt-opt off"><span class="tt-opt-m">${esc(personName(c.teacher))}${noLoginMark(c.teacher.id)}</span><span class="tt-busy">${why}</span></div>`; };
   const band=(lbl,list,fn)=> list.length
     ? `<div class="cov-band">${lbl}: <span class="num">${N(list.length)}</span></div>${list.map(fn).join('')}` : ''; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a); the SC1 review): the band's count after a colon («مشغول: ٢» / "Busy: 2"). Was: ${lbl} <span class="num">…</span>
+  // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): the two free bands' options numbered as one list where two read the same (vhNth, by the stored order), drawn by band. Was: alike
+  const freeAll=same.concat(other), freeH=vhNth(freeAll.map(freeRow),freeAll.map(c=>recIx(DB.teachers,c.teacher))), freeOf=c=>freeH[freeAll.indexOf(c)];
   const none=(!same.length&&!other.length)
     ? `<div class="tt-opt off"><span class="tt-opt-m muted">${t('covNoFree')}</span></div>` : '';
   const grid=DB.ui.covGrid===entry.id
     ? `<div class="cov-grid-peek"><div class="cov-grid-h">${t('covGridOf')} ${nameBdi(personName(Q.tch(entry.absentTeacherId))||'—')}</div>${ttTeacherGrid(entry.absentTeacherId)}</div>` : '';
   return `<div class="tt-pop cov-pop">
     <div class="tt-pop-h">${t('covPickSub')}</div>
-    ${band(t('covBandSame'),same,freeRow)}
-    ${band(t('covBandOther'),other,freeRow)}
+    ${band(t('covBandSame'),same,freeOf)}
+    ${band(t('covBandOther'),other,freeOf)}
     ${band(t('covBandBusy'),busy,busyRow)}
     ${none}
     <button class="cov-grid-btn" data-fk="cov:grid:${entry.id}" aria-expanded="${DB.ui.covGrid===entry.id}" onclick="covToggleGrid('${entry.id}')">${t('covShowGrid')}</button>
@@ -9911,7 +10351,8 @@ function admCoverage(){
   /* 2026-11-20 P11c (DECISIONS-P11c §1; plan §8 school, Coverage): the options name each teacher as shown, isolated in English; a
      covered row names the substitute between U+2068 / U+2069 in English, no element added (DECISIONS-P11c §14; review S3); a group's
      heading names the absent teacher as shown. Was: tt.name, st.name */
-  const opts=DB.teachers.filter(tt=>!absentIds.includes(tt.id)).map(tt=>`<option value="${tt.id}">${esc(nameIso(personName(tt)))} — ${esc(subjectName(Q.sub(tt.subjectId)))}</option>`).join('');
+  const covOpt=DB.teachers.filter(tt=>!absentIds.includes(tt.id)), covOptNo=tchOptNo(covOpt,tt=>personName(tt)+' — '+subjectName(Q.sub(tt.subjectId))); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, N7): cov_teacher's options, as the absence dialog's (tchOptNo). Was: alike
+  const opts=covOpt.map((tt,i)=>`<option value="${tt.id}">${esc(nameIso(personName(tt)))} — ${esc(subjectName(Q.sub(tt.subjectId)))}${covOptNo[i]}</option>`).join('');
   const markCard=`<div class="card cov-mark"><div class="card-h"><h3>${t('covMarkTitle')}</h3></div>
     <div class="card-pad cov-mark-row">
       <select id="cov_teacher" aria-label="${esc(t('teachers'))}">${opts}</select>
@@ -9923,7 +10364,17 @@ function admCoverage(){
       <span class="cov-detail-cap">${t('covQuickCap')}</span>
     </div></div>`;
   // coverage groups per absent teacher (one group per absence record active on this date)
-  const groups=absToday.map(abs=>{
+  /* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D3): covRowNm(e) — the cover row's item, as its button reads it (the period ·
+     subject · section). Two same-named teachers absent on the date draw two groups whose «إلغاء الغياب» ends with its number among
+     them («إلغاء الغياب — ‹teacher› (٢)», actNo; «—» for a teacher not found); two sections of one name can draw two cover rows that read the
+     same in two groups, so each «تعيين بديل» / «إلغاء التعيين» ends with its number among the cover rows that read the same, whichever
+     group holds them (actNo, by the button's words and its item). Was: «إلغاء الغياب — ‹teacher›» (plain «إلغاء الغياب» for a teacher not found) and
+     «تعيين بديل — ‹period› · ‹subject› · ‹section›» on both */
+  const covRowNm=e=>{ const sub=Q.sub(e.subjectId), sec=Q.cls(e.sectionId); return `${t('schedPeriodN')} ${periodOrd(e.period)} · ${subjectName(sub)} · ${sec?clsLabel(sec.name):'—'}`; };
+  const grpNo=actNo(absToday.map(abs=>{ const tt=Q.tch(abs.personRef.id); return tt?personName(tt):'—'; }),absToday.map(abs=>recIx(DB.staffAbsence,abs)));
+  const covK=[]; absToday.forEach(abs=>entries.filter(e=>e.absenceId===abs.id).forEach(e=>covK.push([e.id,(e.substituteId?'u':'a')+'|'+covRowNm(e),recIx(DB.staffAbsence,abs)*1e4+recIx(DB.coverage[date],e)])));
+  const covNo=new Map(actNo(covK.map(x=>x[1]),covK.map(x=>x[2])).map((n,i)=>[covK[i][0],n])); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): the groups and the cover rows numbered among the namesakes only, by the absence's and the entry's place in their stored lists. Was: alike, no number
+  const groups=absToday.map((abs,gi)=>{
     const tid=abs.personRef.id;
     const tt=Q.tch(tid); const rows=entries.filter(e=>e.absenceId===abs.id);
     const pending=rows.filter(e=>!e.substituteId).length;
@@ -9947,7 +10398,7 @@ function admCoverage(){
       /* 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S1; Q159 (a)'s principle): the row's «تعيين بديل» / «إلغاء التعيين» is named by its
          item — the period · subject · section the row shows («تعيين بديل — الحصة الأولى · ‹subject› · ‹section›», actName). Was: the same words in
          every row */
-      const rowNm=`${t('schedPeriodN')} ${periodOrd(e.period)} · ${subjectName(sub)} · ${sec?clsLabel(sec.name):'—'}`;
+      const rowNm=covRowNm(e)+covNo.get(e.id); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D3): the same words (covRowNm), then the row's number where two cover rows still read the same (covNo). Was: `${t('schedPeriodN')} ${periodOrd(e.period)} · ${subjectName(sub)} · ${sec?clsLabel(sec.name):'—'}`
       const act=st?`<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covUnassign',rowNm))}" data-fk="cov:row:${e.id}" onclick="A.unassignSubstitute('${e.id}')">${t('covUnassign')}</button>`
                   :`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('covAssignBtn',rowNm))}" data-fk="cov:row:${e.id}" aria-expanded="${DB.ui.covPick===e.id}" onclick="covTogglePick('${e.id}',this)">${t('covAssignBtn')}</button>`;
       const picker=(!st&&DB.ui.covPick===e.id)?covPicker(e):'';
@@ -9971,7 +10422,7 @@ function admCoverage(){
         <div class="cov-meta"><span class="dir-tag">${esc(kindLabel(abs.reason))}</span>${kindConsumesTag(abs.reason)}${scopeTag}${span}
           ${abs.reason==='official'?`<span class="muted tiny">${t('lvOfficialNote')}</span>`:''}
           ${abs.note?`<span class="muted tiny">${esc(abs.note)}</span>`:''}${abs.sample?acxSample():''}</div></div>
-      <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covClearAbs',tt?personName(tt):''))}" onclick="modalConfirm('absClear','${abs.id}')">${t('covClearAbs')}</button></div>
+      <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covClearAbs',(tt?personName(tt):'—')+grpNo[gi]))}" onclick="modalConfirm('absClear','${abs.id}')">${t('covClearAbs')}</button></div>
       ${body}</div>`; // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; A-32, Q155 (a)): «إلغاء الغياب» asks first (modalConfirm 'absClear' → A.clearAbsenceRecord). Was: onclick="A.clearAbsenceRecord('${abs.id}')"
       // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S1; Q159 (a)'s principle): the group's «إلغاء الغياب» is named by the absent teacher («إلغاء الغياب — ‹teacher›», actName; the view shows one date). Was: the same words in every group
   }).join('<div style="height:1.1rem"></div>');
@@ -10016,9 +10467,10 @@ function submitSchoolAnnouncement(){
 function admAnnouncements(){
   const list=Q.schoolAnnouncements(), en=DB.lang!=='ar';
   const typeSel=`<select id="ann_type"><option value="ann">${t('annTypeAnn')}</option><option value="event">${t('annTypeEvent')}</option></select>`;
-  const audOpts=[`<option value="all">${t('annAudAll')}</option>`]
-    .concat(DB.stages.map(st=>`<option value="stage:${esc(st.name)}">${esc(tx(st.name))}</option>`))
-    .concat(DB.classes.map(c=>`<option value="section:${c.id}">${esc(clsLabel(c.name))}</option>`)).join('');
+  /* 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D9; Q178 (a), SC3-D7's rule): the audiences are one list — all, the stages, the sections, each in its stored order — and where two of
+     them would read the same (two sections of one name) each ends with its number (optNo over the whole list, by its place). Was: alike */
+  const audL=[{v:'all',x:t('annAudAll'),raw:true}].concat(DB.stages.map(st=>({v:'stage:'+st.name,x:tx(st.name)}))).concat(DB.classes.map(c=>({v:'section:'+c.id,x:clsLabel(c.name)}))), audNo=optNo(audL,o=>o.x);
+  const audOpts=audL.map((o,i)=>`<option value="${o.raw?o.v:esc(o.v)}">${o.raw?o.x:esc(o.x)}${audNo[i]}</option>`).join('');
   const compose=`<div class="card ann-compose">
     <div class="card-h"><h3>${t('annCompose')}</h3></div>
     <div class="card-pad">

@@ -109,7 +109,9 @@ html[dir="ltr"] .brand .en,html[dir="ltr"] .app .en{letter-spacing:normal;text-t
 .app-link{text-decoration:none;color:inherit;display:flex}
 .app-link:focus-visible .app,.go:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 /* 2026-11-27 LINK (DECISIONS-LINK §1 stage 3; owner Q51, Q52, Q99) — the «معاينة» / "Preview" badge beside the h2 of the school
-   and district cards (the footer's dashed pill, in the card's colour), and the line after their description */
+   and district cards (the footer's dashed pill, in the card's colour), and the line after their description
+   2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q161 (a)): the school card no longer draws them (its .app-h holds the h2 alone); the district
+   card keeps both, and these rules stay for it. Was: the school and district cards */
 .app-h{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-1)}
 .app-h h2{margin-bottom:0;min-width:0}
 .app-h .pv-badge{flex-shrink:0}
@@ -258,10 +260,9 @@ footer{border-top:1px solid var(--line);background:var(--surface-2);padding:var(
 
     <div class="app p-sc">
       <div class="pmark" data-k="ixMark">م</div>
-      <div class="app-h"><h2><span data-k="ixScH">إدارة المدرسة</span></h2><span class="pv-badge" data-k="ixPreview">معاينة</span></div>
+      <div class="app-h"><h2><span data-k="ixScH">إدارة المدرسة</span></h2></div>
       <div class="en"><span data-k="ixScKick">SCHOOL ADMINISTRATION</span></div>
       <p class="desc"><span data-k="ixScDesc">تشغيل المدرسة وسلسلة الثقة.</span></p>
-      <p class="pv-line"><span data-k="ixPreviewLine">هذه البوّابة أقلّ اكتمالًا من غيرها في النسخة التجريبية.</span></p>
       <ul>
         <li><svg class="icn" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-k="ixScL1">إدارة المستخدمين وسلسلة الثقة</span></li>
         <li><svg class="icn" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-k="ixScL2">الجداول الدراسية وتغطية اليوم</span></li>
@@ -454,7 +455,9 @@ const T={
      (Q53, Q54, Q100–Q102) — the visitors' box: the plan's §2.3 draft without its line 5 (Q101), the addresses on the new domains;
      the password as every sign-in draws it («١٢٣٤» / 1234). The owner's answers after the stop (2026-11-27): no feedback form, so no
      link (Q55, Q102 replaced) and the last line ixVisit7; line 3 ixVisit3 in the owner's words; each card's line ixPreviewLine for its
-     own portal; line 4's English without "anywhere". Each Arabic HTML default span above carries the same Arabic. */
+     own portal; line 4's English without "anywhere". Each Arabic HTML default span above carries the same Arabic.
+     2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q161 (a)): ixPreview and ixPreviewLine are drawn on the district card only; the school card's
+     badge and line are removed. Was: on the school and district cards */
   ixPreview:{ar:'معاينة',en:'Preview'},
   ixPreviewLine:{ar:'هذه البوّابة أقلّ اكتمالًا من غيرها في النسخة التجريبية.',en:'This portal is less complete than the others in the demo.'},
   ixVisitH:{ar:'جرّب النسخة التجريبية',en:'Try the demo'},
