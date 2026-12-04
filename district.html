@@ -29,6 +29,11 @@
   --sh-2:0 2px 8px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
   --sh-3:0 12px 40px rgba(15,23,42,.14);
   --sh-brand:0 8px 24px rgba(30,58,95,.30);
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b), (e); owner Q210 (a), Q212 (a); the school's SC1-D2, P9's field edge) — --on-brand is the
+     ink on a brand fill, white in light (unchanged: 11.50:1 on --brand #1E3A5F); --field-edge is a field's resting edge, the teacher's and
+     the parent's token, #858FA1 in light (3.26:1 on --surface, 3.18 on --surface-2, 3.05 on --bg), the value the gated fieldsCSS already
+     reads as its fallback, so its three fields do not change in light. Was: no tokens (#fff written in each rule; the fallback alone). */
+  --on-brand:#FFFFFF; --field-edge:#858FA1;
   --ar:'Madaresna Sans Arabic'; --dis:'Cairo'; /* 2026-11-15 font part (DECISIONS-FONT §3(c); owner "approved for the font part only") — the body face is the embedded, renamed subset of the §fonts block (lines 7–9; its notice is line 7) */
   --t:.18s cubic-bezier(.4,0,.2,1);
 }
@@ -50,6 +55,11 @@
   --sh-2:0 2px 10px rgba(0,0,0,.5);
   --sh-3:0 16px 50px rgba(0,0,0,.6);
   --sh-brand:0 8px 24px rgba(0,0,0,.45);
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b), (e); owner Q210 (a), Q212 (a); SC1-D2, P9) — dark: --on-brand #0B0F1A, 6.03:1 on the
+     dark --brand #6E92C9 (white was 3.17); --field-edge #5E6A82, the teacher's and the parent's (3.26:1 on --surface, 3.36 on --surface-2,
+     3.52 on --bg; the fallback #858FA1 it replaces in the gated fields was 5.44). The system theme in a dark OS takes this block too
+     (applyTheme writes data-theme="dark"). Was: no tokens. */
+  --on-brand:#0B0F1A; --field-edge:#5E6A82;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:15.5px}
@@ -91,22 +101,35 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .auth-logo .mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,var(--brand),var(--accent));
    color:#fff;display:grid;place-items:center;font-family:var(--dis);font-weight:900;font-size:1.4rem;box-shadow:var(--sh-brand)}
 .auth-logo b{font-family:var(--dis);font-size:1.25rem;font-weight:800}
-.auth-logo .app-tag{font-size:.7rem;font-weight:800;color:#fff;background:var(--c,var(--brand));padding:.2rem .5rem;border-radius:999px}
-.auth-card h2{margin-bottom:.3rem} .auth-card .lead{color:var(--muted);margin-bottom:1.7rem}
+.auth-logo .app-tag{font-size:.7rem;font-weight:800;color:var(--on-brand);background:var(--c,var(--brand));padding:.2rem .5rem;border-radius:999px} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand. Was: color:#fff */
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), §13 DI1-D4; owner Q212 (a); the school's SC1-D4): the sign-in card sits on --bg, where
+   --muted is 4.45:1, so its lead, the quick sign-in head (.dt-h), the Ministry line and the password hint (.faint) draw --ink-2: 9.67:1 light,
+   12.89 dark (--faint was 2.40 / 4.02). Was: .auth-card .lead{color:var(--muted)}; .dt-h and the two .faint lines in --faint. */
+.auth-card h2{margin-bottom:.3rem} .auth-card .lead{color:var(--ink-2);margin-bottom:1.7rem}
+.auth-card .faint{color:var(--ink-2)}
 .field{margin-bottom:1.1rem} .field label{display:block;font-weight:600;font-size:.85rem;margin-bottom:.4rem}
-.inp{width:100%;padding:.7rem .85rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);transition:border var(--t),box-shadow var(--t)}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (e); owner Q212 (a); R-15 (f)): the district's own fields (.inp, .dsrch-field, .dsch-sort select,
+   .dir-input) rest on --field-edge (3.26:1 on --surface light and dark; --line was 1.17); a focused field keeps its --brand edge. Was:
+   border:1px solid var(--line) */
+.inp{width:100%;padding:.7rem .85rem;border:1px solid var(--field-edge);border-radius:var(--r-sm);background:var(--surface);transition:border var(--t),box-shadow var(--t)}
 .inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
-.row-between{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.check{display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem;color:var(--muted)}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (a), (d); owner Q191 (a), Q194 (a)): «تذكّرني» is gone (ticked, connected to nothing), and
+   with it .row-between and .check (nothing else used them). The sign-in notice for every failed sign-in takes the student's look
+   (.act-note, .au-note, student.html), as the school's SC1 port; the district has no activation and no reset, so the notice has no
+   button row (no .au-note-acts) and no .au-note+.au-forgot rule. Was: .row-between{display:flex;align-items:center;
+   justify-content:space-between;gap:1rem} and .check{display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem;
+   color:var(--muted)}; no notice (a toast). Backend: none — presentational. */
+.act-note{background:var(--gray-soft);border:1px dashed var(--line);border-radius:var(--r-sm);padding:.7rem .85rem;font-size:.82rem;color:var(--ink-2);line-height:1.7;margin:0 0 1rem}
+.au-note{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
 .link{color:var(--brand);font-weight:700;font-size:.85rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.62rem 1.1rem;border-radius:var(--r-sm);font-weight:700;font-size:.9rem;transition:transform var(--t),box-shadow var(--t),background var(--t)}
 .btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--sh-brand)}
+.btn-primary{background:var(--brand);color:var(--on-brand);box-shadow:var(--sh-brand)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand. Was: color:#fff */
 .btn-block{width:100%}
 .btn-ghost{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
 .btn-sm{padding:.4rem .75rem;font-size:.82rem}
 .demo-tray{margin-top:1.7rem;border-top:1px dashed var(--line);padding-top:1.2rem}
-.dt-h{font-size:.78rem;font-weight:700;color:var(--faint);margin-bottom:.6rem}
+.dt-h{font-size:.78rem;font-weight:700;color:var(--ink-2);margin-bottom:.6rem} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), DI1-D4; Q212 (a)): on --bg, --ink-2. Was: color:var(--faint) */
 .demo-chip{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .8rem;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:.85rem;background:var(--surface)}
 .demo-chip .av{width:26px;height:26px;border-radius:999px;display:grid;place-items:center;color:#fff;font-size:.8rem}
 
@@ -124,8 +147,8 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .sb-link .lic{width:22px;flex-shrink:0}
 .sb-link:hover{background:var(--gray-soft);color:var(--ink)}
 .sb-link:active{transform:translateY(.5px)}
-.sb-link.on{background:var(--brand);color:#fff;font-weight:700;box-shadow:var(--sh-brand)}
-.sb-link.on:hover{background:var(--brand);color:#fff}
+.sb-link.on{background:var(--brand);color:var(--on-brand);font-weight:700;box-shadow:var(--sh-brand)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand, here and on hover. Was: color:#fff */
+.sb-link.on:hover{background:var(--brand);color:var(--on-brand)}
 .sb-link .lbl{flex:1;min-width:0}
 .sb-foot{border-top:1px solid var(--line);padding:.6rem}
 .sb-user{display:flex;align-items:center;gap:.6rem;padding:.55rem .6rem;border-radius:11px}
@@ -149,18 +172,23 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .acct-id{padding:.6rem .7rem;border-bottom:1px solid var(--line-2);margin-bottom:.35rem}
 .acct-id b{display:block;font-size:.9rem} .acct-id small{color:var(--muted);font-size:.78rem}
 .acct-item{display:flex;align-items:center;gap:.6rem;width:100%;padding:.55rem .7rem;border-radius:9px;font-size:.88rem;font-weight:600;color:var(--ink-2);text-align:start}
-.acct-item:hover{background:var(--gray-soft)} .acct-item.danger{color:var(--red)}
+.acct-item:hover{background:var(--gray-soft)} .acct-item.danger{color:var(--ink)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (i); owner Q216 (a)): sign-out is neutral, as the student's and the parent's (17.85:1 light, 15.34 dark on --elevated). Was: var(--red) */
 .scrim{position:fixed;inset:0;background:rgba(15,23,42,.4);z-index:55} /* §hierarchy: 35 -> 55, above .btab (50): the tab bar is covered and cannot be tapped while the drawer is open. */
 .scrim.transparent{background:transparent;z-index:29} /* account menu: BELOW .topbar (30) — the menu lives inside the top bar's own layer, so this catcher at 35 sat on top of its items at every width (fixed 2026-10-07; the student/parent value). Still below the tab bar (50). */
 @media(min-width:861px){.scrim:not(.transparent){display:none}} /* §drawer: above 860 there is no drawer, so no dim layer either (the other four portals already hide it there) */
 .scrim.out{opacity:0;pointer-events:none;animation:none;transition:opacity .2s ease-out} /* §drawer: the dim layer fading away as the drawer closes; removed after */
 .content{padding:1.8rem 1.6rem;max-width:1240px;width:100%;margin:0 auto;animation:fadeUp .3s ease}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (j); owner Q217 (a), its (g) alone; R-15 (g)) — the parent's line (PA, Q34): while a sheet drawn
+   inside the page is open (the «رسالة جديدة» picker; the report sheet) the page does not replay its fade-in: the running animation made
+   .content a stacking context, so the picker (.mpick-bg, z 210, inside .content) lay under the phone tab bar (.btab, z 50) for the 0.3 s of
+   the fade on each redraw. Nothing changes at rest. Was: the fade replayed under the open picker. Backend: none — presentational. */
+.content:has(.mpick-bg){animation:none}
 
 /* ============ COMMON ============ */
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
 .page-head h1{font-size:1.6rem}
 .page-head .eyebrow{color:var(--brand);font-weight:700;font-size:.82rem;margin-bottom:.2rem}
-.page-head p{color:var(--muted)}
+.page-head p{color:var(--ink-2)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), DI1-D4; Q212 (a)): on --bg (--muted 4.45:1), --ink-2: 9.67 light, 12.89 dark. Was: color:var(--muted) */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1);overflow:hidden}
 .grid{display:grid;gap:1.1rem}
 .pad{padding:1.2rem 1.3rem}
@@ -169,7 +197,7 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .card-h h3 .lic{color:var(--brand)}
 .chip{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
 .chip-brand{background:var(--brand-soft);color:var(--brand)}
-.chip-gray{background:var(--gray-soft);color:var(--muted)}
+.chip-gray{background:var(--gray-soft);color:var(--ink-2)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d); Q212 (a)): on the grey tint, --ink-2: 9.15:1 light, 10.72 dark (--muted was 4.20 light). Was: color:var(--muted) */
 /* 2026-10-22 session D part D3 (DECISIONS-D3 §2 + §6): the quieter sample tag on a chip (the «مراجعة البلاغات» rows) — the
    .sampleband recipe at the chip's own size, 4.76:1 light / 6.92:1 dark */
 .chip-sample{background:var(--surface);color:var(--muted);border:0;font-weight:600}
@@ -180,7 +208,16 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .stat .sl{color:var(--muted);font-size:.82rem;margin-top:.2rem}
 .empty{text-align:center;padding:2.5rem 1rem;color:var(--muted)}
 .empty .ic{display:block;margin:0 auto .6rem;color:var(--faint)}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), §13 DI1-D4, DI1-D23 (5); the review of 040c905, finding 5; owner Q212 (a); SC1-D4): an empty
+   state drawn on the page itself (compare with fewer than two schools, the schools with no match, the conversation list with no match in
+   both list modes) sits on --bg, where --muted is 4.45:1, and draws --ink-2: 9.67:1 light, 12.89 dark; one in a card or a pane keeps --muted
+   (4.76 on --surface). Its icon keeps --faint. Was: --muted everywhere. */
+.content>.empty,.dc2-feed>.empty{color:var(--ink-2)}
 .lead{color:var(--muted)}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), §13 DI1-D4; owner Q212 (a); SC1-D4): a lead drawn on the page itself, not in a card (the
+   overview's insight lead, the map's note), sits on --bg (--muted 4.45:1) and draws --ink-2: 9.67:1 light, 12.89 dark; a lead in a card keeps
+   --muted (4.76 on --surface). Was: --muted everywhere. */
+.content>.lead{color:var(--ink-2)}
 
 /* ============ HONESTY BANDS ============ */
 .dbanner{display:flex;align-items:center;gap:.6rem;background:var(--brand-soft);color:var(--brand);border:1px solid color-mix(in srgb,var(--brand) 25%,transparent);border-radius:var(--r);padding:.75rem 1rem;margin-bottom:1.4rem;font-weight:600;font-size:.9rem}
@@ -211,7 +248,10 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .dins-review .dins-row{gap:.8rem;padding:1rem 1.2rem;border-inline-start:3px solid transparent}
 .dins-review .dins-ico{background:var(--brand-soft);color:var(--brand)}
 .dins-review .dins-row.is-severe{border-inline-start-color:var(--brand);background:var(--brand-soft)}
-.dins-review .dins-row.is-severe .dins-rank{background:var(--brand);color:#fff}
+.dins-review .dins-row.is-severe .dins-rank{background:var(--brand);color:var(--on-brand)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand. Was: color:#fff */
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), §13 DI1-D4; owner Q212 (a)): the severe row's tint is --brand-soft, where --muted is 4.07:1, so
+   its sub line and the figure's unit draw --ink-2: 8.87:1 light, 10.34 dark. Was: color:var(--muted) (.dins-main small, .dins-mag-unit) */
+.dins-review .dins-row.is-severe .dins-main small,.dins-review .dins-row.is-severe .dins-mag-unit{color:var(--ink-2)}
 .dins-review .dins-row.is-severe .dins-ico{background:var(--brand-soft);color:var(--brand)} /* §sweep: severity icon → district navy identity (row already carries brand border+rank); no red alarm */
 .dins-review .dins-row.is-severe .dins-main b{font-weight:800}
 .dins-mag{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;line-height:1.05}
@@ -223,8 +263,15 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .dtype-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
 .dtype-card{background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--tc,var(--line));border-radius:var(--r);box-shadow:var(--sh-1);padding:1rem 1.1rem}
 .dtype-top{display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem}
-.dtype-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.22rem .6rem;border-radius:999px;font-size:.74rem;font-weight:800;color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--tc) 28%,transparent)}
+.dtype-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.22rem .6rem;border-radius:999px;font-size:.74rem;font-weight:800;color:var(--tk,var(--tc));background:color-mix(in srgb,var(--tc) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--tc) 28%,transparent)}
 .dtype-chip .lic{width:14px;height:14px}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (c), §13 DI1-D3; owner Q211 (a); A-17, B-17): a stage chip's words take the stage's light ink, --tk
+   (SCHOOL_TYPES' ink, written beside --tc at each chip site by typeInk), in the light theme only, on the chip's 12% tint: kg #227873 4.61:1
+   (was #2C9A93 3.00), primary #426CA7 4.61 (3.88), intermediate #685DBD 4.62 (4.27), secondary #8557A1 4.63 (4.34). Dark keeps --tc (5.37
+   to 6.83:1 on the dark tints); the icon, the fill, the border and the dots keep --tc in both themes. Was: color:var(--tc), the icon in the
+   same ink. Backend: none — presentational. */
+[data-theme="dark"] .dtype-chip{color:var(--tc)}
+.dtype-chip .lic{color:var(--tc)}
 /* a school's gender beside its name (session B part B2, CHANGE 1): a neutral descriptor — ink-2, weight 500 — never a
    colour signal (one rule everywhere, chips included). Where room is short the NAME ellipsizes (.sch-n), never the
    gender: in a chip that names a school (.sch-chip, the calendar scope chip), in a conversation row (right after the
@@ -272,7 +319,10 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .dsub-axis-scale span::after{content:'';position:absolute;inset-inline-start:50%;bottom:-.3rem;width:1px;height:.3rem;background:var(--line-2)}
 /* phone: the scale cannot shrink below its five labels (≈ 57px in English), so the overview card's gaps tighten to keep
    the bar track at least that wide and the scale over it (session C part C3: the two-decimal value column took 11px) */
-@media(max-width:620px){.dsub-axis,.dsub-axis ~ .dsub-row{gap:.4rem}.dsub-axis-lead{width:calc(11px + .4rem + 7.5rem)}.dsub-axis-tail{width:calc(3.3rem + .4rem + 3.4rem)}}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §13 DI1-D23 (4); the review of 040c905, finding 4; owner Q215 (a)): the school detail's rows (its subjects and
+   grades, which have no scale) take the overview's phone gap too, so their bars, one width since the fixed flag slot, are about 61 px at 390,
+   as the overview's (they were 42). Was: .dsub-axis ~ .dsub-row{gap:.4rem} (the overview's rows only) */
+@media(max-width:620px){.dsub-axis,.dsub-row{gap:.4rem}.dsub-axis-lead{width:calc(11px + .4rem + 7.5rem)}.dsub-axis-tail{width:calc(3.3rem + .4rem + 3.4rem)}}
 /* placeholder */
 .dplace{text-align:center;padding:3.5rem 1.5rem;color:var(--muted)}
 .dplace .pic{width:64px;height:64px;border-radius:18px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 1.1rem}
@@ -287,11 +337,16 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .dsch-chips{display:flex;gap:.5rem;flex-wrap:wrap}
 .dsch-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:all var(--t)}
 .dsch-chip:hover{background:var(--surface-2)}
-.dsch-chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.dsch-chip.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand. Was: color:#fff */
 .dsch-chip .lic{width:13px;height:13px}
-.dsch-cn{font-family:var(--dis);font-weight:800;font-size:.74rem;opacity:.75}
-.dsch-sort{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:700;color:var(--muted)}
-.dsch-sort select{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem;cursor:pointer}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), §13 DI1-D4; owner Q212 (a), Q210 (a)): a filter chip's count is drawn without the .75
+   opacity, in its chip's own ink: --muted on --surface 4.76:1 light, 6.92 dark (was 2.97 / 4.44); on the active chip --on-brand, 11.50:1
+   light, 6.03 dark (was 7.25 / 2.47). Was: opacity:.75 */
+.dsch-cn{font-family:var(--dis);font-weight:800;font-size:.74rem}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), (e), DI1-D4; owner Q212 (a)): the sort label sits on --bg, --ink-2 (9.67:1 light, 12.89 dark;
+   --muted was 4.45); its field rests on --field-edge. Was: color:var(--muted); border:1px solid var(--line) */
+.dsch-sort{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:700;color:var(--ink-2)}
+.dsch-sort select{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--field-edge);border-radius:10px;padding:.4rem .6rem;cursor:pointer}
 .dsch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem}
 .dsch-card{position:relative;text-align:start;background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--tc);border-radius:14px;padding:1.1rem 1.2rem;box-shadow:var(--sh-1);cursor:pointer;transition:box-shadow var(--t),transform var(--t),border-color var(--t);font-family:inherit}
 .dsch-card:hover{box-shadow:var(--sh-2,0 8px 24px rgba(0,0,0,.1));transform:translateY(-2px)}
@@ -315,14 +370,22 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .dmap-land{fill:var(--surface-2);stroke:var(--line);stroke-width:1.5;stroke-linejoin:round}
 .dmap-isle{fill:var(--gray-soft)}
 .dmap-markers{position:absolute;inset:.6rem;pointer-events:none}
-.dmap-mk{position:absolute;transform:translate(-50%,-50%);background:none;border:none;padding:0;cursor:pointer;pointer-events:auto;font-family:inherit;display:grid;place-items:center;z-index:1}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (g), §13 DI1-D23 (1); the review of 040c905, finding 1, its fix (a); owner Q214 (a)): a marker no
+   longer makes its own layer. Its transform and its z-index:1 made each marker a stacking context drawn in page order, so at 390 and 360 a
+   later marker's 44 px hit area (the ::before, 760 px and below) lay over an earlier marker's drawn dot: Al-Noor's taps opened Al-Fayhaa and
+   Al-Fayhaa's Al-Amal. Now the marker is centred on its point by negative margins of half its size (its box is the 15 px dot; the dots
+   are drawn where they were, to the pixel) at z-index auto, so the layers are shared: every hit area at 1 (below), every dot at 2 and every
+   name label at 3 (above). A tap on a drawn dot opens its own school; a tap between two dots goes to the later hit area, as before.
+   Was: .dmap-mk{…transform:translate(-50%,-50%);…z-index:1}; .dmap-dot with no position; .dmap-name z-index:2 */
+.dmap-mk{position:absolute;margin:-7.5px 0 0 -7.5px;background:none;border:none;padding:0;cursor:pointer;pointer-events:auto;font-family:inherit;display:grid;place-items:center}
 .dmap-mk:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:50%}
-.dmap-dot{width:15px;height:15px;border-radius:50%;background:var(--tc);border:2.5px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.28);transition:transform var(--t),box-shadow var(--t)}
+.dmap-dot{position:relative;z-index:2;width:15px;height:15px;border-radius:50%;background:var(--tc);border:2.5px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.28);transition:transform var(--t),box-shadow var(--t)}
 .dmap-mk:hover .dmap-dot,.dmap-mk:focus-visible .dmap-dot{transform:scale(1.5);box-shadow:0 3px 10px color-mix(in srgb,var(--tc) 55%,transparent)}
 .dmap-mk.is-active .dmap-dot{transform:scale(1.5)}
 /* needs-review = NON-colour cue: a soft ring in the marker's OWN type colour (no red/amber/green) */
 .dmap-mk.is-review .dmap-dot{box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 30%,transparent),0 1px 4px rgba(0,0,0,.28)}
-.dmap-name{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%) translateY(4px) scale(.96);white-space:nowrap;background:var(--brand);color:#fff;font-size:.74rem;font-weight:700;padding:.22rem .55rem;border-radius:7px;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .15s cubic-bezier(.4,0,.2,1),transform .15s cubic-bezier(.4,0,.2,1);z-index:2}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): the marker's name label draws --on-brand (6.03:1 on the dark --brand). Was: color:#fff */
+.dmap-name{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%) translateY(4px) scale(.96);white-space:nowrap;background:var(--brand);color:var(--on-brand);font-size:.74rem;font-weight:700;padding:.22rem .55rem;border-radius:7px;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .15s cubic-bezier(.4,0,.2,1),transform .15s cubic-bezier(.4,0,.2,1);z-index:3} /* 2026-12-03 DI1 (DI1-D23 (1); the review of 040c905, finding 1): z-index 3, above every dot (2) and hit area (1), the markers' layers now shared. Was: z-index:2 (inside its marker's own layer) */
 .dmap-name::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--brand)}
 .dmap-mk:hover .dmap-name,.dmap-mk:focus-visible .dmap-name,.dmap-mk.is-active .dmap-name{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
 .dmap-scrim{position:absolute;inset:0;z-index:3}
@@ -340,7 +403,7 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 /* analysis: pivot + pickers + ranked bars with district-average marker */
 .dpivot{display:inline-flex;gap:.25rem;padding:.28rem;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;margin-bottom:1.3rem}
 .dpivot-b{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .95rem;border:none;border-radius:9px;background:none;color:var(--muted);font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer;transition:all var(--t)}
-.dpivot-b.on{background:var(--brand);color:#fff}
+.dpivot-b.on{background:var(--brand);color:var(--on-brand)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand. Was: color:#fff */
 .dpivot-b .lic{width:15px;height:15px}
 .dan-picker{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
 .dan-pick{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:all var(--t)}
@@ -361,7 +424,10 @@ button.dan-row:hover{background:var(--surface-2)}
 .dan-rank{font-family:var(--dis);font-weight:800;font-size:1rem;color:var(--brand);text-align:center}
 .dan-rname{display:flex;align-items:center;gap:.5rem;min-width:0;flex-wrap:wrap}
 .dan-rname b{font-weight:700;font-size:.88rem;color:var(--ink)}
-.dan-track{position:relative;height:11px;border-radius:999px;background:var(--gray-soft);overflow:visible;direction:ltr}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (h); owner Q215 (a); A-23): the analysis bars follow the page's direction, as the other three
+   charts' bars: the fill grows from the start side (the right in Arabic), and the district-average mark sits at inset-inline-start (its
+   inline style). Was: direction:ltr (left to right in both languages; the mark at left:) */
+.dan-track{position:relative;height:11px;border-radius:999px;background:var(--gray-soft);overflow:visible}
 .dan-fill{display:block;height:100%;border-radius:999px}
 .dan-avg{position:absolute;top:-3px;bottom:-3px;width:0;border-inline-start:2px dashed var(--brand)}
 .dan-val{font-family:var(--dis);font-weight:800;font-size:.86rem;color:var(--ink);text-align:end}
@@ -396,7 +462,10 @@ button.dan-row:hover{background:var(--surface-2)}
 .dmx-nt{font-size:.72rem;font-weight:700;color:var(--muted)}
 /* phone: the figure sits at the end of the name line (column 3) — a two-decimal grade no longer fits the 1.6rem rank
    column it used to fall into, under the rank (session C part C3) */
-@media(max-width:620px){.dan-row{grid-template-columns:1.6rem 1fr auto;row-gap:.3rem}.dan-row .dan-track{grid-column:1/-1}.dan-row .dan-val{grid-column:3;grid-row:1}.dan-row .dsub-flag,.dan-row .dan-delta{grid-column:2/-1}}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (h), §13 DI1-D23 (2); the review of 040c905, finding 2; owner Q215 (a), its fixed slot): the
+   by-subject rows' last column is the detail's fixed flag slot (.dsub-flag-slot, 3.4rem, the «الأدنى» flag in the first row's), so it takes
+   the flag's place on its own line here, and the flag keeps its pill's width (it was stretched across the row). Was: .dan-row .dsub-flag */
+@media(max-width:620px){.dan-row{grid-template-columns:1.6rem 1fr auto;row-gap:.3rem}.dan-row .dan-track{grid-column:1/-1}.dan-row .dan-val{grid-column:3;grid-row:1}.dan-row .dsub-flag-slot,.dan-row .dan-delta{grid-column:2/-1}}
 
 /* ============ CALENDAR (التقويم) — ported from the parent family-calendar visual language ============ */
 .card-pad{padding:1.1rem 1.3rem}
@@ -404,14 +473,14 @@ button.dan-row:hover{background:var(--surface-2)}
 .seg{display:inline-flex;gap:.25rem;padding:.28rem;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;flex-wrap:wrap}
 .seg button{border:none;background:none;color:var(--muted);font-family:inherit;font-size:.83rem;font-weight:700;padding:.45rem .85rem;border-radius:9px;cursor:pointer;transition:all var(--t)}
 .seg button:hover{color:var(--ink)}
-.seg button.on{background:var(--brand);color:#fff}
+.seg button.on{background:var(--brand);color:var(--on-brand)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand. Was: color:#fff */
 .dcal-filter-row{margin-bottom:1.3rem}
 /* agenda + detail rows reuse .dins-row; stacked text block */
 .dcal-list{display:flex;flex-direction:column}
 .dcal-grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12rem}
 .dcal-grow b{font-size:.92rem;color:var(--ink)}
 .dcal-grow small{color:var(--muted);font-size:.8rem}
-.dcal-grow .dcal-desc{color:var(--faint);font-size:.78rem}
+.dcal-grow .dcal-desc{color:var(--muted);font-size:.78rem} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d); Q212 (a)): text never --faint; --muted on the card, 4.76:1 light, 6.92 dark (was 2.56 / 3.73). Was: color:var(--faint) */
 .dins-row.dcal-static{cursor:default}
 .dins-row.dcal-static:hover{background:none}
 /* month grid */
@@ -420,7 +489,7 @@ button.dan-row:hover{background:var(--surface-2)}
 .fcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}
 .fcal-head{margin-bottom:.45rem}
 .fcal-dow{text-align:center;font-size:.78rem;font-weight:700;color:var(--muted);padding:.25rem 0}
-.fcal-dow.fcal-we{color:var(--faint)}
+.fcal-dow.fcal-we{color:var(--muted)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d); Q212 (a)): the weekend days' heads, text never --faint: 4.76:1 light, 6.92 dark (was 2.56 / 3.73). Was: color:var(--faint) */
 .fcal-cell{display:flex;flex-direction:column;align-items:stretch;gap:.3rem;min-height:64px;padding:.4rem .25rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);cursor:pointer;font:inherit;color:var(--ink);transition:border-color .12s,background .12s}
 .fcal-cell:hover{border-color:var(--brand)}
 .fcal-cell:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
@@ -430,6 +499,10 @@ button.dan-row:hover{background:var(--surface-2)}
 .fcal-today{border-color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
 .fcal-today .fcal-num{color:var(--brand);font-weight:800}
 .fcal-sel{background:var(--brand-soft);border-color:var(--brand)}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), §13 DI1-D4; owner Q212 (a)): on a tinted day (the weekend's --gray-soft, the chosen day's
+   --brand-soft) an event's words and the «+N» more count draw --ink-2 (9.15 / 8.87:1 light; --muted was 4.20 / 4.07); the event's icon keeps
+   dcalColor's --muted (an icon, 4.20:1). Elsewhere the words stay --muted. Was: --muted on every day. */
+.fcal-cell.fcal-we .fcal-ev-t,.fcal-sel .fcal-ev-t,.fcal-cell.fcal-we .fcal-more,.fcal-sel .fcal-more{color:var(--ink-2)}
 .fcal-evs{display:flex;flex-direction:column;gap:2px;width:100%;min-height:8px}
 .fcal-ev{display:flex;align-items:center;gap:2px;font-size:.6rem;font-weight:700;line-height:1.1;min-width:0}
 .fcal-ev svg{flex:none}
@@ -438,7 +511,7 @@ button.dan-row:hover{background:var(--surface-2)}
 .fcal-more{font-size:.62rem;font-weight:800;color:var(--muted);line-height:1;align-self:center}
 .fcal-cd{flex:none}
 .fcal-ev-ic{display:inline-flex;flex:none}
-.fcal-school{display:inline-flex;align-items:center;gap:.25rem;flex:0 1 auto;min-width:0;max-width:50%;font-size:.7rem;font-weight:700;color:var(--muted);background:var(--gray-soft);border-radius:999px;padding:.12rem .5rem}
+.fcal-school{display:inline-flex;align-items:center;gap:.25rem;flex:0 1 auto;min-width:0;max-width:50%;font-size:.7rem;font-weight:700;color:var(--ink-2);background:var(--gray-soft);border-radius:999px;padding:.12rem .5rem} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), DI1-D4; Q212 (a)): text on the grey tint, --ink-2 (9.15:1 light; --muted was 4.20). Was: color:var(--muted) */
 .fcal-next{border-top:1px dashed var(--line)!important;background:var(--surface-2)}
 .fcal-next-l{flex:none;font-size:.74rem;font-weight:800;color:var(--muted)}
 .fcal-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
@@ -468,8 +541,14 @@ button.dan-row:hover{background:var(--surface-2)}
 .bubble-msg.me.pending{background:var(--surface);color:var(--ink);border:1px dashed var(--line)}
 .bubble-msg.me.pending .ts{opacity:1;color:var(--muted)}
 .chat-input{padding:.8rem 1rem;border-top:1px solid var(--line);display:flex;gap:.6rem}
-.chat-input input{flex:1;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink);font-family:inherit}
-.chat-input input:focus{outline:none;border-color:var(--brand)}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (e), §13 DI1-D23 (7); the review of 040c905, finding 7; owner Q212 (a); P9's field edge, the teacher's
+   form (teacher.html .chat-input input, P6 and P8)): the thread composer, the district's own field, rests on --field-edge (light #858FA1
+   3.26:1 on the bar's --surface, dark #5E6A82 3.26; --line was 1.17 / 1.23); focused, its edge is --brand and it keeps the page's focus
+   ring (no outline:none), as the circulars' composer (.dir-input:focus); 16 px text at 760 px and below (the ≤760 block). Was:
+   border:1.5px solid var(--line); .chat-input input:focus{outline:none;border-color:var(--brand)} */
+.chat-input input{flex:1;padding:.6rem .9rem;border:1.5px solid var(--field-edge);border-radius:999px;background:var(--surface-2);color:var(--ink);font-family:inherit}
+.chat-input input:focus{border-color:var(--brand)}
+.chat-input input::placeholder{color:var(--muted);opacity:1} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d); Q212 (a); P9's placeholder rule): 4.64:1 light, 7.12 dark on --surface-2 (the browser's grey was 4.49 / 3.96). Was: none */
 /* ===== chat layout — the messages page owns the viewport height =====
    Replaces height:calc(100vh - Nrem). Those numbers were applied at EVERY width, and
    100vh is the LARGE viewport on a phone, so the composer fell below the fold. Now the
@@ -486,7 +565,9 @@ button.dan-row:hover{background:var(--surface-2)}
 .chatx .chat-body{min-height:0;overscroll-behavior:contain}
 .cv-empty{margin:auto;font-size:.86rem}
 /* persistent honesty notices — neutral dashed, NOT navy, NOT alarm */
-.cv-notice{display:flex;align-items:center;gap:.5rem;background:var(--gray-soft);color:var(--muted);border:1px dashed var(--line);border-radius:var(--r-sm);padding:.6rem .85rem;margin-bottom:1.1rem;font-weight:600;font-size:.84rem}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), DI1-D4; Q212 (a)): the notice's words on the grey tint draw --ink-2 (9.15:1 light, 10.72 dark;
+   --muted was 4.20 light); its separator keeps its .5 opacity (a separator keeps its token, SC1-D4). Was: color:var(--muted) */
+.cv-notice{display:flex;align-items:center;gap:.5rem;background:var(--gray-soft);color:var(--ink-2);border:1px dashed var(--line);border-radius:var(--r-sm);padding:.6rem .85rem;margin-bottom:1.1rem;font-weight:600;font-size:.84rem}
 .cv-notice-cascade{margin:.2rem 0 1rem}
 /* grouped-by-school conversation list: each school = a section (card + type-coloured left rule + tinted
    header + type chip). --cc = school TYPE colour (meaningful axis); navy = role + unread + active. */
@@ -495,8 +576,15 @@ button.dan-row:hover{background:var(--surface-2)}
 .cvx-ghead{display:flex;align-items:center;gap:.7rem;padding:.8rem 1.05rem;background:color-mix(in srgb,var(--cc) 8%,var(--surface));border-bottom:1px solid var(--line)}
 .cvx-gmeta{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12rem}
 .cvx-gname{font-size:1rem;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cvx-gcount{flex-shrink:0;display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:700;color:var(--cc);background:color-mix(in srgb,var(--cc) 13%,var(--surface));border-radius:999px;padding:.18rem .55rem}
-.cvx-gcount .lic{width:13px;height:13px}
+.cvx-gcount{flex-shrink:0;display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:700;color:var(--tk,var(--cc));background:color-mix(in srgb,var(--cc) 13%,var(--surface));border-radius:999px;padding:.18rem .55rem}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (c), (d), DI1-D3; owner Q211 (a), Q212 (a)): the grouped head's count is the stage hue on its 13%
+   tint, so in light its words take the stage chip's light ink (--tk, written on the section): kg 4.56:1, primary 4.53, intermediate 4.58,
+   secondary 4.59 (was 2.97 / 3.82 / 4.23 / 4.30); dark keeps --cc. Was: color:var(--cc)
+   2026-12-03 DI1 (DECISIONS-DI1 §13 DI1-D23 (3); the review of 040c905, finding 3; owner Q200 (a)): the count is its words alone, no icon:
+   «المراسلات: ٢» is about 11 px wider than «٢ مراسلات», and with the icon it cut names BEFORE drew whole (1440 and 1280 in Arabic: two more of
+   the nine schools; 390: two more). The pill is about 17.6 px narrower than the build's with the icon, 6.7 px narrower than BEFORE's.
+   Was: ${icon('message',{size:13})} before the words, .cvx-gcount .lic{width:13px;height:13px} and .cvx-gcount .lic{color:var(--cc)} */
+[data-theme="dark"] .cvx-gcount{color:var(--cc)}
 .cvx-rows{display:flex;flex-direction:column}
 .cvx-row{display:flex;align-items:center;gap:.8rem;width:100%;text-align:start;background:var(--surface);border:0;border-top:1px solid var(--line-2);padding:.8rem 1.05rem;cursor:pointer;transition:background .15s;font-family:inherit}
 .cvx-rows .cvx-row:first-child{border-top:0}
@@ -514,7 +602,14 @@ button.dan-row:hover{background:var(--surface-2)}
 .cvx-row.is-unread{background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
 .cvx-row.is-unread .cvx-name{font-weight:800}
 .cvx-row.is-unread .cvx-prev{color:var(--ink-2);font-weight:600}
-.cvx-dot{flex-shrink:0;min-width:1.3rem;height:1.3rem;padding:0 .35rem;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:#fff;border-radius:999px;font-size:.72rem;font-weight:700}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), §13 DI1-D4; owner Q212 (a); the teacher's T-26 unread row): on the unread row's and the open
+   row's brand tints (5% and 7%) the time and the preview draw --ink-2 (about 9.2:1 light; --muted was 4.36 / 4.21). Was: color:var(--muted) */
+.cvx-row.is-unread .cvx-ts,.cvx-row.is-active .cvx-ts,.cvx-row.is-active .cvx-prev{color:var(--ink-2)}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (a); owner Q196 (a), PV Q66; B-5): a text people wrote, shown as written in English, keeps
+   its own direction (dir="auto", drawn in English only) but aligns with the page, the parent's PV rule (parent.html): the inbox
+   previews, the report review's texts and the circulars. Was: none (the inbox showed the English twin). Backend: none — presentational. */
+html[dir="ltr"] .tw-own{text-align:left}
+.cvx-dot{flex-shrink:0;min-width:1.3rem;height:1.3rem;padding:0 .35rem;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:var(--on-brand);border-radius:999px;font-size:.72rem;font-weight:700} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand. Was: color:#fff */
 /* thread head: always-visible back + recipient + role + which-school chip */
 .cvx-head{flex-wrap:wrap;gap:.55rem .7rem}
 /* .cvx-back was EMITTED twice (the standalone thread + the mobile pane back) but never
@@ -537,9 +632,9 @@ button.dan-row:hover{background:var(--surface-2)}
 .dc2-stages{display:flex;flex-wrap:wrap;gap:.4rem}
 .dc2-pill{display:inline-flex;align-items:center;gap:.3rem;font-family:inherit;font-size:.78rem;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.32rem .7rem;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .dc2-pill:hover{border-color:var(--brand)}
-.dc2-pill.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.dc2-pill.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand. Was: color:#fff */
 .dc2-listhead{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
-.dc2-count{font-size:.78rem;font-weight:700;color:var(--muted)}
+.dc2-count{font-size:.78rem;font-weight:700;color:var(--ink-2)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), DI1-D4; Q212 (a)): on --bg, --ink-2 (9.67:1 light; --muted was 4.45). Was: color:var(--muted) */
 .dc2-grouptoggle{display:inline-flex;align-items:center;gap:.35rem;font-family:inherit;font-size:.76rem;font-weight:700;color:var(--brand);background:transparent;border:1px solid var(--line);border-radius:var(--r-sm);padding:.3rem .6rem;cursor:pointer;transition:background .15s,border-color .15s}
 .dc2-grouptoggle:hover{background:var(--brand-soft);border-color:var(--brand)}
 .dc2-feed{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;padding-inline-end:.15rem}
@@ -576,9 +671,18 @@ button.dan-row:hover{background:var(--surface-2)}
 .dir-tags{display:flex;flex-wrap:wrap;gap:.4rem}
 .dir-tags .chip{display:inline-flex;align-items:center;gap:.3rem}
 .dir-body{font-size:.86rem;color:var(--ink-2);line-height:1.55;margin:0}
-.dir-input{width:100%;padding:.65rem .9rem;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:.9rem;margin-bottom:.7rem}
-.dir-input:focus{outline:none;border-color:var(--brand)}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), (e); owner Q212 (a); R-15 (f)): the composer's fields rest on --field-edge (3.18:1 light, 3.36
+   dark on their --surface-2; --line was 1.17), keep the page's focus ring (the brand edge stays), and their placeholders draw --muted at full
+   opacity, P9's rule (4.64:1 light, 7.12 dark; the browser's grey was 4.49 / 3.96). Was: border:1.5px solid var(--line);
+   .dir-input:focus{outline:none;border-color:var(--brand)}; no placeholder rule. */
+.dir-input{width:100%;padding:.65rem .9rem;border:1.5px solid var(--field-edge);border-radius:var(--r-sm);background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:.9rem;margin-bottom:.7rem}
+.dir-input:focus{border-color:var(--brand)}
+.dir-input::placeholder{color:var(--muted);opacity:1}
 .dir-ta{resize:vertical;min-height:4.5rem;line-height:1.5}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (b), §13 DI1-D5; owner Q197 (a)): the composer's two optional English fields take the
+   school's form, a visible label tied to its field (.field label); .dir-field keeps the composer's own spacing (the field's .7rem,
+   not the sign-in's 1.1rem). Was: none. Backend: none — presentational. */
+.dir-field{margin-bottom:0}
 .dir-scope{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.1rem;margin:.2rem 0 1rem;font-size:.86rem;color:var(--ink-2)}
 .dir-scope-l{font-weight:700;color:var(--ink)}
 .dir-scope label{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer}
@@ -606,7 +710,7 @@ button.dan-row:hover{background:var(--surface-2)}
 .dset-scope{display:flex;align-items:center;gap:.5rem;margin:0 0 1.1rem;padding:.6rem .9rem;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line-2);color:var(--muted);font-size:.86rem;line-height:1.5}
 .dset-scope svg{color:var(--brand);flex:none}
 .dset-scope-l{color:var(--ink-2);font-weight:700}
-.dset-soonline{margin:1.4rem 0 0;font-size:.82rem;color:var(--muted);font-weight:500}
+.dset-soonline{margin:1.4rem 0 0;font-size:.82rem;color:var(--ink-2);font-weight:500} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), DI1-D4; Q212 (a)): on --bg, --ink-2 (9.67:1 light; --muted was 4.45). Was: color:var(--muted) */
 .dset-soonline-l{color:var(--ink-2);font-weight:700;letter-spacing:.02em}
 
 /* ============ SEARCH PRIMITIVE (⌘K palette + compare/analysis pickers) — navy accent, one language ============ */
@@ -616,13 +720,13 @@ button.dan-row:hover{background:var(--surface-2)}
 .dpal-trigger .lic{color:var(--brand)} /* §visibility: brand (navy) search icon */
 .dpal-trigger:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));color:var(--ink)}
 .dpal-tlbl{flex:1;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dpal-kbd{font-family:var(--dis);font-size:.68rem;font-weight:700;padding:.08rem .38rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--faint)}
+.dpal-kbd{font-family:var(--dis);font-size:.68rem;font-weight:700;padding:.08rem .38rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d); Q212 (a)): text never --faint, 4.76:1 light, 6.92 dark (was 2.56 / 3.73). Was: color:var(--faint) */
 /* overlay */
 .dpal-scrim{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;backdrop-filter:blur(2px)}
 .dpal{position:fixed;top:11vh;left:50%;transform:translateX(-50%);z-index:61;width:min(620px,92vw);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-3);overflow:hidden;animation:palPop .18s cubic-bezier(.4,0,.2,1) both}
 .dpal-field{display:flex;align-items:center;gap:.6rem;padding:.85rem 1.05rem;border-bottom:1px solid var(--line);color:var(--muted)}
-.dpal-field input{flex:1;border:0;background:none;outline:none;font-size:1.02rem;font-weight:600;color:var(--ink)}
-.dpal-field input::placeholder{color:var(--faint);font-weight:500}
+.dpal-field input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:1.02rem;font-weight:600;color:var(--ink)} /* 2026-12-03 DI1 (DI1-D23 (6); the review of 040c905, finding 6): min-width:0, so the input shrinks inside its field at 390 and 360 (its intrinsic 340 px ran past the field and the close button off the palette). Was: no min-width (auto) */
+.dpal-field input::placeholder{color:var(--muted);opacity:1;font-weight:500} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d); Q212 (a); P9's placeholder rule): 4.76:1 light, 6.92 dark (was 2.56 / 3.73). Was: color:var(--faint) */
 .dpal-esc{font-family:var(--dis);font-size:.72rem;font-weight:700;padding:.2rem .5rem;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);color:var(--muted);cursor:pointer}
 .dpal-esc:hover{color:var(--ink);border-color:var(--gray)}
 .dpal-results{max-height:54vh;overflow:auto;padding:.5rem;display:flex;flex-direction:column;gap:.3rem}
@@ -637,20 +741,24 @@ button.dan-row:hover{background:var(--surface-2)}
 .dsrch-rmain b{font-weight:700;color:var(--ink);font-size:.92rem}
 .dsrch-rmeta{flex:none;display:inline-flex;align-items:center;gap:.28rem;color:var(--muted);font-size:.78rem;font-weight:700}
 .dsrch-rmeta .num{color:var(--ink-2)}
-.dsrch-mlbl{color:var(--faint);font-weight:600;font-size:.72rem}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), DI1-D4; Q212 (a)): a figure's label in a result row, text never --faint: --muted on the row's
+   --surface (4.76:1 light, 6.92 dark; was 2.56 / 3.73), --ink-2 on the highlighted row's --brand-soft (8.87 light, 10.34 dark; --faint was 2.20 /
+   3.23). The «·» separator keeps --faint (a separator keeps its token, SC1-D4). Was: color:var(--faint) */
+.dsrch-mlbl{color:var(--muted);font-weight:600;font-size:.72rem}
+.dsrch-row.on .dsrch-mlbl{color:var(--ink-2)}
 .dsrch-sep{color:var(--faint);margin:0 .1rem}
 /* empty / hint / max states */
 .dsrch-hint,.dsrch-none{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:2rem 1rem;color:var(--muted);text-align:center;font-weight:600}
 .dsrch-hint .lic,.dsrch-none .lic{color:var(--faint)}
 .dsrch-hint-sm,.dsrch-none-sm{flex-direction:row;justify-content:center;padding:.9rem;font-size:.85rem}
-.dsrch-max{display:flex;align-items:center;gap:.5rem;padding:.75rem .9rem;border:1px dashed var(--line);border-radius:var(--r-sm);background:var(--gray-soft);color:var(--muted);font-size:.84rem;font-weight:600}
+.dsrch-max{display:flex;align-items:center;gap:.5rem;padding:.75rem .9rem;border:1px dashed var(--line);border-radius:var(--r-sm);background:var(--gray-soft);color:var(--ink-2);font-size:.84rem;font-weight:600} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), DI1-D4; Q212 (a)): text on the grey tint, --ink-2 (9.15:1 light; --muted was 4.20). Was: color:var(--muted) */
 /* inline picker (compare + analysis) */
 .dsrch{position:relative}
-.dsrch-field{display:flex;align-items:center;gap:.55rem;padding:.6rem .85rem;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2);color:var(--muted);transition:border-color var(--t)}
+.dsrch-field{display:flex;align-items:center;gap:.55rem;padding:.6rem .85rem;border:1.5px solid var(--field-edge);border-radius:var(--r-sm);background:var(--surface-2);color:var(--muted);transition:border-color var(--t)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (e); Q212 (a)): rests on --field-edge (3.18:1 light, 3.36 dark on --surface-2). Was: border:1.5px solid var(--line) */
 .dsrch-field:focus-within{border-color:var(--brand)}
 .dsrch-field.is-disabled{opacity:.6}
-.dsrch-inp{flex:1;border:0;background:none;outline:none;font-size:.92rem;font-weight:600;color:var(--ink)}
-.dsrch-inp::placeholder{color:var(--faint);font-weight:500}
+.dsrch-inp{flex:1;min-width:0;border:0;background:none;outline:none;font-size:.92rem;font-weight:600;color:var(--ink)} /* 2026-12-03 DI1 (DI1-D23 (6); the review of 040c905, finding 6): min-width:0, so the input shrinks inside its field at 390 and 360 (its intrinsic 340 px ran out of the field, past the page edge). Was: no min-width (auto) */
+.dsrch-inp::placeholder{color:var(--muted);opacity:1;font-weight:500} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d); Q212 (a); P9's placeholder rule): 4.64:1 light, 7.12 dark on --surface-2 (was 2.50 / 3.84). Was: color:var(--faint) */
 .dsrch-res{margin-top:.6rem;display:flex;flex-direction:column;gap:.4rem}
 .dsrch-res:empty{display:none}
 /* selected pills */
@@ -658,7 +766,7 @@ button.dan-row:hover{background:var(--surface-2)}
 .dsrch-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .55rem .35rem .7rem;border:1px solid color-mix(in srgb,var(--tc) 30%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--tc) 8%,var(--surface));color:var(--ink);font-size:.84rem;font-weight:700}
 .dsrch-pill-lg{padding:.45rem .7rem;font-size:.9rem}
 .dsrch-pill-x{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--tc) 16%,transparent);color:var(--ink-2);font-size:1rem;line-height:1;cursor:pointer;transition:background var(--t),color var(--t)}
-.dsrch-pill-x:hover{background:var(--tc);color:#fff}
+.dsrch-pill-x:hover{background:var(--tc);color:var(--on-brand)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a), "any other pair the measure finds"): the hovered remove's ink on its stage hue: white in light (unchanged; 3.41 to 5.09:1, an icon), #0B0F1A in dark (6.98 to 9.21; white was 2.08 to 2.74). Was: color:#fff */
 /* analysis selected-school row */
 .dan-sel{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:.9rem}
 .dan-sel-lbl{font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--muted)}
@@ -717,6 +825,47 @@ button.dan-row:hover{background:var(--surface-2)}
   .content{padding:1.2rem 1rem}
   .auth{grid-template-columns:1fr} .auth-art{display:none}
   .dgrid-2{grid-template-columns:1fr}
+}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (e), (g); owner Q212 (a), Q214 (a); A-20, A-22, B-19, R-15 (f); the teacher's T-41, Q152 (a))
+   — at the phone width (760 px and below):
+   · 16 px text in the district's own fields and the palette's, so a phone browser does not zoom the page when one takes focus (they were
+     13.9 to 15.8 px);
+   · touch targets of at least 44 px. The controls in a row grow by min-height / min-width only (no box shrinks; a wider control keeps its
+     width): every .btn-sm (about 32 px; the calendar's month buttons among them), the stage pills (.dc2-pill, about 28), the grouping
+     toggle (.dc2-grouptoggle, about 26), the segmented buttons (.seg button) and the sidebar's sign-out (.sb-user .x, 30), as the teacher
+     and the school. A control that stands alone keeps its drawn box and gets a 44 x 44 hit area as a ::before, centred on it (the
+     teacher's .msg-chip-x form), so nothing on screen moves: the menu button (.burger, 40), the search trigger (.dpal-trigger, about 34),
+     the compare pill's remove (.dsrch-pill-x, 18), the map popup's close (.dmap-x, 28) and the map markers (.dmap-mk, the drawn 15 px dot,
+     which does not move); its inset is min(0px, (100% - 44px) / 2) of the padding box, so a box already 44 px or more gets none. Was: none (no rule). Backend: none — per-device view. */
+@media(max-width:760px){
+  .inp,.dsrch-inp,.dsch-sort select,.dir-input,.dpal-field input{font-size:16px}
+  .btn-sm,.dc2-pill,.dc2-grouptoggle,.seg button{min-height:44px}
+  .btn-sm{min-width:44px}
+  .sb-user .x{min-width:44px;min-height:44px}
+  .burger,.dpal-trigger,.dsrch-pill-x{position:relative}
+  .burger::before,.dpal-trigger::before,.dsrch-pill-x::before,.dmap-x::before,.dmap-mk::before{content:"";position:absolute;inset:min(0px,calc((100% - 44px) / 2))}
+}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (e), (g), §13 DI1-D23 (1), (7), (8); the review of 040c905, findings 1, 7 and 8; owner Q212 (a),
+   Q214 (a); the teacher's T-41, the school's SC1 targets) — at 760 px and below, the district's own controls stage 6 left under 44 px:
+   · the thread composer's field (#dc-input, 14.7 px) takes 16 px, as the district's other fields;
+   · in a row that can grow, min-height only (no box shrinks; a wider control keeps its width): every .btn (the teacher's rule: «دخول» and
+     «إصدار التعميم», 40 px; «إرسال», 43), the filter chips (.dsch-chip, 36), the subject picks (.dan-pick, 33), the pivot (.dpivot-b, 35),
+     the drawer's links (.sb-link, 40), the back pills (.cvx-back, 40: the school detail's and the thread's «رجوع»), the sort field
+     (.dsch-sort select, 40), the account menu's items (.acct-item, 38), the quick sign-in chip (.demo-chip, 43.5; the school's SC1 rule)
+     and the circulars' scope choices (.dir-scope label, 21; the label is its radio's tap area);
+   · the sign-in's language link (.auth .link, 45 x 19) takes the school's SC1 rule: inline-flex, at least 44 x 44, centred on its line;
+   · a control that stands alone gets a 44 x 44 hit area as a ::before, centred on it, so nothing drawn moves: the palette's close
+     (.dpal-esc, 34 x 29; its area reaches 5 px to each side and 7.4 px up and down, inside the field's padding and short of the input) and
+     the account button (.acct-btn, 66 x 43; growing it would raise the top bar by a pixel on every phone screen);
+   · the map markers' hit areas lie at z-index 1, under every dot (2) and name (3): finding 1, the rule above .dmap-mk.
+   Was: none of these rules (the composer at 14.7 px; the controls at the sizes above). Backend: none — per-device view. */
+@media(max-width:760px){
+  .chat-input input{font-size:16px}
+  .btn,.dsch-chip,.dan-pick,.dpivot-b,.sb-link,.cvx-back,.dsch-sort select,.acct-item,.demo-chip,.dir-scope label{min-height:44px}
+  .auth .link{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center}
+  .dpal-esc,.acct-btn{position:relative}
+  .dpal-esc::before,.acct-btn::before{content:"";position:absolute;inset:min(0px,calc((100% - 44px) / 2))}
+  .dmap-mk::before{z-index:1}
 }
 /* ===== phone: an open conversation is the whole screen =====
    The conversation header is the ONLY header — the app bar, the page heading and the
@@ -853,6 +1002,7 @@ button.dan-row:hover{background:var(--surface-2)}
 .drv-ctx-row{padding:.45rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:.84rem;line-height:1.6}
 .drv-ctx-row.drv-hit{border-inline-start:3px solid var(--brand);background:var(--gray-soft)}
 .drv-ctx-meta{display:flex;gap:.4rem;flex-wrap:wrap;align-items:baseline;color:var(--muted);font-size:.72rem;font-weight:600}
+.drv-ctx-row.drv-hit .drv-ctx-meta{color:var(--ink-2)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), DI1-D4; Q212 (a)): the reported message's line sits on the grey tint, --ink-2 (9.15:1 light, 10.72 dark; --muted was 4.20). Was: color:var(--muted) */
 .drv-ctx-text{color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
 .drv-act{margin-block-start:.6rem;display:flex;gap:.5rem;flex-wrap:wrap}
 @media(max-width:759px){.drv-kv{grid-template-columns:1fr}}
@@ -1074,15 +1224,28 @@ button.dan-row:hover{background:var(--surface-2)}
 const T = {
   appName:{ar:'مدارسنا',en:'Madaresna'},
   password:{ar:'كلمة المرور (تجريبية): {n}',en:'Demo password: {n}'},
-  pwdWrong:{ar:'كلمة المرور غير صحيحة',en:'Incorrect password'},
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (a); owner Q191 (a)): pwdWrong is gone, its last portal: a wrong or empty password shows the
+     sign-in notice (dNoAcctNotice), never a toast. Was: pwdWrong «كلمة المرور غير صحيحة» / "Incorrect password". */
   langBtn:{ar:'English',en:'العربية'},
   menuA11y:{ar:'القائمة',en:'Menu'},
   pwd:{ar:'كلمة المرور',en:'Password'},
   email:{ar:'البريد الإلكتروني',en:'Email'},
-  rememberMe:{ar:'تذكّرني',en:'Remember me'},
-  signInBtn:{ar:'تسجيل الدخول',en:'Sign in'},
-  quickSignIn:{ar:'دخول سريع للتجربة',en:'Quick demo sign-in'},
-  welcomeBack:{ar:'مرحباً بعودتك',en:'Welcome back'},
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (d); owner Q194 (a)): rememberMe is gone with its checkbox (ticked, connected to nothing), as
+     the student, the parent and the school. Was: rememberMe «تذكّرني» / "Remember me". */
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (a); owner Q191 (a), "with the notice as drafted") — the ONE notice for every failed sign-in
+     (a wrong or an empty password, an address that names no officer of this district, setSession's unknown account): the school's
+     admNoAcctNotice without its reset sentence (the district has no activation and no reset, manual §5.1, AUTH-3). Was: the pwdWrong
+     toast and the literal toast «الحساب غير موجود» / "Account not found" (setSession). */
+  dNoAcctNotice:{ar:'تعذّر تسجيل الدخول. تحقّق من البريد الإلكتروني وكلمة المرور ثم حاول مرة أخرى.',en:'Sign-in didn’t work. Check the email and the password, then try again.'},
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (a); owner Q191 (a)): the next step under the form, the Ministry line, moved into T byte for
+     byte. Was: an inline literal pair in authScreen (DB.lang==='ar'?'…':'…'). */
+  dAcctMinistry:{ar:'حسابات المنطقة التعليمية تُنشأ من وزارة التربية — إن لم تستلم بيانات الدخول فتواصل مع الوزارة.',en:'District accounts are created by the Ministry of Education — contact the Ministry if you have not received your credentials.'},
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (e); owner Q195 (a)): the three sign-in words take the other four portals' Arabic, byte for
+     byte, so the manual's §5.4 quote holds for all five; the English is unchanged. Was: signInBtn «تسجيل الدخول», quickSignIn «دخول سريع
+     للتجربة», welcomeBack «مرحباً بعودتك». */
+  signInBtn:{ar:'دخول',en:'Sign in'},
+  quickSignIn:{ar:'دخول سريع بحساب تجريبي',en:'Quick demo sign-in'},
+  welcomeBack:{ar:'أهلاً بعودتك',en:'Welcome back'},
   welcome:{ar:'مرحباً',en:'Welcome'},   // 2026-11-20 P11c (DECISIONS-P11c §1.2; QD4): the sign-in toast's words (setSession), the other portals' key and value. Was: written in setSession
   logout:{ar:'تسجيل الخروج',en:'Sign out'},
   switchLight:{ar:'الوضع الفاتح',en:'Light mode'},
@@ -1118,8 +1281,8 @@ const T = {
 
   /* overview */
   dOverviewLead:{ar:'ما يحتاج انتباهك اليوم عبر مدارس المنطقة.',en:'What needs your attention today across the district’s schools.'},
-  dStatSchools:{ar:'مدرسة',en:'Schools'},
-  dStatStudents:{ar:'طالب وطالبة',en:'Students'},
+  dStatSchools:{ar:'المدارس',en:'Schools'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b); owner Q200 (a), "with the drafts as written"; A-8): the stat label as a heading over its figure. Was: «مدرسة» (en unchanged)
+  dStatStudents:{ar:'الطلبة',en:'Students'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b); owner Q200 (a), "with the drafts as written"; A-8): the stat label as a heading over its figure. Was: «طالب وطالبة» (en unchanged)
   dStatAttendance:{ar:'متوسط الحضور',en:'Avg. attendance'},
   dStatPerformance:{ar:'متوسط الأداء',en:'Avg. performance'},
   dNeedsReview:{ar:'يتطلب المراجعة',en:'Needs review'},
@@ -1128,11 +1291,12 @@ const T = {
   dTrend:{ar:'اتجاه أداء المنطقة',en:'District performance trend'},
   dSubjects:{ar:'أداء المواد على مستوى المنطقة',en:'District-wide subject performance'},
   dSubjectsSub:{ar:'متوسط كل مادة عبر المدارس — الأدنى أولاً.',en:'Each subject’s average across schools — lowest first.'},
-  dTypeSchools:{ar:'مدارس',en:'schools'},
-  dTypeStudents:{ar:'طالب',en:'students'},
+  dTypeSchools:{ar:'المدارس',en:'Schools'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a), "with the drafts as written"; A-8): a label before the number («المدارس: ٢» / "Schools: 2"). Was: «مدارس» / "schools" after it
+  dTypeStudents:{ar:'الطلبة',en:'Students'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a), "with the drafts as written"; A-8): a label before the number («الطلبة: ٣٩٠» / "Students: 390"). Was: «طالب» / "students" after it
   dWeakSubject:{ar:'أدنى مادة على مستوى المنطقة',en:'Lowest subject district-wide'},
   dWeakSchool:{ar:'المدرسة الأدنى أداءً',en:'Lowest-performing school'},
   dAttnConcern:{ar:'حضور يتطلب المتابعة',en:'Attendance to follow up'},
+  dFollowUpFloor:{ar:'حدّ المتابعة',en:'follow-up floor'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (d), §13 DI1-D12; owner Q202 (a); A-9): the attendance insight's floor named as a floor («حدّ المتابعة: ٩٠٪»). Was: none (the line read dStatAttendance «متوسط الحضور» before the floor, with a «+»)
   dInWeakSubject:{ar:'دون المستوى في',en:'below target in'},
   dOfSchools:{ar:'من المدارس',en:'schools'},
   dAvg:{ar:'متوسط',en:'avg'},
@@ -1155,7 +1319,7 @@ const T = {
   dSortBy:{ar:'ترتيب',en:'Sort'},
   dSortPerf:{ar:'الأداء (الأدنى أولاً)',en:'Performance (lowest first)'},
   dSortAttn:{ar:'الحضور (الأدنى أولاً)',en:'Attendance (lowest first)'},
-  dSortEnroll:{ar:'عدد الطلاب',en:'Enrolment'},
+  dSortEnroll:{ar:'عدد الطلاب (الأكبر أولاً)',en:'Enrolment (largest first)'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (g); owner Q205 (a); A-12): the option names its order, as the two before it. Was: «عدد الطلاب» / "Enrolment"
   dSortName:{ar:'الاسم',en:'Name'},
   dEnrolled:{ar:'عدد الطلاب',en:'Enrolment'},
   dPerformance:{ar:'الأداء',en:'Performance'},
@@ -1166,7 +1330,7 @@ const T = {
   dSchoolTrend:{ar:'اتجاه أداء المدرسة',en:'School performance trend'},
   dConcernAttn:{ar:'حضور دون عتبة المتابعة',en:'Attendance below follow-up threshold'},
   dConcernPerf:{ar:'أداء دون عتبة المتابعة',en:'Performance below follow-up threshold'},
-  dNoSchools:{ar:'لا توجد مدارس مطابقة لهذا التصفية.',en:'No schools match this filter.'},
+  dNoSchools:{ar:'لا توجد مدارس مطابقة لهذه التصفية.',en:'No schools match this filter.'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (g); owner Q205 (a); A-13): the demonstrative agrees with «التصفية». Was: «لهذا التصفية» (en unchanged)
   dRank:{ar:'الترتيب',en:'Rank'},
   dOfN:{ar:'من',en:'of'},
 
@@ -1181,8 +1345,8 @@ const T = {
   dAnRankSubject:{ar:'المرتبة بين مواد المنطقة',en:'Rank among district subjects'},
   dAnWeakestIn:{ar:'الأضعف في',en:'Weakest in'},
   dAnOfTeaching:{ar:'المدارس التي تُدرّسها',en:'schools that teach it'},
-  dAnBelowThreshold:{ar:'دون عتبة المتابعة في',en:'below the follow-up threshold in'},
-  dAnSchoolsShort:{ar:'مدارس',en:'schools'},
+  dAnBelowThreshold:{ar:'مدارس دون عتبة المتابعة',en:'Schools below the follow-up threshold'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a), "with the drafts as written"; A-8): the chip's label before the number («مدارس دون عتبة المتابعة: ١»). Was: «دون عتبة المتابعة في» / "below the follow-up threshold in", before the number and dAnSchoolsShort
+  dAnSchoolsN:{ar:'المدارس',en:'Schools'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2, DI1-D12; owner Q200 (a)): the rank card's chip, a label before the number («المدارس: ٩» / "Schools: 9"). Was: none (the chip read dAnSchoolsShort after the number, «٩ مدارس»)
   /* search primitive (⌘K palette + compare/analysis pickers) */
   dPalPlaceholder:{ar:'ابحث عن مدرسة أو مرحلة…',en:'Search a school or stage…'},
   dPalRecent:{ar:'شوهدت مؤخراً',en:'Recently viewed'},
@@ -1201,8 +1365,11 @@ const T = {
   dAnAcross:{ar:'عبر المدارس',en:'across schools'},
   dAnDistrictAvg:{ar:'متوسط المنطقة',en:'District average'},
   dAnVsDistrict:{ar:'مقابل متوسط المنطقة',en:'vs district average'},
-  dAnBelowIn:{ar:'دون متوسط المنطقة في',en:'below district average in'},
-  dAnSubjectsShort:{ar:'مواد',en:'subjects'},
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2, DI1-D11; owner Q200 (a), "with the drafts as written"; A-8): the chip's
+     label before the figures («مواد دون متوسط المنطقة: ١ من ٦» / "Subjects below district average: 1 of 6"); dAnSubjectsShort, its
+     one caller gone, is removed. Was: dAnBelowIn «دون متوسط المنطقة في» / "below district average in" before the figures, and after
+     them dAnSubjectsShort:{ar:'مواد',en:'subjects'} */
+  dAnBelowIn:{ar:'مواد دون متوسط المنطقة',en:'Subjects below district average'},
   dAnAllSubjects:{ar:'دون متوسط المنطقة في كل المواد',en:'below district average in every subject'},
   dAnAboveAll:{ar:'فوق متوسط المنطقة في كل المواد',en:'above district average in every subject'},
   dAnTrendNote:{ar:'اتجاه عام للمنطقة — لا يُفصَّل حسب المادة في البيانات التجريبية.',en:'District-wide trend — not broken down by subject in the sample data.'},
@@ -1212,7 +1379,7 @@ const T = {
   /* comparison (مقارنة المدارس) */
   dCmpLead:{ar:'اختر مدرستين إلى ثلاث للمقارنة جنبًا إلى جنب.',en:'Pick two to three schools to compare side by side.'},
   dCmpPick:{ar:'اختر المدارس (٢–٣)',en:'Select schools (2–3)'},
-  dCmpSelected:{ar:'مُختارة',en:'selected'},
+  dCmpSelected:{ar:'مُختارة',en:'Selected'}, // 2026-12-03 DI1 (DECISIONS-DI1 §13 DI1-D17, DI1-D23 (9); owner Q200 (a)): a label before its colon («مُختارة: ٢ من ٣» / "Selected: 2 of 3"). Was: en 'selected', after the number. (dAnSchoolsShort, «مدارس» / 'schools', is removed: its last two readers, the palette's stage rows and settings' count, read dTypeSchools; DI1-D11)
   dCmpMin:{ar:'اختر مدرستين على الأقل لعرض المقارنة.',en:'Select at least two schools to show the comparison.'},
   dCmpMax:{ar:'يمكن مقارنة ٣ مدارس كحدٍّ أقصى.',en:'You can compare up to 3 schools.'},
   dCmpNotTaught:{ar:'لا تُدرّس',en:'Not taught'},
@@ -1228,7 +1395,7 @@ const T = {
      "under construction" and «سيتم تفعيل هذه الصفحة في مرحلة قادمة …» / "will be enabled in a later phase …". */
   /* 2026-11-15 font part (DECISIONS-FONT §1.1; owner yes, uniformity) — dSoonTitle (was «هذه الصفحة غير متاحة في النسخة التجريبية» / "This page isn’t available in the demo"), dSoonChip and dSoon (were «غير متاحة» / "Unavailable"). */
   dSoonTitle:{ar:'هذه الصفحة خارج النسخة التجريبية',en:'This page isn’t in the demo'},
-  dSoonBody:{ar:'يظهر هنا شكل الصفحة وبيانات تجريبية فقط.',en:'Only the page’s layout and sample data show here.'},
+  dSoonBody:{ar:'اختر صفحة من القائمة.',en:'Choose a page from the menu.'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (i), §13 DI1-D1; owner Q207 (a); B-10): the body says what the page does (it shows only this card). Was: «يظهر هنا شكل الصفحة وبيانات تجريبية فقط.» / "Only the page’s layout and sample data show here."
   dSoonChip:{ar:'خارج النسخة التجريبية',en:'Not in the demo'},
 
   /* settings (الإعدادات) */
@@ -1257,7 +1424,7 @@ const T = {
   dcalNoEvents:{ar:'لا فعاليات في هذا اليوم',en:'No events on this day'},
   dcalNext:{ar:'التالي',en:'Next'},
   dcalOngoing:{ar:'جارية الآن',en:'Ongoing'},
-  dcalWithinWeek:{ar:'خلال أسبوع',en:'within a week'},
+  dcalWithinWeek:{ar:'خلال أسبوع',en:'Within a week'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (g); owner Q205 (a); B-6): the English countdown chip in sentence case, as "Ongoing" beside it. Was: en "within a week" (ar unchanged)
   dcalToday:{ar:'اليوم',en:'Today'},
   dcalDistrictWide:{ar:'على مستوى المنطقة',en:'District-wide'},
   dcalPrevM:{ar:'الشهر السابق',en:'Previous month'},
@@ -1381,7 +1548,7 @@ const T = {
   msgAttSampleNote:{ar:'ملف تجريبي · النسخة التجريبية غير متصلة بأنظمة الوزارة',en:'Sample file · the demo isn’t connected to the Ministry’s systems'},
   msgAttGone:{ar:'هذا المرفق لم يعد متاحًا',en:'This attachment is no longer available'},
   msgAttSample:{ar:'بيانات تجريبية',en:'Sample data'},
-  dcNoMessages:{ar:'لا رسائل بعد',en:'No messages yet'},
+  dcNoMessages:{ar:'لا رسائل',en:'No messages'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (a); owner Q199 (a), SC1 Q142 (a)'s principle; R-12, B-8): no «بعد» / "yet". Was: «لا رسائل بعد» / "No messages yet"
   dReportReview:{ar:'مراجعة البلاغات',en:'Reports review'},
   drvLead:{ar:'بلاغات عن رسائل إدارات المدارس، وبلاغات أحالتها المدارس مع سببها',en:'Reports about school administrations’ messages, and reports referred by schools with their reason'},
   /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §1) — was «عند ربط المنصة بأنظمة الوزارة …» / "Once the platform is connected …". «مباشرة» / "directly"
@@ -1411,14 +1578,14 @@ const T = {
   dcTypeMessage:{ar:'اكتب رسالة رسمية…',en:'Write an official message…'},
   dcThread:{ar:'محادثة',en:'Conversation'},
   dcMessageAdmin:{ar:'مراسلة إدارة المدرسة',en:'Message the administration'},
-  dcContactsN:{ar:'مراسلات',en:'threads'},
+  dcContactsN:{ar:'المراسلات',en:'Threads'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a), "with the drafts as written"; B-9): a label before the number («المراسلات: ١» / "Threads: 1"). Was: «مراسلات» / "threads" after it
   /* two-pane triage */
   dcFilterAll:{ar:'الكل',en:'All'},
   dcFilterUnread:{ar:'غير مقروء',en:'Unread'},
   dcFilterAdmins:{ar:'الإدارات',en:'Administrations'},
   dcFilterTeachers:{ar:'المعلّمون',en:'Teachers'},
   dcStageAll:{ar:'كل المراحل',en:'All stages'},
-  dcConvsN:{ar:'محادثة',en:'conversations'},
+  dcConvsN:{ar:'المحادثات',en:'Conversations'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a), "with the drafts as written"; B-9): a label before the number («المحادثات: ٣» / "Conversations: 3"). Was: «محادثة» / "conversations" after it
   dcGroupBySchool:{ar:'حسب المدرسة',en:'By school'},
   dcGroupFeed:{ar:'التدفّق الزمني',en:'Recent feed'},
   dcSelectConv:{ar:'اختر محادثة من القائمة لعرضها',en:'Select a conversation from the list to view it'},
@@ -1429,13 +1596,24 @@ const T = {
   dcKindDirective:{ar:'تعميم رسمي',en:'Official circular'},
   dcKindNotice:{ar:'إشعار للأسر',en:'Family notice'},
   dcScopeAll:{ar:'جميع المدارس',en:'All schools'},
-  dcScopeTypePre:{ar:'مدارس',en:'All'},
-  dcScopeTypePost:{ar:'',en:'schools'},
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (c), §13 DI1-D11, DI1-D12; owner Q201 (a); A-7, B-7): one key per stage, read by
+     typeAllName at both sites (the palette's stage row and the circulars' scope: the radios and a circular's chip), grammatical in both
+     languages. dcScopeTypePre and dcScopeTypePost, their two callers gone, are removed. Was: dcScopeTypePre:{ar:'مدارس',en:'All'} +
+     typeName + dcScopeTypePost:{ar:'',en:'schools'} («مدارس ابتدائي» / "All Primary schools"), and in the palette the literal
+     «كل مدارس» + typeName / "All" + typeName + "schools" */
+  dcScopeKg:{ar:'جميع مدارس رياض الأطفال',en:'All kindergartens'},
+  dcScopePrimary:{ar:'جميع المدارس الابتدائية',en:'All primary schools'},
+  dcScopeIntermediate:{ar:'جميع المدارس المتوسطة',en:'All intermediate schools'},
+  dcScopeSecondary:{ar:'جميع المدارس الثانوية',en:'All secondary schools'},
   dcTargets:{ar:'المستهدفون',en:'Targets'},
   dcNoDirectives:{ar:'لا تعميمات صادرة',en:'No issued circulars'},
   dcCompose:{ar:'إصدار تعميم / نشر إشعار',en:'Issue a circular / publish a notice'},
   dcTitlePh:{ar:'العنوان',en:'Title'},
   dcBodyPh:{ar:'نص التعميم أو الإشعار…',en:'Circular or notice text…'},
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (b), §13 DI1-D5; owner Q197 (a)): the composer's two optional English fields, the school's
+     words byte for byte (school.html annTitleEn, annBodyEn), stored as en / en_body only when filled. Was: none */
+  dcTitleEn:{ar:'العنوان بالإنجليزية (اختياري)',en:'English title (optional)'},
+  dcBodyEn:{ar:'النص بالإنجليزية (اختياري)',en:'English text (optional)'},
   dcScopeLabel:{ar:'النطاق',en:'Scope'},
   dcIssueBtn:{ar:'إصدار التعميم',en:'Issue circular'},
   dcPublishBtn:{ar:'نشر الإشعار',en:'Publish notice'},
@@ -1465,7 +1643,7 @@ function D(iso,withDay){
 }
 /* ===== §sample data — written by tools/sample.mjs from data/sample.json; never edit by hand =========
    ONE frozen set of plain sample records, byte-identical in all five portals (gate: tools/blocks.mjs 'sample').
-   part E3 · source md5 d77eea09 · 1664 records · meta.clock.today 2026-06-14 · nowMin 575 */
+   part E3 · source md5 2123af34 · 1664 records · meta.clock.today 2026-06-14 · nowMin 575 */
 const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "meta":{"version":"E3","lineage":"seed","clock":{"today":"2026-06-14","nowMin":575,"tz":"Asia/Kuwait","schoolDays":[0,1,2,3,4]},"demoPassword":"1234","demoSchoolId":"sch_fayhaa"},
 "policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2}},
@@ -3241,15 +3419,15 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"ev18","ownerKind":"national","type":"holiday","date":"2026-05-26","end":"2026-05-31","title":"يوم عرفة وعطلة عيد الأضحى","titleEn":"Arafat Day and Eid al-Adha holiday","desc":"يوم عرفة الثلاثاء ٢٦ مايو، وأول أيام العيد الأربعاء ٢٧ مايو، والموعد تقريبي إلى أن يصدر تقويم الوزارة.","descEn":"Arafat Day: Tuesday 26 May; first day of Eid: Wednesday 27 May. Approximate until the Ministry’s calendar is issued.","approx":true}
 ],
 "metricsSnapshots":[
-{"id":"ms_sch_noor_2026-06","schoolId":"sch_noor","period":"2026-06","enrollment":520,"attendance":94,"subjects":[{"subjectId":"sub_ar","score":68},{"subjectId":"sub_math","score":79},{"subjectId":"sub_sci","score":82},{"subjectId":"sub_en","score":74},{"subjectId":"sub_isl","score":85},{"subjectId":"sub_soc","score":80}],"grades":[{"gradeLevelId":"gl3","score":80},{"gradeLevelId":"gl4","score":77},{"gradeLevelId":"gl5","score":76}],"trend":[74,75,76,77,78,78],"trendMonths":["2025-09","2025-10","2025-11","2025-12","2026-01","2026-02"],"sample":true},
-{"id":"ms_sch_mustaqbal_2026-06","schoolId":"sch_mustaqbal","period":"2026-06","enrollment":480,"attendance":89,"subjects":[{"subjectId":"sub_ar","score":62},{"subjectId":"sub_math","score":71},{"subjectId":"sub_sci","score":70},{"subjectId":"sub_en","score":66},{"subjectId":"sub_isl","score":80},{"subjectId":"sub_soc","score":72}],"grades":[{"gradeLevelId":"gl3","score":72},{"gradeLevelId":"gl4","score":70},{"gradeLevelId":"gl5","score":69}],"trend":[66,67,68,69,70,70],"trendMonths":["2025-09","2025-10","2025-11","2025-12","2026-01","2026-02"],"sample":true},
-{"id":"ms_sch_khaleej_2026-06","schoolId":"sch_khaleej","period":"2026-06","enrollment":610,"attendance":92,"subjects":[{"subjectId":"sub_ar","score":71},{"subjectId":"sub_math","score":83},{"subjectId":"sub_sci","score":80},{"subjectId":"sub_en","score":77},{"subjectId":"sub_isl","score":84},{"subjectId":"sub_soc","score":79}],"grades":[{"gradeLevelId":"gl6","score":81},{"gradeLevelId":"gl7","score":79},{"gradeLevelId":"gl8","score":78}],"trend":[76,77,78,79,79,79],"trendMonths":["2025-09","2025-10","2025-11","2025-12","2026-01","2026-02"],"sample":true},
-{"id":"ms_sch_amal_2026-06","schoolId":"sch_amal","period":"2026-06","enrollment":440,"attendance":86,"subjects":[{"subjectId":"sub_ar","score":59},{"subjectId":"sub_math","score":68},{"subjectId":"sub_sci","score":65},{"subjectId":"sub_en","score":61},{"subjectId":"sub_isl","score":75},{"subjectId":"sub_soc","score":67}],"grades":[{"gradeLevelId":"gl6","score":68},{"gradeLevelId":"gl7","score":66},{"gradeLevelId":"gl8","score":64}],"trend":[68,67,67,66,66,66],"trendMonths":["2025-09","2025-10","2025-11","2025-12","2026-01","2026-02"],"sample":true},
-{"id":"ms_sch_kuwait_2026-06","schoolId":"sch_kuwait","period":"2026-06","enrollment":720,"attendance":95,"subjects":[{"subjectId":"sub_ar","score":74},{"subjectId":"sub_math","score":86},{"subjectId":"sub_sci","score":85},{"subjectId":"sub_en","score":88},{"subjectId":"sub_isl","score":83},{"subjectId":"sub_soc","score":82}],"grades":[{"gradeLevelId":"gl10","score":84},{"gradeLevelId":"gl11","score":83},{"gradeLevelId":"gl12","score":82}],"trend":[80,81,82,82,83,83],"trendMonths":["2025-09","2025-10","2025-11","2025-12","2026-01","2026-02"],"sample":true},
-{"id":"ms_sch_ufuq_2026-06","schoolId":"sch_ufuq","period":"2026-06","enrollment":560,"attendance":88,"subjects":[{"subjectId":"sub_ar","score":64},{"subjectId":"sub_math","score":75},{"subjectId":"sub_sci","score":73},{"subjectId":"sub_en","score":70},{"subjectId":"sub_isl","score":79},{"subjectId":"sub_soc","score":74}],"grades":[{"gradeLevelId":"gl10","score":74},{"gradeLevelId":"gl11","score":72},{"gradeLevelId":"gl12","score":71}],"trend":[70,71,72,72,73,73],"trendMonths":["2025-09","2025-10","2025-11","2025-12","2026-01","2026-02"],"sample":true},
-{"id":"ms_sch_bidaya_2026-06","schoolId":"sch_bidaya","period":"2026-06","enrollment":210,"attendance":96,"subjects":[{"subjectId":"sub_ar","score":81},{"subjectId":"sub_math","score":84},{"subjectId":"sub_isl","score":88}],"grades":[{"gradeLevelId":"glk1","score":84},{"gradeLevelId":"glk2","score":83}],"trend":[80,81,82,83,84,84],"trendMonths":["2025-09","2025-10","2025-11","2025-12","2026-01","2026-02"],"sample":true},
-{"id":"ms_sch_qada_2026-06","schoolId":"sch_qada","period":"2026-06","enrollment":180,"attendance":91,"subjects":[{"subjectId":"sub_ar","score":77},{"subjectId":"sub_math","score":80},{"subjectId":"sub_isl","score":85}],"grades":[{"gradeLevelId":"glk1","score":81},{"gradeLevelId":"glk2","score":80}],"trend":[78,79,80,80,81,81],"trendMonths":["2025-09","2025-10","2025-11","2025-12","2026-01","2026-02"],"sample":true},
-{"id":"ms_sch_fayhaa_2026-06","schoolId":"sch_fayhaa","period":"2026-06","enrollment":12,"attendance":92,"subjects":[{"subjectId":"sub_ar","score":78},{"subjectId":"sub_math","score":75.21},{"subjectId":"sub_sci","score":76.3},{"subjectId":"sub_en","score":77.08},{"subjectId":"sub_isl","score":74}],"grades":[{"gradeLevelId":"gl5","score":76.32},{"gradeLevelId":"gl9","score":75.24}],"trend":[75,76,76,76,76,76],"trendMonths":["2025-09","2025-10","2025-11","2025-12","2026-01","2026-02"],"derived":["enrollment","attendance","subjects","grades"],"sample":true}
+{"id":"ms_sch_noor_2026-06","schoolId":"sch_noor","period":"2026-06","enrollment":520,"attendance":94,"subjects":[{"subjectId":"sub_ar","score":68},{"subjectId":"sub_math","score":79},{"subjectId":"sub_sci","score":82},{"subjectId":"sub_en","score":74},{"subjectId":"sub_isl","score":85},{"subjectId":"sub_soc","score":80}],"grades":[{"gradeLevelId":"gl3","score":80},{"gradeLevelId":"gl4","score":77},{"gradeLevelId":"gl5","score":76}],"trend":[74,75,76,77,78,78],"trendMonths":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"sample":true},
+{"id":"ms_sch_mustaqbal_2026-06","schoolId":"sch_mustaqbal","period":"2026-06","enrollment":480,"attendance":89,"subjects":[{"subjectId":"sub_ar","score":62},{"subjectId":"sub_math","score":71},{"subjectId":"sub_sci","score":70},{"subjectId":"sub_en","score":66},{"subjectId":"sub_isl","score":80},{"subjectId":"sub_soc","score":72}],"grades":[{"gradeLevelId":"gl3","score":72},{"gradeLevelId":"gl4","score":70},{"gradeLevelId":"gl5","score":69}],"trend":[66,67,68,69,70,70],"trendMonths":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"sample":true},
+{"id":"ms_sch_khaleej_2026-06","schoolId":"sch_khaleej","period":"2026-06","enrollment":610,"attendance":92,"subjects":[{"subjectId":"sub_ar","score":71},{"subjectId":"sub_math","score":83},{"subjectId":"sub_sci","score":80},{"subjectId":"sub_en","score":77},{"subjectId":"sub_isl","score":84},{"subjectId":"sub_soc","score":79}],"grades":[{"gradeLevelId":"gl6","score":81},{"gradeLevelId":"gl7","score":79},{"gradeLevelId":"gl8","score":78}],"trend":[76,77,78,79,79,79],"trendMonths":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"sample":true},
+{"id":"ms_sch_amal_2026-06","schoolId":"sch_amal","period":"2026-06","enrollment":440,"attendance":86,"subjects":[{"subjectId":"sub_ar","score":59},{"subjectId":"sub_math","score":68},{"subjectId":"sub_sci","score":65},{"subjectId":"sub_en","score":61},{"subjectId":"sub_isl","score":75},{"subjectId":"sub_soc","score":67}],"grades":[{"gradeLevelId":"gl6","score":68},{"gradeLevelId":"gl7","score":66},{"gradeLevelId":"gl8","score":64}],"trend":[68,67,67,66,66,66],"trendMonths":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"sample":true},
+{"id":"ms_sch_kuwait_2026-06","schoolId":"sch_kuwait","period":"2026-06","enrollment":720,"attendance":95,"subjects":[{"subjectId":"sub_ar","score":74},{"subjectId":"sub_math","score":86},{"subjectId":"sub_sci","score":85},{"subjectId":"sub_en","score":88},{"subjectId":"sub_isl","score":83},{"subjectId":"sub_soc","score":82}],"grades":[{"gradeLevelId":"gl10","score":84},{"gradeLevelId":"gl11","score":83},{"gradeLevelId":"gl12","score":82}],"trend":[80,81,82,82,83,83],"trendMonths":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"sample":true},
+{"id":"ms_sch_ufuq_2026-06","schoolId":"sch_ufuq","period":"2026-06","enrollment":560,"attendance":88,"subjects":[{"subjectId":"sub_ar","score":64},{"subjectId":"sub_math","score":75},{"subjectId":"sub_sci","score":73},{"subjectId":"sub_en","score":70},{"subjectId":"sub_isl","score":79},{"subjectId":"sub_soc","score":74}],"grades":[{"gradeLevelId":"gl10","score":74},{"gradeLevelId":"gl11","score":72},{"gradeLevelId":"gl12","score":71}],"trend":[70,71,72,72,73,73],"trendMonths":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"sample":true},
+{"id":"ms_sch_bidaya_2026-06","schoolId":"sch_bidaya","period":"2026-06","enrollment":210,"attendance":96,"subjects":[{"subjectId":"sub_ar","score":81},{"subjectId":"sub_math","score":84},{"subjectId":"sub_isl","score":88}],"grades":[{"gradeLevelId":"glk1","score":84},{"gradeLevelId":"glk2","score":83}],"trend":[80,81,82,83,84,84],"trendMonths":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"sample":true},
+{"id":"ms_sch_qada_2026-06","schoolId":"sch_qada","period":"2026-06","enrollment":180,"attendance":91,"subjects":[{"subjectId":"sub_ar","score":77},{"subjectId":"sub_math","score":80},{"subjectId":"sub_isl","score":85}],"grades":[{"gradeLevelId":"glk1","score":81},{"gradeLevelId":"glk2","score":80}],"trend":[78,79,80,80,81,81],"trendMonths":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"sample":true},
+{"id":"ms_sch_fayhaa_2026-06","schoolId":"sch_fayhaa","period":"2026-06","enrollment":12,"attendance":92,"subjects":[{"subjectId":"sub_ar","score":78},{"subjectId":"sub_math","score":75.21},{"subjectId":"sub_sci","score":76.3},{"subjectId":"sub_en","score":77.08},{"subjectId":"sub_isl","score":74}],"grades":[{"gradeLevelId":"gl5","score":76.32},{"gradeLevelId":"gl9","score":75.24}],"trend":[75,76,76,76,76,76],"trendMonths":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"derived":["enrollment","attendance","subjects","grades"],"sample":true}
 ]
 });
 /* ===== §sample data end ===== */
@@ -3595,15 +3773,18 @@ function isoDow(iso){ const [y,m,d]=iso.split('-').map(Number); const tb=[0,3,2,
   return (yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)+tb[m-1]+d)%7; }
 function daysInMonth(y,m){ return [31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31][m-1]; }
 /* relative day label vs TODAY (Arabic-Indic). NO real clock. */
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (g); owner Q205 (a); B-6): the English in sentence case, as "Ongoing" beside it in the
+   calendar's chip column (its one caller, dcalCountday); the Arabic is unchanged. Was: en 'today', 'tomorrow', 'yesterday',
+   'in N days', 'N days ago' */
 function pRel(iso){
   const k=dDiff(iso); if(k===null) return D(iso);
   const ar=DB.lang==='ar';
-  if(k===0) return ar?'اليوم':'today';
-  if(k===1) return ar?'غداً':'tomorrow';
-  if(k===-1) return ar?'أمس':'yesterday';
+  if(k===0) return ar?'اليوم':'Today';
+  if(k===1) return ar?'غداً':'Tomorrow';
+  if(k===-1) return ar?'أمس':'Yesterday';
   const n=Math.abs(k);
   if(ar){ const body=n===2?'يومين':(n<=10?`${N(n)} أيام`:`${N(n)} يوماً`); return k>0?`بعد ${body}`:`قبل ${body}`; }
-  return k>0?`in ${N(n)} days`:`${N(n)} days ago`;
+  return k>0?`In ${N(n)} days`:`${N(n)} days ago`;
 }
 /* messaging helpers (official channel) — app "now" is NOW_MIN on TODAY; writes stamp from CLOCK — NOT the real clock. */
 let _uidN=0; function uid(p){ return (p||'id')+'_'+(++_uidN); }
@@ -3612,6 +3793,10 @@ const CLOCK=kitClock(SAMPLE); /* the one writer clock (§sample kit): sends, rep
 function fmtMin(m){ if(m==null)return ''; const mm=String(m%60).padStart(2,'0'); return `${N(Math.floor(m/60))}:${N(mm)}`; }
 /* bilingual sample text ({ar,en}) or a plain string (a real message) → what to show now */
 function rpL(v){ return v==null?'':(typeof v==='string'?v:(DB.lang==='ar'?v.ar:(v.en||v.ar))); }
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (a); owner Q196 (a), PV Q69 closed): a text people wrote ({ar,en} sample text or a plain
+   string) → the text as written, in both languages: the report review's snapshot and context texts, the reporter's note and the
+   schools' referral reasons. The interface pairs (the senders' and the reporter's labels) stay on rpL. Was: rpL for these too. */
+function rpWritten(v){ return v==null?'':(typeof v==='string'?v:v.ar); }
 /* messages within a conversation: date asc, tiebreak minute-of-day (incoming time null → last). */
 function cvSortAsc(a,b){ if(a.date!==b.date)return a.date<b.date?-1:1; return (a.time==null?1e9:a.time)-(b.time==null?1e9:b.time); }
 /* 2026-11-20 P11c (DECISIONS-P11c §0, §1.2; plan-P11c §6.2, C2, C19): the P8 avatar-letter helper below (its comment,
@@ -3663,6 +3848,22 @@ function initials(name){
 function personName(p){ return !p ? '' : DB.lang==='ar' ? (p.name||'') : kitPersonName(SAMPLE,p,'en'); }
 const AV_COLORS=['#1E3A5F','#2D5A8C','#3F8F6E','#6E63C0','#8A5BA6','#B07A3C'];
 function avColor(id){let h=0;const s=String(id);for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return AV_COLORS[h%AV_COLORS.length];}
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (a), §13 DI1-D9; owner Q209 (a); A-15, R-16, R-15 (e)) — the initials' ink on a person's avatar, the
+   student's avInk / avStyle (ST stage 3, Q31; the teacher's P6, T-30), the two functions byte for byte, a copy by convention (no gated block;
+   the end comparison's guard holds them to the student's text). AV_COLORS and avColor are unchanged; avInk(id) picks whichever of white and
+   #0B0F1A reads better (WCAG ratio) on avColor(id): the green #3F8F6E and the bronze #B07A3C take the dark ink (white was 3.91 / 3.69:1 →
+   4.89 / 5.19) and the other four keep white (11.50 / 7.11 / 4.99 / 5.09). A fill is the same in both themes, so is its ink. avStyle(id)
+   writes the ink only when it is dark: white is already the CSS's own ink (.demo-chip .av, .sb-user .av, .acct-btn .av, .mpick-av), so a
+   white-ink avatar's style stays the fill alone. It is the inline style at the three officer sites (the sign-in chip, the account button,
+   the sidebar), and the gated «رسالة جديدة» picker takes it by itself (it calls avStyle where a portal defines it: the school contacts
+   ct3 and ct4 on the green). Was: no avInk or avStyle; every site wrote background:${avColor(…)} with the CSS's white ink (d1 on the
+   bronze, 3.69:1). Backend: none — presentational. */
+function avInk(id){
+  const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+  const L=lum(avColor(id)), k=lum('#0B0F1A');
+  return (L+.05)/(k+.05)>1.05/(L+.05)?'#0B0F1A':'#FFFFFF';
+}
+function avStyle(id){ const ink=avInk(id); return `background:${avColor(id)}`+(ink==='#0B0F1A'?`;color:${ink}`:''); }
 function $app(){return document.getElementById('app');}
 
 /* ---------- icons (Lucide-style, subset) ---------- */
@@ -3882,11 +4083,14 @@ function dcSetScope(v){ DB.ui.dcScope=v; render(); }
 function dcIssue(){
   const title=(document.getElementById('dc-dtitle')||{}).value||'';
   const body=(document.getElementById('dc-dbody')||{}).value||'';
+  const en=(document.getElementById('dc-dtitle-en')||{}).value||'', enBody=(document.getElementById('dc-dbody-en')||{}).value||''; // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (b), §13 DI1-D5; owner Q197 (a)): the two optional English fields. Was: none
   const isNotice=DB.ui.dcType==='notice';
   /* DB.ui.dcScope holds 'all' OR a concrete type key (kg/primary/intermediate/secondary) —
      map to the existing {scope:'all'|'type', scopeType} payload shape (A.* unchanged). */
   const scopeAll=DB.ui.dcScope==='all';
-  const payload={title,body,scope:scopeAll?'all':'type',scopeType:scopeAll?null:DB.ui.dcScope};
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (b), §13 DI1-D5; owner Q197 (a)): the payload carries the English twin as en / en_body, the
+     names A.issueDirective and A.publishNotice store. Was: {title,body,scope,scopeType} */
+  const payload={title,en,body,en_body:enBody,scope:scopeAll?'all':'type',scopeType:scopeAll?null:DB.ui.dcScope};
   const r=isNotice?A.publishNotice(payload):A.issueDirective(payload);
   if(r.ok){ toast(t('dcIssuedToast')); render(); }
   else if(r.reason==='empty'){ toast(t('dcEmptyToast'),'warn'); }
@@ -3905,7 +4109,7 @@ function srchRow(s,onc,o){
   return `<button class="dsrch-row${o.on?' on':''}" style="${style}" onclick="${onc}">
     <span class="dsrch-dot" style="background:${c}"></span>
     <span class="dsrch-rmain"><b>${esc(DB.lang==='ar'?s.name:s.en)}${schoolGenderHtml(s)}</b>
-      <span class="dtype-chip" style="--tc:${c}">${icon(typeMeta(s.type).ic,{size:11})} ${esc(s.typeName)}</span></span>
+      <span class="dtype-chip" style="--tc:${c};--tk:${typeInk(s.type)}">${icon(typeMeta(s.type).ic,{size:11})} ${esc(s.typeName)}</span></span>
     <span class="dsrch-rmeta"><span class="num">${pct2(s.overall)||'—'}</span><span class="dsrch-mlbl">${t('dPerformance')}</span>
       <span class="dsrch-sep">·</span><span class="num">${s.attendance==null?'—':pct(s.attendance)}</span><span class="dsrch-mlbl">${t('dAttendance')}</span></span>
   </button>`;
@@ -3933,11 +4137,18 @@ function palResultsHtml(){
     const on = i===idx, delay=Math.min(i,10)*22;
     if(it.kind==='type'){
       const c=typeColor(it.type);
+      /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (c); owner Q201 (a); A-7): the stage row reads its stage's own key (typeAllName), the
+         circulars' words. Was: a literal in the view, ar «كل مدارس» + typeName («كل مدارس ابتدائي»), en "All" + typeName + "schools"
+         ("All Primary schools"). The count beside it, a number in its own span beside its label, keeps its form (§13 DI1-D2).
+         2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D23 (9); the review of 040c905, finding 9; owner Q200 (a), "the number after a
+         colon at every count label"): the count takes the stage cards' form, the label, a colon, then the number («المدارس: ٢» / "Schools: 2",
+         dTypeSchools); the space between the two spans is not drawn (a flex row's gap spaces them) but is read. Was:
+         <span class="num">${N(it.count)}</span><span class="dsrch-mlbl">[the key dAnSchoolsShort, removed by DI1-D23 (9)]</span> («٢ مدارس» / "2 schools") */
       out+=`<button class="dsrch-row${on?' on':''}" style="--tc:${c};animation-delay:${delay}ms" onclick="palActivate(${i})">
         <span class="dsrch-dot" style="background:${c}"></span>
-        <span class="dsrch-rmain"><b>${DB.lang==='ar'?`كل مدارس ${typeName(it.type)}`:`All ${typeName(it.type)} schools`}</b>
-          <span class="dtype-chip" style="--tc:${c}">${icon(typeMeta(it.type).ic,{size:11})} ${esc(typeName(it.type))}</span></span>
-        <span class="dsrch-rmeta"><span class="num">${N(it.count)}</span><span class="dsrch-mlbl">${t('dAnSchoolsShort')}</span></span>
+        <span class="dsrch-rmain"><b>${typeAllName(it.type)}</b>
+          <span class="dtype-chip" style="--tc:${c};--tk:${typeInk(it.type)}">${icon(typeMeta(it.type).ic,{size:11})} ${esc(typeName(it.type))}</span></span>
+        <span class="dsrch-rmeta"><span class="dsrch-mlbl">${t('dTypeSchools')}:</span> <span class="num">${N(it.count)}</span></span>
       </button>`;
     } else {
       const s=Q.schools().find(x=>x.id===it.id); if(s) out+=srchRow(s,`palActivate(${i})`,{on,delay});
@@ -4056,8 +4267,10 @@ function lineChartSVG(points,labels){
     dots+=`<circle cx="${xs(i)}" cy="${ys(v)}" r="4.5" fill="var(--brand)"/>`;
     lab+=`<text x="${xs(i)}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.62">${esc(labels[i]||'')}</text>`;
   });
-  /* numbered y-axis + subtle gridlines; labels sit on the reading-start side */
-  const grid=[0,25,50,75,100].map(g=>`<line x1="${p}" x2="${W-p}" y1="${ys(g)}" y2="${ys(g)}" stroke="currentColor" opacity="0.12"/><text x="${axisLabelX(W,p)}" y="${ys(g)+4}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.55">${N(g)}</text>`).join('');
+  /* numbered y-axis + subtle gridlines; labels sit on the reading-start side
+     2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d); owner Q212 (a), "every pair measured"): the axis numbers take the month labels' .62
+     opacity: 5.03:1 light, 6.83 dark on the card (.55 was 4.00 light, 5.67 dark). The gridlines keep .12. Was: opacity="0.55" */
+  const grid=[0,25,50,75,100].map(g=>`<line x1="${p}" x2="${W-p}" y1="${ys(g)}" y2="${ys(g)}" stroke="currentColor" opacity="0.12"/><text x="${axisLabelX(W,p)}" y="${ys(g)+4}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.62">${N(g)}</text>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" role="img" style="width:100%;height:auto;direction:${DB.lang==='ar'?'rtl':'ltr'}">${grid}
     <path d="${path}" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round"/>${dots}${lab}</svg>`;
 }
@@ -4067,16 +4280,27 @@ function lineChartSVG(points,labels){
    ========================================================= */
 /* School TYPE = the meaningful color axis (muted, distinct — NOT traffic lights).
    Each type has a light + dark hue so it stays legible in both themes. */
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (c), §13 DI1-D3; owner Q211 (a); A-17, B-17) — each stage gains ink: the light theme's text ink of
+   its chip, the same hue darkened in HSL lightness until its words read at least 4.5:1 on the chip's 12% tint (measured: kg #227873 4.61:1,
+   was #2C9A93 3.00; primary #426CA7 4.61, was 3.88; intermediate #685DBD 4.62, was 4.27; secondary #8557A1 4.63, was 4.34). typeInk(k) is
+   written beside --tc as --tk at each chip site; the CSS reads it in light only (dark keeps --tc, and the icon, fill, border and dots keep
+   --tc in both themes). color and dark are unchanged. These are the district's own stage hues, not subject colours. Was: no ink (the chip's
+   words in --tc). Backend: none — presentational. */
 const SCHOOL_TYPES={
-  primary:      {ar:'ابتدائي',   en:'Primary',      color:'#4A78B8', dark:'#7AA2D8', ic:'book'},
-  intermediate: {ar:'متوسط',     en:'Intermediate', color:'#6E63C0', dark:'#9C93E0', ic:'layers'},
-  secondary:    {ar:'ثانوي',     en:'Secondary',    color:'#8A5BA6', dark:'#B98FD0', ic:'curriculum'},
-  kg:           {ar:'رياض الأطفال',en:'Kindergarten', color:'#2C9A93', dark:'#5FC4BC', ic:'party'},
+  primary:      {ar:'ابتدائي',   en:'Primary',      color:'#4A78B8', dark:'#7AA2D8', ink:'#426CA7', ic:'book'},
+  intermediate: {ar:'متوسط',     en:'Intermediate', color:'#6E63C0', dark:'#9C93E0', ink:'#685DBD', ic:'layers'},
+  secondary:    {ar:'ثانوي',     en:'Secondary',    color:'#8A5BA6', dark:'#B98FD0', ink:'#8557A1', ic:'curriculum'},
+  kg:           {ar:'رياض الأطفال',en:'Kindergarten', color:'#2C9A93', dark:'#5FC4BC', ink:'#227873', ic:'party'},
 };
 const TYPE_ORDER=['kg','primary','intermediate','secondary'];
 function typeMeta(k){ return SCHOOL_TYPES[k]||SCHOOL_TYPES.primary; }
 function typeColor(k){ const m=typeMeta(k); return effectiveTheme()==='dark'?m.dark:m.color; }
+function typeInk(k){ return typeMeta(k).ink; }   // 2026-12-03 DI1 (stage 6 (c), DI1-D3): a stage chip's light text ink (--tk). Was: none
 function typeName(k){ const m=typeMeta(k); return DB.lang==='ar'?m.ar:m.en; }
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (c), §13 DI1-D12; owner Q201 (a); A-7, B-7): "all the schools of a stage", one key per
+   stage, read at both sites (the palette's stage row; the circulars' scope radios and a circular's scope chip); an unknown stage
+   reads as primary, as typeMeta. Was: none (each site built the phrase from typeName) */
+function typeAllName(k){ return k==='kg'?t('dcScopeKg'):k==='intermediate'?t('dcScopeIntermediate'):k==='secondary'?t('dcScopeSecondary'):t('dcScopePrimary'); }
 /* a school's stages (session B part B2, 1.17 A): `type` is its MAIN stage — the colour and icon of every single-type
    display — and `types` every stage it runs (Al-Shiraa: primary + intermediate). Counting and filtering use schoolHasType. */
 function schoolHasType(s,tp){ return (s.types||[s.type]).includes(tp); }
@@ -4094,8 +4318,10 @@ function normText(s){ return (s||'').toString().toLowerCase()
   .replace(/[\u064B-\u0652\u0670\u0640]/g,'')            /* Arabic harakat/tanween/dagger-alef/tatweel */
   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')  /* fold alef/ya/ta-marbuta variants */
   .trim(); }
-/* the trend charts' month labels = the months of the snapshots' trend series (one series for every school, Sep–Feb;
-   session B part B2 reads them from the shared block; 2.10 A: they end at the current month in a later pass) */
+/* the trend charts' month labels = the months of the snapshots' trend series (one series for every school: the six months ending
+   at the snapshots' period, Jan–Jun 2026; session B part B2 reads them from the shared block). 2026-12-03 DI1 (DECISIONS-DI1 §1
+   stage 2; owner Q198 (a)): the data's trendMonths end at each snapshot's period, so this reads them unchanged. Was: «Sep–Feb …
+   2.10 A: they end at the current month in a later pass» */
 const TREND_LABELS=(ms=>({ar:ms.map(m=>AR_MONTHS[+m.slice(5,7)-1]),en:ms.map(m=>EN_MONTHS[+m.slice(5,7)-1])}))(SAMPLE.metricsSnapshots[0].trendMonths);
 
 const DB={
@@ -4302,7 +4528,10 @@ const Q={
      2026-11-20 P11c (DECISIONS-P11c §1.2; plan §8 district, Data rows 4207): a contact's cv.name is personName(c), the name in
      the reader's language, computed on every call, so it follows DB.lang («أ. منى الرشيد» / "Ms. Mona Al-Rashid"); an office
      keeps its label. Every reader of cv.name (the list, the thread, the picker, the report sheet) draws it. Was: c.name, the
-     Arabic name, in both languages. */
+     Arabic name, in both languages.
+     2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (a); owner Q196 (a), PV Q69 closed): an incoming message's body is drawn as written in both
+     languages (school offices in1, in3, in4; a teacher, ct1, in2): the previews, the bubbles and the report sheet's quote read it. The
+     loader still keeps o.en (the §sample loader span unchanged); nothing draws it. Was: body:(DB.lang==='ar'?m.body:(m.en||m.body)). */
   districtConversations(){
     const convs=[], byKey={};
     const add=(key,schoolId,role,name,subjectId)=>{ if(byKey[key])return byKey[key];
@@ -4313,7 +4542,7 @@ const Q={
     });
     const inbox=DB.districtInbox||{};
     Object.keys(inbox).forEach(k=>{ const cv=byKey[k]; if(!cv)return;
-      inbox[k].forEach(m=>{ cv.messages.push({id:m.id,mine:false,body:(DB.lang==='ar'?m.body:(m.en||m.body)),date:m.date,time:(m.time==null?null:m.time),pending:false,read:m.read,att:m.att||[]}); if(!m.read)cv.unread++; }); });
+      inbox[k].forEach(m=>{ cv.messages.push({id:m.id,mine:false,body:m.body,date:m.date,time:(m.time==null?null:m.time),pending:false,read:m.read,att:m.att||[]}); if(!m.read)cv.unread++; }); });
     const outbox=DB.districtOutbox||{};
     convs.forEach(cv=>{ (outbox[cv.key]||[]).forEach(o=>cv.messages.push({id:o.id,mine:true,body:o.body,date:o.date,time:o.time,pending:true,read:true,edited:!!o.edited,deleted:!!o.deleted,att:o.att||[]})); });
     convs.forEach(cv=>{ cv.messages.sort(cvSortAsc); const last=cv.messages[cv.messages.length-1];
@@ -4468,7 +4697,10 @@ const Q={
         severe: lowSchool.overall < DIST_POLICY.perfConcern,
         magNum:pts2(gap), magUnit:t('dMagBelowAvg'),
         title:`${t('dWeakSchool')}: ${DB.lang==='ar'?lowSchool.name:lowSchool.en}`,
-        detail:[lowSchool.typeName,schoolGender(lowSchool),`${t('dAvg')} ${pct2(lowSchool.overall)}`].filter(Boolean).join(' · ') });
+        /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (d); owner Q202 (a); A-9): the figure named by its label after a colon («الأداء: ٦٥٫٨٣٪»
+           / "Performance: 65.83%"), so the stage «متوسط» no longer stands beside «متوسط» (average); the stage and gender before it stay.
+           Was: ${t('dAvg')} ${pct2(lowSchool.overall)} («متوسط ٦٥٫٨٣٪» / "avg 65.83%") */
+        detail:[lowSchool.typeName,schoolGender(lowSchool),`${t('dPerformance')}: ${pct2(lowSchool.overall)}`].filter(Boolean).join(' · ') });
     }
     /* 3) attendance concern (lowest below the floor) */
     const concern=DB.schools.map(schoolWithMetrics).filter(s=>s&&s.attendance<DIST_POLICY.attnConcern).sort((a,b)=>a.attendance-b.attendance)[0];
@@ -4478,7 +4710,11 @@ const Q={
         severe: gapA >= 5,
         magNum:N(gapA), magUnit:t('dMagBelowFloor'),
         title:`${t('dAttnConcern')}: ${DB.lang==='ar'?concern.name:concern.en}`,
-        detail:[schoolGender(concern),`${pct(concern.attendance)} · ${t('dStatAttendance')} ${pct(DIST_POLICY.attnConcern)}+`].filter(Boolean).join(' · ') });
+        /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (d); owner Q202 (a); A-9): the school's figure and the floor, each after its label
+           («الحضور: ٨٦٪ · حدّ المتابعة: ٩٠٪» / "Attendance: 86% · follow-up floor: 90%"), so 90 no longer reads as the school's average;
+           the «+» goes; the gender before them stays. Was: ${pct(concern.attendance)} · ${t('dStatAttendance')} ${pct(DIST_POLICY.attnConcern)}+
+           («٨٦٪ · متوسط الحضور ٩٠٪+» / "86% · Avg. attendance 90%+") */
+        detail:[schoolGender(concern),`${t('dAttendance')}: ${pct(concern.attendance)} · ${t('dFollowUpFloor')}: ${pct(DIST_POLICY.attnConcern)}`].filter(Boolean).join(' · ') });
     }
     return out;
   },
@@ -5972,21 +6208,28 @@ const A={
     (DB.districtInbox[key]||[]).forEach(m=>m.read=true);
     return {ok:true};
   },
-  /* issue an official circular — HONEST STUB: held in-memory (pending·not-connected), NEVER delivered. */
+  /* issue an official circular — HONEST STUB: held in-memory (pending·not-connected), NEVER delivered.
+     2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (b), §13 DI1-D5; owner Q197 (a)): the composer's optional English title and text are stored
+     as en / en_body only when filled (trimmed); an unfilled twin is not stored, so the list shows the text as written in English (as
+     A.publishNotice below). Was: en:title, en_body:body, always. */
   issueDirective(p){
     if(!requireRole('district')) return {ok:false,reason:'auth'};
     const title=(p.title||'').trim(), body=(p.body||'').trim();
     if(!title||!body) return {ok:false,reason:'empty'};
-    DB.districtIssued.unshift({id:uid('dir'),kind:'directive',date:TODAY,title,en:title,body,en_body:body,scope:p.scope||'all',scopeType:p.scopeType||null});
+    const en=String(p.en||'').trim(), enBody=String(p.en_body||'').trim();
+    DB.districtIssued.unshift({id:uid('dir'),kind:'directive',date:TODAY,title,...(en?{en}:{}),body,...(enBody?{en_body:enBody}:{}),scope:p.scope||'all',scopeType:p.scopeType||null});
     return {ok:true,delivered:false,reason:'no-backend'};
   },
   /* publish a family notice — HONEST STUB: the cascade District→Schools→Families is EXPLAINED to the
-     user (dcCascadeNote), never simulated. In-memory pending·not-connected; no fake delivery/ack. */
+     user (dcCascadeNote), never simulated. In-memory pending·not-connected; no fake delivery/ack.
+     2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (b), §13 DI1-D5; owner Q197 (a)): en / en_body only when filled (trimmed), as
+     A.issueDirective above. Was: en:title, en_body:body, always. */
   publishNotice(p){
     if(!requireRole('district')) return {ok:false,reason:'auth'};
     const title=(p.title||'').trim(), body=(p.body||'').trim();
     if(!title||!body) return {ok:false,reason:'empty'};
-    DB.districtIssued.unshift({id:uid('ntc'),kind:'notice',date:TODAY,title,en:title,body,en_body:body,scope:p.scope||'all',scopeType:p.scopeType||null});
+    const en=String(p.en||'').trim(), enBody=String(p.en_body||'').trim();
+    DB.districtIssued.unshift({id:uid('ntc'),kind:'notice',date:TODAY,title,...(en?{en}:{}),body,...(enBody?{en_body:enBody}:{}),scope:p.scope||'all',scopeType:p.scopeType||null});
     return {ok:true,delivered:false,reason:'no-backend',cascade:'district->school->families'};
   },
 };
@@ -5996,7 +6239,12 @@ const A={
    ========================================================= */
 function setSession(role,id){
   const u=(DB.officers||[]).find(o=>o.id===id);
-  if(!u){ toast(DB.lang==='ar'?'الحساب غير موجود':'Account not found','err'); return false; }
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (a); owner Q191 (a)): an account the portal does not find shows the sign-in notice, as every
+     failed sign-in, never a toast; a sign-in (the form or the quick chip, both through here) clears the notice. The school's SC1 form.
+     Was: if(!u){ toast(DB.lang==='ar'?'الحساب غير موجود':'Account not found','err'); return false; } and no notice. Backend: none —
+     per-device view. */
+  if(!u){ authNoteSet({email:(document.getElementById('au_email')||{}).value||''}); return false; }
+  AUTH_NOTE=false;
   msgComposeReset(); DB.currentUser={role:'district',id:u.id}; DB.view='overview'; render();
   /* 2026-11-20 P11c (DECISIONS-P11c §1 "The welcome toasts", §1.2; C17, QD4): the words come from T (welcome, the other
      portals' key and value); in English the full titled name is personName(u), isolated with U+2068 / U+2069 (a toast is
@@ -6014,8 +6262,39 @@ function requireRole(role){ return DB.currentUser && DB.currentUser.role===role;
 /* 2026-11-20 P11c (DECISIONS-P11c §1.2 "APP.demo", "Avatars"; QD5, C10; plan §8 district, Sign-in): the quick sign-in chip draws
    the officer's record, read when it draws (o, by APP.demo.id): personName(o) and initials(personName(o)), the P8 letters
    («س U+200C ف» / "SF"). Was: APP.demo.name, the Arabic name copied at load, and the old two-letter helper («سا»). */
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (a); owner Q191 (a)) — AUTH_NOTE: the sign-in notice is up, as the school's SC1 port of the
+   student's ST: loginByEmail (and setSession's unknown-account branch) sets it for every failed sign-in; a sign-in (setSession) clears
+   it. It holds {email} — the address that did not sign in, so a sign-in screen drawn with no field before it shows that address under
+   the notice. Was: no notice (a toast). Backend: none — per-device view. */
+let AUTH_NOTE=false;
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (a), (b); owner Q191 (a), "with the notice as drafted", Q192 (a)) — EVERY failed sign-in (a
+   wrong or an empty password, an address that names no officer of this district, setSession's unknown account) leaves ONE persistent
+   notice under the fields, never a toast (AUTH_NOTE; role=alert), the school's SC1 form: one wording that does not say which part
+   failed and names no one (dNoAcctNotice, manual §5.4 uniform failures). The district has no activation and no reset (manual §5.1,
+   AUTH-3), so the notice has no button, and it sits before «دخول» (#au_go; the district has no «نسيت كلمة المرور؟» row); the next
+   step stays the Ministry line under the form (dAcctMinistry). The notice goes in without a render, so what was typed stays in the
+   fields and focus stays on «دخول» (or the field Enter was pressed in); a new element each time, so a second failure is announced
+   again; a later render of the same screen (the language) draws it from AUTH_NOTE. Was: a wrong or empty password toasted pwdWrong
+   «كلمة المرور غير صحيحة», and any other address signed in the first officer. Backend: the server answers every failed sign-in,
+   whatever failed, with the same reply. */
+function authNoteHtml(){ return `<div class="act-note au-note" id="au_note" role="alert"><span>${t('dNoAcctNotice')}</span></div>`; }
+function authNoteSet(on){ AUTH_NOTE=on; const old=document.getElementById('au_note'); if(old) old.remove(); if(!on) return;
+  const at=document.querySelector('.auth-card #au_go'); if(at) at.insertAdjacentHTML('beforebegin',authNoteHtml()); } // a new element each time, so a second failure is announced again
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (c), (d); owner Q193 (a), Q194 (a), the school's SC1 form) — both labels name their field
+   (for=); Enter in the e-mail field signs in, as in the password field (a phone's key reads go: enterkeyhint), never on the Enter that
+   ends an input-method composition (!event.isComposing); «تذكّرني» is gone; the sign-in notice (AUTH_NOTE, authNoteHtml) sits under the
+   fields, before «دخول»; «دخول» has an id (au_go); the language link says which language it is in (lang) and has an id (au_lang), so
+   render() keeps focus on it after a change. A redraw of the same screen (the language) keeps what was typed: the address and the
+   password are read from the fields about to be replaced and drawn back (escaped), and nothing is stored, so an emptied field stays
+   empty. A new screen (the first load, a sign-out) has no old field: it shows the address the notice is about (AUTH_NOTE), else the
+   demo address, and the demo password. The demo password is never written over typed text. Was: labels without for=, Enter only in
+   the password field, a ticked «تذكّرني» connected to nothing, no ids, and every draw wrote the demo address (unescaped) and
+   N(DEMO_PWD). Backend: none — per-device view. */
 function authScreen(){
   const demo=APP.demo, o=(DB.officers||[]).find(x=>x.id===demo.id);   // 2026-11-20 P11c (QD5): the record. Was: demo.name
+  const ef=document.getElementById('au_email'), pf=document.getElementById('au_pwd');   // 2026-12-03 DI1 (stage 3 (c); Q193 (a)): the fields about to be replaced. Was: none
+  // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (a); Q209 (a)): the quick sign-in chip's avatar takes avStyle(demo.id): the fill, plus the dark ink
+  // where it reads better (avInk; d1's bronze #B07A3C, white was 3.69:1, now 5.19). Was: style="background:${avColor(demo.id)}"
   return `<div class="auth">
     <div class="auth-art" style="background:${APP.artBg}">
       <div class="glyphs">
@@ -6036,37 +6315,43 @@ function authScreen(){
         <div class="auth-logo"><div class="mark">م</div><b>${t('appName')}</b><span class="app-tag">${t('dDistrict')}</span></div>
         <h2>${t('welcomeBack')} 👋</h2>
         <p class="lead">${t('dLoginLead')}</p>
-        <div class="field"><label>${t('email')}</label>
-          <input class="inp" id="au_email" type="email" value="${demo.email}" autocomplete="email"></div>
-        <div class="field"><label>${t('pwd')}</label>
-          <input class="inp" id="au_pwd" type="password" value="${N(DEMO_PWD)}" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginByEmail()"></div>
-        <div class="row-between" style="margin-bottom:1.3rem">
-          <label class="check"><input type="checkbox" checked> ${t('rememberMe')}</label>
-        </div>
-        <button class="btn btn-primary btn-block" onclick="loginByEmail()">${t('signInBtn')} ${chevronInline()}</button>
+        <div class="field"><label for="au_email">${t('email')}</label>
+          <input class="inp" id="au_email" type="email" value="${esc(ef?ef.value:AUTH_NOTE&&AUTH_NOTE.email!=null?AUTH_NOTE.email:demo.email)}" autocomplete="email" enterkeyhint="go" onkeydown="if(event.key==='Enter'&&!event.isComposing)loginByEmail()"></div>
+        <div class="field"><label for="au_pwd">${t('pwd')}</label>
+          <input class="inp" id="au_pwd" type="password" value="${esc(pf?pf.value:N(DEMO_PWD))}" autocomplete="current-password" enterkeyhint="go" onkeydown="if(event.key==='Enter'&&!event.isComposing)loginByEmail()"></div>
+        ${AUTH_NOTE?authNoteHtml():''}
+        <button class="btn btn-primary btn-block" id="au_go" onclick="loginByEmail()">${t('signInBtn')} ${chevronInline()}</button>
         <div class="demo-tray">
           <div class="dt-h">${t('quickSignIn')}</div>
-          <button class="demo-chip" onclick="setSession('district','${demo.id}')"><span class="av" style="background:${avColor(demo.id)}">${esc(initials(personName(o)))}</span>${esc(personName(o))}</button>
+          <button class="demo-chip" onclick="setSession('district','${demo.id}')"><span class="av" style="${avStyle(demo.id)}">${esc(initials(personName(o)))}</span>${esc(personName(o))}</button>
         </div>
         <!-- §8 account provenance — the TOP of the chain of trust: the Ministry creates district
              accounts (district provisions schools; schools provision people). Informational line
              ONLY — deliberately NO activation flow here, unlike the person-level portals. -->
-        <p class="small faint" style="text-align:center;margin-top:1.05rem;line-height:1.6">${DB.lang==='ar'
-          ?'حسابات المنطقة التعليمية تُنشأ من وزارة التربية — إن لم تستلم بيانات الدخول فتواصل مع الوزارة.'
-          :'District accounts are created by the Ministry of Education — contact the Ministry if you have not received your credentials.'}</p>
+        <p class="small faint" style="text-align:center;margin-top:1.05rem;line-height:1.6">${t('dAcctMinistry')}</p>
         <div style="text-align:center;margin-top:1.6rem">
-          <button class="link" onclick="toggleLang()">${t('langBtn')}</button>
+          <button class="link" id="au_lang" lang="${DB.lang==='ar'?'en':'ar'}" onclick="toggleLang()">${t('langBtn')}</button>
           <span class="faint small"> · ${t('password').replace('{n}',N(DEMO_PWD))}</span>
         </div>
       </div>
     </div>
   </div>`;
 }
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (a), (b); owner Q191 (a), Q192 (a): "yes, the sign-in checks the handle against this
+   district's officers") — the address and the password are both read, then one notice for whichever part failed (the school's order):
+   the handle is the address before «@», trimmed and lower-cased (the domain is not compared), resolved by APP.resolve to an officer of
+   DB.officers by username («alfailakawi») or id («d1»); a wrong or empty password, or a handle that names no officer, sets the notice.
+   Was: if(normDigits((document.getElementById('au_pwd')||{}).value||'').trim()!==DEMO_PWD){ … } (a wrong or empty password toasted
+   pwdWrong «كلمة المرور غير صحيحة»), then const o=(DB.officers||[])[0]; if(o) setSession('district',o.id); — the password alone,
+   then the first officer, whatever address was typed. Backend: the server answers every failed sign-in, whatever failed, with the
+   same reply. */
 function loginByEmail(){
-  if(normDigits((document.getElementById('au_pwd')||{}).value||'').trim()!==DEMO_PWD){
-    toast(t('pwdWrong'),'err'); return; }
-  const o=(DB.officers||[])[0];
-  if(o) setSession('district',o.id);
+  const em=(document.getElementById('au_email')||{}).value||'';
+  const handle=em.split('@')[0].trim().toLowerCase();
+  const u=APP.resolve(handle);
+  const pwdOk=normDigits((document.getElementById('au_pwd')||{}).value||'').trim()===DEMO_PWD;
+  if(!pwdOk||!u){ authNoteSet({email:em}); return; }
+  setSession(APP.role,u.id);
 }
 
 /* =========================================================
@@ -6087,10 +6372,12 @@ function appShell(body){
   const nav=APP.navGroups.map(g=>`${g.label?`<div class="sb-sec">${t(g.label)}</div>`:''}<div class="sb-grp">${g.items.map(navLink).join('')}</div>`).join('');
   const footLink=(APP.navFoot||[]).map(navLink).join('');
   const themeIcon=icon(DB.ui.theme==='light'?'sun':DB.ui.theme==='dark'?'moon':'monitor',{size:18});
+  // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (a); Q209 (a)): the account button's and the sidebar's avatars take avStyle(u.id): the fill, plus
+  // the dark ink where it reads better (avInk; d1's bronze #B07A3C, white was 3.69:1, now 5.19). Was: style="background:${avColor(u.id)}"
   const acctMenu=`
     <div class="acct">
       <button class="acct-btn" onclick="acctToggle()" aria-haspopup="true" aria-expanded="${DB.ui.acctMenu?'true':'false'}">
-        <span class="av" style="background:${avColor(u.id)}">${esc(initials(personName(u)))}</span>${icon('chevronDown',{size:14})}
+        <span class="av" style="${avStyle(u.id)}">${esc(initials(personName(u)))}</span>${icon('chevronDown',{size:14})}
       </button>
       ${DB.ui.acctMenu?`<div class="acct-pop" role="menu">
         <div class="acct-id"><b>${esc(personName(u))}</b><small>${t('dRoleSub')}</small></div>
@@ -6114,7 +6401,7 @@ function appShell(body){
       <div class="sb-brand"><div class="mark">${icon('shield',{size:20})}</div><div><b>${t('appName')}</b><small>${t('dPortal')}</small></div></div>
       <nav class="sb-nav">${nav}</nav>
       <div class="sb-foot">${footLink}<div class="sb-user">
-        <span class="av" style="background:${avColor(u.id)}">${esc(initials(personName(u)))}</span>
+        <span class="av" style="${avStyle(u.id)}">${esc(initials(personName(u)))}</span>
         <div style="flex:1;min-width:0"><b>${esc(personName(u))}</b><small>${t('dRoleSub')}</small></div>
         <button class="x" title="${t('logout')}" aria-label="${t('logout')}" onclick="logout()">${icon('logout',{size:16})}</button>
       </div></div>
@@ -6122,7 +6409,7 @@ function appShell(body){
     <div class="main">
       <header class="topbar">
         <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="drawerToggle()">☰</button>
-        <div class="topbar-title">${esc(t(APP.navLabel[DB.view]||DB.view))}</div>
+        <div class="topbar-title">${esc(t(APP.navLabel[DB.view]||'dSoonTitle'))}</div>
         <div class="topbar-actions">${searchTrigger}${acctMenu}</div>
       </header>
       <div class="content">${body}</div>
@@ -6146,7 +6433,12 @@ function paletteOverlay(){
 function render(){
   msgLayerClose(); // §message menu: a rebuilt #app has new bubbles — an open card would point at nothing
   msgAttClose();   // §attachments: the + card, the «واجب» picker and the viewer would point at nothing too
-  if(!DB.currentUser){ $app().innerHTML=authScreen(); return; }
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (d); owner Q194 (a), the parent's PA form, parent.html) — a redraw of the sign-in screen while
+     the language link (#au_lang) has focus (a language change) puts focus back on the new link, so the keyboard does not fall to the page
+     body. Only the language link. Was: if(!DB.currentUser){ $app().innerHTML=authScreen(); return; } (focus fell to the body). Backend:
+     none — per-device view. */
+  if(!DB.currentUser){ const kl=!!document.activeElement&&document.activeElement.id==='au_lang'; $app().innerHTML=authScreen();
+    if(kl){ const x=document.getElementById('au_lang'); if(x) x.focus({preventScroll:true}); } return; }
   $app().innerHTML=appShell(APP.portal());
   if(DB.ui.palOpen){ const el=document.getElementById('dpal-input'); if(el && document.activeElement!==el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); } }
   chatPin();
@@ -6195,16 +6487,19 @@ function districtOverview(){
     </div></div>`;
 
   /* by school type cards (TYPE = meaningful color axis) */
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a), "with the drafts as written"; A-8): each count after a
+     colon («المدارس: ٢», «الطلبة: ٣٩٠» / "Schools: 2", "Students: 390"). Was: ${N(b.schoolCount)} ${t('dTypeSchools')} · ${N(b.studentTotal)}
+     ${t('dTypeStudents')} («٢ مدارس», «٣٩٠ طالب» / "2 schools", "390 students") */
   const byTypeCard=`
     <div class="dsec-h">${icon('layers',{size:20})} ${t('dByType')}</div>
     <div class="dtype-grid">
       ${sum.byType.map(b=>`<div class="dtype-card" style="--tc:${b.color}">
-        <div class="dtype-top"><span class="dtype-chip">${icon(typeMeta(b.type).ic,{size:14})} ${esc(b.label)}</span></div>
+        <div class="dtype-top"><span class="dtype-chip" style="--tk:${typeInk(b.type)}">${icon(typeMeta(b.type).ic,{size:14})} ${esc(b.label)}</span></div>
         <div class="dtype-big" style="color:${b.color}">${pct2(b.avgPerformance)||'—'}</div>
         <div class="dtype-sub">${t('dStatPerformance')}</div>
         <div class="dtype-meta">
-          <span class="chip chip-gray">${N(b.schoolCount)} ${t('dTypeSchools')}</span>
-          <span class="chip chip-gray">${N(b.studentTotal)} ${t('dTypeStudents')}</span>
+          <span class="chip chip-gray">${t('dTypeSchools')}: ${N(b.schoolCount)}</span>
+          <span class="chip chip-gray">${t('dTypeStudents')}: ${N(b.studentTotal)}</span>
           <span class="chip chip-gray">${icon('percent',{size:12})} ${pct(b.avgAttendance)}</span>
         </div>
       </div>`).join('')}
@@ -6248,10 +6543,16 @@ function districtOverview(){
   `;
 }
 
+/* 2026-12-03 DI1 (DECISIONS-DI1 §13 DI1-D13; owner Q207 (a), its principle applied where it holds): the shell's top bar reads the
+   same title's words for a view with no label (only the router's default branch, this page, has none: APP.navLabel names all eleven
+   routed views). Was: <div class="topbar-title">${esc(t(APP.navLabel[DB.view]||DB.view))}</div> («TEST») */
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (i), §13 DI1-D1; owner Q207 (a); B-10): the page is kept; a view with no label reads the
+   title's words in its heading («هذه الصفحة خارج النسخة التجريبية» / "This page isn’t in the demo"), never the raw view id; a view with a
+   label keeps its label. Was: <h1>${esc(t(APP.navLabel[DB.view]||DB.view))}</h1> («TEST») */
 function districtPlaceholder(){
   return districtBanner()+`
     <div class="page-head"><div>
-      <h1>${esc(t(APP.navLabel[DB.view]||DB.view))}</h1>
+      <h1>${esc(APP.navLabel[DB.view]?t(APP.navLabel[DB.view]):t('dSoonTitle'))}</h1>
     </div><span class="chip chip-brand">${t('dSoonChip')}</span></div>
     <div class="card"><div class="dplace">
       <span class="pic">${icon('shield',{size:30})}</span>
@@ -6279,7 +6580,7 @@ function dmapPopup(s){
     <div class="dmap-pop" style="--tc:${c}" role="dialog" aria-label="${esc(schoolNameText(s))}">
       <button type="button" class="dmap-x" onclick="dmapClose()" aria-label="${t('dMapClose')}">${icon('x',{size:16})}</button>
       <div class="dmap-pop-h">
-        <span class="dtype-chip" style="--tc:${c}">${icon(typeMeta(s.type).ic,{size:13})} ${esc(s.typeName)}</span>
+        <span class="dtype-chip" style="--tc:${c};--tk:${typeInk(s.type)}">${icon(typeMeta(s.type).ic,{size:13})} ${esc(s.typeName)}</span>
         ${s.needsReview?`<span class="dmap-pop-flag">${icon('alert',{size:12})} ${t('dNeedsReview')}</span>`:''}
       </div>
       <div class="dmap-pop-name">${esc(nm)}${schoolGenderHtml(s)}</div>
@@ -6357,7 +6658,7 @@ function districtSchools(){
     return `<button class="dsch-card" style="--tc:${c}" onclick="openSchool('${s.id}')">
       <div class="dsch-top">
         <span class="dsch-rank">${N(rankOf[s.id])}<small>${t('dOfN')} ${N(total)}</small></span>
-        <span class="dtype-chip" style="--tc:${c}">${icon(typeMeta(s.type).ic,{size:13})} ${esc(s.typeName)}</span>
+        <span class="dtype-chip" style="--tc:${c};--tk:${typeInk(s.type)}">${icon(typeMeta(s.type).ic,{size:13})} ${esc(s.typeName)}</span>
       </div>
       <div class="dsch-name">${esc(name(s))}${schoolGenderHtml(s)}</div>
       ${s.needsReview?`<span class="dsch-flag">${icon('alert',{size:12})} ${t('dNeedsReview')}</span>`:''}
@@ -6405,6 +6706,9 @@ function districtSchoolDetail(){
     </div></div>
   </div>` : '';
 
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (h); owner Q215 (a); A-24): the «الأدنى» flag of the subjects' and the grades' first row sits in
+     the overview's fixed slot (.dsub-flag-slot) on every row, so every bar track is the same width and the flagged row's bar is no longer
+     shortened. Was: ${i===0?`<span class="dsub-flag">…</span>`:''} inside the row, with no slot on the other rows. */
   const subjectsCard=`<div class="card">
     <div class="card-h"><h3>${icon('chart',{size:18})} ${t('dSchoolSubjects')}</h3></div>
     <div class="pad">
@@ -6414,7 +6718,7 @@ function districtSchoolDetail(){
         <span class="dsub-name">${esc(b.name)}</span>
         <span class="dsub-bar"><span style="width:${b.score}%;background:${b.color}"></span></span>
         <span class="dsub-val">${pct2(b.score)}</span>
-        ${i===0?`<span class="dsub-flag">${t('dWeakFlag')}</span>`:''}
+        <span class="dsub-flag-slot">${i===0?`<span class="dsub-flag">${t('dWeakFlag')}</span>`:''}</span>
       </div>`).join('')}
     </div>
   </div>`;
@@ -6427,7 +6731,7 @@ function districtSchoolDetail(){
         <span class="dsub-name">${esc(g.label)}</span>
         <span class="dsub-bar"><span style="width:${g.score}%;background:${c}"></span></span>
         <span class="dsub-val">${pct2(g.score)}</span>
-        ${i===0?`<span class="dsub-flag">${t('dWeakFlag')}</span>`:''}
+        <span class="dsub-flag-slot">${i===0?`<span class="dsub-flag">${t('dWeakFlag')}</span>`:''}</span>
       </div>`).join('')}
     </div>
   </div>`;
@@ -6440,7 +6744,7 @@ function districtSchoolDetail(){
   return districtBanner()+`
     ${back}
     <div class="page-head"><div>
-      <div class="eyebrow"><span class="dtype-chip" style="--tc:${c}">${icon(typeMeta(s.type).ic,{size:13})} ${esc(s.typeName)}</span> ${schoolGenderTag(s)}</div>
+      <div class="eyebrow"><span class="dtype-chip" style="--tc:${c};--tk:${typeInk(s.type)}">${icon(typeMeta(s.type).ic,{size:13})} ${esc(s.typeName)}</span> ${schoolGenderTag(s)}</div>
       <h1>${esc(DB.lang==='ar'?s.name:s.en)}</h1>
     </div><div class="dsch-head-act">${sampleBand()}<button class="btn btn-primary btn-sm" onclick="dcOpen('s:${s.id}', {view:'schoolDetail',schoolId:'${s.id}'})">${icon('message',{size:15})} ${t('dcMessageAdmin')}</button></div></div>
     ${stats}
@@ -6470,11 +6774,16 @@ function districtAnalysis(){
         <span class="dan-pick-dot" style="background:${sub.color}"></span>${esc(DB.lang==='ar'?sub.name:sub.en)}</button>`).join('')}
     </div>`;
     /* phenomenon — stated from computed counts, no prediction */
+    /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), (e), §13 DI1-D2; owner Q200 (a), "with the drafts as written", Q203 (a); A-8, A-10):
+       each count after a colon («الأضعف في المدارس التي تُدرّسها: ٨ من ٩» / "Weakest in schools that teach it: 8 of 9"; «مدارس دون عتبة
+       المتابعة: ١» / "Schools below the follow-up threshold: 1"), and the «الأضعف في …» chip left out at 0, as the threshold chip.
+       Was: ${t('dAnWeakestIn')} ${N(d.lowestInCount)} ${t('dOfN')} ${N(d.taughtCount)} ${t('dAnOfTeaching')} always drawn («الأضعف في ٠ من ٩
+       المدارس التي تُدرّسها»), and ${t('dAnBelowThreshold')} ${N(d.weakCount)} [the key dAnSchoolsShort, removed by DI1-D23 (9)] («دون عتبة المتابعة في ١ مدارس») */
     const chips=[
       `${t('dAnDistrictAvg')} ${pct2(d.districtAvg)}`,
-      `${t('dAnWeakestIn')} ${N(d.lowestInCount)} ${t('dOfN')} ${N(d.taughtCount)} ${t('dAnOfTeaching')}`,
     ];
-    if(d.weakCount>0) chips.push(`${t('dAnBelowThreshold')} ${N(d.weakCount)} ${t('dAnSchoolsShort')}`);
+    if(d.lowestInCount>0) chips.push(`${t('dAnWeakestIn')} ${t('dAnOfTeaching')}: ${N(d.lowestInCount)} ${t('dOfN')} ${N(d.taughtCount)}`);
+    if(d.weakCount>0) chips.push(`${t('dAnBelowThreshold')}: ${N(d.weakCount)}`);
     const finding=`<div class="card dan-finding">
       <span class="dan-find-ic">${icon('alert',{size:20})}</span>
       <div class="dan-find-main">
@@ -6484,17 +6793,25 @@ function districtAnalysis(){
       </div>
     </div>`;
     /* ranked schools (weakest first), each tappable → detail; navy district-avg marker */
+    /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (h); owner Q215 (a); A-23): the district-average mark sits at inset-inline-start, so it reads
+       from the start side with the bar (here and in the by-school rows). Was: style="left:${d.districtAvg}%" (and left:${r.districtAvg}%) */
+    /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a)): the head's chip, a label with a counted noun, takes the
+       rule («المدارس: ٩» / "Schools: 9"). Was: ${N(d.taughtCount)} [the key dAnSchoolsShort, removed by DI1-D23 (9)] («٩ مدارس» / "9 schools") */
+    /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (h), §13 DI1-D23 (2); the review of 040c905, finding 2; owner Q215 (a), its fixed slot applied
+       here): each row's last column is the detail's fixed flag slot (.dsub-flag-slot, 3.4rem), the «الأدنى» flag in the first row's, so
+       every row's track is one width and the averages line up (the flagged row's track was 35.6 px shorter in Arabic, 49.2 in English).
+       Was: ${i===0?`<span class="dsub-flag">…</span>`:'<span></span>'} (an auto column, empty on the other rows) */
     const rank=`<div class="card">
-      <div class="card-h"><h3>${icon('chart',{size:18})} ${esc(d.name)} ${t('dAnAcross')}</h3><span class="chip chip-gray">${N(d.taughtCount)} ${t('dAnSchoolsShort')}</span></div>
+      <div class="card-h"><h3>${icon('chart',{size:18})} ${esc(d.name)} ${t('dAnAcross')}</h3><span class="chip chip-gray">${t('dAnSchoolsN')}: ${N(d.taughtCount)}</span></div>
       <div class="pad">
         <div class="dan-legend"><span class="dan-legend-mark"></span> ${t('dAnDistrictAvg')}: <b>${pct2(d.districtAvg)}</b></div>
         ${d.schools.map((sc,i)=>`<button class="dan-row" onclick="openSchool('${sc.id}')">
           <span class="dan-rank">${N(i+1)}</span>
           <span class="dan-rname"><b>${esc(DB.lang==='ar'?sc.name:sc.en)}${schoolGenderHtml(sc)}</b>
-            <span class="dtype-chip" style="--tc:${sc.typeColor}">${icon(typeMeta(sc.type).ic,{size:11})} ${esc(sc.typeName)}</span></span>
-          <span class="dan-track"><span class="dan-fill" style="width:${sc.score}%;background:${d.color}"></span><span class="dan-avg" style="left:${d.districtAvg}%"></span></span>
+            <span class="dtype-chip" style="--tc:${sc.typeColor};--tk:${typeInk(sc.type)}">${icon(typeMeta(sc.type).ic,{size:11})} ${esc(sc.typeName)}</span></span>
+          <span class="dan-track"><span class="dan-fill" style="width:${sc.score}%;background:${d.color}"></span><span class="dan-avg" style="inset-inline-start:${d.districtAvg}%"></span></span>
           <span class="dan-val">${pct2(sc.score)}</span>
-          ${i===0?`<span class="dsub-flag">${t('dWeakFlag')}</span>`:'<span></span>'}
+          <span class="dsub-flag-slot">${i===0?`<span class="dsub-flag">${t('dWeakFlag')}</span>`:''}</span>
         </button>`).join('')}
       </div>
     </div>`;
@@ -6514,7 +6831,7 @@ function districtAnalysis(){
     const picker=`<div class="card dan-searchcard"><div class="pad">
       <div class="dan-sel"><span class="dan-sel-lbl">${t('dAnSelectedSchool')}</span>
         <span class="dsrch-pill dsrch-pill-lg" style="--tc:${curC}"><span class="dsrch-dot" style="background:${curC}"></span>${esc(cur?(DB.lang==='ar'?cur.name:cur.en):'')}${cur?schoolGenderHtml(cur):''}
-          ${cur?`<span class="dtype-chip" style="--tc:${curC}">${icon(typeMeta(cur.type).ic,{size:11})} ${esc(cur.typeName)}</span>`:''}</span>
+          ${cur?`<span class="dtype-chip" style="--tc:${curC};--tk:${typeInk(cur.type)}">${icon(typeMeta(cur.type).ic,{size:11})} ${esc(cur.typeName)}</span>`:''}</span>
       </div>
       <div class="dsrch">
         <div class="dsrch-field">${icon('search',{size:16})}
@@ -6528,14 +6845,14 @@ function districtAnalysis(){
       !d.subjectCount ? t('noData')
         : d.belowCount===d.subjectCount ? t('dAnAllSubjects')
         : d.belowCount===0 ? t('dAnAboveAll')
-        : `${t('dAnBelowIn')} ${N(d.belowCount)} ${t('dOfN')} ${N(d.subjectCount)} ${t('dAnSubjectsShort')}`,
+        : `${t('dAnBelowIn')}: ${N(d.belowCount)} ${t('dOfN')} ${N(d.subjectCount)}`,   // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a)): «مواد دون متوسط المنطقة: ١ من ٦» / "Subjects below district average: 1 of 6". Was: ${t('dAnBelowIn')} ${N(d.belowCount)} ${t('dOfN')} ${N(d.subjectCount)} ${t('dAnSubjectsShort')} («دون متوسط المنطقة في ١ من ٦ مواد»)
       `${t('dPerformance')} ${pct2(d.overall)||'—'}`,
     ];
     const finding=`<div class="card dan-finding">
       <span class="dan-find-ic">${icon('alert',{size:20})}</span>
       <div class="dan-find-main">
         <div class="dan-find-k">${t('dAnFinding')}</div>
-        <div class="dan-find-h">${esc(DB.lang==='ar'?d.name:d.en)} <span class="dtype-chip" style="--tc:${d.typeColor}">${icon(typeMeta(d.type).ic,{size:11})} ${esc(d.typeName)}</span> ${schoolGenderTag(d)}</div>
+        <div class="dan-find-h">${esc(DB.lang==='ar'?d.name:d.en)} <span class="dtype-chip" style="--tc:${d.typeColor};--tk:${typeInk(d.type)}">${icon(typeMeta(d.type).ic,{size:11})} ${esc(d.typeName)}</span> ${schoolGenderTag(d)}</div>
         <div class="dan-find-chips">${findChips.map(c=>`<span class="chip chip-gray">${esc(c)}</span>`).join('')}</div>
       </div>
     </div>`;
@@ -6546,7 +6863,7 @@ function districtAnalysis(){
         ${d.rows.map((r,i)=>`<div class="dan-row dan-row-static">
           <span class="dan-rank">${N(i+1)}</span>
           <span class="dan-rname"><span class="dsub-dot" style="background:${r.color}"></span><b>${esc(r.name)}</b></span>
-          <span class="dan-track"><span class="dan-fill" style="width:${r.score}%;background:${r.color}"></span><span class="dan-avg" style="left:${r.districtAvg}%"></span></span>
+          <span class="dan-track"><span class="dan-fill" style="width:${r.score}%;background:${r.color}"></span><span class="dan-avg" style="inset-inline-start:${r.districtAvg}%"></span></span>
           <span class="dan-val">${pct2(r.score)}</span>
           <span class="chip chip-gray dan-delta">${r.delta<0?t('dAnBelow'):t('dAnAbove')} ${pts2(Math.abs(r.delta))}</span>
         </div>`).join('')}
@@ -6575,13 +6892,18 @@ function districtCompare(){
   const cfg=DB.config; const districtName=DB.lang==='ar'?cfg.districtName:cfg.districtNameEn;
   const sel=DB.ui.cmpSchools;
   /* SEARCH-DRIVEN multi-select (replaces the old chip row — scale-correct for 400+ schools).
-     Selected → removable pills (2–3); add via search; max-3 guard preserved (dCmpMax toast). */
+     Selected → removable pills (2–3); add via search; max-3 guard preserved (dCmpMax toast).
+     2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (f); owner Q213 (a); A-21, B-15): the pill's remove draws icon('x') (ICONS.x, 14 px), the chrome's
+     SVG icon, not a text glyph; its name stays aria-label / title dCmpRemove. Was: the U+00D7 sign as text. */
   const atMax=sel.length>=3;
   const pills = sel.length ? `<div class="dsrch-pills">${sel.map(id=>{ const s=Q.schools().find(x=>x.id===id); if(!s)return ''; const c=typeColor(s.type);
       return `<span class="dsrch-pill" style="--tc:${c}"><span class="dsrch-dot" style="background:${c}"></span>${esc(DB.lang==='ar'?s.name:s.en)}${schoolGenderHtml(s)}
-        <button class="dsrch-pill-x" onclick="cmpRemove('${id}')" aria-label="${esc(t('dCmpRemove'))}" title="${esc(t('dCmpRemove'))}">×</button></span>`; }).join('')}</div>` : '';
+        <button class="dsrch-pill-x" onclick="cmpRemove('${id}')" aria-label="${esc(t('dCmpRemove'))}" title="${esc(t('dCmpRemove'))}">${icon('x',{size:14})}</button></span>`; }).join('')}</div>` : '';
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D23 (9); the review of 040c905, finding 9; owner Q200 (a)): the count after a colon
+     («مُختارة: ٢ من ٣» / "Selected: 2 of 3"; dCmpSelected's word, its English with a capital before the colon, DI1-D17). Was:
+     ${N(sel.length)} ${t('dOfN')} ${N(3)} ${t('dCmpSelected')} («٢ من ٣ مُختارة» / "2 of 3 selected") */
   const picker=`<div class="card dcmp-pickcard">
-    <div class="card-h"><h3>${icon('scale',{size:18})} ${t('dCmpPick')}</h3><span class="chip chip-gray">${N(sel.length)} ${t('dOfN')} ${N(3)} ${t('dCmpSelected')}</span></div>
+    <div class="card-h"><h3>${icon('scale',{size:18})} ${t('dCmpPick')}</h3><span class="chip chip-gray">${t('dCmpSelected')}: ${N(sel.length)} ${t('dOfN')} ${N(3)}</span></div>
     <div class="pad">
       ${pills}
       <div class="dsrch">
@@ -6603,7 +6925,7 @@ function districtCompare(){
     const cols=`minmax(7.5rem,12rem) repeat(${n},minmax(0,1fr))`;
     const nameOf=id=>{ const m=d.schools.find(x=>x.id===id); return DB.lang==='ar'?m.name:m.en; };
     const heads=d.schools.map(m=>`<button class="dmx-head" style="--tc:${m.typeColor}" onclick="openSchool('${m.id}')">
-      <span class="dtype-chip" style="--tc:${m.typeColor}">${icon(typeMeta(m.type).ic,{size:11})} ${esc(m.typeName)}</span>
+      <span class="dtype-chip" style="--tc:${m.typeColor};--tk:${typeInk(m.type)}">${icon(typeMeta(m.type).ic,{size:11})} ${esc(m.typeName)}</span>
       <span class="dmx-hname">${esc(DB.lang==='ar'?m.name:m.en)}</span>${schoolGenderTag(m)}
       <span class="dmx-hbig">${pct2(m.overall)||'—'}</span>
       <span class="dmx-hlbl">${t('dCmpOverall')}</span>
@@ -6612,7 +6934,9 @@ function districtCompare(){
        higher = better for all shown metrics. Ties → mark all, no gap. One-taught → mark, no gap.
        grade = a subject row: its figures and its lead gap in two decimals (pct2 / pts2, session C part C3); the
        attendance and enrolment rows stay whole. */
-    const mxRow=(label,dotColor,entries,max,isPct,fill,grade)=>{
+    /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (f); owner Q204 (a); A-11): noTop = a row whose size is not a result (the enrolment
+       row): no «الأعلى» / "Top" badge; its figures and bars stay. Was: every row's leader carried the badge */
+    const mxRow=(label,dotColor,entries,max,isPct,fill,grade,noTop)=>{
       const valid=entries.filter(e=>e.value!=null);
       let leadIds=[], gap=null, tie=false;
       if(valid.length){ const mx=Math.max(...valid.map(e=>e.value));
@@ -6621,7 +6945,7 @@ function districtCompare(){
       const cells=entries.map(e=>{
         if(e.value==null) return `<div class="dmx-cell dmx-cell-nt" title="${esc(nameOf(e.schoolId))}"><span class="dmx-nt">${t('dCmpNotTaught')}</span></div>`;
         const w=Math.round(e.value/max*100), lead=leadIds.includes(e.schoolId);
-        const badge=lead?`<span class="dmx-lead">${icon('award',{size:11})}${tie?t('dCmpTie'):t('dCmpTop')}${(!tie&&gap!=null)?' +'+(grade?pts2(gap):N(gap)):''}</span>`:'';
+        const badge=(lead&&!noTop)?`<span class="dmx-lead">${icon('award',{size:11})}${tie?t('dCmpTie'):t('dCmpTop')}${(!tie&&gap!=null)?' +'+(grade?pts2(gap):N(gap)):''}</span>`:'';
         return `<div class="dmx-cell${lead?' is-lead':''}">
           <div class="dmx-cval">${grade?pct2(e.value):isPct?pct(e.value):N(e.value)}${badge}</div>
           <div class="dmx-track"><span class="dmx-fill" style="width:${w}%;background:${fill}"></span></div>
@@ -6633,7 +6957,7 @@ function districtCompare(){
       </div>`;
     };
     const genRows=d.metrics.filter(mt=>mt.key!=='overall')
-      .map(mt=>mxRow(mt.label,null,mt.values,mt.max,mt.pct,'var(--brand)')).join('');
+      .map(mt=>mxRow(mt.label,null,mt.values,mt.max,mt.pct,'var(--brand)',false,mt.key==='enrollment')).join('');   // 2026-12-03 DI1 (stage 5 (f); Q204 (a)): the enrolment row draws no badge. Was: mxRow(mt.label,null,mt.values,mt.max,mt.pct,'var(--brand)')
     const subRows=d.subjects
       .map(sub=>mxRow(sub.name,sub.color,sub.cells.map(c=>({schoolId:c.schoolId,value:c.score})),100,true,sub.color,true)).join('');
     content=`<div class="card dmx"><div class="dmx-scroll"><div class="dmx-inner" style="--cols:${cols};min-width:${140+n*170}px">
@@ -6736,6 +7060,9 @@ function districtCalendar(){
     <button class="${DB.ui.calType==='all'?'on':''}" onclick="dcalFilter('all')">${t('dcalAll')}</button>
     ${DCAL_TYPES.map(x=>`<button class="${DB.ui.calType===x.key?'on':''}" onclick="dcalFilter('${x.key}')">${t(x.lbl)}</button>`).join('')}</div>`;
   const monthName=DB.lang==='ar'?AR_MONTHS[m-1]:EN_MONTHS[m-1];
+  // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (f); owner Q213 (a); A-21, B-15): the month buttons draw the chrome's SVG chevrons, backInline() for
+  // the previous month (it points right in Arabic, left in English) and chevronInline() for the next; their names dcalPrevM / dcalNextM stay.
+  // Was: the text glyphs U+2039 / U+203A.
   return districtBanner()+`
     <div class="page-head"><div>
       <div class="eyebrow">${esc(districtName)}</div>
@@ -6750,9 +7077,9 @@ function districtCalendar(){
     <div class="card" style="margin-bottom:1.2rem">
       <div class="card-h" style="flex-wrap:wrap;gap:.7rem">
         <div class="fcal-nav">
-          <button class="btn btn-ghost btn-sm" onclick="calShift(-1)" aria-label="${esc(t('dcalPrevM'))}">‹</button>
+          <button class="btn btn-ghost btn-sm" onclick="calShift(-1)" aria-label="${esc(t('dcalPrevM'))}">${backInline()}</button>
           <b class="fcal-month">${esc(monthName)} <span class="num">${N(y)}</span></b>
-          <button class="btn btn-ghost btn-sm" onclick="calShift(1)" aria-label="${esc(t('dcalNextM'))}">›</button>
+          <button class="btn btn-ghost btn-sm" onclick="calShift(1)" aria-label="${esc(t('dcalNextM'))}">${chevronInline()}</button>
           ${isCur?'':`<button class="btn btn-ghost btn-sm" onclick="calToday()">${t('dcalToday')}</button>`}
         </div>
         ${sampleBand()}
@@ -6804,6 +7131,10 @@ function dcRowAvatar(cv){ if(cv.role==='admin') return `<span class="conv-admin"
 function dcGroupSort(a,b){ const ua=dcIsUnread(a)?1:0, ub=dcIsUnread(b)?1:0; if(ua!==ub) return ub-ua;
   if(a.lastDate!==b.lastDate) return a.lastDate<b.lastDate?1:-1; return b.lastTime-a.lastTime; }
 /* grouped-view row (by-school toggle) — selects in-screen (dcSelect), honest session unread dot */
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (a); owner Q196 (a), PV Q66; B-5): in English the preview box (here and in dcFeedRow)
+   keeps its text's own direction (dir="auto") and aligns with the page (.tw-own), the parent's PV form (parent.html), so a message
+   shown as written in Arabic is cut at its own end; a "You:" prefix keeps the box left to right. The Arabic markup is unchanged.
+   Was: <span class="cvx-prev">, no dir. Backend: none — presentational. */
 function dcRow(cv){
   const unread=dcIsUnread(cv), active=cv.key===DB.ui.convKey;
   /* «أنت:» exactly when the last message is yours; the not-sent glyph sits right after it so the
@@ -6815,7 +7146,7 @@ function dcRow(cv){
     <span class="cvx-main">
       <span class="cvx-r1"><span class="cvx-name">${esc(dcConvName(cv))}</span><span class="cvx-ts">${esc(ts)}</span></span>
       <span class="cvx-role">${esc(dcRole(cv))}</span>
-      <span class="cvx-prev">${prev}</span>
+      <span class="cvx-prev${DB.lang==='ar'?'':' tw-own'}"${DB.lang==='ar'?'':' dir="auto"'}>${prev}</span>
     </span>
     ${unread?`<span class="cvx-udot" aria-label="${esc(t('dcFilterUnread'))}"></span>`:''}
   </button>`;
@@ -6834,8 +7165,8 @@ function dcFeedRow(cv){
     ${dcRowAvatar(cv)}
     <span class="cvx-main">
       <span class="cvx-r1"><span class="cvx-name">${esc(s?(DB.lang==='ar'?s.name:s.en):dcConvName(cv))}</span>${s?schoolGenderHtml(s):''}<span class="cvx-ts">${esc(ts)}</span></span>
-      <span class="dcf-sub"><span class="dtype-chip dtype-chip-sm" style="--tc:${c}">${icon(typeMeta(s.type).ic,{size:11})} ${esc(schoolTypeName(s))}</span><span class="cvx-role dcf-role">${contact}</span></span>
-      <span class="cvx-prev">${prev}</span>
+      <span class="dcf-sub"><span class="dtype-chip dtype-chip-sm" style="--tc:${c};--tk:${typeInk(s.type)}">${icon(typeMeta(s.type).ic,{size:11})} ${esc(schoolTypeName(s))}</span><span class="cvx-role dcf-role">${contact}</span></span>
+      <span class="cvx-prev${DB.lang==='ar'?'':' tw-own'}"${DB.lang==='ar'?'':' dir="auto"'}>${prev}</span>
     </span>
     ${unread?`<span class="cvx-udot" aria-label="${esc(t('dcFilterUnread'))}"></span>`:''}
   </button>`;
@@ -6904,14 +7235,14 @@ function districtComm(){
       const cc=typeColor(s.type);
       const rows=convs.filter(c=>c.schoolId===s.id&&rowOk(c)).slice().sort(dcGroupSort);
       if(!rows.length) return ''; shown+=rows.length;
-      return `<section class="cvx-group" style="--cc:${cc}">
+      return `<section class="cvx-group" style="--cc:${cc};--tk:${typeInk(s.type)}">
         <div class="cvx-ghead">
           ${(s.types||[s.type]).length>1
-            ? `<span class="dtype-chip" style="--tc:${cc}" role="img" aria-label="${esc(schoolTypeName(s))}" title="${esc(schoolTypeName(s))}">${icon(typeMeta(s.type).ic,{size:13})}</span>`
-            : `<span class="dtype-chip" style="--tc:${cc}">${icon(typeMeta(s.type).ic,{size:13})} ${esc(schoolTypeName(s))}</span>`}
+            ? `<span class="dtype-chip" style="--tc:${cc};--tk:${typeInk(s.type)}" role="img" aria-label="${esc(schoolTypeName(s))}" title="${esc(schoolTypeName(s))}">${icon(typeMeta(s.type).ic,{size:13})}</span>`
+            : `<span class="dtype-chip" style="--tc:${cc};--tk:${typeInk(s.type)}">${icon(typeMeta(s.type).ic,{size:13})} ${esc(schoolTypeName(s))}</span>`}
           <span class="cvx-gmeta"><span class="cvx-gname">${esc(DB.lang==='ar'?s.name:s.en)}</span>${(s.types||[s.type]).length>1
             ? `<span class="cvx-gsub">${schoolGenderTag(s)}<span class="sch-n"> · ${esc(schoolTypeName(s))}</span></span>` : schoolGenderTag(s)}</span>
-          <span class="cvx-gcount">${icon('message',{size:13})} ${N(rows.length)} ${t('dcContactsN')}</span>
+          <span class="cvx-gcount">${t('dcContactsN')}: ${N(rows.length)}</span>
         </div>
         <div class="cvx-rows">${rows.map(dcRow).join('')}</div>
       </section>`;
@@ -6927,7 +7258,7 @@ function districtComm(){
       ${tabs}
       ${stages}
       <div class="dc2-listhead">
-        <span class="dc2-count">${N(count)} ${t('dcConvsN')}</span>
+        <span class="dc2-count">${t('dcConvsN')}: ${N(count)}</span>
         <button class="dc2-grouptoggle" onclick="dcToggleGroup()">${icon(DB.ui.dcGroup?'message':'layers',{size:14})} ${DB.ui.dcGroup?t('dcGroupFeed'):t('dcGroupBySchool')}</button>
       </div>
     </div>
@@ -6963,8 +7294,16 @@ function districtThread(){
 function dirScope(d){
   if(d.scope==='list') return (d.schoolIds||[]).map(id=>{ const sch=DB.schools.find(x=>x.id===id);
     return `<span class="chip chip-gray sch-chip">${icon('building',{size:12})} <span class="sch-n">${esc(sch?(DB.lang==='ar'?sch.name:sch.en):'—')}</span>${sch?schoolGenderHtml(sch):''}</span>`; }).join('');
-  const lbl=d.scope==='type'?`${t('dcScopeTypePre')} ${typeName(d.scopeType)} ${t('dcScopeTypePost')}`.trim():t('dcScopeAll');
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (c); owner Q201 (a); B-7): the stage's own key. Was: ${t('dcScopeTypePre')} ${typeName(d.scopeType)} ${t('dcScopeTypePost')}, trimmed («مدارس ابتدائي» / "All Primary schools") */
+  const lbl=d.scope==='type'?typeAllName(d.scopeType):t('dcScopeAll');
   return `<span class="chip chip-gray">${icon('building',{size:12})} ${esc(lbl)}</span>`; }
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (b), §13 DI1-D5; owner Q197 (a)) — the composer gains two optional English fields, the
+   school's Q138 (a) form as SC1 built it (school.html admAnnouncements): a visible label tied to its field (for=), the school's words
+   (dcTitleEn, dcBodyEn), lang="en", left to right and start-aligned, after the body (the school's place), so the title and the body keep
+   theirs; a redraw (a type, scope or language change) draws them empty, as the two existing fields. The list in English shows a
+   circular's English twin where it has one, else the title and text as written, in English with their own direction (dir="auto") aligned
+   with the page (.tw-own, the parent's PV form); Arabic mode is unchanged. Was: no English fields, and in English esc(d.en) /
+   esc(d.en_body), which a circular issued here always carried as a copy of the title and text. Backend: none — per-device view. */
 function districtReports(){
   const cfg=DB.config; const districtName=DB.lang==='ar'?cfg.districtName:cfg.districtNameEn;
   const list=Q.districtDirectives();
@@ -6973,9 +7312,9 @@ function districtReports(){
     return `<div class="dir-row${d.pending?' dir-pending':''}">
       <span class="dir-ic">${icon(km.ic,{size:18})}</span>
       <div class="dir-main">
-        <div class="dir-r1"><b>${esc(DB.lang==='ar'?d.title:d.en)}</b><span class="cvx-ts">${esc(D(d.date))}</span></div>
+        <div class="dir-r1"><b${DB.lang==='ar'?'':' class="tw-own" dir="auto"'}>${esc(DB.lang==='ar'?d.title:(d.en||d.title))}</b><span class="cvx-ts">${esc(D(d.date))}</span></div>
         <div class="dir-tags"><span class="chip chip-gray">${t(km.lbl)}</span>${dirScope(d)}${d.pending?`<span class="chip chip-gray">${t('dcPendingBadge')}</span>`:''}</div>
-        <p class="dir-body">${esc(DB.lang==='ar'?d.body:d.en_body)}</p>
+        <p class="dir-body${DB.lang==='ar'?'':' tw-own'}"${DB.lang==='ar'?'':' dir="auto"'}>${esc(DB.lang==='ar'?d.body:(d.en_body||d.body))}</p>
       </div>
     </div>`;
   }).join(''):emptyState(t('dcNoDirectives'),icon('megaphone',{size:24}));
@@ -6989,10 +7328,12 @@ function districtReports(){
       </div>
       <input id="dc-dtitle" class="dir-input" type="text" placeholder="${esc(t('dcTitlePh'))}" aria-label="${esc(t('dcTitlePh'))}">
       <textarea id="dc-dbody" class="dir-input dir-ta" rows="3" placeholder="${esc(t('dcBodyPh'))}" aria-label="${esc(t('dcBodyPh'))}"></textarea>
+      <div class="field dir-field"><label for="dc-dtitle-en">${t('dcTitleEn')}</label><input id="dc-dtitle-en" class="dir-input" type="text" lang="en" dir="ltr" style="text-align:start"></div>
+      <div class="field dir-field"><label for="dc-dbody-en">${t('dcBodyEn')}</label><textarea id="dc-dbody-en" class="dir-input dir-ta" lang="en" rows="3" dir="ltr" style="text-align:start"></textarea></div>
       <div class="dir-scope">
         <span class="dir-scope-l">${t('dcScopeLabel')}:</span>
         <label><input type="radio" name="dc-scope" ${DB.ui.dcScope==='all'?'checked':''} onchange="dcSetScope('all')"> ${t('dcScopeAll')}</label>
-        ${TYPE_ORDER.map(tp=>`<label><input type="radio" name="dc-scope" ${DB.ui.dcScope===tp?'checked':''} onchange="dcSetScope('${tp}')"> ${`${t('dcScopeTypePre')} ${typeName(tp)} ${t('dcScopeTypePost')}`.trim()}</label>`).join('')}
+        ${TYPE_ORDER.map(tp=>`<label><input type="radio" name="dc-scope" ${DB.ui.dcScope===tp?'checked':''} onchange="dcSetScope('${tp}')"> ${typeAllName(tp)}</label>`).join('')}
       </div>
       ${isNotice?`<div class="cv-notice cv-notice-cascade">${icon('shield',{size:15})} ${t('dcCascadeNote')}</div>`:''}
       <button class="btn btn-primary" onclick="dcIssue()">${icon('send',{size:16})} ${isNotice?t('dcPublishBtn'):t('dcIssueBtn')}</button>
@@ -7036,7 +7377,9 @@ function districtSettings(){
      District name = existing DB.config; count = COMPUTED (Q.districtSummary), Arabic-Indic via N().
      Context only: no edit affordance, no input, no buttons. */
   const schoolCount=Q.districtSummary().schoolCount;
-  const scopeLine=`<div class="dset-scope">${icon('building',{size:15})}<span><span class="dset-scope-l">${t('dSetScope')}:</span> ${esc(districtName)} · ${N(schoolCount)} ${t('dAnSchoolsShort')}</span></div>`;
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D23 (9); the review of 040c905, finding 9; owner Q200 (a)): the count after a colon,
+     the stage cards' words («المدارس: ٩» / "Schools: 9", dTypeSchools). Was: ${N(schoolCount)} [the key dAnSchoolsShort, removed by DI1-D23 (9)] («٩ مدارس») */
+  const scopeLine=`<div class="dset-scope">${icon('building',{size:15})}<span><span class="dset-scope-l">${t('dSetScope')}:</span> ${esc(districtName)} · ${t('dTypeSchools')}: ${N(schoolCount)}</span></div>`;
   /* HONEST future signal — ONE muted line (not cards, no dead-looking controls) */
   const soonLine=`<p class="dset-soonline"><span class="dset-soonline-l">${t('dSoon')}:</span> ${t('dSetAccount')} · ${t('dSetNotif')}</p>`;
   return districtBanner()+`<div class="dset">
@@ -7067,10 +7410,15 @@ const DRV_REASONS={abuse:'msgReportRAbuse',threat:'msgReportRThreat',personal:'m
    supersedes "a contact's one (Arabic) name in both languages" above. Was: rpL(x.sender) and the officer's name as written. */
 function drvRole(role,g){ return role==='admin'?t('dcAdminRole'):role==='teacher'?t('msgRoleTeacher',g):role==='student'?t('rpRoleStudent'):role==='parent'?t('rpRoleParent'):role==='district'?t('dRoleSub'):(role||''); }
 function drvMin(iso){ const s=iso||''; return s.length>=16?N(s.slice(11,16)):''; }
+/* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (a); owner Q196 (a), PV Q69 closed): everything people wrote is shown as written in both
+   languages (rpWritten): the snapshot's and the context rows' text here, the reporter's note (a guardian's, rp_2026-06-10_02) and the
+   schools' referral reasons below; in English each keeps its own direction (dir="auto") aligned with the page (.tw-own), the parent's
+   PV form. The interface pairs (the senders' and the reporter's labels, the referring office) stay on rpL. Was: esc(rpL(x.text)),
+   esc(rpL(r.note)) and esc(rpL(r.referNote)) (the English twin in English), no dir. Backend: none — per-device view. */
 function drvCtx(x,hit){
   const g=x.role==='teacher'&&x.senderId?dcGenderOf(x.senderId):null;
   const c=x.senderId?(DB.districtContacts||[]).find(y=>y.id===x.senderId):null, nm=c?personName(c):rpL(x.sender);   // 2026-11-20 P11c (DECISIONS-P11c §1.2): a contact by senderId. Was: rpL(x.sender)
-  return `<div class="drv-ctx-row${hit?' drv-hit':''}"><div class="drv-ctx-meta">${hit?`<b>${t('drvReportedMsg')}</b>`:''}<span>${hit?' · ':''}<bdi>${esc(nm)}</bdi> · ${esc(drvRole(x.role,g))} · </span><span class="num" dir="ltr">${drvMin(x.time)}</span> ${D((x.time||'').slice(0,10))}</div><div class="drv-ctx-text">${esc(rpL(x.text))}</div></div>`;
+  return `<div class="drv-ctx-row${hit?' drv-hit':''}"><div class="drv-ctx-meta">${hit?`<b>${t('drvReportedMsg')}</b>`:''}<span>${hit?' · ':''}<bdi>${esc(nm)}</bdi> · ${esc(drvRole(x.role,g))} · </span><span class="num" dir="ltr">${drvMin(x.time)}</span> ${D((x.time||'').slice(0,10))}</div><div class="drv-ctx-text${DB.lang==='ar'?'':' tw-own'}"${DB.lang==='ar'?'':' dir="auto"'}>${esc(rpWritten(x.text))}</div></div>`;
 }
 /* 2026-10-22 session D part D3 (owner D3 #3, coordinator follow-up): every person's or office's name on this screen sits in
    <bdi>, as the reporter / writer / saved-copy senders already did — now also the row head's reporter, the referring office
@@ -7094,8 +7442,8 @@ function districtReportReview(){
         <div class="drv-kv"><span class="drv-k">${t('drvReporter')}</span><span><bdi>${esc(rep.name)}</bdi> · ${esc(drvRole(rep.role,rep.g))}</span>
           <span class="drv-k">${t('drvWriter')}</span><span><bdi>${esc(wr.name)}</bdi> · ${esc(drvRole(wr.role,wr.g))}</span>
           <span class="drv-k">${t('drvWhen')}</span><span class="num">${D(r.reportedAt.slice(0,10))} · ${drvMin(r.reportedAt)}</span>
-          ${r.note?`<span class="drv-k">${t('drvNote')}</span><span>${esc(rpL(r.note))}</span>`:''}
-          ${r.kind==='referred'?`<span class="drv-k">${t('drvSchoolReason')}</span><span>${esc(rpL(r.referNote))}</span><span class="drv-k">${t('drvReferredBy')}</span><span><bdi>${esc(rpL(r.referredBy))}</bdi> · <span class="num">${D((r.referredAt||'').slice(0,10))}</span></span>`:''}</div>
+          ${r.note?`<span class="drv-k">${t('drvNote')}</span><span${DB.lang==='ar'?'':' class="tw-own" dir="auto"'}>${esc(rpWritten(r.note))}</span>`:''}
+          ${r.kind==='referred'?`<span class="drv-k">${t('drvSchoolReason')}</span><span${DB.lang==='ar'?'':' class="tw-own" dir="auto"'}>${esc(rpWritten(r.referNote))}</span><span class="drv-k">${t('drvReferredBy')}</span><span><bdi>${esc(rpL(r.referredBy))}</bdi> · <span class="num">${D((r.referredAt||'').slice(0,10))}</span></span>`:''}</div>
         <div class="drv-ctx"><div class="drv-k">${t('drvCopy')}</div>${(r.context||[]).map(x=>drvCtx(x,false)).join('')}${drvCtx(r.msg,true)}</div>
         <div class="drv-act">${act}</div>
       </div></div>`; }).join('')||`<div class="pad">${emptyState(t('drvNone'),icon('shield',{size:24}))}</div>`;
@@ -7152,6 +7500,11 @@ const APP={
      2026-11-27 LINK (DECISIONS-LINK §1 stage 3, owner Q78 (c), Q103): the address's domain is «moe.example», a reserved name. Was: a
      real domain. */
   demo:(o=>({id:o.id, email:o.username+'@moe.example'}))(DB.officers.find(o=>o.id==='d1')),
+  /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (b); owner Q192 (a): "yes, the sign-in checks the handle against this district's officers") —
+     the school's resolve(handle) (school.html APP): an officer of this district (DB.officers, this portal's own slice) whose username,
+     lower-cased, equals the handle («alfailakawi») or whose id equals it («d1»); none for anything else (loginByEmail then shows the
+     notice). Was: none (loginByEmail signed in (DB.officers||[])[0], whatever was typed). Backend: the server resolves the account. */
+  resolve:(h)=>DB.officers.find(a=>(a.username||'').toLowerCase()===h||a.id===h),
 };
 
 /* ===== BOOTSTRAP ===== */
