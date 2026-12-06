@@ -150,6 +150,12 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .sb-link.on{background:var(--brand);color:var(--on-brand);font-weight:700;box-shadow:var(--sh-brand)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand, here and on hover. Was: color:#fff */
 .sb-link.on:hover{background:var(--brand);color:var(--on-brand)}
 .sb-link .lbl{flex:1;min-width:0}
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (e), §13 DI2-D2; Q218 (a)): the «التواصل» link's unread pill — the teacher's .sb-link .pill
+   geometry (teacher.html, P4 / P6), neutral navy, never red: --brand on --brand-soft, the form of .dmx-lead. Its own fill does not change
+   on the lit link (.sb-link.on), so one pair reads on both: 9.85:1 light (#1E3A5F on #E8EEF5), 4.84:1 dark (#6E92C9 on #1C2536)
+   (plans/district/di2-pillcontrast.mjs). Was: none (no count on the link). */
+.sb-link .pill{margin-inline-start:auto;background:var(--brand-soft);color:var(--brand);font-size:.68rem;font-weight:800;
+   min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
 .sb-foot{border-top:1px solid var(--line);padding:.6rem}
 .sb-user{display:flex;align-items:center;gap:.6rem;padding:.55rem .6rem;border-radius:11px}
 .sb-user .av{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0}
@@ -196,7 +202,8 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .card-h h3{font-size:1rem;display:flex;align-items:center;gap:.5rem}
 .card-h h3 .lic{color:var(--brand)}
 .chip{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
-.chip-brand{background:var(--brand-soft);color:var(--brand)}
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 5 (c); Q247 (a); §13 DI2-D8, DI2-D28): .chip-brand removed, freed with the fallback page's chip (its
+   only use). Was: .chip-brand{background:var(--brand-soft);color:var(--brand)} */
 .chip-gray{background:var(--gray-soft);color:var(--ink-2)} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d); Q212 (a)): on the grey tint, --ink-2: 9.15:1 light, 10.72 dark (--muted was 4.20 light). Was: color:var(--muted) */
 /* 2026-10-22 session D part D3 (DECISIONS-D3 §2 + §6): the quieter sample tag on a chip (the «مراجعة البلاغات» rows) — the
    .sampleband recipe at the chip's own size, 4.76:1 light / 6.92:1 dark */
@@ -233,11 +240,18 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .dsec-h{display:flex;align-items:center;gap:.55rem;font-size:1.14rem;font-weight:800;font-family:var(--dis);margin:1.8rem 0 .9rem}
 .dsec-h .lic{color:var(--brand)}
 .dsec-h .sampleband{margin-inline-start:auto;font-family:var(--ar)}
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a), §13 DI2-D4; Q223 (a); A-29): the section titles are <h2> (h2.dsec-h), between the page's <h1>
+   and the cards' <h3>, and keep the class's look: its size, weight, family and margin are the class's own; the global h2 rule's letter-spacing
+   (-.01em) does not reach it (inherit, as the <div> it was). Was: <div class="dsec-h">, no rule */
+h2.dsec-h{letter-spacing:inherit}
 /* insights — ranked, NEUTRAL (no traffic-light alarms) */
 .dins-list{display:flex;flex-direction:column}
 .dins-row{display:flex;align-items:center;gap:.9rem;padding:.95rem 1.2rem;border-top:1px solid var(--line-2);text-align:start;width:100%;background:none;transition:background var(--t)}
 .dins-row:first-child{border-top:0}
 .dins-row:hover{background:var(--surface-2)}
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); A-31): a row that does nothing on click (a <div>, not a <button>: the school page's
+   concern rows; the calendar's day rows have .dcal-static's own rule) draws no hover tint. Was: .dins-row:hover tinted every row */
+.dins-row:not(button):hover{background:none}
 .dins-rank{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand);font-family:var(--dis);font-weight:800;font-size:.95rem;display:grid;place-items:center;flex-shrink:0}
 .dins-ico{width:34px;height:34px;border-radius:10px;background:var(--gray-soft);color:var(--ink-2);display:grid;place-items:center;flex-shrink:0}
 .dins-main{flex:1;min-width:0}
@@ -326,7 +340,8 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 /* placeholder */
 .dplace{text-align:center;padding:3.5rem 1.5rem;color:var(--muted)}
 .dplace .pic{width:64px;height:64px;border-radius:18px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 1.1rem}
-.dplace h3{font-size:1.15rem;color:var(--ink);margin-bottom:.4rem}
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 5 (c); Q245 (a); §13 DI2-D8, DI2-D28): .dplace h3 removed, freed with the card's h3. Was:
+   .dplace h3{font-size:1.15rem;color:var(--ink);margin-bottom:.4rem} */
 .dplace p{max-width:40ch;margin:0 auto .9rem}
 /* canonical back pill */
 .cvx-back{display:inline-flex;align-items:center;gap:.3rem;padding:.4rem .8rem;margin-bottom:1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:.84rem;font-weight:700;cursor:pointer;transition:background var(--t),border-color var(--t)}
@@ -391,6 +406,10 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .dmap-scrim{position:absolute;inset:0;z-index:3}
 .dmap-pop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(320px,90%);background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--tc);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.28);padding:1.1rem 1.2rem;z-index:4;animation:dmapPop .18s cubic-bezier(.4,0,.2,1)}
 @keyframes dmapPop{from{opacity:0;transform:translate(-50%,-50%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (b), §13 DI2-D4; Q221 (a)): the popup, a dialog with no field, takes focus itself when it opens
+   (tabindex -1, the school's rule for a dialog with no field) — a landing point, not a control, so no ring, as the school's .modal:focus
+   (SC2 stage 1). Was: none (the popup took no focus) */
+.dmap-pop:focus{outline:none}
 .dmap-x{position:absolute;top:.6rem;inset-inline-end:.6rem;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:color var(--t),border-color var(--t)}
 .dmap-x:hover{color:var(--ink);border-color:var(--brand)}
 .dmap-pop-h{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem;padding-inline-end:2rem}
@@ -441,6 +460,11 @@ button.dan-row:hover{background:var(--surface-2)}
 .dmx-corner{align-self:end}
 .dmx-head{text-align:start;background:var(--surface-2);border:1px solid var(--line);border-top:3px solid var(--tc);border-radius:12px;padding:.7rem .85rem;cursor:pointer;transition:box-shadow var(--t),transform var(--t);font-family:inherit;display:flex;flex-direction:column;gap:.25rem}
 .dmx-head:hover{box-shadow:var(--sh-2);transform:translateY(-2px)}
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b), §13 DI2-D4; Q225 (a); A-30): each school's head button sits in its column head (.dmx-hc,
+   role="columnheader"), which takes the grid cell the button had; the button fills it as before (the cell's full width and the row's
+   height; it may shrink below its content, as in the minmax(0,1fr) track it filled). Was: the button was the grid item */
+.dmx-hc{display:flex;min-width:0}
+.dmx-hc>.dmx-head{flex:1 1 0;min-width:0}
 .dmx-hname{font-weight:800;font-size:.9rem;color:var(--ink);line-height:1.3}
 .dmx-hbig{font-family:var(--dis);font-weight:800;font-size:1.5rem;color:var(--brand);line-height:1}
 .dmx-hlbl{font-size:.67rem;font-weight:700;color:var(--muted)}
@@ -602,6 +626,12 @@ button.dan-row:hover{background:var(--surface-2)}
 .cvx-row.is-unread{background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
 .cvx-row.is-unread .cvx-name{font-weight:800}
 .cvx-row.is-unread .cvx-prev{color:var(--ink-2);font-weight:600}
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (d), §11 (d), DI2-D4; Q217 (a)): an unread row holds its hidden «غير مقروءة: ‹n›» (.msg-vh,
+   the gated attachCSS class: position:absolute), so the row is made its containing block: the 1 px box stays inside the row and scrolls
+   with the list. Without it, once .content's fadeUp has ended (its transform gone), the box's containing block is the page, and a row
+   below the list's fold lengthened the page's own scroll extent (measured at 1440, grouped: html 900 → 1387 px; at 390, flat: 844 → 873;
+   plans/district/di2-s1-overflow.mjs). No offset and no z-index: nothing is drawn elsewhere. Was: none (the row was not positioned). */
+.cvx-row.is-unread{position:relative}
 /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), §13 DI1-D4; owner Q212 (a); the teacher's T-26 unread row): on the unread row's and the open
    row's brand tints (5% and 7%) the time and the preview draw --ink-2 (about 9.2:1 light; --muted was 4.36 / 4.21). Was: color:var(--muted) */
 .cvx-row.is-unread .cvx-ts,.cvx-row.is-active .cvx-ts,.cvx-row.is-active .cvx-prev{color:var(--ink-2)}
@@ -620,7 +650,10 @@ html[dir="ltr"] .tw-own{text-align:left}
 .cvx-back:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .cvx-back .lic{width:16px;height:16px}
 .cvx-headmeta{display:flex;flex-direction:column;gap:.12rem;min-width:0}
-.cvx-headmeta b{color:var(--ink);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a), §13 DI2-D4; Q223 (a); B-35): the conversation's name is a heading (<h2>), with the <b>'s
+   look kept: the body's family, 700 (the <b>'s bolder over the body's 400) and the body's letter-spacing, so neither the global h2 rule's
+   family, weight and letter-spacing nor its size reach it. Was: .cvx-headmeta b{…} (a <b>) */
+.cvx-headmeta h2{color:var(--ink);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit;font-weight:700;letter-spacing:inherit}
 .cvx-headrole{font-size:.8rem;font-weight:700;color:var(--brand)}
 .cvx-childchip{display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;font-weight:700;color:var(--ink-2);background:color-mix(in srgb,var(--cc) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--cc) 35%,transparent);border-radius:999px;padding:.2rem .55rem;flex-shrink:0}
 /* ===== PHASE 15 — two-pane triage: list pane + thread pane, honest session unread ===== */
@@ -725,7 +758,13 @@ html[dir="ltr"] .tw-own{text-align:left}
 .dpal-scrim{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;backdrop-filter:blur(2px)}
 .dpal{position:fixed;top:11vh;left:50%;transform:translateX(-50%);z-index:61;width:min(620px,92vw);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-3);overflow:hidden;animation:palPop .18s cubic-bezier(.4,0,.2,1) both}
 .dpal-field{display:flex;align-items:center;gap:.6rem;padding:.85rem 1.05rem;border-bottom:1px solid var(--line);color:var(--muted)}
-.dpal-field input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:1.02rem;font-weight:600;color:var(--ink)} /* 2026-12-03 DI1 (DI1-D23 (6); the review of 040c905, finding 6): min-width:0, so the input shrinks inside its field at 390 and 360 (its intrinsic 340 px ran past the field and the close button off the palette). Was: no min-width (auto) */
+.dpal-field input{flex:1;min-width:0;border:0;background:none;font-size:1.02rem;font-weight:600;color:var(--ink)} /* 2026-12-03 DI1 (DI1-D23 (6); the review of 040c905, finding 6): min-width:0, so the input shrinks inside its field at 390 and 360 (its intrinsic 340 px ran past the field and the close button off the palette). Was: no min-width (auto) */
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (a); Q221 (a)): the palette's field shows a visible focus — the page's focus ring (:focus-visible,
+   the composer fields' ring: .chat-input input and .dir-input keep it, DI1 stage 6 (e)); its outline:none goes. Was: outline:none in the rule
+   above (the focused field drew nothing) */
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (a), §13 DI2-D4; Q221 (a)): the palette's results are a listbox whose options sit in one group per
+   label (palResultsHtml); the group adds no box (display:contents), so every row and label lays out as before. Was: none */
+.dpal-grp{display:contents}
 .dpal-field input::placeholder{color:var(--muted);opacity:1;font-weight:500} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d); Q212 (a); P9's placeholder rule): 4.76:1 light, 6.92 dark (was 2.56 / 3.73). Was: color:var(--faint) */
 .dpal-esc{font-family:var(--dis);font-size:.72rem;font-weight:700;padding:.2rem .5rem;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);color:var(--muted);cursor:pointer}
 .dpal-esc:hover{color:var(--ink);border-color:var(--gray)}
@@ -821,6 +860,22 @@ html[dir="ltr"] .tw-own{text-align:left}
   .sidebar.open{visibility:visible;transition-delay:0s}
   .content :is(h1,h2,h3)[tabindex="-1"]:focus{outline:none} /* §drawer: the new page's heading, focused after a page is chosen from the drawer, is a landing point, not a control — no ring */
 }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d), (e), §13 DI2-D4; Q222 (a)) — the teacher's line (teacher.html, P8; the school's SC2 copy),
+   byte for byte: a heading focused as a landing point (tabindex -1 only while focused: an arrival from setView or navTo on a laptop as on a
+   phone, a record opener's or calGoto's heading, a pick's card heading, the focus kept across a redraw) draws no ring at EVERY width, the
+   top-level copy of the §drawer rule above, which applies at 860 px and below only; #main and the sign-in card's heading are named as in
+   the teacher's line: stage 3's skip link (skipToMain) lands on #main's heading (the first selector) or, with no heading drawn, on #main
+   itself (the second); the sign-in card's heading takes no landing focus in the district (the school's authArrive is not copied,
+   DI2-D19), so the third matches nothing. Was: none (at 861 px and above such a heading would draw the page's ring)
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a); review B finding 4; §13 DI2-D29): the comment only, for stage 3's skip link. Was: "#main
+   and the sign-in card's heading are named as in the teacher's line and match nothing in the district yet." */
+.content :is(h1,h2,h3)[tabindex="-1"]:focus,#main[tabindex="-1"]:focus,.auth-card h2[tabindex="-1"]:focus{outline:none}
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a); Q223 (a); A-28) — the school's skip link (SC2, school.html; the teacher's P8, T-44), its
+   two rules byte for byte: «تخطَّ إلى المحتوى» (.skip-link) is the shell's first Tab stop, off screen until it has focus; Enter puts focus
+   on the page's main heading (skipToMain), else on <main id="main"> (the rule above: no ring). It is fixed, so the .shell grid gives it no
+   cell. Was: none */
+.skip-link{position:fixed;top:.6rem;inset-inline-start:.6rem;z-index:400;padding:.65rem 1rem;border-radius:10px;background:var(--surface);color:var(--ink);border:1.5px solid var(--brand);font-weight:800;font-size:.9rem;text-decoration:none;box-shadow:var(--sh-3)}
+.skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;border:0;overflow:hidden;white-space:nowrap}
 @media(max-width:760px){
   .content{padding:1.2rem 1rem}
   .auth{grid-template-columns:1fr} .auth-art{display:none}
@@ -1228,6 +1283,10 @@ const T = {
      sign-in notice (dNoAcctNotice), never a toast. Was: pwdWrong «كلمة المرور غير صحيحة» / "Incorrect password". */
   langBtn:{ar:'English',en:'العربية'},
   menuA11y:{ar:'القائمة',en:'Menu'},
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §0, §1 stage 3 (a); Q223 (a); A-28) — the school's skipToContent (SC2, the teacher's P8; byte for byte):
+     the skip link's words; the teacher's tabBarA11y (P8; byte for byte): the phone tab bar's name. Was: none. */
+  skipToContent:{ar:'تخطَّ إلى المحتوى',en:'Skip to content'},
+  tabBarA11y:{ar:'التنقّل السريع',en:'Quick navigation'},
   pwd:{ar:'كلمة المرور',en:'Password'},
   email:{ar:'البريد الإلكتروني',en:'Email'},
   /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (d); owner Q194 (a)): rememberMe is gone with its checkbox (ticked, connected to nothing), as
@@ -1250,6 +1309,11 @@ const T = {
   logout:{ar:'تسجيل الخروج',en:'Sign out'},
   switchLight:{ar:'الوضع الفاتح',en:'Light mode'},
   switchDark:{ar:'الوضع الداكن',en:'Dark mode'},
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a); Q223 (a); A-28; §13 DI2-D20): the account menu's theme item is NAMED by what a press
+     does, the student's and the parent's words byte for byte (their switchLight / switchDark values); its visible words stay
+     (switchLight / switchDark above), which the name contains. Was: none (the item named by its visible words, the theme only) */
+  dThemeToLight:{ar:'التبديل إلى الوضع الفاتح',en:'Switch to light mode'},
+  dThemeToDark:{ar:'التبديل إلى الوضع الداكن',en:'Switch to dark mode'},
   noData:{ar:'لا توجد بيانات',en:'No data'},
 
   /* district identity */
@@ -1289,6 +1353,10 @@ const T = {
   dNeedsReviewSub:{ar:'ملاحظات مرتّبة بحسب الأولوية — للمتابعة، لا للإنذار.',en:'Observations ranked by priority — for follow-up, not alarm.'},
   dByType:{ar:'الأداء بحسب نوع المدرسة',en:'Performance by school type'},
   dTrend:{ar:'اتجاه أداء المنطقة',en:'District performance trend'},
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); A-30; §13 DI2-D5): a line chart's name — its card's heading, then its first and last points
+     (the figure as pct2 draws it, the month as the axis names it): «اتجاه أداء المنطقة: من ٧٤٫٠٠٪ في يناير إلى ٧٨٫٠٠٪ في يونيو». Was: none
+     (role="img" with no name). */
+  dChartName:{ar:'{t}: من {a} في {la} إلى {b} في {lb}',en:'{t}: from {a} in {la} to {b} in {lb}'},
   dSubjects:{ar:'أداء المواد على مستوى المنطقة',en:'District-wide subject performance'},
   dSubjectsSub:{ar:'متوسط كل مادة عبر المدارس — الأدنى أولاً.',en:'Each subject’s average across schools — lowest first.'},
   dTypeSchools:{ar:'المدارس',en:'Schools'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a), "with the drafts as written"; A-8): a label before the number («المدارس: ٢» / "Schools: 2"). Was: «مدارس» / "schools" after it
@@ -1316,6 +1384,9 @@ const T = {
   dSchoolsLead:{ar:'كل المدارس في المنطقة — مرتّبة لإبراز ما يحتاج المتابعة.',en:'Every school in the district — ordered to surface what needs follow-up.'},
   dSchoolDetail:{ar:'تفاصيل المدرسة',en:'School details'},
   dFilterAll:{ar:'الكل',en:'All'},
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); A-31, B-26): the name of the stage chips' group (the schools list) and of the stage pills'
+     group (the conversations). Was: none (the groups unnamed). */
+  dStageFilter:{ar:'تصفية حسب المرحلة',en:'Filter by stage'},
   dSortBy:{ar:'ترتيب',en:'Sort'},
   dSortPerf:{ar:'الأداء (الأدنى أولاً)',en:'Performance (lowest first)'},
   dSortAttn:{ar:'الحضور (الأدنى أولاً)',en:'Attendance (lowest first)'},
@@ -1338,6 +1409,9 @@ const T = {
   dAnalysisLead:{ar:'ظواهر تتكرر عبر المدارس — لرصد الضعف المنهجي، لا لمقارنة فردية.',en:'Patterns that recur across schools — to spot systemic weakness, not to single anyone out.'},
   dAnBySubject:{ar:'بحسب المادة',en:'By subject'},
   dAnBySchool:{ar:'بحسب المدرسة',en:'By school'},
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); A-31): the name of the analysis's pivot (by subject, by school); the subject picker's group
+     is named by the existing dAnPickSubject («اختر مادة» / "Pick a subject"). Was: none (the groups unnamed). */
+  dAnPivot:{ar:'عرض التحليل',en:'Analysis view'},
   dAnPickSubject:{ar:'اختر مادة',en:'Pick a subject'},
   dAnPickSchool:{ar:'اختر مدرسة',en:'Pick a school'},
   dAnFinding:{ar:'الظاهرة المرصودة',en:'Observed phenomenon'},
@@ -1356,6 +1430,7 @@ const T = {
   dPalTitle:{ar:'بحث سريع',en:'Quick search'},
   dPalClose:{ar:'إغلاق',en:'Close'},
   dSrchNone:{ar:'لا نتائج',en:'No results'},
+  dSrchCount:{ar:'النتائج',en:'Results'}, // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b), §13 DI2-D7; Q227 (a); A-32): the searches' status line, a label before its colon in DI1's form («النتائج: ٣» / "Results: 3"; dSrchNone when there are none). Was: none
   dSrchHint:{ar:'اكتب اسم مدرسة للبحث.',en:'Type a school name to search.'},
   dCmpAddPlaceholder:{ar:'أضف مدرسة للمقارنة…',en:'Add a school to compare…'},
   dCmpMaxHint:{ar:'بلغت الحد الأقصى (٣ مدارس). أزِل واحدة لإضافة أخرى.',en:'Maximum reached (3 schools). Remove one to add another.'},
@@ -1388,7 +1463,7 @@ const T = {
   dCmpOverall:{ar:'الأداء العام',en:'Overall performance'},
   dCmpTop:{ar:'الأعلى',en:'Top'},
   dCmpTie:{ar:'متعادل',en:'Tied'},
-  dCmpLegend:{ar:'«الأعلى» يُشير إلى المتصدّر في كل مؤشر، والرقم بعده هو الفارق عن المدرسة التالية.',en:'“Top” marks the leader in each metric; the number after it is the gap to the next school.'},
+  dCmpLegend:{ar:'«الأعلى» يُشير إلى المتصدّر في كل مؤشر عدا عدد الطلاب، والرقم بعده هو الفارق عن المدرسة التالية.',en:'“Top” marks the leader in each metric except enrolment; the number after it is the gap to the next school.'}, // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 5 (b); Q244 (a)): the enrolment row marks no leader, so the legend says so. Was: {ar:'«الأعلى» يُشير إلى المتصدّر في كل مؤشر، والرقم بعده هو الفارق عن المدرسة التالية.',en:'“Top” marks the leader in each metric; the number after it is the gap to the next school.'}
 
   /* placeholder */
   /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §1; owner: roadmap wording becomes "not in the demo", never a promised feature) — were «قيد الإنشاء» /
@@ -1396,7 +1471,8 @@ const T = {
   /* 2026-11-15 font part (DECISIONS-FONT §1.1; owner yes, uniformity) — dSoonTitle (was «هذه الصفحة غير متاحة في النسخة التجريبية» / "This page isn’t available in the demo"), dSoonChip and dSoon (were «غير متاحة» / "Unavailable"). */
   dSoonTitle:{ar:'هذه الصفحة خارج النسخة التجريبية',en:'This page isn’t in the demo'},
   dSoonBody:{ar:'اختر صفحة من القائمة.',en:'Choose a page from the menu.'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (i), §13 DI1-D1; owner Q207 (a); B-10): the body says what the page does (it shows only this card). Was: «يظهر هنا شكل الصفحة وبيانات تجريبية فقط.» / "Only the page’s layout and sample data show here."
-  dSoonChip:{ar:'خارج النسخة التجريبية',en:'Not in the demo'},
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 5 (c), §13 DI2-D8; Q247 (a)): dSoonChip leaves T — its one use, the fallback page's chip beside
+     the heading, goes (its words are inside the heading). Was: the key dSoonChip, «خارج النسخة التجريبية» / "Not in the demo", here */
 
   /* settings (الإعدادات) */
   dSetLead:{ar:'اللغة والمظهر وتسجيل الخروج',en:'Language, appearance & sign-out'},
@@ -1420,6 +1496,8 @@ const T = {
   dcalInspection:{ar:'زيارة وتفتيش',en:'Inspection & visit'},
   dcalEvent:{ar:'فعالية المنطقة',en:'District event'},
   dcalAll:{ar:'الكل',en:'All'},
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-26): the name of the calendar's type filter. Was: none (role="group" unnamed). */
+  dcalTypeFilter:{ar:'نوع الفعالية',en:'Event type'},
   dcalNoUpcoming:{ar:'لا فعاليات قادمة',en:'No upcoming events'},
   dcalNoEvents:{ar:'لا فعاليات في هذا اليوم',en:'No events on this day'},
   dcalNext:{ar:'التالي',en:'Next'},
@@ -1564,11 +1642,13 @@ const T = {
   drvNote:{ar:'الملاحظة',en:'Note'},
   drvCopy:{ar:'نسخة محفوظة من المحادثة',en:'Saved copy of the conversation'},
   drvReportedMsg:{ar:'الرسالة المُبلَغ عنها',en:'Reported message'},
-  drvMark:{ar:'تمت المراجعة',en:'Mark reviewed'},
-  drvDoneBy:{ar:'راجعها',en:'Reviewed by'},
+  drvMark:{ar:'تعليم كمُراجَع',en:'Mark reviewed'}, // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (a); Q226 (a), «تعليم كمُراجَع» as drafted; R-20): the button's Arabic an action, as its English. Was: {ar:'تمت المراجعة',en:'Mark reviewed'}
+  drvDoneBy:{ar:'راجعها',arF:'راجعتها',en:'Reviewed by'}, // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (a); Q226 (a), as C14): arF beside a woman reviewer — t('drvDoneBy', dcGenderOf(reviewedBy)), the school's mrvDoneBy. Was: {ar:'راجعها',en:'Reviewed by'}
   drvStNew:{ar:'بانتظار المراجعة',en:'Awaiting review'},
   drvStReviewed:{ar:'تمت المراجعة',en:'Reviewed'},
   drvStAll:{ar:'الكل',en:'All'},
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-26): the name of the review's status tabs. Was: none (role="group" unnamed). */
+  drvStGroup:{ar:'حالة البلاغ',en:'Report status'},
   drvNone:{ar:'لا توجد بلاغات',en:'No reports'},
   rpRoleStudent:{ar:'طالب',en:'Student'},
   rpRoleParent:{ar:'ولي أمر',en:'Guardian'},
@@ -1576,6 +1656,14 @@ const T = {
   dcBack:{ar:'رجوع',en:'Back'},
   dcSend:{ar:'إرسال',en:'Send'},
   dcTypeMessage:{ar:'اكتب رسالة رسمية…',en:'Write an official message…'},
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §0, §1 stage 1 (b), (c), (d), (e); Q217 (a), Q218 (a)) — the student's three keys (ST stage 2; PA's, byte for
+     byte): msgBox names the message box (#dc-input; the placeholder stays dcTypeMessage); msgEmpty is the notice of an empty «إرسال» (PA's
+     Q28); unreadWord is the counted word hidden on an unread conversation row («غير مقروءة: ‹n›», PA's Q30) and spoken in the «التواصل»
+     link's name (countName, the teacher's). unreadWord is feminine (a conversation, محادثة). Was: none (the box named by its placeholder,
+     an empty send silent, the row's dot named «غير مقروء» with no count). */
+  msgBox:{ar:'اكتب رسالة',en:'Type a message'},
+  msgEmpty:{ar:'اكتب رسالة أو أرفق ملفًا',en:'Write a message or attach a file'},
+  unreadWord:{ar:'غير مقروءة',en:'unread'},
   dcThread:{ar:'محادثة',en:'Conversation'},
   dcMessageAdmin:{ar:'مراسلة إدارة المدرسة',en:'Message the administration'},
   dcContactsN:{ar:'المراسلات',en:'Threads'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a), "with the drafts as written"; B-9): a label before the number («المراسلات: ١» / "Threads: 1"). Was: «مراسلات» / "threads" after it
@@ -1584,6 +1672,9 @@ const T = {
   dcFilterUnread:{ar:'غير مقروء',en:'Unread'},
   dcFilterAdmins:{ar:'الإدارات',en:'Administrations'},
   dcFilterTeachers:{ar:'المعلّمون',en:'Teachers'},
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-26): the conversations' tabs are a group named by the teacher's convFilter (P8, T-90;
+     byte for byte). Was: none (role="group" unnamed). */
+  convFilter:{ar:'تصفية المحادثات',en:'Filter conversations'},
   dcStageAll:{ar:'كل المراحل',en:'All stages'},
   dcConvsN:{ar:'المحادثات',en:'Conversations'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a), "with the drafts as written"; B-9): a label before the number («المحادثات: ٣» / "Conversations: 3"). Was: «محادثة» / "conversations" after it
   dcGroupBySchool:{ar:'حسب المدرسة',en:'By school'},
@@ -1595,6 +1686,9 @@ const T = {
   dcDirectives:{ar:'التعميمات والإشعارات الصادرة',en:'Issued circulars & notices'},
   dcKindDirective:{ar:'تعميم رسمي',en:'Official circular'},
   dcKindNotice:{ar:'إشعار للأسر',en:'Family notice'},
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-26): the name of the circulars' kind choice (an official circular, a family notice).
+     Was: none (role="group" unnamed). */
+  dcKindGroup:{ar:'نوع الإصدار',en:'Publication type'},
   dcScopeAll:{ar:'جميع المدارس',en:'All schools'},
   /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (c), §13 DI1-D11, DI1-D12; owner Q201 (a); A-7, B-7): one key per stage, read by
      typeAllName at both sites (the palette's stage row and the circulars' scope: the radios and a circular's chip), grammatical in both
@@ -3911,8 +4005,98 @@ function icon(name,opts){
 
 /* ---------- chrome control helpers ---------- */
 function toast(msg,kind,ms){ const w=document.getElementById('toasts'); const el=document.createElement('div'); el.className='toast '+(kind||'ok'); el.textContent=msg; w.appendChild(el); setTimeout(()=>el.remove(),ms||2600); msgSay(msg,kind==='err',ms); } // §toasts: read out as well (msgSay, §attachments block)
-function setView(v){ DB.view=v; DB.ui.sbOpen=false; DB.ui.acctMenu=false; render(); } // §account menu: navigating closes it
-function navTo(v){ const d=drawerSnap(); setView(v); window.scrollTo(0,0); drawerAfterNav(d); } // NAV-TAB clicks only — resets PAGE scroll; deep-links (openSchool/dcOpen) and back keep setView untouched
+/* ===== §focus — 2026-12-05 DI2 (DECISIONS-DI2 §0, §1 stage 2 (d); Q222 (a)) — the school's render-focus helpers (SC2 stage 2 and stage 3,
+   school.html §focus; the teacher's P2 §3), copied by convention (not a gated block), byte for byte; only this header is the district's.
+   render() keeps focus. Before #app is rebuilt, renderFocusKey() notes the focused control's key — its data-fk, else its id — the view on
+   screen (RENDERED_VIEW: a click handler may have set DB.view already), and in a text field the caret / selection; after the rebuild
+   renderFocusBack() focuses the control with the same key (preventScroll) and puts the caret back (text fields only). A data-fk control that
+   is gone or cannot take focus (a «تعليم كمُراجَع» once marked, «اليوم» once on the current month) hands focus to the next keyed control
+   that followed it on its page (.content), else to the first one, else (nothing keyed is left) to the nearest heading above it that is
+   still there (tabindex -1 while it has focus) — never the page. Nothing changes when focus was on BODY or outside #app, when the control
+   has no key, or when the view changed (an arrival is setView's: the heading). The palette's own focus (its field while it is open) and
+   the map popup's run after, so they keep the last word; renderFocusKey(el) notes a given control instead of the focused one.
+   The keys: every control outside a dialog whose action leaves the page on screen and draws it again carries data-fk="‹area›:‹what›[:‹id›]",
+   unique on the page, in the district's own words: the schools' stage chips and sort (sch:), the analysis's pivot, subjects and search
+   (an:), compare's search and each pill's remove (cmp:), the calendar's filter, month arrows, «اليوم», day cells and agenda (cal:), the
+   conversations' tabs, stage pills, grouping toggle and rows (comm:), the circulars' kind, scope and «إصدار» (circ:), the review's tabs and
+   «تعليم كمُراجَع» (rev:), settings' language and theme (set:), the sign-in's language link (auth:lang). A control that opens a dialog keeps
+   none of its own (the palette's trigger, a map marker: the dialog returns focus to it); a control that goes to another page needs none
+   (the arrival). fkEl(k) / fkFocus(k): the keyed control k on the page when it can take focus, and focus on it (SC2 stage 3).
+   Backend: none — per-device view. */
+let RENDERED_VIEW=null;
+function renderFocusKey(el){
+  const a=el||document.activeElement, app=$app();
+  if(!a||a===document.body||!app||!app.contains(a)) return null;
+  const fk=a.getAttribute('data-fk'), id=a.id; if(!fk&&!id) return null;
+  const o={fk,id,view:RENDERED_VIEW,sel:null}; // the view the focused DOM belongs to (a click handler may already have set DB.view)
+  if(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&/^(text|search|tel|url|password)$/.test(a.type))) o.sel=[a.selectionStart,a.selectionEnd,a.selectionDirection];
+  if(fk){ const pg=(a.closest&&a.closest('.content'))||app; // SC2: the page's keys (the header above)
+    o.keys=[...pg.querySelectorAll('[data-fk]')].map(e=>e.getAttribute('data-fk')); o.at=o.keys.indexOf(fk);
+    o.heads=[...app.querySelectorAll('.content h1,.content h2,.content h3')].filter(h=>h.compareDocumentPosition(a)&Node.DOCUMENT_POSITION_FOLLOWING).reverse().map(h=>h.textContent.trim()); }
+  return o;
+}
+function renderFocusBack(o){
+  if(!o||o.view!==DB.view) return;
+  const app=$app(), m=new Map();
+  app.querySelectorAll('[data-fk]').forEach(e=>{ const k=e.getAttribute('data-fk'); if(!m.has(k)) m.set(k,e); });
+  const go=el=>{ if(!el) return false; el.focus({preventScroll:true}); return document.activeElement===el; };
+  let el=o.fk?m.get(o.fk):document.getElementById(o.id);
+  if(el&&!app.contains(el)) el=null;
+  if(go(el)){ if(o.sel&&el.setSelectionRange) try{ el.setSelectionRange(o.sel[0],o.sel[1],o.sel[2]||'none'); }catch(e){} return; }
+  if(!o.fk) return;
+  for(const k of o.keys.slice(o.at+1).concat(o.keys.slice(0,Math.max(o.at,0)))) if(k!==o.fk&&go(m.get(k))) return;
+  const hs=[...app.querySelectorAll('.content h1,.content h2,.content h3')].filter(h=>h.offsetParent!==null);
+  for(const tx of o.heads){ const h=hs.find(x=>x.textContent.trim()===tx); if(!h) continue;
+    h.setAttribute('tabindex','-1'); h.addEventListener('blur',()=>h.removeAttribute('tabindex'),{once:true}); if(go(h)) return; }
+}
+function fkEl(k){ const app=$app(); if(!k||!app) return null; const el=[...app.querySelectorAll('[data-fk]')].find(x=>x.getAttribute('data-fk')===k);
+  return el&&!el.disabled&&drawerVis(el)?el:null; }
+function fkFocus(k){ const el=fkEl(k); if(el) el.focus({preventScroll:true}); return !!el; }
+/* ===== §focus end ===== */
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d), (e); Q222 (a)): dLand(h) — a heading (or a card's heading) takes focus as a landing point:
+   tabindex -1 only while it has focus, no ring (the CSS beside §drawer's), no scroll — drawerArrive's form (the gated §drawer block) for a
+   heading the caller names: calGoto's day card, a pick's card when its field cannot take focus. Was: none. Backend: none — per-device view. */
+function dLand(h){ if(!h) return false; h.setAttribute('tabindex','-1'); h.addEventListener('blur',()=>h.removeAttribute('tabindex'),{once:true}); h.focus({preventScroll:true}); return document.activeElement===h; }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §0, §1 stage 3 (a); Q223 (a); A-28) — the school's skipToMain (SC2 stage 2, school.html §focus; the teacher's
+   P8, T-44), copied by convention, byte for byte (drawerVis, the gated §drawer block, only called): the skip link puts focus on the page's
+   main heading (tabindex -1 while it has it, no ring), else on <main> itself; the URL never changes (the default is prevented). Was: none.
+   Backend: none — per-device view. */
+function skipToMain(e){ if(e) e.preventDefault();
+  const h=['h1','h2','h3'].map(x=>[...document.querySelectorAll('#main '+x)].find(drawerVis)).find(Boolean)||document.getElementById('main'); if(!h) return false;
+  h.setAttribute('tabindex','-1'); h.addEventListener('blur',()=>h.removeAttribute('tabindex'),{once:true}); h.focus({preventScroll:true});
+  if(h.scrollIntoView) h.scrollIntoView({block:'nearest'}); return false; }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §0, §1 stage 4 (a); Q226 (a); R-20, B-31, B-32) — a row button's spoken name names its item: the school's actName
+   (SC2 stage 3), actNo and recIx (SC3 stage 2, Q178 (a)), copied by convention, byte for byte (school.html, after §focus):
+   • actName(k, x) — «‹words› — ‹item›», the plain words when there is no item; x is the item's text, the whole name escaped by the caller;
+   • actNo(keys, ranks) — what keeps those names unique however the data looks: keys holds, for the list being drawn, what each row's button
+     reads after its words (null for a row that draws no such button); where two rows read the same, each of them gains its number among
+     the rows that share that name, « (١)» / " (1)", in a stable record order (ranks[i], the record's place in its stored list, recIx; the
+     row's place when ranks is left out); every other row gains nothing;
+   • recIx(list, r) — the record's place in its stored list (by identity or id; 1e9 when it is not there).
+   The district's two lists: the review's «تعليم كمُراجَع» (drvActKey, the reporter, the date and the time) and compare's pills' «إزالة» (the
+   school). Was: none (each «تمت المراجعة» read alike, and both «إزالة» read «إزالة»). Backend: none — per-device view. */
+function actName(k,x){ return x?`${t(k)} — ${x}`:t(k); }
+function actNo(keys,ranks){ const g=new Map(); keys.forEach((k,i)=>{ if(k!=null){ if(!g.has(k)) g.set(k,[]); g.get(k).push(i); } });
+  const out=keys.map(()=>''), rk=i=>ranks?ranks[i]:i;
+  g.forEach(ix=>{ if(ix.length>1) ix.sort((a,b)=>{ const x=rk(a), y=rk(b); return x<y?-1:x>y?1:a-b; }).forEach((i,n)=>{ out[i]=` (${N(n+1)})`; }); });
+  return out; }
+function recIx(list,r){ const i=(list||[]).findIndex(x=>x===r||(!!r&&x.id!=null&&x.id===r.id)); return i<0?1e9:i; }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (a); Q226 (a); R-20): drvActKey(p, at) — the school's mrvActKey (SC3 stage 2, school.html), copied
+   by convention, byte for byte, named for the district's review (drv): what a review button reads after its words, the person (the report's
+   reporter, Q.msgReportParty) and the report's date and time as the row draws them («‹reporter› · ١٤ يونيو ٢٠٢٦ · ٠٩:٣٥»; «—» for a
+   person not found). Was: none. Backend: none — per-device view. */
+function drvActKey(p,at){ return (p?p.name:'—')+' · '+D(at.slice(0,10))+' · '+N(at.slice(11,16)); }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (b), (e); Q221 (a), Q222 (a)) — the school's setView and navTo (SC2 stage 2, school.html; the
+   teacher's P8 §1), copied by convention: a NEW screen (the view changed, or navTo's arrival, which clears RENDERED_VIEW) puts focus on its
+   main heading through drawerArrive (the §drawer block is only called) when no layer is open above the page — on a laptop as on a phone, so
+   focus no longer falls to BODY and the next Tab goes into the page; a nav tap is always an arrival (RENDERED_VIEW cleared first), so
+   render() keeps no focus key across it; a caller that moves focus afterwards (dcOpen's conversation, msgThreadArrive) keeps the last word.
+   And a page change closes the map popup (DB.ui.mapSchool cleared, Q221 (a)), as it closes the account menu. Was: function setView(v){
+   DB.view=v; DB.ui.sbOpen=false; DB.ui.acctMenu=false; render(); } and navTo without RENDERED_VIEW (the heading took focus only after a page
+   chosen from the open drawer, drawerAfterNav; the popup's school stayed open behind a page change). Backend: none — per-device view. */
+function setView(v){ const was=RENDERED_VIEW; DB.view=v; DB.ui.sbOpen=false; DB.ui.acctMenu=false; DB.ui.mapSchool=null; render(); // §account menu: navigating closes it
+  if(DB.currentUser&&was!==DB.view&&!drawerAbove()) drawerArrive(); }
+function navTo(v){ const d=drawerSnap(); RENDERED_VIEW=null; setView(v); window.scrollTo(0,0); drawerAfterNav(d); } // NAV-TAB clicks only — resets PAGE scroll; deep-links (openSchool/dcOpen) and back keep setView untouched
 /* ===== §drawer — the menu drawer at 860px and below (2026-10-07; the same block in all five portals) ===============
    ☰ opens and closes the drawer IN PLACE: the class flips on the same <aside> and nothing is re-rendered, so the .25s
    ease-out slide plays both ways from the start side (right in Arabic, left in English) and the drawer's markup is
@@ -4008,26 +4192,43 @@ document.addEventListener('keydown',acctKey);
 document.addEventListener('click',acctReturn,true);
 /* session-only recents (most-recent-first, deduped, cap 5) — NO localStorage, resets on reload. */
 function pushRecent(id){ const a=DB.ui.recentSchools; const i=a.indexOf(id); if(i>=0)a.splice(i,1); a.unshift(id); if(a.length>5)a.length=5; }
-function openSchool(id){ pushRecent(id); DB.ui.schoolId=id; setView('schoolDetail'); }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (e); Q222 (a)): a record opener is always an arrival — RENDERED_VIEW is cleared first, as navTo
+   does, so the school's page takes its heading's focus at every width (setView's drawerArrive) also when another school's page is the one
+   on screen (the palette, a compare head). Was: setView('schoolDetail') alone (focus fell to BODY; no arrival from one school to another) */
+function openSchool(id){ pushRecent(id); DB.ui.schoolId=id; RENDERED_VIEW=null; setView('schoolDetail'); }
 /* analysis pivot + selection setters */
 function dAnMode(m){ DB.ui.anMode=m; render(); }
 function dAnSubject(id){ DB.ui.anSubject=id; render(); }
 function dAnSchool(id){ DB.ui.anSchool=id; render(); }
-function openAnalysisSubject(id){ DB.ui.anMode='subject'; DB.ui.anSubject=id; setView('analysis'); }
+function openAnalysisSubject(id){ DB.ui.anMode='subject'; DB.ui.anSubject=id; RENDERED_VIEW=null; setView('analysis'); } // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (e); Q222 (a)): an arrival, as openSchool's note says. Was: no RENDERED_VIEW=null
 /* calendar month/selection controllers — all mutate DB.ui then render (views re-read fresh). */
 function calShift(delta){ let {y,m}=DB.ui.calYM; m+=delta; if(m<1){m=12;y--;} else if(m>12){m=1;y++;} DB.ui.calYM={y,m}; render(); }
-function calToday(){ const [ty,tm]=TODAY.split('-').map(Number); DB.ui.calYM={y:ty,m:tm}; DB.ui.calSel=TODAY; render(); }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d), §13; Q222 (a)): «اليوم» is not drawn on the current month, so once pressed it is gone; when
+   it had focus, focus goes to today's day cell (cal:day:‹today›, selected by the press), not to renderFocusBack's next key (the month's
+   first day). Was: render() alone (focus fell to BODY) */
+function calToday(){ const a=document.activeElement, k=a&&a.getAttribute?a.getAttribute('data-fk'):null;
+  const [ty,tm]=TODAY.split('-').map(Number); DB.ui.calYM={y:ty,m:tm}; DB.ui.calSel=TODAY; render();
+  if(k==='cal:today') fkFocus('cal:day:'+TODAY); }
 function calPick(iso){ DB.ui.calSel=iso; render(); }
 function dcalFilter(v){ DB.ui.calType=v; render(); }
-/* agenda/next tap: jump grid to the event month, select its day, scroll the detail card into view. */
+/* agenda/next tap: jump grid to the event month, select its day, scroll the detail card into view.
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (e); Q222 (a)): calGoto is a record opener — the day card's heading (#dcal-detail's h3, the
+   selected day's date) takes focus at every width (dLand: tabindex -1 while focused, no ring, no scroll of its own; the card's scroll is
+   as before). Was: the scroll alone (focus fell to BODY)
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-30; the school's B-34 form, acctQueueGo): the scroll is instant under reduced
+   motion (drawerReduced, the gated §drawer block, only called). Was: behavior:'smooth' always */
 function calGoto(iso){ const [yy,mm]=iso.split('-').map(Number); DB.ui.calYM={y:yy,m:mm}; DB.ui.calSel=iso; render();
-  const el=document.getElementById('dcal-detail'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); }
+  const el=document.getElementById('dcal-detail'); if(el) el.scrollIntoView({behavior:drawerReduced()?'auto':'smooth',block:'center'});
+  if(el) dLand(el.querySelector('.card-h h3')); }
 /* --- Phase 5 controllers: write-then-reflect (mutate via A.*, then render so the view re-reads Q.*) --- */
 /* dcOpen = FULL-VIEW thread entry (from the map / school detail): navigates to the standalone thread
    with a back-origin. Marks the conversation read via A.markDistrictRead — the single read record.
-   F5 (DECISIONS-F5 §3.4): a party not activated yet is refused by dcNoLogin first — the notice, nothing marked, nothing opened. */
+   F5 (DECISIONS-F5 §3.4): a party not activated yet is refused by dcNoLogin first — the notice, nothing marked, nothing opened.
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (a); Q217 (a), PA's Q27): the opened thread takes focus (msgThreadArrive) once it is drawn.
+   Was: A.markDistrictRead(key); DB.ui.convKey=key; DB.ui.threadReturn=ret||{view:'communication'}; setView('thread'); } (no focus move:
+   it fell to the page body). Backend: none — per-device view. */
 function dcOpen(key, ret){ const off=dcNoLogin(key); if(off){ toast(msgNoLoginNotice(off),'info',6500); return; }
-  A.markDistrictRead(key); DB.ui.convKey=key; DB.ui.threadReturn=ret||{view:'communication'}; setView('thread'); }
+  A.markDistrictRead(key); DB.ui.convKey=key; DB.ui.threadReturn=ret||{view:'communication'}; setView('thread'); msgThreadArrive(); }
 /* session F part F5 (DECISIONS-F5 §3.4, the owner's rule: only an activated account is messageable). A conversation with no
    messages yet is a START, so its party is judged there: the Q.msgRecipients row marked off:true (kitActivated), for the
    notice, or null. A conversation that already carries history always still opens and is never re-judged. Today it greys
@@ -4045,10 +4246,42 @@ function msgPickOpen(toRole,toId){ const off=dcNoLogin(toId); if(off){ toast(msg
 function dcBack(){ const r=DB.ui.threadReturn||{view:'communication'};
   if(r.schoolId) DB.ui.schoolId=r.schoolId;
   setView(r.view||'communication'); }
-/* التواصل two-pane: in-screen selection (stays on 'communication', opens in the thread pane). */
+/* التواصل two-pane: in-screen selection (stays on 'communication', opens in the thread pane).
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (a); Q217 (a), PA's Q27): the selected conversation takes focus (msgThreadArrive) — the
+   list's rows, the «رسالة جديدة» picker (msgPickOpen comes through here; the gated msgPickAfter then finds focus placed and leaves
+   it) and A.startConversation's first send. Q219 (a): still no dcNoLogin gate here. Was: A.markDistrictRead(key); DB.ui.convKey=key;
+   render(); const b=document.getElementById('dc-body'); if(b) b.scrollTop=b.scrollHeight; } (no focus move: a row's click left it
+   on the page body, the row being redrawn). Backend: none — per-device view. */
 function dcSelect(key){ A.markDistrictRead(key); DB.ui.convKey=key; render();
-  const b=document.getElementById('dc-body'); if(b) b.scrollTop=b.scrollHeight; }
-function dcDeselect(){ DB.ui.convKey=null; render(); }
+  const b=document.getElementById('dc-body'); if(b) b.scrollTop=b.scrollHeight; msgThreadArrive(); }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (a), stage 2 (e); Q217 (a), PA's Q27) — the phone's «رجوع» lands focus, as the parent's
+   pThreadBack: that conversation's own row in the list (found by its onclick, as the parent finds its card), brought into view
+   (drawerGo, the gated §drawer block, only called: the row may lie below the list's fold); else (the row is not drawn, as on the
+   «غير مقروء» tab once the conversation was read) the page's heading (drawerArrive, the same block; tabindex -1 only while it has
+   focus). The state effect is unchanged. Was: function dcDeselect(){ DB.ui.convKey=null; render(); } (focus fell to the page body).
+   Backend: none — per-device view. */
+function dcDeselect(){ const key=DB.ui.convKey; DB.ui.convKey=null; render();
+  const r=key?[...document.querySelectorAll('.dc2-list .cvx-row')].find(x=>x.getAttribute('onclick')===`dcSelect('${key}')`):null;
+  if(r&&drawerVis(r)) drawerGo(r); else drawerArrive(); }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §0, §1 stage 1 (a); Q217 (a), PA's Q27) — an opened conversation takes focus, copied from the parent's
+   msgThreadArrive (PA stage 2; the student's, ST stage 2; the teacher's, P8, P10; the owner's phone rule), district code outside every
+   block, adapted to the district's markup: on a laptop the typing box (#dc-input); on a phone — the gated picker's query,
+   (max-width:760px),(hover:none) and (pointer:coarse), as msgPickAfter — the newest message (the conversation's one Tab stop, the
+   newest that is not withdrawn: msgBubbles' own choice; msgRove, the gated menuJS block, only called), else, with no message yet,
+   the conversation's heading (.cvx-headmeta h2 from stage 3; .cvx-headmeta b before, made focusable with tabindex -1 only while it has focus, as drawerArrive does), never
+   the box, even with a draft text, so the on-screen keyboard never opens by itself. One function: dcSelect calls it (the list's
+   rows, the picker through msgPickOpen, A.startConversation) and dcOpen (the standalone thread from the map's popup and a school's
+   page). The pane is the page's one .chatx: the two-pane page's (.dc2, whose «رجوع» is the thread pane's .dc2-back) or the
+   standalone thread's. Was: none (focus fell to the page body). Backend: none — per-device view. */
+function msgThreadArrive(){
+  const pane=document.querySelector('.chatx'); if(!pane) return;
+  const phone=!!(window.matchMedia&&window.matchMedia('(max-width:760px),(hover:none) and (pointer:coarse)').matches), back=pane.querySelector('.cvx-back');
+  const bs=[...pane.querySelectorAll('.chat-body .bubble-msg[data-mk]')], b=pane.querySelector('.chat-body .bubble-msg[data-mk][tabindex="0"]')||bs[bs.length-1]||null, box=pane.querySelector('#dc-input:not([disabled])');
+  const head=pane.querySelector('.cvx-headmeta h2'); // 2026-12-05 DI2 stage 3 (a): the name is an <h2> (dcChat). Was: '.cvx-headmeta b'
+  const go=phone?(b||head||back):(box||b||back); if(!go) return;
+  if(go===b) msgRove(b);
+  if(go===head){ head.setAttribute('tabindex','-1'); head.addEventListener('blur',()=>head.removeAttribute('tabindex'),{once:true}); }
+  go.focus({preventScroll:true}); }
 function dcSetCommFilter(v){ DB.ui.dcFilter=v; render(); }
 function dcSetCommStage(v){ DB.ui.dcStage=v; render(); }
 function dcToggleGroup(){ DB.ui.dcGroup=!DB.ui.dcGroup; render(); }
@@ -4060,8 +4293,41 @@ function dcToggleGroup(){ DB.ui.dcGroup=!DB.ui.dcGroup; render(); }
 function dcIsUnread(cv){ return cv.unread>0; }
 /* schools map (دليل المدارس): open/close a marker popup; "فتح المحادثة" reuses the comms path
    (dcOpen with the s:<schoolId> admin key) with origin=schools so BACK returns to the map. */
-function dmapOpen(id){ DB.ui.mapSchool=id; render(); }
-function dmapClose(){ DB.ui.mapSchool=null; render(); }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (a), (b); Q221 (a)) — the two dialogs' Tab (the palette and the map popup), the school's dlgKey
+   form (SC2 stage 1, school.html §dialog): Tab and Shift+Tab wrap inside the dialog — from its last stop to its first and back, and from a
+   place that is not one of its stops (the popup itself, the page) to its first (Shift+Tab: its last). dDlgStops(d): the dialog's stops in
+   order, the controls the browser's Tab reaches (tabindex 0 or more, so the palette's options, tabindex -1, are not stops: the arrow keys
+   move among them). District code, outside every block. Was: none (Tab left both). Backend: none — per-device view. */
+function dDlgStops(d){ return [...d.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]')].filter(x=>x.tabIndex>=0&&!x.hidden&&drawerVis(x)); }
+function dDlgTrap(e,d){ const f=dDlgStops(d); if(!f.length){ e.preventDefault(); return; }
+  const a=document.activeElement, i=f.indexOf(a);
+  if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); }
+  else if(!e.shiftKey&&(i<0||i===f.length-1)){ e.preventDefault(); f[0].focus(); } }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (b), (c); Q221 (a)) — the map popup as a real dialog (the school's dialog rules, SC2 stage 1):
+   • dmapOpen: one pop-out at a time — the account menu and the palette close (DB.ui.acctMenu, DB.ui.palOpen); the popup (role=dialog,
+     aria-modal=true, named by its school, tabindex -1) takes focus itself, a dialog with no field (the school's dlgFirst), no ring
+     (.dmap-pop:focus);
+   • dmapKey: Tab and Shift+Tab stay inside it (dDlgTrap), Escape closes it as its ✕ does;
+   • dmapClose (✕, the map's dim layer, Escape): focus returns to its marker (found by its onclick, as dcDeselect finds its row), unless it
+     was on the page outside the popup (the school's dlgClose: then it is left there);
+   • a page change closes it (setView clears DB.ui.mapSchool), and so does the drawer or the account menu taking focus (dmapFocusIn: the
+     popup is taken off the page in place, dmapShut, no render — the drawer slides on undisturbed), since the drawer's and the menu's own
+     keys yield to a layer marked aria-modal above them (drawerAbove, the gated §drawer block, only read).
+   Was: function dmapOpen(id){ DB.ui.mapSchool=id; render(); } function dmapClose(){ DB.ui.mapSchool=null; render(); } (focus stayed on the
+   marker's place, BODY after the render; Tab and Escape did nothing; the popup outlived a page change). Backend: none — per-device view. */
+function dmapOpen(id){ DB.ui.mapSchool=id; DB.ui.acctMenu=false; DB.ui.palOpen=false; render();
+  const d=document.querySelector('.dmap-pop'); if(d) d.focus({preventScroll:true}); }
+function dmapClose(){ const id=DB.ui.mapSchool, a=document.activeElement, d=document.querySelector('.dmap-pop'), inside=!a||a===document.body||!!(d&&d.contains(a));
+  DB.ui.mapSchool=null; render(); if(!inside) return;
+  const mk=id?[...document.querySelectorAll('.dmap-mk')].find(x=>x.getAttribute('onclick')===`dmapOpen('${id}')`):null;
+  if(mk&&drawerVis(mk)) mk.focus({preventScroll:true}); else drawerArrive(); }
+function dmapShut(){ DB.ui.mapSchool=null; document.querySelectorAll('.dmap-pop,.dmap-scrim').forEach(x=>x.remove()); document.querySelectorAll('.dmap-mk.is-active').forEach(x=>x.classList.remove('is-active')); }
+function dmapKey(e){ if(!DB.ui.mapSchool||e.defaultPrevented) return; const d=document.querySelector('.dmap-pop'); if(!d) return;
+  if(e.key==='Escape'){ if(e.isComposing) return; e.preventDefault(); dmapClose(); return; }
+  if(e.key==='Tab') dDlgTrap(e,d); }
+function dmapFocusIn(e){ if(!DB.ui.mapSchool) return; const x=e.target; if(x&&x.closest&&x.closest('#sidebar,.acct-pop')) dmapShut(); }
+document.addEventListener('keydown',dmapKey);
+document.addEventListener('focusin',dmapFocusIn);
 /* F5 (DECISIONS-F5 §3.4): the no-login gate runs BEFORE the popup flag is cleared, so a refusal keeps the popup open
    with the notice (flag and DOM in step); dcOpen re-checks the same gate on the way through. */
 function dmapChat(id){ const off=dcNoLogin('s:'+id); if(off){ toast(msgNoLoginNotice(off),'info',6500); return; }
@@ -4071,13 +4337,50 @@ function dmapDetails(id){ DB.ui.mapSchool=null; openSchool(id); }
    one the composer was drawn for (the pane and the standalone thread share dcChat) */
 /* 2026-11-13 teacher pass P9 (DECISIONS-P9 §4; owner) — a message sent («إرسال» or Enter) puts focus back in the typing box
    (#dc-input) after this render (which had dropped it to BODY), as the teacher's msgSendNow does; a refusal draws nothing,
-   so focus stays where it was. District code; the §attachments seam is only called. Backend: none — per-device view. */
+   so focus stays where it was. District code; the §attachments seam is only called. Backend: none — per-device view.
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (b); Q217 (a), PA's Q28): the empty box's refusal is no longer silent — focus goes back in the
+   box and the neutral notice «اكتب رسالة أو أرفق ملفًا» shows (msgEmpty), by the button and by Enter alike, the parent's cvSend line as
+   written. Was: an empty box drew nothing and kept focus where it was (on «إرسال» for the button), like the other refusals. */
 function dcSend(key){ key=key||DB.ui.convKey; if(!document.getElementById('dc-input')) return;
   const r=msgComposeSend(key,'dc-input',(x,a)=>A.districtSendMessage(key,x,a));
+  if(r&&r.reason==='empty'){ const el=document.getElementById('dc-input'); if(el) el.focus(); toast(t('msgEmpty'),'info'); }
   if(r.ok){ render(); const b=document.getElementById('dc-body'); if(b) b.scrollTop=b.scrollHeight;
     const f=document.activeElement, el=document.getElementById('dc-input'); if(el&&(!f||f===document.body)) el.focus({preventScroll:true}); } }
 /* §attachments — the per-portal half of an assignment card: the district holds no assignments, so nothing opens */
 function msgAssignmentGo(){ return; }
+/* ===== §drafts — 2026-12-05 DI2 (DECISIONS-DI2 §0, §1 stage 4 (c); Q228 (a), Q129 (a)'s form; B-27) — the school's §drafts (SC2 stage 1,
+   school.html), copied by convention, its lines outside the modals byte for byte (the district has no modal: dlgDraft, draftKey and the
+   modal branch are not copied): what was typed in the circulars composer survives a redraw. One input / change listener notes each of the
+   composer's four fields (DRAFT_IDS: #dc-dtitle, #dc-dbody, #dc-dtitle-en, #dc-dbody-en) in DB.ui.drafts as it is typed (a per-device
+   view state: never sent, and not a change for DI3's guard); after every render draftRestore writes them back into the fields drawn, so a
+   kind, scope or language change keeps them. dcIssue takes the draft out before the write and puts it back on a refusal (the school's
+   composer rule), so a circular issued redraws the composer empty and a refused one keeps its text; sign-out ends the draft (logout).
+   DB.ui.drafts is not in the DB literal: the first value typed makes it. Was: none (a kind, scope or language change drew the four fields
+   empty). Backend: none — per-device view.
+   2026-12-05 DI2 (DECISIONS-DI2 §0's copy rule, §1 stage 4 (c); review B finding 4; §13 DI2-D29) — the copy, line by line against the
+   school's §drafts (school.html, SC2): byte for byte — draftVal; draftNote's first line and its last (the DRAFT_IDS test); the two
+   listeners; draftSet; draftRestore's first two lines (its head and const pd=DB.ui.drafts;); draftTake; draftPut. The
+   district's own: DRAFT_IDS's four ids (the school's: ann_…, inv_…, cal_…, cls_asg_…, cov_teacher). Left out, each the school's modal
+   or a school form's: draftKey (a modal checkbox's key); draftNote's modal lines (const md=el.closest('.modal'), k=draftKey(el); if(!k)
+   return; and if(md){ if(!MODAL) return; … DB.ui.dlgDraft … return; }); in draftRestore, the cls-pop's pop, the line dropping the invite
+   form's and a closed cls-pop's drafts (inv_, cls_asg_), the .modal skip (if(!el||el.closest('.modal')) continue; is if(!el) continue;),
+   cov_teacher's delete on a refused value (draftSet's result unread) and the dialog's restore (DB.ui.dlgDraft, dlgTop(), dlgSig) — so
+   the district's loop is one line. Was: "(the district has no modal: dlgDraft, draftKey and the modal branch are not copied)" alone. */
+const DRAFT_IDS=/^dc-(dtitle|dbody|dtitle-en|dbody-en)$/;
+function draftVal(el){ return el.type==='checkbox'||el.type==='radio'?el.checked:el.value; }
+function draftNote(e){ const el=e.target; if(!el||!el.closest||!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)||!DB.currentUser) return;
+  if(DRAFT_IDS.test(el.id)) (DB.ui.drafts||(DB.ui.drafts={}))[el.id]=draftVal(el); }
+document.addEventListener('input',draftNote,true);
+document.addEventListener('change',draftNote,true);
+function draftSet(el,v){ if(el.type==='checkbox'||el.type==='radio'){ el.checked=!!v; return true; }
+  if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===v)) return false;
+  el.value=v; return true; }
+function draftRestore(){
+  const pd=DB.ui.drafts;
+  if(pd){ for(const k of Object.keys(pd)){ const el=document.getElementById(k); if(!el) continue; draftSet(el,pd[k]); } } }
+function draftTake(re){ const pd=DB.ui.drafts||{}, out={}; for(const k of Object.keys(pd)) if(re.test(k)){ out[k]=pd[k]; delete pd[k]; } return out; }
+function draftPut(o){ Object.assign(DB.ui.drafts||(DB.ui.drafts={}),o); }
+/* ===== §drafts end ===== */
 function dcSetIssueType(k){ DB.ui.dcType=k; render(); }
 function dcSetScope(v){ DB.ui.dcScope=v; render(); }
 function dcIssue(){
@@ -4091,7 +4394,12 @@ function dcIssue(){
   /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (b), §13 DI1-D5; owner Q197 (a)): the payload carries the English twin as en / en_body, the
      names A.issueDirective and A.publishNotice store. Was: {title,body,scope,scopeType} */
   const payload={title,en,body,en_body:enBody,scope:scopeAll?'all':'type',scopeType:scopeAll?null:DB.ui.dcScope};
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (c); Q228 (a); B-27): the composer's draft is taken out before the write, so an issued circular
+     redraws the composer empty, and put back on a refusal (the fields keep their text) — the school's composer rule (§drafts). Was:
+     const r=isNotice?A.publishNotice(payload):A.issueDirective(payload); alone */
+  const dr=draftTake(/^dc-d/);
   const r=isNotice?A.publishNotice(payload):A.issueDirective(payload);
+  if(!(r&&r.ok)) draftPut(dr);
   if(r.ok){ toast(t('dcIssuedToast')); render(); }
   else if(r.reason==='empty'){ toast(t('dcEmptyToast'),'warn'); }
 }
@@ -4102,11 +4410,17 @@ function dcIssue(){
    on keystroke. HONEST: names+types only; unmatched free text → "لا نتائج", never a guessed map.
    ========================================================= */
 /* shared, outlined result row (carries the school's computed metrics).
-   onc = onclick expression; o = {on:highlighted, delay:stagger ms}. */
+   onc = onclick expression; o = {on:highlighted, delay:stagger ms}.
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (a); Q221 (a)): o.opt (the palette only) makes the row an option of the palette's listbox — its
+   id (the field's aria-activedescendant names it), role=option, aria-selected on the highlighted row, and out of the Tab order (tabindex
+   -1: the arrow keys move among the options while focus stays in the field). Compare's and the analysis's rows are unchanged. Was: no
+   o.opt
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): compare's and the analysis's rows take o.opt too (dcmp-opt-‹i›, dan-opt-‹i›),
+   and o.on on the highlighted one, as the palette's (dSrchKey). Was: o.opt the palette only */
 function srchRow(s,onc,o){
   o=o||{}; const c=typeColor(s.type);
   const style=`--tc:${c}${o.delay!=null?`;animation-delay:${o.delay}ms`:''}`;
-  return `<button class="dsrch-row${o.on?' on':''}" style="${style}" onclick="${onc}">
+  return `<button class="dsrch-row${o.on?' on':''}"${o.opt?` id="${o.opt}" role="option" aria-selected="${o.on?'true':'false'}" tabindex="-1"`:''} style="${style}" onclick="${onc}">
     <span class="dsrch-dot" style="background:${c}"></span>
     <span class="dsrch-rmain"><b>${esc(DB.lang==='ar'?s.name:s.en)}${schoolGenderHtml(s)}</b>
       <span class="dtype-chip" style="--tc:${c};--tk:${typeInk(s.type)}">${icon(typeMeta(s.type).ic,{size:11})} ${esc(s.typeName)}</span></span>
@@ -4127,12 +4441,17 @@ function palResultsHtml(){
   const items=palItems();
   if(!items.length) return q ? `<div class="dsrch-none">${icon('search',{size:22})}<span>${t('dSrchNone')}</span></div>`
                              : `<div class="dsrch-hint">${icon('search',{size:22})}<span>${t('dPalHint')}</span></div>`;
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (a), §13 DI2-D4; Q221 (a)): the rows are the options of a listbox (#dpal-results, palAria),
+     one group per label: the label is drawn as before and names its group (aria-labelledby; the label itself aria-hidden, so the listbox
+     holds groups of options only), the group a box-less wrapper (.dpal-grp, display:contents) around its rows; each row an option
+     (dpal-opt-‹i›, srchRow's o.opt and the stage row below). Was: <div class="dsrch-group">${lbl}</div> and the rows after it, plain
+     buttons */
   const idx=DB.ui.palIndex; let out=''; let i=0; let lastGroup='';
   items.forEach(it=>{
     const group = it.kind==='recent'?'recent' : it.kind==='type'?'type' : 'school';
     if(group!==lastGroup){
       const lbl = group==='recent'?t('dPalRecent') : group==='type'?t('dPalStages') : t('dPalSchools');
-      out+=`<div class="dsrch-group">${lbl}</div>`; lastGroup=group;
+      out+=`${lastGroup?'</div>':''}<div class="dsrch-group" id="dpal-g-${group}" aria-hidden="true">${lbl}</div><div class="dpal-grp" role="group" aria-labelledby="dpal-g-${group}">`; lastGroup=group;
     }
     const on = i===idx, delay=Math.min(i,10)*22;
     if(it.kind==='type'){
@@ -4144,23 +4463,111 @@ function palResultsHtml(){
          colon at every count label"): the count takes the stage cards' form, the label, a colon, then the number («المدارس: ٢» / "Schools: 2",
          dTypeSchools); the space between the two spans is not drawn (a flex row's gap spaces them) but is read. Was:
          <span class="num">${N(it.count)}</span><span class="dsrch-mlbl">[the key dAnSchoolsShort, removed by DI1-D23 (9)]</span> («٢ مدارس» / "2 schools") */
-      out+=`<button class="dsrch-row${on?' on':''}" style="--tc:${c};animation-delay:${delay}ms" onclick="palActivate(${i})">
+      out+=`<button class="dsrch-row${on?' on':''}" id="dpal-opt-${i}" role="option" aria-selected="${on?'true':'false'}" tabindex="-1" style="--tc:${c};animation-delay:${delay}ms" onclick="palActivate(${i})">
         <span class="dsrch-dot" style="background:${c}"></span>
         <span class="dsrch-rmain"><b>${typeAllName(it.type)}</b>
           <span class="dtype-chip" style="--tc:${c};--tk:${typeInk(it.type)}">${icon(typeMeta(it.type).ic,{size:11})} ${esc(typeName(it.type))}</span></span>
         <span class="dsrch-rmeta"><span class="dsrch-mlbl">${t('dTypeSchools')}:</span> <span class="num">${N(it.count)}</span></span>
       </button>`;
     } else {
-      const s=Q.schools().find(x=>x.id===it.id); if(s) out+=srchRow(s,`palActivate(${i})`,{on,delay});
+      const s=Q.schools().find(x=>x.id===it.id); if(s) out+=srchRow(s,`palActivate(${i})`,{on,delay,opt:`dpal-opt-${i}`});
     }
     i++;
   });
-  return out;
+  return out+(lastGroup?'</div>':'');
 }
-function palOpen(){ DB.ui.palOpen=true; DB.ui.palQuery=''; DB.ui.palIndex=0; render();
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (a), (c); Q221 (a)) — the palette as a real dialog (the school's dialog rules, SC2 stage 1):
+   • palOpen: one pop-out at a time — the account menu and the map popup close (DB.ui.acctMenu, DB.ui.mapSchool); its opener is noted
+     (PAL_BACK: renderFocusKey's note of the control that had focus, when it has a key; none for the top bar's trigger, BODY or a control
+     with no key);
+   • palDlgKey: Tab and Shift+Tab stay inside it (dDlgTrap: the field and «Esc»); Escape closes it (palKey in the field, boot's listener
+     anywhere, as before);
+   • palClose (Escape, «Esc», the dim layer, ⌘K / Ctrl K again): focus returns to its opener — the keyed control it was opened from
+     (renderFocusBack), else the top bar's trigger (the trigger's press, and Ctrl K from the page body), else, when the trigger is not
+     shown, the page's heading (drawerArrive, the gated §drawer block, only called);
+   • palActivate: a choice is an arrival — the new page's heading (RENDERED_VIEW cleared, as navTo), also when the schools page is already
+     on screen;
+   • palAria: the results a listbox (role=listbox, named «بحث سريع», dPalTitle) while they hold options, the field a combobox
+     (role=combobox, aria-controls, aria-autocomplete=list) whose aria-expanded says whether options are shown and whose
+     aria-activedescendant names the highlighted option, following the arrow keys (palRefresh). The «Esc» key's name is stage 3's (DI2-D6).
+   Was: palOpen and palClose rendered only (focus fell to BODY on closing); Tab left the palette; the rows were plain buttons in the Tab
+   order. Backend: none — per-device view. */
+let PAL_BACK=null;
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a), §13 DI2-D3; Q223 (a); A-28): dPalMac() — the device is a Mac, an iPhone or an iPad
+   (navigator.userAgentData.platform, else navigator.platform): the search trigger's hint shows U+2318 K there and «Ctrl K» on every other
+   system (the headless captures run on Linux: «Ctrl K»); the palette opens with either key everywhere (boot's listener, as before).
+   Was: none (U+2318 K on every system). Backend: none — per-device view. */
+function dPalMac(){ const n=window.navigator||{}, p=(n.userAgentData&&n.userAgentData.platform)||n.platform||''; return /mac|iphone|ipad/i.test(p); }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (a), (c); review A findings 1 and 2; §13 DI2-D29) — the palette's opener, two more cases:
+   • over the «رسالة جديدة» picker or the report sheet (review A finding 1): palOpen closes them before its render, one pop-out at a time
+     (stage 2 (c)'s rule where it holds), by setting the DB.ui fields their own closes set (msgPickToggle(false): msgPick, msgPickQ;
+     msgReportClose: msgReport, msgReportReason, msgReportNote; the gated §picker and §attachments code is not edited), so neither one's
+     Tab trap nor its Escape (msgAttWire's capture listener) runs under the palette; the opener noted is then the place their closes
+     return to: the picker's «رسالة جديدة» (msgPickBack), the sheet's reported message (msgFocusBubble), gated functions, only called;
+   • from a drawer link (review A finding 2): a #sidebar control with no key is noted by its onclick, and while the drawer owns focus
+     (drawerOwns, the gated §drawer block, only called) palBack returns to that control, found by the attribute (dcDeselect's lookup);
+     otherwise as before (the trigger, else the page's heading).
+   Was: function palOpen(){ PAL_BACK=renderFocusKey(); … } and palBack without the three cases: the picker or the sheet stayed open
+   under the palette (Tab went to the picker's card; the first Escape closed the picker, leaving the palette open with focus behind it),
+   and a drawer link's palette returned focus to the top bar's trigger, behind the open drawer. Backend: none — per-device view. */
+function palOpen(){ const a=document.activeElement, sb=document.getElementById('sidebar');
+  PAL_BACK=DB.ui.msgReport?{rep:DB.ui.msgReport}:DB.ui.msgPick?{pick:true}:renderFocusKey();
+  if(!PAL_BACK&&a&&sb&&sb.contains(a)&&!a.getAttribute('data-fk')&&a.getAttribute('onclick')) PAL_BACK={sb:a.getAttribute('onclick')};
+  if(DB.ui.msgPick){ DB.ui.msgPick=false; DB.ui.msgPickQ=''; }
+  if(DB.ui.msgReport){ DB.ui.msgReport=null; DB.ui.msgReportReason=''; DB.ui.msgReportNote=''; }
+  DB.ui.palOpen=true; DB.ui.palQuery=''; DB.ui.palIndex=0; DB.ui.acctMenu=false; DB.ui.mapSchool=null; render();
   setTimeout(()=>{ const el=document.getElementById('dpal-input'); if(el) el.focus(); },30); }
-function palClose(){ DB.ui.palOpen=false; render(); }
-function palRefresh(){ const el=document.getElementById('dpal-results'); if(el) el.innerHTML=palResultsHtml(); }
+function palClose(){ const o=PAL_BACK; PAL_BACK=null; DB.ui.palOpen=false; render(); palBack(o); }
+function palBack(o){
+  if(o){ if(o.pick) msgPickBack(); else if(o.rep) msgFocusBubble(o.rep);
+    else if(o.sb){ const x=drawerOwns()?[...document.querySelectorAll('#sidebar [onclick]')].find(e=>e.getAttribute('onclick')===o.sb&&drawerVis(e)):null; if(x) x.focus({preventScroll:true}); }
+    else renderFocusBack(o);
+    const a=document.activeElement; if(a&&a!==document.body) return; }
+  const tr=[...document.querySelectorAll('.dpal-trigger')].find(drawerVis); if(tr) tr.focus({preventScroll:true}); else drawerArrive(); }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b), §13 DI2-D7; Q227 (a); A-32) — the three searches (the palette, compare's and the
+   analysis's) read alike:
+   • dLbAria(inp, res, name): palAria's body (stage 2) for any of them — the results a listbox named name while they hold options, the
+     field a combobox whose aria-expanded says whether options are shown and whose aria-activedescendant names the highlighted option;
+     it returns the options' count;
+   • dSrchSay(id, q, n): each search's polite status line (role=status, visually hidden, .msg-vh — the gated attachCSS class, only used;
+     #dpal-st, #dcmp-st, #dan-st, outside the results, so it is never redrawn while typing) says the count, «النتائج: ‹n›» / "Results: ‹n›"
+     (dSrchCount, the numeral by N), or «لا نتائج» (dSrchNone) when a query finds nothing, and nothing while the field is empty; it is
+     written only when its words change;
+   • dSrchIx / dSrchKey: compare's and the analysis's rows are options too (srchRow's o.opt: dcmp-opt-‹i›, dan-opt-‹i›), the first one
+     highlighted as the palette's (DB.ui.cmpIndex, DB.ui.anIndex: 0 on each input, made by the first keystroke, not in the DB literal), the
+     arrow keys move the highlight while focus stays in the field (the highlighted row scrolled into view), and Enter picks the row that is
+     highlighted, as drawn (the palette's palKey form);
+   • dSrchAria: compare's and the analysis's state after every draw (render, and their own refresh).
+   Was: palAria for the palette only; no status line; compare's and the analysis's Enter took the first result, unseen, with no row
+   highlighted. Backend: none — per-device view. */
+function dLbAria(inp,res,name){ if(!inp||!res) return 0;
+  const n=res.querySelectorAll('[role="option"]').length, on=res.querySelector('[role="option"][aria-selected="true"]');
+  if(n){ res.setAttribute('role','listbox'); res.setAttribute('aria-label',name); } else { res.removeAttribute('role'); res.removeAttribute('aria-label'); }
+  inp.setAttribute('aria-expanded',n?'true':'false');
+  if(on) inp.setAttribute('aria-activedescendant',on.id); else inp.removeAttribute('aria-activedescendant');
+  return n; }
+function dSrchSay(id,q,n){ const st=document.getElementById(id); if(!st) return;
+  const s=String(q||'').trim()?(n?`${t('dSrchCount')}: ${N(n)}`:t('dSrchNone')):''; if(st.textContent!==s) st.textContent=s; }
+function dSrchIx(i,n){ return n?Math.min(Math.max(i||0,0),n-1):0; }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); review A finding 3; §13 DI2-D29): an arrow key moves the highlight in place — the option
+   drawn highlighted loses .on and aria-selected, the next one takes them, DB.ui[k] keeps the index as before (so a later draw shows the
+   same row), dSrchAria moves aria-activedescendant, and the new option is scrolled into view (block:'nearest') — so the rows are not drawn
+   again and do not replay their fade-in (a blink on every key). The palette's own palKey still redraws (recorded for the polish pass).
+   Was: function dSrchKey(e,k,resId,refresh){ … DB.ui[k]=…; refresh(); … } (cmpRefresh / anRefresh: every row drawn again). */
+function dSrchKey(e,k,resId){ const res=document.getElementById(resId), os=res?[...res.querySelectorAll('[role="option"]')]:[], n=os.length;
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&n){ e.preventDefault(); const j=(dSrchIx(DB.ui[k],n)+(e.key==='ArrowDown'?1:n-1))%n, el=os[j], was=os.find(x=>x.getAttribute('aria-selected')==='true'); DB.ui[k]=j;
+    if(was&&was!==el){ was.classList.remove('on'); was.setAttribute('aria-selected','false'); }
+    el.classList.add('on'); el.setAttribute('aria-selected','true'); dSrchAria(); el.scrollIntoView({block:'nearest'}); }
+  else if(e.key==='Enter'){ e.preventDefault(); const el=res&&res.querySelector('[role="option"][aria-selected="true"]'); if(el) el.click(); } }
+function dSrchAria(){
+  dSrchSay('dcmp-st',DB.ui.cmpSchools.length>=3?'':DB.ui.cmpQuery,dLbAria(document.querySelector('[data-fk="cmp:search"]'),document.getElementById('dcmp-res'),t('dCmpAddPlaceholder')));
+  dSrchSay('dan-st',DB.ui.anQuery,dLbAria(document.querySelector('[data-fk="an:search"]'),document.getElementById('dan-res'),t('dAnSearchPlaceholder'))); }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): palAria is dLbAria for the palette, and its status line (#dpal-st) follows.
+   Was: the same body inline, no status line */
+function palAria(){ dSrchSay('dpal-st',DB.ui.palQuery,dLbAria(document.getElementById('dpal-input'),document.getElementById('dpal-results'),t('dPalTitle'))); }
+function palDlgKey(e){ if(!DB.ui.palOpen||e.defaultPrevented||e.key!=='Tab') return; const d=document.querySelector('.dpal'); if(d) dDlgTrap(e,d); }
+document.addEventListener('keydown',palDlgKey);
+function palRefresh(){ const el=document.getElementById('dpal-results'); if(el) el.innerHTML=palResultsHtml(); palAria(); } // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (a)): the listbox's and the field's state follow the drawn options (palAria). Was: the results alone
 function palInput(v){ DB.ui.palQuery=v; DB.ui.palIndex=0; palRefresh(); }
 function palKey(e){
   const n=palItems().length;
@@ -4172,8 +4579,8 @@ function palKey(e){
 function palScrollActive(){ const el=document.querySelector('#dpal-results .dsrch-row.on'); if(el) el.scrollIntoView({block:'nearest'}); }
 function palActivate(idx){
   const it=palItems()[idx]; if(!it) return;
-  DB.ui.palOpen=false;
-  if(it.kind==='type'){ DB.ui.schoolFilter=it.type; setView('schools'); }
+  DB.ui.palOpen=false; PAL_BACK=null; // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (a)): a choice goes to a page; the opener is not returned to. Was: DB.ui.palOpen=false;
+  if(it.kind==='type'){ DB.ui.schoolFilter=it.type; RENDERED_VIEW=null; setView('schools'); } // 2026-12-05 DI2 (stage 2 (e)): an arrival also from the schools page itself. Was: no RENDERED_VIEW=null
   else { openSchool(it.id); }   /* school or recent → detail (openSchool re-pushes recents) */
 }
 /* ---- PLACE 2: compare add (multi-select, replaces the 8-chip row) ---- */
@@ -4183,24 +4590,40 @@ function cmpResHtml(){
   if(!q) return `<div class="dsrch-hint dsrch-hint-sm">${t('dSrchHint')}</div>`;
   const res=Q.searchSchools(q,{exclude:DB.ui.cmpSchools});
   if(!res.length) return `<div class="dsrch-none dsrch-none-sm">${t('dSrchNone')}</div>`;
-  return res.map((s,i)=>srchRow(s,`cmpAdd('${s.id}')`,{delay:Math.min(i,10)*22})).join('');
+  const on=dSrchIx(DB.ui.cmpIndex,res.length); // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): the rows options (dcmp-opt-‹i›), the highlighted one drawn (.on). Was: plain rows, none highlighted
+  return res.map((s,i)=>srchRow(s,`cmpAdd('${s.id}')`,{on:i===on,delay:Math.min(i,10)*22,opt:`dcmp-opt-${i}`})).join('');
 }
-function cmpSearchInput(v){ DB.ui.cmpQuery=v; const el=document.getElementById('dcmp-res'); if(el) el.innerHTML=cmpResHtml(); }
+function cmpSearchInput(v){ DB.ui.cmpQuery=v; DB.ui.cmpIndex=0; cmpRefresh(); } // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): the highlight back on the first row, the field's state and the status line follow (cmpRefresh). Was: the results alone
+function cmpRefresh(){ const el=document.getElementById('dcmp-res'); if(el) el.innerHTML=cmpResHtml(); dSrchAria(); }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (e); Q222 (a)) — a pick returns focus to its search field: cmpAdd (a result row, or Enter in the
+   field) and a pill's «إزالة» (cmpRemove) to compare's (cmp:search), anPick to the analysis's (an:search) — fkFocus, the field found by its
+   focus key after the render; when it cannot take focus (compare's, disabled at three schools), its card's heading (dLand, no ring).
+   Was: render() alone (a row's or a pill's press left focus on BODY). Backend: none — per-device view.
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (e); review B finding 1; §13 DI2-D29): on a phone — the query msgThreadArrive and the gated
+   msgPickAfter use, (max-width:760px),(hover:none) and (pointer:coarse) — a pick never puts focus in the search field, so the on-screen
+   keyboard does not open by itself (the owner's phone rule, PA's Q27): the card's heading takes focus (dLand, no ring); the analysis's
+   search card has no heading, so there the nearest heading above the field (renderFocusBack's last fallback: the page's h1). A laptop
+   as before. Was: function dPickBack(k){ if(fkFocus(k)) return; … dLand(c&&c.querySelector('.card-h h3')); } (the field at every width). */
+function dPickBack(k){ const phone=!!(window.matchMedia&&window.matchMedia('(max-width:760px),(hover:none) and (pointer:coarse)').matches);
+  if(!phone&&fkFocus(k)) return; const f=[...document.querySelectorAll('[data-fk]')].find(x=>x.getAttribute('data-fk')===k), c=f&&f.closest('.card');
+  dLand((c&&c.querySelector('.card-h h3'))||(f&&[...document.querySelectorAll('.content h1,.content h2,.content h3')].filter(h=>drawerVis(h)&&(h.compareDocumentPosition(f)&Node.DOCUMENT_POSITION_FOLLOWING)).pop())); }
 function cmpAdd(id){ if(DB.ui.cmpSchools.length>=3){ toast(t('dCmpMax'),'warn'); return; }
-  if(!DB.ui.cmpSchools.includes(id)) DB.ui.cmpSchools.push(id); DB.ui.cmpQuery=''; render(); }
-function cmpRemove(id){ const a=DB.ui.cmpSchools; const i=a.indexOf(id); if(i>=0)a.splice(i,1); render(); }
-function cmpSearchKey(e){ if(e.key==='Enter'){ e.preventDefault(); const r=Q.searchSchools(DB.ui.cmpQuery,{exclude:DB.ui.cmpSchools})[0]; if(r) cmpAdd(r.id); } }
+  if(!DB.ui.cmpSchools.includes(id)) DB.ui.cmpSchools.push(id); DB.ui.cmpQuery=''; render(); dPickBack('cmp:search'); }
+function cmpRemove(id){ const a=DB.ui.cmpSchools; const i=a.indexOf(id); if(i>=0)a.splice(i,1); render(); dPickBack('cmp:search'); }
+function cmpSearchKey(e){ dSrchKey(e,'cmpIndex','dcmp-res'); } // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): the arrows move the highlight, Enter picks the highlighted row (dSrchKey). Was: Enter took Q.searchSchools(…)[0], unseen. 2026-12-05 DI2 (review A finding 3; §13 DI2-D29): no redraw passed (the highlight moves in place). Was: …,'dcmp-res',cmpRefresh)
 /* ---- PLACE 3: analysis by-school pick (single-select, replaces the school chip row) ---- */
 function anResHtml(schId){
   const q=(DB.ui.anQuery||'').trim();
   if(!q) return `<div class="dsrch-hint dsrch-hint-sm">${t('dSrchHint')}</div>`;
   const res=Q.searchSchools(q,{exclude:schId?[schId]:[]});
   if(!res.length) return `<div class="dsrch-none dsrch-none-sm">${t('dSrchNone')}</div>`;
-  return res.map((s,i)=>srchRow(s,`anPick('${s.id}')`,{delay:Math.min(i,10)*22})).join('');
+  const on=dSrchIx(DB.ui.anIndex,res.length); // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): the rows options (dan-opt-‹i›), the highlighted one drawn (.on). Was: plain rows, none highlighted
+  return res.map((s,i)=>srchRow(s,`anPick('${s.id}')`,{on:i===on,delay:Math.min(i,10)*22,opt:`dan-opt-${i}`})).join('');
 }
-function anSearchInput(v){ DB.ui.anQuery=v; const el=document.getElementById('dan-res'); if(el) el.innerHTML=anResHtml(DB.ui.anSchool); }
-function anPick(id){ DB.ui.anSchool=id; DB.ui.anQuery=''; render(); }
-function anSearchKey(e){ if(e.key==='Enter'){ e.preventDefault(); const r=Q.searchSchools(DB.ui.anQuery,{exclude:DB.ui.anSchool?[DB.ui.anSchool]:[]})[0]; if(r) anPick(r.id); } }
+function anSearchInput(v){ DB.ui.anQuery=v; DB.ui.anIndex=0; anRefresh(); } // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): as cmpSearchInput (anRefresh). Was: the results alone
+function anRefresh(){ const el=document.getElementById('dan-res'); if(el) el.innerHTML=anResHtml(DB.ui.anSchool); dSrchAria(); }
+function anPick(id){ DB.ui.anSchool=id; DB.ui.anQuery=''; render(); dPickBack('an:search'); } // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (e); Q222 (a)): focus back in the search field (dPickBack). Was: render() alone
+function anSearchKey(e){ dSrchKey(e,'anIndex','dan-res'); } // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): as cmpSearchKey. Was: Enter took Q.searchSchools(…)[0], unseen. 2026-12-05 DI2 (review A finding 3; §13 DI2-D29): no redraw passed. Was: …,'dan-res',anRefresh)
 
 /* RTL-aware back chevron: ar reads right→left so "back" points right (chevron),
    en points left (mirrored). */
@@ -4256,9 +4679,19 @@ function statCard(ic,bg,fg,value,label){
     <div><div class="sv num">${value}</div><div class="sl">${label}</div></div></div>`;
 }
 
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b), §13 DI2-D5; Q225 (a); A-30): dBarName(label, figure, more) — a bar row (the subjects' and the
+   grades' rows, the analysis's by-school rows) is one image (role="img") read as its label, then its figure, in one name, the count-label
+   colon form («اللغة العربية: ٧٢٫٥٠٪»), then what else the row draws in words after a middle dot (the «الأدنى» flag, the gap to the
+   district's average). Was: none (the label and the figure read as separate pieces, the figure alone). Backend: none — presentational. */
+function dBarName(label,fig,more){ return [`${label}: ${fig}`].concat(more||[]).join(' · '); }
 /* ---------- charts (SVG, from the school portals) ---------- */
-function lineChartSVG(points,labels){
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b), §13 DI2-D5; Q225 (a); A-30): lineChartSVG(points, labels, title) — the chart (role="img") is
+   named by its card's heading and its first and last points, one key (dChartName): «‹title›: من ‹v1› في ‹l1› إلى ‹vn› في ‹ln›», the
+   figures as pct2 draws a performance figure, the months as the axis names them. With no title it stays unnamed, as before. Was:
+   lineChartSVG(points,labels), role="img" with no name. Backend: none — presentational. */
+function lineChartSVG(points,labels,title){
   const W=560,H=220,p=34; const n=points.length; if(!n)return '';
+  const nm=title?{t:title,a:pct2(points[0])||'—',la:labels[0]||'',b:pct2(points[n-1])||'—',lb:labels[n-1]||''}:null;
   const xs=i=>axisX(i,n,W,p);
   const ys=v=>H-p-(H-2*p)*(v/100);
   let path='',dots='',lab='';
@@ -4271,7 +4704,7 @@ function lineChartSVG(points,labels){
      2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d); owner Q212 (a), "every pair measured"): the axis numbers take the month labels' .62
      opacity: 5.03:1 light, 6.83 dark on the card (.55 was 4.00 light, 5.67 dark). The gridlines keep .12. Was: opacity="0.55" */
   const grid=[0,25,50,75,100].map(g=>`<line x1="${p}" x2="${W-p}" y1="${ys(g)}" y2="${ys(g)}" stroke="currentColor" opacity="0.12"/><text x="${axisLabelX(W,p)}" y="${ys(g)+4}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.62">${N(g)}</text>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" style="width:100%;height:auto;direction:${DB.lang==='ar'?'rtl':'ltr'}">${grid}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img"${nm?` aria-label="${esc(t('dChartName').replace(/\{(t|a|la|b|lb)\}/g,(m,k)=>nm[k]))}"`:''} style="width:100%;height:auto;direction:${DB.lang==='ar'?'rtl':'ltr'}">${grid}
     <path d="${path}" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round"/>${dots}${lab}</svg>`;
 }
 
@@ -4607,13 +5040,17 @@ const Q={
   },
   /* THE SHARED SEARCH PRIMITIVE — honest string match over Q.schools() by NAME (ar+en) and
      TYPE word (ar+en), diacritic/case-tolerant. Consumed by the ⌘K palette + both pickers.
-     Empty query → [] (call-sites show recents/hint). opts.exclude = ids to hide (already-picked). */
+     Empty query → [] (call-sites show recents/hint). opts.exclude = ids to hide (already-picked).
+     2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a); A-32): a school's English name is also found folded, as the gated picker's
+     search (msgPickFold, the §picker block, only called: msgNorm, then spaces, periods, hyphens and apostrophes removed on both sides), so
+     "al amal", "alamal" and "Al-Amal" find Al-Amal; an empty fold (a query of those marks alone) adds nothing. Every match found before is
+     still found. Was: normText on both names and the type words only */
   searchSchools(query,opts){
-    const o=opts||{}; const nq=normText(query);
+    const o=opts||{}; const nq=normText(query), fq=msgPickFold(query);
     let list=Q.schools();
     if(o.exclude&&o.exclude.length) list=list.filter(s=>!o.exclude.includes(s.id));
     if(!nq) return [];
-    return list.filter(s=> normText(s.name).includes(nq) || normText(s.en).includes(nq)
+    return list.filter(s=> normText(s.name).includes(nq) || normText(s.en).includes(nq) || (!!fq&&msgPickFold(s.en).includes(fq))
       || (s.types||[s.type]).some(tp=>normText(typeMeta(tp).ar).includes(nq) || normText(typeMeta(tp).en).includes(nq)));
   },
   /* palette-level read: schools (via the primitive) + matching STAGES → "كل مدارس <type>". */
@@ -6252,7 +6689,7 @@ function setSession(role,id){
      written here ('مرحباً ' / 'Welcome ') and the Arabic name in both languages, not isolated. Backend: none — per-device view. */
   toast(DB.lang==='ar'?t('welcome')+' '+u.name:t('welcome')+' \u2068'+personName(u)+'\u2069'); return true;
 }
-function logout(){ msgComposeReset(); DB.currentUser=null; DB.view='overview'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; render(); } // the drawer and the account menu never survive a sign-out
+function logout(){ msgComposeReset(); if(DB.ui.drafts) DB.ui.drafts=null; DB.currentUser=null; DB.view='overview'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; render(); } // the drawer and the account menu never survive a sign-out; 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (c); Q228 (a)): nor does the circulars draft (DB.ui.drafts, the school's logout line, beside msgComposeReset). Was: msgComposeReset(); DB.currentUser=null; …
 function me(){ const cu=DB.currentUser; if(!cu)return null; return (DB.officers||[]).find(o=>o.id===cu.id); }
 function requireRole(role){ return DB.currentUser && DB.currentUser.role===role; }
 
@@ -6290,6 +6727,11 @@ function authNoteSet(on){ AUTH_NOTE=on; const old=document.getElementById('au_no
    demo address, and the demo password. The demo password is never written over typed text. Was: labels without for=, Enter only in
    the password field, a ticked «تذكّرني» connected to nothing, no ids, and every draw wrote the demo address (unescaped) and
    N(DEMO_PWD). Backend: none — per-device view. */
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); review B finding 4; §13 DI2-D29): the language link carries data-fk="auth:lang", the key
+   stage 2 (d) lists for the sign-in's language link: it names the link among the controls kept across a redraw, the same way as every
+   other kept control, so a lookup by data-fk (the §focus header's list; kbprobe's opener lookup reads #app [data-fk]) finds it. It moves
+   no focus by itself: a signed-out render() returns before renderFocusBack, and the redraw keeps focus on the new link through DI1's kl
+   line in render() (by its id, au_lang), unchanged. Was: the same markup with no comment (stage 2 added the key). */
 function authScreen(){
   const demo=APP.demo, o=(DB.officers||[]).find(x=>x.id===demo.id);   // 2026-11-20 P11c (QD5): the record. Was: demo.name
   const ef=document.getElementById('au_email'), pf=document.getElementById('au_pwd');   // 2026-12-03 DI1 (stage 3 (c); Q193 (a)): the fields about to be replaced. Was: none
@@ -6330,7 +6772,7 @@ function authScreen(){
              ONLY — deliberately NO activation flow here, unlike the person-level portals. -->
         <p class="small faint" style="text-align:center;margin-top:1.05rem;line-height:1.6">${t('dAcctMinistry')}</p>
         <div style="text-align:center;margin-top:1.6rem">
-          <button class="link" id="au_lang" lang="${DB.lang==='ar'?'en':'ar'}" onclick="toggleLang()">${t('langBtn')}</button>
+          <button class="link" id="au_lang" lang="${DB.lang==='ar'?'en':'ar'}" data-fk="auth:lang" onclick="toggleLang()">${t('langBtn')}</button>
           <span class="faint small"> · ${t('password').replace('{n}',N(DEMO_PWD))}</span>
         </div>
       </div>
@@ -6361,19 +6803,40 @@ function loginByEmail(){
    avatar letters take personName(u) — «د. سعد الفيلكاوي» / "Dr. Saad Al-Failakawi", «س U+200C ف» / "SF" (the P8 initials, one
    avatar rule, Arabic included: C2); the colours stay by id. Was: u.name in both languages, and the old two-letter helper
    («سا»). */
+/* 2026-12-05 DI2 (DECISIONS-DI2 §0, §1 stage 1 (e); Q218 (a)) — the teacher's countName (P8; T-89), copied as written, outside every block:
+   the spoken name of a control that carries a count: its label, then the count's word and the number after a colon (the count-label
+   rule): «التواصل — غير مقروءة: ٣», "Communication — unread: 3". Was: none. Backend: none — per-device view. */
+function countName(label,n,word){ return `${label} — ${t(word)}: ${N(n)}`; }
 function appShell(body){
   const u=me();
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (e), §13 DI2-D2; Q218 (a); the teacher's P4 / P8 form, teacher.html appShell) — ONE badge
+     expression per view in APP.navBadge (communication → the officer's unread conversations, Q.districtConversations().filter(dcIsUnread),
+     the set the «غير مقروء» tab filters to). The sidebar link and the drawer (the same element) read it; capped «٩+», hidden at zero;
+     markup `.sidebar .sb-link > .pill` after the label; the link is named with the count's word after its label (countName, the exact
+     count, not «٩+»). The phone tab bar holds no «التواصل» and gains nothing. The pill is the district's navy, never red (DI2-D2; its
+     CSS beside .sb-link). Was: const navLink=v=>{ … return `<button class="sb-link ${active?'on':''}" onclick="navTo('${v}')">${icon(ic,
+     {size:18})}<span class="lbl">${label}</span></button>`; } (no count). Backend: none — per-device view over the listed read. */
+  const badgeFor=v=>(APP.navBadge&&APP.navBadge[v])?APP.navBadge[v]():0;
+  const badgeCap=n=>N(n>9?'9+':n);
   const navLink=v=>{
     const ic=(APP.nav.find(n=>n[0]===v)||[])[1];
+    const bc=badgeFor(v), badge=bc?`<span class="pill num">${badgeCap(bc)}</span>`:'';
     const active=DB.view===v || (APP.activeMap[v]||[]).includes(DB.view);
     const label=APP.navLabel[v]?t(APP.navLabel[v]):t(v);
-    return `<button class="sb-link ${active?'on':''}" onclick="navTo('${v}')">${icon(ic,{size:18})}<span class="lbl">${label}</span></button>`;
+    /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a); Q223 (a); A-28): the lit link says so — aria-current="page" on the current view's link
+       ("true" on a link lit through APP.activeMap: «المدارس» on a school's page, «التواصل» on the standalone thread), the school's and the
+       teacher's expression byte for byte. Was: no aria-current */
+    return `<button class="sb-link ${active?'on':''}"${DB.view===v?' aria-current="page"':active?' aria-current="true"':''}${bc?` aria-label="${esc(countName(label,bc,'unreadWord'))}"`:''} onclick="navTo('${v}')">${icon(ic,{size:18})}<span class="lbl">${label}</span>${badge}</button>`;
   };
   const nav=APP.navGroups.map(g=>`${g.label?`<div class="sb-sec">${t(g.label)}</div>`:''}<div class="sb-grp">${g.items.map(navLink).join('')}</div>`).join('');
   const footLink=(APP.navFoot||[]).map(navLink).join('');
   const themeIcon=icon(DB.ui.theme==='light'?'sun':DB.ui.theme==='dark'?'moon':'monitor',{size:18});
   // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (a); Q209 (a)): the account button's and the sidebar's avatars take avStyle(u.id): the fill, plus
   // the dark ink where it reads better (avInk; d1's bronze #B07A3C, white was 3.69:1, now 5.19). Was: style="background:${avColor(u.id)}"
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a); Q223 (a); A-28; §13 DI2-D20): the theme item is named by what a press does (aria-label
+     dThemeToLight / dThemeToDark, the student's and the parent's words; its visible words kept, contained in the name); the language
+     item carries the language of its own words (lang, as the sign-in's link and the school's language button). Was: the theme item
+     named by its visible words, the theme only («الوضع الداكن»); the language item had no lang */
   const acctMenu=`
     <div class="acct">
       <button class="acct-btn" onclick="acctToggle()" aria-haspopup="true" aria-expanded="${DB.ui.acctMenu?'true':'false'}">
@@ -6381,25 +6844,37 @@ function appShell(body){
       </button>
       ${DB.ui.acctMenu?`<div class="acct-pop" role="menu">
         <div class="acct-id"><b>${esc(personName(u))}</b><small>${t('dRoleSub')}</small></div>
-        <button class="acct-item" role="menuitem" onclick="setTheme(effectiveTheme()==='dark'?'light':'dark')">${effectiveTheme()==='dark'?icon('sun',{size:18}):icon('moon',{size:18})}<span>${effectiveTheme()==='dark'?t('switchLight'):t('switchDark')}</span></button>
-        <button class="acct-item" role="menuitem" onclick="toggleLang()">${icon('globe',{size:18})}<span>${DB.lang==='ar'?'English':'العربية'}</span></button>
+        <button class="acct-item" role="menuitem" aria-label="${esc(effectiveTheme()==='dark'?t('dThemeToLight'):t('dThemeToDark'))}" onclick="setTheme(effectiveTheme()==='dark'?'light':'dark')">${effectiveTheme()==='dark'?icon('sun',{size:18}):icon('moon',{size:18})}<span>${effectiveTheme()==='dark'?t('switchLight'):t('switchDark')}</span></button>
+        <button class="acct-item" role="menuitem" lang="${DB.lang==='ar'?'en':'ar'}" onclick="toggleLang()">${icon('globe',{size:18})}<span>${DB.lang==='ar'?'English':'العربية'}</span></button>
         <button class="acct-item danger" role="menuitem" onclick="logout()">${icon('logout',{size:18})}<span>${t('logout')}</span></button>
       </div>`:''}
     </div>`;
-  const bottomTabs=`<nav class="btab">${APP.bottomTabs.map(([v,ic])=>{
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a); Q223 (a); A-28): the phone tab bar is a named landmark (the teacher's tabBarA11y,
+     «التنقّل السريع»), and the lit tab says so with the sidebar link's expression (aria-current="page" on the current view's tab, "true" on
+     «المدارس» lit for a school's page). Was: <nav class="btab"> unnamed, no aria-current */
+  const bottomTabs=`<nav class="btab" aria-label="${esc(t('tabBarA11y'))}">${APP.bottomTabs.map(([v,ic])=>{
     const active=DB.view===v || (APP.activeMap[v]||[]).includes(DB.view);
-    return `<button class="btab-item ${active?'on':''}" onclick="navTo('${v}')">${icon(ic,{size:20})}<span>${t(APP.navLabel[v]||v)}</span></button>`;
+    return `<button class="btab-item ${active?'on':''}"${DB.view===v?' aria-current="page"':active?' aria-current="true"':''} onclick="navTo('${v}')">${icon(ic,{size:20})}<span>${t(APP.navLabel[v]||v)}</span></button>`;
   }).join('')}</nav>`;
   /* GLOBAL search trigger (⌘K) — sits in every screen's topbar; honestly states scope (schools+stages) */
-  const searchTrigger=`<button class="dpal-trigger" onclick="palOpen()" aria-label="${esc(t('dPalTitle'))}">
-    ${icon('search',{size:16})}<span class="dpal-tlbl">${t('dPalPlaceholder')}</span><kbd class="dpal-kbd">⌘K</kbd></button>`;
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a), §13 DI2-D3; Q223 (a); A-28): the trigger is named by its visible words (dPalPlaceholder,
+     also its name at 390, where the words and the hint are not drawn), and its hint is the platform's (dPalMac: U+2318 K on a Mac, «Ctrl K»
+     elsewhere), the same key given as aria-keyshortcuts (Meta+K / Control+K). Was: aria-label dPalTitle («بحث سريع», not its words) and
+     the hint U+2318 K on every system */
+  const mac=dPalMac();
+  const searchTrigger=`<button class="dpal-trigger" onclick="palOpen()" aria-label="${esc(t('dPalPlaceholder'))}" aria-keyshortcuts="${mac?'Meta+K':'Control+K'}">
+    ${icon('search',{size:16})}<span class="dpal-tlbl">${t('dPalPlaceholder')}</span><kbd class="dpal-kbd">${mac?'\u2318K':'Ctrl K'}</kbd></button>`;
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a); Q223 (a); A-28) — the school's chrome (SC2 stage 2; the teacher's P8, T-44): the skip link
+     is the shell's first Tab stop (skipToContent, skipToMain); the page is <main id="main" class="content"> (the landmark; the class every
+     reader uses is kept); the sidebar's nav is named (menuA11y, as the menu button U+2630). Was: no skip link, <nav class="sb-nav"> unnamed, <div class="content"> */
   return `<div class="shell has-btab">
+    <a class="skip-link" href="#main" onclick="return skipToMain(event)">${t('skipToContent')}</a>
     ${DB.ui.palOpen?paletteOverlay():''}
     ${DB.ui.acctMenu?`<div class="scrim transparent" onclick="DB.ui.acctMenu=false;render()"></div>`:''}
     ${DB.ui.sbOpen?`<div class="scrim" onclick="drawerClose()"></div>`:''}
     <aside id="sidebar" class="sidebar${DB.ui.sbOpen?' open':''}">
       <div class="sb-brand"><div class="mark">${icon('shield',{size:20})}</div><div><b>${t('appName')}</b><small>${t('dPortal')}</small></div></div>
-      <nav class="sb-nav">${nav}</nav>
+      <nav class="sb-nav" aria-label="${esc(t('menuA11y'))}">${nav}</nav>
       <div class="sb-foot">${footLink}<div class="sb-user">
         <span class="av" style="${avStyle(u.id)}">${esc(initials(personName(u)))}</span>
         <div style="flex:1;min-width:0"><b>${esc(personName(u))}</b><small>${t('dRoleSub')}</small></div>
@@ -6409,38 +6884,55 @@ function appShell(body){
     <div class="main">
       <header class="topbar">
         <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="drawerToggle()">☰</button>
-        <div class="topbar-title">${esc(t(APP.navLabel[DB.view]||'dSoonTitle'))}</div>
+        <div class="topbar-title">${APP.navLabel[DB.view]?esc(t(APP.navLabel[DB.view])):''}</div>
         <div class="topbar-actions">${searchTrigger}${acctMenu}</div>
       </header>
-      <div class="content">${body}</div>
+      <main id="main" class="content">${body}</main>
       ${bottomTabs}
     </div>
   </div>`;
 }
-/* ⌘K command-palette overlay — scrim + centred dialog + live results (typeahead). */
+/* ⌘K command-palette overlay — scrim + centred dialog + live results (typeahead).
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (a); Q221 (a)): the field is a combobox over the results' listbox (role=combobox,
+   aria-autocomplete=list, aria-controls=dpal-results; aria-expanded and aria-activedescendant are palAria's, set after each draw). Was: a
+   plain text field
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b), §13 DI2-D6; Q225 (a); A-31): the «Esc» key is named by its visible word «Esc» (its content;
+   the aria-label goes) and says its key (aria-keyshortcuts="Escape"); «إغلاق» / "Close" (dPalClose) is its title. Was: aria-label
+   dPalClose («إغلاق», not its word), no title */
 function paletteOverlay(){
   return `<div class="dpal-scrim" onclick="palClose()"></div>
     <div class="dpal" role="dialog" aria-modal="true" aria-label="${esc(t('dPalTitle'))}">
       <div class="dpal-field">
         ${icon('search',{size:18})}
         <input id="dpal-input" type="text" value="${esc(DB.ui.palQuery||'')}" placeholder="${esc(t('dPalPlaceholder'))}"
-          autocomplete="off" spellcheck="false" oninput="palInput(this.value)" onkeydown="palKey(event)" aria-label="${esc(t('dPalPlaceholder'))}">
-        <button class="dpal-esc" onclick="palClose()" aria-label="${esc(t('dPalClose'))}">Esc</button>
+          autocomplete="off" spellcheck="false" oninput="palInput(this.value)" onkeydown="palKey(event)" aria-label="${esc(t('dPalPlaceholder'))}" role="combobox" aria-autocomplete="list" aria-controls="dpal-results">
+        <button class="dpal-esc" onclick="palClose()" aria-keyshortcuts="Escape" title="${esc(t('dPalClose'))}">Esc</button>
       </div>
       <div class="dpal-results" id="dpal-results">${palResultsHtml()}</div>
-    </div>`;
+      <span class="msg-vh" id="dpal-st" role="status" aria-live="polite"></span>
+    </div>`; // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): the search's status line (#dpal-st, visually hidden; palAria writes it). Was: none
 }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); Q222 (a)) — render() keeps focus, in the teacher's and the school's order (§focus above):
+   renderFocusKey first, before anything below can move focus; a signed-out screen clears RENDERED_VIEW (no view on screen; DI1's language
+   link line keeps its own focus, as before); the view drawn noted (RENDERED_VIEW) right after #app is rebuilt, and renderFocusBack before
+   the palette's own focus (its field, while it is open; palAria sets the listbox's state first) and the map popup's (dmapOpen), which
+   keep the last word. Was: none of the three. Backend: none — per-device view. */
 function render(){
+  const fk=renderFocusKey(); // 2026-12-05 DI2 stage 2 (d) (the teacher's P2 §3): before anything below can move focus
   msgLayerClose(); // §message menu: a rebuilt #app has new bubbles — an open card would point at nothing
   msgAttClose();   // §attachments: the + card, the «واجب» picker and the viewer would point at nothing too
   /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 3 (d); owner Q194 (a), the parent's PA form, parent.html) — a redraw of the sign-in screen while
      the language link (#au_lang) has focus (a language change) puts focus back on the new link, so the keyboard does not fall to the page
      body. Only the language link. Was: if(!DB.currentUser){ $app().innerHTML=authScreen(); return; } (focus fell to the body). Backend:
      none — per-device view. */
-  if(!DB.currentUser){ const kl=!!document.activeElement&&document.activeElement.id==='au_lang'; $app().innerHTML=authScreen();
+  if(!DB.currentUser){ const kl=!!document.activeElement&&document.activeElement.id==='au_lang'; $app().innerHTML=authScreen(); RENDERED_VIEW=null; // 2026-12-05 DI2 stage 2 (d): no view on screen
     if(kl){ const x=document.getElementById('au_lang'); if(x) x.focus({preventScroll:true}); } return; }
   $app().innerHTML=appShell(APP.portal());
-  if(DB.ui.palOpen){ const el=document.getElementById('dpal-input'); if(el && document.activeElement!==el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); } }
+  RENDERED_VIEW=DB.view; // 2026-12-05 DI2 stage 2 (d): the view this render drew (renderFocusKey's view check)
+  draftRestore(); // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (c); Q228 (a)): the circulars draft, back into the fields drawn — the school's place, before renderFocusBack (the values move the caret). Was: none
+  dSrchAria(); // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): compare's and the analysis's fields, listboxes and status lines follow the drawn rows. Was: none
+  renderFocusBack(fk); // 2026-12-05 DI2 stage 2 (d): the focused control by its key, the caret where it was — before the palette's own focus (it wins while the palette is open)
+  if(DB.ui.palOpen){ palAria(); const el=document.getElementById('dpal-input'); if(el && document.activeElement!==el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); } } // 2026-12-05 DI2 stage 2 (a): palAria, the listbox's and the field's state. Was: no palAria()
   chatPin();
 }
 function boot(){ restoreLang(); applyTheme();
@@ -6473,8 +6965,10 @@ function districtOverview(){
   </div>`;
 
   /* needs review — ranked, neutral */
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a), §13 DI2-D4; Q223 (a); A-29): the overview's three section titles («يتطلب المراجعة», «الأداء بحسب نوع
+     المدرسة», «التحليل») are <h2>s (h2.dsec-h, the class's look kept), between the page's <h1> and the cards' <h3>. Was: <div class="dsec-h"> */
   const insightsCard=`
-    <div class="dsec-h">${icon('alert',{size:20})} ${t('dNeedsReview')}<span class="sampleband">${t('dSample')}</span></div>
+    <h2 class="dsec-h">${icon('alert',{size:20})} ${t('dNeedsReview')}<span class="sampleband">${t('dSample')}</span></h2>
     <p class="lead small" style="margin:-.5rem 0 .9rem">${t('dNeedsReviewSub')}</p>
     <div class="card"><div class="dins-list dins-review">
       ${insights.map((o,i)=>`<button class="dins-row${o.severe?' is-severe':''}" onclick="${o.schoolId?`openSchool('${o.schoolId}')`:o.subjectId?`openAnalysisSubject('${o.subjectId}')`:`setView('${o.target}')`}">
@@ -6491,7 +6985,7 @@ function districtOverview(){
      colon («المدارس: ٢», «الطلبة: ٣٩٠» / "Schools: 2", "Students: 390"). Was: ${N(b.schoolCount)} ${t('dTypeSchools')} · ${N(b.studentTotal)}
      ${t('dTypeStudents')} («٢ مدارس», «٣٩٠ طالب» / "2 schools", "390 students") */
   const byTypeCard=`
-    <div class="dsec-h">${icon('layers',{size:20})} ${t('dByType')}</div>
+    <h2 class="dsec-h">${icon('layers',{size:20})} ${t('dByType')}</h2>
     <div class="dtype-grid">
       ${sum.byType.map(b=>`<div class="dtype-card" style="--tc:${b.color}">
         <div class="dtype-top"><span class="dtype-chip" style="--tk:${typeInk(b.type)}">${icon(typeMeta(b.type).ic,{size:14})} ${esc(b.label)}</span></div>
@@ -6508,8 +7002,9 @@ function districtOverview(){
   /* trend (line) + subject breakdown (rows, fixed subject colors) */
   const trendCard=`<div class="card">
     <div class="card-h"><h3>${icon('trend',{size:18})} ${t('dTrend')}</h3><span class="chip chip-gray num">${N(cfg.academicYear)}</span></div>
-    <div class="pad">${lineChartSVG(sum.trend, DB.lang==='ar'?TREND_LABELS.ar:TREND_LABELS.en)}</div>
+    <div class="pad">${lineChartSVG(sum.trend, DB.lang==='ar'?TREND_LABELS.ar:TREND_LABELS.en, t('dTrend'))}</div>
   </div>`;
+  // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b), §13 DI2-D5; Q225 (a); A-30): the chart is named (lineChartSVG's title, the card's heading) and each bar row is one image read as its label, then its figure (dBarName). Was: unnamed; the rows read in pieces
   const subjectsCard=`<div class="card">
     <div class="card-h"><h3>${icon('chart',{size:18})} ${t('dSubjects')}</h3></div>
     <div class="pad">
@@ -6519,7 +7014,7 @@ function districtOverview(){
         <span class="dsub-axis-scale">${[0,25,50,75,100].map(v=>`<span>${N(v)}</span>`).join('')}</span>
         <span class="dsub-axis-tail"></span>
       </div>
-      ${sum.subjectBreakdown.map((b,i)=>`<div class="dsub-row">
+      ${sum.subjectBreakdown.map((b,i)=>`<div class="dsub-row" role="img" aria-label="${esc(dBarName(b.name,pct2(b.avg),i===0?[t('dWeakFlag')]:[]))}">
         <span class="dsub-dot" style="background:${b.color}"></span>
         <span class="dsub-name">${esc(b.name)}</span>
         <span class="dsub-bar"><span style="width:${b.avg}%;background:${b.color}"></span></span>
@@ -6538,25 +7033,32 @@ function districtOverview(){
     ${stats}
     ${insightsCard}
     ${byTypeCard}
-    <div class="dsec-h">${icon('chart',{size:20})} ${t('analysis')}</div>
+    <h2 class="dsec-h">${icon('chart',{size:20})} ${t('analysis')}</h2>
     <div class="dgrid-2">${trendCard}${subjectsCard}</div>
   `;
 }
 
 /* 2026-12-03 DI1 (DECISIONS-DI1 §13 DI1-D13; owner Q207 (a), its principle applied where it holds): the shell's top bar reads the
    same title's words for a view with no label (only the router's default branch, this page, has none: APP.navLabel names all eleven
-   routed views). Was: <div class="topbar-title">${esc(t(APP.navLabel[DB.view]||DB.view))}</div> («TEST») */
+   routed views). Was: <div class="topbar-title">${esc(t(APP.navLabel[DB.view]||DB.view))}</div> («TEST»)
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 5 (c); Q246 (a)): DI1-D13's text goes — the top bar's title is empty for a view with no label
+   (the menu button and the actions only; the page's h1 says the sentence once); a view with a label keeps it. Was:
+   <div class="topbar-title">${esc(t(APP.navLabel[DB.view]||'dSoonTitle'))}</div> (DI1-D13, the sentence in the top bar too) */
 /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (i), §13 DI1-D1; owner Q207 (a); B-10): the page is kept; a view with no label reads the
    title's words in its heading («هذه الصفحة خارج النسخة التجريبية» / "This page isn’t in the demo"), never the raw view id; a view with a
    label keeps its label. Was: <h1>${esc(t(APP.navLabel[DB.view]||DB.view))}</h1> («TEST») */
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 5 (c), §13 DI2-D8; the owner's item "the fallback page says «هذه الصفحة خارج النسخة التجريبية»
+   once"; Q245 (a), Q247 (a); plan-DI2 §2.2): the sentence stays in the page head's h1 (Q207 (a)) only; the chip beside it (dSoonChip, its
+   words inside the heading) and the card's h3 go; the card keeps its icon, «اختر صفحة من القائمة.» (dSoonBody) and the sample band. Was:
+   a chip-brand chip holding dSoonChip's words after the h1's box (inside .page-head), and an h3 holding dSoonTitle's words after the
+   card's icon */
 function districtPlaceholder(){
   return districtBanner()+`
     <div class="page-head"><div>
       <h1>${esc(APP.navLabel[DB.view]?t(APP.navLabel[DB.view]):t('dSoonTitle'))}</h1>
-    </div><span class="chip chip-brand">${t('dSoonChip')}</span></div>
+    </div></div>
     <div class="card"><div class="dplace">
       <span class="pic">${icon('shield',{size:30})}</span>
-      <h3>${t('dSoonTitle')}</h3>
       <p>${t('dSoonBody')}</p>
       ${sampleBand()}
     </div></div>`;
@@ -6574,10 +7076,13 @@ const SCHOOL_MAP_XY={
   sch_noor:[130,205], sch_mustaqbal:[100,252], sch_bidaya:[188,238], sch_qada:[218,200],
   sch_fayhaa:[152,180], // illustrative position (تقريبية), like the others
 };
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (b); Q221 (a)): the popup is a modal dialog (aria-modal="true"), still named by its school
+   (aria-label, schoolNameText), and takes focus itself when it opens (tabindex -1; dmapOpen, no ring: .dmap-pop:focus). Was: role="dialog"
+   and its name only */
 function dmapPopup(s){
   const c=typeColor(s.type), nm=DB.lang==='ar'?s.name:s.en;
   return `<div class="dmap-scrim" onclick="dmapClose()"></div>
-    <div class="dmap-pop" style="--tc:${c}" role="dialog" aria-label="${esc(schoolNameText(s))}">
+    <div class="dmap-pop" style="--tc:${c}" role="dialog" aria-modal="true" aria-label="${esc(schoolNameText(s))}" tabindex="-1">
       <button type="button" class="dmap-x" onclick="dmapClose()" aria-label="${t('dMapClose')}">${icon('x',{size:16})}</button>
       <div class="dmap-pop-h">
         <span class="dtype-chip" style="--tc:${c};--tk:${typeInk(s.type)}">${icon(typeMeta(s.type).ic,{size:13})} ${esc(s.typeName)}</span>
@@ -6607,8 +7112,10 @@ function dmapSection(){
     </button>`;
   }).join('');
   const sel=DB.ui.mapSchool?schools.find(s=>s.id===DB.ui.mapSchool):null;
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a), §13 DI2-D4; Q223 (a); A-29): the map's section title is an <h2> (h2.dsec-h, its look kept). Was:
+     <div class="dsec-h"> */
   return `
-    <div class="dsec-h">${icon('mapPin',{size:20})} ${t('dMapTitle')}<span class="sampleband">${t('dSample')}</span></div>
+    <h2 class="dsec-h">${icon('mapPin',{size:20})} ${t('dMapTitle')}<span class="sampleband">${t('dSample')}</span></h2>
     <p class="lead small dmap-note">${icon('alert',{size:13})} ${t('dMapNote')}</p>
     <div class="card"><div class="dmap-wrap">
       <svg class="dmap-svg" viewBox="0 0 ${DMAP_W} ${DMAP_H}" role="img" aria-label="${t('dMapTitle')}" style="direction:ltr">
@@ -6623,6 +7130,20 @@ function dmapSection(){
 /* ---------- schools directory ---------- */
 function dSetSchoolFilter(f){ DB.ui.schoolFilter=f; render(); }
 function dSetSchoolSort(s){ DB.ui.schoolSort=s; render(); }
+/* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (e); Q222 (a); the school's A-27, SC2 stage 4, school.html clsTchKey / clsTchChange / clsTchBlur,
+   copied by convention with the district's names) — the schools' sort select writes on commit. A change made with the pointer, or in the
+   browser's own open list and then Enter, writes at once, as before. A change that an arrow key, Home, End, Page Up / Down or a typed letter
+   makes on the closed select (its change fires inside that key's own press, dSortKey's mark) is held: Enter writes it; Escape, or leaving
+   the select, puts back the order on screen (DB.ui.schoolSort), so the select never shows an order the list is not in. The focus key
+   (sch:sort, §focus) keeps the select focused across the write's render. Was: onchange="dSetSchoolSort(this.value)" — every arrow key
+   re-sorted and redrew, and the redraw dropped focus to BODY. Backend: none — per-device view. */
+function dSortKey(e,el){
+  if(e.key==='Enter'){ const held=!!el.dataset.held; delete el.dataset.held; if(!held||el.value===DB.ui.schoolSort) return; e.preventDefault(); dSetSchoolSort(el.value); return; }
+  if(e.key==='Escape'){ if(!el.dataset.held) return; e.preventDefault(); delete el.dataset.held; el.value=DB.ui.schoolSort; return; }
+  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing) return;
+  if(/^(Arrow(Up|Down|Left|Right)|Home|End|PageUp|PageDown)$/.test(e.key)||e.key.length===1){ el.dataset.nav='1'; setTimeout(()=>{ delete el.dataset.nav; },0); } }
+function dSortChange(el){ if(el.dataset.nav){ el.dataset.held='1'; return; } delete el.dataset.held; dSetSchoolSort(el.value); }
+function dSortBlur(el){ if(!el.dataset.held) return; delete el.dataset.held; el.value=DB.ui.schoolSort; }
 function districtSchools(){
   const cfg=DB.config; const districtName=DB.lang==='ar'?cfg.districtName:cfg.districtNameEn;
   /* district-wide rank (overall desc) — stable, NOT filter-dependent */
@@ -6637,16 +7158,21 @@ function districtSchools(){
   else if(srt==='enroll') list=list.slice().sort((a,b)=>b.enrollment-a.enrollment);
   else if(srt==='name')   list=list.slice().sort((a,b)=>name(a).localeCompare(name(b),DB.lang==='ar'?'ar':'en'));
 
-  /* filter chips: الكل + each present type in canonical order */
+  /* filter chips: الكل + each present type in canonical order
+     2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); Q222 (a)): each stage chip (sch:stage:‹type›, sch:stage:all) and the sort select (sch:sort,
+     written on commit: dSortKey / dSortChange / dSortBlur) keep focus across the render they make (data-fk, §focus). Was: no key, and
+     <select onchange="dSetSchoolSort(this.value)"> */
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); A-31): the stage chips say which is chosen (aria-pressed, the teacher's T-91 and the school's
+     Q159 (a) form) and are a group named dStageFilter («تصفية حسب المرحلة»). Was: the choice seen only (.on); the row unnamed */
   const types=TYPE_ORDER.filter(tp=>DB.schools.some(s=>schoolHasType(s,tp)));
-  const chips=`<div class="dsch-chips">
-    <button class="dsch-chip${flt==='all'?' on':''}" onclick="dSetSchoolFilter('all')">${t('dFilterAll')} <span class="dsch-cn">${N(ranked.length)}</span></button>
+  const chips=`<div class="dsch-chips" role="group" aria-label="${esc(t('dStageFilter'))}">
+    <button class="dsch-chip${flt==='all'?' on':''}" aria-pressed="${flt==='all'}" data-fk="sch:stage:all" onclick="dSetSchoolFilter('all')">${t('dFilterAll')} <span class="dsch-cn">${N(ranked.length)}</span></button>
     ${types.map(tp=>{ const c=typeColor(tp), n=DB.schools.filter(s=>schoolHasType(s,tp)).length;
-      return `<button class="dsch-chip${flt===tp?' on':''}" style="--tc:${c}" onclick="dSetSchoolFilter('${tp}')">${icon(typeMeta(tp).ic,{size:13})} ${esc(typeName(tp))} <span class="dsch-cn">${N(n)}</span></button>`; }).join('')}
+      return `<button class="dsch-chip${flt===tp?' on':''}" style="--tc:${c}" aria-pressed="${flt===tp}" data-fk="sch:stage:${tp}" onclick="dSetSchoolFilter('${tp}')">${icon(typeMeta(tp).ic,{size:13})} ${esc(typeName(tp))} <span class="dsch-cn">${N(n)}</span></button>`; }).join('')}
   </div>`;
 
   const sortCtl=`<label class="dsch-sort">${icon('chart',{size:14})} <span>${t('dSortBy')}</span>
-    <select onchange="dSetSchoolSort(this.value)">
+    <select data-fk="sch:sort" onkeydown="dSortKey(event,this)" onchange="dSortChange(this)" onblur="dSortBlur(this)">
       <option value="perf"${srt==='perf'?' selected':''}>${t('dSortPerf')}</option>
       <option value="attn"${srt==='attn'?' selected':''}>${t('dSortAttn')}</option>
       <option value="enroll"${srt==='enroll'?' selected':''}>${t('dSortEnroll')}</option>
@@ -6709,11 +7235,12 @@ function districtSchoolDetail(){
   /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (h); owner Q215 (a); A-24): the «الأدنى» flag of the subjects' and the grades' first row sits in
      the overview's fixed slot (.dsub-flag-slot) on every row, so every bar track is the same width and the flagged row's bar is no longer
      shortened. Was: ${i===0?`<span class="dsub-flag">…</span>`:''} inside the row, with no slot on the other rows. */
+  // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b), §13 DI2-D5; Q225 (a); A-30): each bar row (subjects, grades) is one image read as its label, then its figure (dBarName); the trend chart is named (lineChartSVG's title). Was: the rows read in pieces; the chart unnamed
   const subjectsCard=`<div class="card">
     <div class="card-h"><h3>${icon('chart',{size:18})} ${t('dSchoolSubjects')}</h3></div>
     <div class="pad">
       <p class="lead small" style="margin:-.3rem 0 .8rem">${t('dSchoolSubjectsSub')}</p>
-      ${s.subjectBreakdown.map((b,i)=>`<div class="dsub-row">
+      ${s.subjectBreakdown.map((b,i)=>`<div class="dsub-row" role="img" aria-label="${esc(dBarName(b.name,pct2(b.score),i===0?[t('dWeakFlag')]:[]))}">
         <span class="dsub-dot" style="background:${b.color}"></span>
         <span class="dsub-name">${esc(b.name)}</span>
         <span class="dsub-bar"><span style="width:${b.score}%;background:${b.color}"></span></span>
@@ -6726,7 +7253,7 @@ function districtSchoolDetail(){
   const gradesCard=`<div class="card">
     <div class="card-h"><h3>${icon('layers',{size:18})} ${t('dGradeBreakdown')}</h3></div>
     <div class="pad">
-      ${s.gradeBreakdown.map((g,i)=>`<div class="dsub-row">
+      ${s.gradeBreakdown.map((g,i)=>`<div class="dsub-row" role="img" aria-label="${esc(dBarName(g.label,pct2(g.score),i===0?[t('dWeakFlag')]:[]))}">
         <span class="dsub-dot" style="background:${c}"></span>
         <span class="dsub-name">${esc(g.label)}</span>
         <span class="dsub-bar"><span style="width:${g.score}%;background:${c}"></span></span>
@@ -6738,7 +7265,7 @@ function districtSchoolDetail(){
 
   const trendCard=`<div class="card">
     <div class="card-h"><h3>${icon('trend',{size:18})} ${t('dSchoolTrend')}</h3><span class="chip chip-gray num">${N(DB.config.academicYear)}</span></div>
-    <div class="pad">${lineChartSVG(s.trend, DB.lang==='ar'?TREND_LABELS.ar:TREND_LABELS.en)}</div>
+    <div class="pad">${lineChartSVG(s.trend, DB.lang==='ar'?TREND_LABELS.ar:TREND_LABELS.en, t('dSchoolTrend'))}</div>
   </div>`;
 
   return districtBanner()+`
@@ -6759,9 +7286,14 @@ function districtAnalysis(){
   const cfg=DB.config; const districtName=DB.lang==='ar'?cfg.districtName:cfg.districtNameEn;
   const sum=Q.districtSummary();
   const mode=DB.ui.anMode;
-  const pivot=`<div class="dpivot">
-    <button class="dpivot-b${mode==='subject'?' on':''}" onclick="dAnMode('subject')">${icon('chart',{size:15})} ${t('dAnBySubject')}</button>
-    <button class="dpivot-b${mode==='school'?' on':''}" onclick="dAnMode('school')">${icon('building',{size:15})} ${t('dAnBySchool')}</button>
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); Q222 (a)): the pivot (an:mode:‹mode›), each subject of the picker (an:sub:‹id›) and the
+     by-school search field (an:search; anPick returns focus there) keep focus across the render they make (data-fk, §focus). Was: no key */
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); A-31): the pivot's two choices and the subject picker's say which is chosen (aria-pressed),
+     each row a named group (dAnPivot «عرض التحليل»; the picker dAnPickSubject «اختر مادة», a key that had no caller). Was: the choice
+     seen only (.on); the rows unnamed */
+  const pivot=`<div class="dpivot" role="group" aria-label="${esc(t('dAnPivot'))}">
+    <button class="dpivot-b${mode==='subject'?' on':''}" aria-pressed="${mode==='subject'}" data-fk="an:mode:subject" onclick="dAnMode('subject')">${icon('chart',{size:15})} ${t('dAnBySubject')}</button>
+    <button class="dpivot-b${mode==='school'?' on':''}" aria-pressed="${mode==='school'}" data-fk="an:mode:school" onclick="dAnMode('school')">${icon('building',{size:15})} ${t('dAnBySchool')}</button>
   </div>`;
 
   let body;
@@ -6769,8 +7301,8 @@ function districtAnalysis(){
     const subId=DB.ui.anSubject || (sum.subjectBreakdown[0]&&sum.subjectBreakdown[0].subjectId);
     const d=Q.subjectAcrossSchools(subId);
     /* subject picker (fixed subject colours) */
-    const picker=`<div class="dan-picker">
-      ${DB.subjects.map(sub=>`<button class="dan-pick${sub.id===subId?' on':''}" style="--pc:${sub.color}" onclick="dAnSubject('${sub.id}')">
+    const picker=`<div class="dan-picker" role="group" aria-label="${esc(t('dAnPickSubject'))}">
+      ${DB.subjects.map(sub=>`<button class="dan-pick${sub.id===subId?' on':''}" style="--pc:${sub.color}" aria-pressed="${sub.id===subId}" data-fk="an:sub:${sub.id}" onclick="dAnSubject('${sub.id}')">
         <span class="dan-pick-dot" style="background:${sub.color}"></span>${esc(DB.lang==='ar'?sub.name:sub.en)}</button>`).join('')}
     </div>`;
     /* phenomenon — stated from computed counts, no prediction */
@@ -6818,14 +7350,17 @@ function districtAnalysis(){
     /* honest district trend (per-subject history not tracked in sample) */
     const trend=`<div class="card">
       <div class="card-h"><h3>${icon('trend',{size:18})} ${t('dTrend')}</h3><span class="chip chip-gray num">${N(cfg.academicYear)}</span></div>
-      <div class="pad">${lineChartSVG(sum.trend, DB.lang==='ar'?TREND_LABELS.ar:TREND_LABELS.en)}<p class="lead small" style="margin:.6rem 0 0">${t('dAnTrendNote')}</p></div>
+      <div class="pad">${lineChartSVG(sum.trend, DB.lang==='ar'?TREND_LABELS.ar:TREND_LABELS.en, t('dTrend'))}<p class="lead small" style="margin:.6rem 0 0">${t('dAnTrendNote')}</p></div>
     </div>`;
     body=picker+finding+rank+trend;
   } else {
     const schId=DB.ui.anSchool || (Q.schools().filter(s=>s.overall!=null).slice(-1)[0]||{}).id;   /* the weakest school WITH an overall */
     const d=Q.schoolVsDistrict(schId);
     /* SEARCH-DRIVEN single-select (replaces the school chip row). Current school shown as a pill;
-       search to change it. (The by-SUBJECT pivot keeps its fixed colour-coded chips — see above.) */
+       search to change it. (The by-SUBJECT pivot keeps its fixed colour-coded chips — see above.)
+       2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): the field a combobox over its results (role=combobox, aria-autocomplete=list,
+       aria-controls=dan-res; aria-expanded and aria-activedescendant are dSrchAria's, the palette's form), and its status line #dan-st
+       (visually hidden) after the results. Was: a plain field, no status line */
     const cur=Q.schools().find(x=>x.id===schId);
     const curC=cur?typeColor(cur.type):'var(--brand)';
     const picker=`<div class="card dan-searchcard"><div class="pad">
@@ -6836,9 +7371,10 @@ function districtAnalysis(){
       <div class="dsrch">
         <div class="dsrch-field">${icon('search',{size:16})}
           <input class="dsrch-inp" type="text" value="${esc(DB.ui.anQuery||'')}" placeholder="${esc(t('dAnSearchPlaceholder'))}"
-            autocomplete="off" spellcheck="false" oninput="anSearchInput(this.value)" onkeydown="anSearchKey(event)" aria-label="${esc(t('dAnSearchPlaceholder'))}">
+            autocomplete="off" spellcheck="false" oninput="anSearchInput(this.value)" onkeydown="anSearchKey(event)" aria-label="${esc(t('dAnSearchPlaceholder'))}" data-fk="an:search" role="combobox" aria-autocomplete="list" aria-controls="dan-res">
         </div>
         <div class="dsrch-res" id="dan-res">${anResHtml(schId)}</div>
+        <span class="msg-vh" id="dan-st" role="status" aria-live="polite"></span>
       </div>
     </div></div>`;
     const findChips=[
@@ -6856,11 +7392,12 @@ function districtAnalysis(){
         <div class="dan-find-chips">${findChips.map(c=>`<span class="chip chip-gray">${esc(c)}</span>`).join('')}</div>
       </div>
     </div>`;
+    // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b), §13 DI2-D5; Q225 (a); A-30): each subject row (static) is one image read as its label, its figure and its gap (dBarName); both trend charts are named (lineChartSVG's title). Was: the rows read in pieces; the charts unnamed
     const rank=`<div class="card">
       <div class="card-h"><h3>${icon('chart',{size:18})} ${t('dSchoolSubjects')} — ${t('dAnVsDistrict')}</h3></div>
       <div class="pad">
         <div class="dan-legend"><span class="dan-legend-mark"></span> ${t('dAnDistrictAvg')}</div>
-        ${d.rows.map((r,i)=>`<div class="dan-row dan-row-static">
+        ${d.rows.map((r,i)=>`<div class="dan-row dan-row-static" role="img" aria-label="${esc(dBarName(r.name,pct2(r.score),[`${r.delta<0?t('dAnBelow'):t('dAnAbove')} ${pts2(Math.abs(r.delta))}`]))}">
           <span class="dan-rank">${N(i+1)}</span>
           <span class="dan-rname"><span class="dsub-dot" style="background:${r.color}"></span><b>${esc(r.name)}</b></span>
           <span class="dan-track"><span class="dan-fill" style="width:${r.score}%;background:${r.color}"></span><span class="dan-avg" style="inset-inline-start:${r.districtAvg}%"></span></span>
@@ -6871,7 +7408,7 @@ function districtAnalysis(){
     </div>`;
     const trend=`<div class="card">
       <div class="card-h"><h3>${icon('trend',{size:18})} ${t('dSchoolTrend')}</h3><span class="chip chip-gray num">${N(cfg.academicYear)}</span></div>
-      <div class="pad">${lineChartSVG(d.trend, DB.lang==='ar'?TREND_LABELS.ar:TREND_LABELS.en)}</div>
+      <div class="pad">${lineChartSVG(d.trend, DB.lang==='ar'?TREND_LABELS.ar:TREND_LABELS.en, t('dSchoolTrend'))}</div>
     </div>`;
     body=picker+finding+rank+trend;
   }
@@ -6894,11 +7431,20 @@ function districtCompare(){
   /* SEARCH-DRIVEN multi-select (replaces the old chip row — scale-correct for 400+ schools).
      Selected → removable pills (2–3); add via search; max-3 guard preserved (dCmpMax toast).
      2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (f); owner Q213 (a); A-21, B-15): the pill's remove draws icon('x') (ICONS.x, 14 px), the chrome's
-     SVG icon, not a text glyph; its name stays aria-label / title dCmpRemove. Was: the U+00D7 sign as text. */
+     SVG icon, not a text glyph; its name stays aria-label / title dCmpRemove. Was: the U+00D7 sign as text.
+     2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d), (e); Q222 (a)): each pill's remove (cmp:rm:‹id›) and the add field (cmp:search) carry a
+     focus key (data-fk, §focus); a pick or a remove returns focus to the field (dPickBack). Was: no key
+     2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (a); Q226 (a); R-20, B-31, B-32): each pill's «إزالة» is named by its school as the pill shows it
+     («إزالة — ‹school› · ‹gender›», actName, schoolNameText), then its number among the pills that still read the same (actNo, by the
+     school's place in DB.schools); its title keeps the word alone. Was: aria-label «إزالة» on every pill
+     2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): the add field a combobox over its results (role=combobox, aria-autocomplete=list,
+     aria-controls=dcmp-res; aria-expanded and aria-activedescendant are dSrchAria's, the palette's form), and its status line #dcmp-st
+     (visually hidden) after the results. Was: a plain field, no status line */
   const atMax=sel.length>=3;
-  const pills = sel.length ? `<div class="dsrch-pills">${sel.map(id=>{ const s=Q.schools().find(x=>x.id===id); if(!s)return ''; const c=typeColor(s.type);
+  const pillNo=actNo(sel.map(id=>{ const s=Q.schools().find(x=>x.id===id); return s?schoolNameText(s):null; }),sel.map(id=>recIx(DB.schools,{id})));
+  const pills = sel.length ? `<div class="dsrch-pills">${sel.map((id,pi)=>{ const s=Q.schools().find(x=>x.id===id); if(!s)return ''; const c=typeColor(s.type);
       return `<span class="dsrch-pill" style="--tc:${c}"><span class="dsrch-dot" style="background:${c}"></span>${esc(DB.lang==='ar'?s.name:s.en)}${schoolGenderHtml(s)}
-        <button class="dsrch-pill-x" onclick="cmpRemove('${id}')" aria-label="${esc(t('dCmpRemove'))}" title="${esc(t('dCmpRemove'))}">${icon('x',{size:14})}</button></span>`; }).join('')}</div>` : '';
+        <button class="dsrch-pill-x" data-fk="cmp:rm:${id}" onclick="cmpRemove('${id}')" aria-label="${esc(actName('dCmpRemove',schoolNameText(s)+pillNo[pi]))}" title="${esc(t('dCmpRemove'))}">${icon('x',{size:14})}</button></span>`; }).join('')}</div>` : '';
   /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D23 (9); the review of 040c905, finding 9; owner Q200 (a)): the count after a colon
      («مُختارة: ٢ من ٣» / "Selected: 2 of 3"; dCmpSelected's word, its English with a capital before the colon, DI1-D17). Was:
      ${N(sel.length)} ${t('dOfN')} ${N(3)} ${t('dCmpSelected')} («٢ من ٣ مُختارة» / "2 of 3 selected") */
@@ -6909,9 +7455,10 @@ function districtCompare(){
       <div class="dsrch">
         <div class="dsrch-field${atMax?' is-disabled':''}">${icon('search',{size:16})}
           <input class="dsrch-inp" type="text" value="${esc(DB.ui.cmpQuery||'')}" placeholder="${esc(t('dCmpAddPlaceholder'))}"
-            autocomplete="off" spellcheck="false" ${atMax?'disabled':''} oninput="cmpSearchInput(this.value)" onkeydown="cmpSearchKey(event)" aria-label="${esc(t('dCmpAddPlaceholder'))}">
+            autocomplete="off" spellcheck="false" ${atMax?'disabled':''} oninput="cmpSearchInput(this.value)" onkeydown="cmpSearchKey(event)" aria-label="${esc(t('dCmpAddPlaceholder'))}" data-fk="cmp:search" role="combobox" aria-autocomplete="list" aria-controls="dcmp-res">
         </div>
         <div class="dsrch-res" id="dcmp-res">${cmpResHtml()}</div>
+        <span class="msg-vh" id="dcmp-st" role="status" aria-live="polite"></span>
       </div>
     </div>
   </div>`;
@@ -6924,18 +7471,28 @@ function districtCompare(){
     const n=d.schools.length;
     const cols=`minmax(7.5rem,12rem) repeat(${n},minmax(0,1fr))`;
     const nameOf=id=>{ const m=d.schools.find(x=>x.id===id); return DB.lang==='ar'?m.name:m.en; };
-    const heads=d.schools.map(m=>`<button class="dmx-head" style="--tc:${m.typeColor}" onclick="openSchool('${m.id}')">
+    /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b), §13 DI2-D4; Q225 (a); A-30): the matrix reads as a table — ARIA table roles on the
+       existing grid, nothing drawn moves: .dmx-inner role="table" named by the page's words (compare) and described by the legend (its
+       paragraph aria-hidden, so the table holds rows only); the head row role="row", its corner role="cell", each school's head button in a
+       role="columnheader" (.dmx-hc, its CSS beside .dmx-head); each metric or subject row role="row", its label role="rowheader", each school's
+       figure role="cell"; each group label («المؤشرات العامة», «متوسط المواد») a row whose one header spans the columns. Was: <div>s with no
+       roles (a figure was read without its school or its metric) */
+    const heads=d.schools.map(m=>`<div class="dmx-hc" role="columnheader"><button class="dmx-head" style="--tc:${m.typeColor}" onclick="openSchool('${m.id}')">
       <span class="dtype-chip" style="--tc:${m.typeColor};--tk:${typeInk(m.type)}">${icon(typeMeta(m.type).ic,{size:11})} ${esc(m.typeName)}</span>
       <span class="dmx-hname">${esc(DB.lang==='ar'?m.name:m.en)}</span>${schoolGenderTag(m)}
       <span class="dmx-hbig">${pct2(m.overall)||'—'}</span>
       <span class="dmx-hlbl">${t('dCmpOverall')}</span>
-    </button>`).join('');
+    </button></div>`).join('');
     /* WHO-LEADS layer: leader + gap computed IN THE VIEW from real Q values, ignoring null cells.
        higher = better for all shown metrics. Ties → mark all, no gap. One-taught → mark, no gap.
        grade = a subject row: its figures and its lead gap in two decimals (pct2 / pts2, session C part C3); the
        attendance and enrolment rows stay whole. */
     /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (f); owner Q204 (a); A-11): noTop = a row whose size is not a result (the enrolment
-       row): no «الأعلى» / "Top" badge; its figures and bars stay. Was: every row's leader carried the badge */
+       row): no «الأعلى» / "Top" badge; its figures and bars stay. Was: every row's leader carried the badge
+       2026-12-05 DI2 (DECISIONS-DI2 §1 stage 5 (a); the owner's item, Q204 (a)'s principle; plan-DI2 §2.1): on a noTop row no cell is a
+       lead (lead false), so the largest enrolment draws like every other cell — no is-lead class, so no tint and no bold figure, as no
+       badge since DI1. Performance, attendance and every subject row keep all three; the CSS is unchanged. Was: lead=leadIds.includes(…)
+       on every row (the largest enrolment tinted and bold) */
     const mxRow=(label,dotColor,entries,max,isPct,fill,grade,noTop)=>{
       const valid=entries.filter(e=>e.value!=null);
       let leadIds=[], gap=null, tie=false;
@@ -6943,16 +7500,16 @@ function districtCompare(){
         leadIds=valid.filter(e=>e.value===mx).map(e=>e.schoolId); tie=leadIds.length>1;
         const lower=valid.map(e=>e.value).filter(v=>v<mx); gap=lower.length?mx-Math.max(...lower):null; }
       const cells=entries.map(e=>{
-        if(e.value==null) return `<div class="dmx-cell dmx-cell-nt" title="${esc(nameOf(e.schoolId))}"><span class="dmx-nt">${t('dCmpNotTaught')}</span></div>`;
-        const w=Math.round(e.value/max*100), lead=leadIds.includes(e.schoolId);
+        if(e.value==null) return `<div class="dmx-cell dmx-cell-nt" role="cell" title="${esc(nameOf(e.schoolId))}"><span class="dmx-nt">${t('dCmpNotTaught')}</span></div>`;
+        const w=Math.round(e.value/max*100), lead=!noTop&&leadIds.includes(e.schoolId); // 2026-12-05 DI2 (stage 5 (a)): no lead on a noTop row. Was: lead=leadIds.includes(e.schoolId)
         const badge=(lead&&!noTop)?`<span class="dmx-lead">${icon('award',{size:11})}${tie?t('dCmpTie'):t('dCmpTop')}${(!tie&&gap!=null)?' +'+(grade?pts2(gap):N(gap)):''}</span>`:'';
-        return `<div class="dmx-cell${lead?' is-lead':''}">
+        return `<div class="dmx-cell${lead?' is-lead':''}" role="cell">
           <div class="dmx-cval">${grade?pct2(e.value):isPct?pct(e.value):N(e.value)}${badge}</div>
           <div class="dmx-track"><span class="dmx-fill" style="width:${w}%;background:${fill}"></span></div>
         </div>`;
       }).join('');
-      return `<div class="dmx-row">
-        <div class="dmx-rlabel">${dotColor?`<span class="dsub-dot" style="background:${dotColor}"></span>`:''}<span>${esc(label)}</span></div>
+      return `<div class="dmx-row" role="row">
+        <div class="dmx-rlabel" role="rowheader">${dotColor?`<span class="dsub-dot" style="background:${dotColor}"></span>`:''}<span>${esc(label)}</span></div>
         ${cells}
       </div>`;
     };
@@ -6960,12 +7517,12 @@ function districtCompare(){
       .map(mt=>mxRow(mt.label,null,mt.values,mt.max,mt.pct,'var(--brand)',false,mt.key==='enrollment')).join('');   // 2026-12-03 DI1 (stage 5 (f); Q204 (a)): the enrolment row draws no badge. Was: mxRow(mt.label,null,mt.values,mt.max,mt.pct,'var(--brand)')
     const subRows=d.subjects
       .map(sub=>mxRow(sub.name,sub.color,sub.cells.map(c=>({schoolId:c.schoolId,value:c.score})),100,true,sub.color,true)).join('');
-    content=`<div class="card dmx"><div class="dmx-scroll"><div class="dmx-inner" style="--cols:${cols};min-width:${140+n*170}px">
-      <div class="dmx-head-row"><div class="dmx-corner"></div>${heads}</div>
-      <p class="dmx-legend">${icon('award',{size:14})} ${t('dCmpLegend')}</p>
-      <div class="dmx-group">${t('dCmpMetrics')}</div>
+    content=`<div class="card dmx"><div class="dmx-scroll"><div class="dmx-inner" role="table" aria-label="${esc(t('compare'))}" aria-describedby="dmx-legend" style="--cols:${cols};min-width:${140+n*170}px">
+      <div class="dmx-head-row" role="row"><div class="dmx-corner" role="cell"></div>${heads}</div>
+      <p class="dmx-legend" id="dmx-legend" aria-hidden="true">${icon('award',{size:14})} ${t('dCmpLegend')}</p>
+      <div class="dmx-group" role="row"><span role="rowheader" aria-colspan="${n+1}">${t('dCmpMetrics')}</span></div>
       ${genRows}
-      <div class="dmx-group">${t('dCmpSubjects')}</div>
+      <div class="dmx-group" role="row"><span role="rowheader" aria-colspan="${n+1}">${t('dCmpSubjects')}</span></div>
       ${subRows}
     </div></div></div>`;
   }
@@ -7026,14 +7583,21 @@ function districtCalendar(){
     const labels=list.slice(0,2).map(e=>{ const tp=dcalType(e.type), col=dcalColor(e);
       return `<span class="fcal-ev${e.type==='exam'?' fcal-ev-exam':''}" style="color:${col}" title="${esc(dcalTitle(e))}">${icon(tp.ic,{size:11})}<span class="fcal-ev-t">${esc(dcalTitle(e))}</span></span>`;
     }).join('')+(list.length>2?`<span class="fcal-more num">+${N(list.length-2)}</span>`:'');
-    cells+=`<button type="button" class="fcal-cell${we?' fcal-we':''}${isToday?' fcal-today':''}${isSel?' fcal-sel':''}" onclick="calPick('${iso}')" aria-label="${esc(D(iso,true))}" aria-pressed="${isSel}">
+    /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); Q222 (a)): the calendar's controls keep focus across the render they make (data-fk,
+       §focus) — each day cell (cal:day:‹date›), each agenda row and «التالي» (cal:ag:‹event›, cal:nextev; calGoto then lands on the day
+       card's heading), the type filter (cal:type:‹type›, cal:type:all), the month arrows (cal:prev, cal:next) and «اليوم» (cal:today; once
+       pressed it is gone, calToday). Was: no key
+       2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-29): each day cell is named by its date, then «اليوم» on today's (dcalToday),
+       then the title of every event it holds under the type filter (the hidden ones after «+N» too), joined by a middle dot: «الخميس ١١
+       يونيو ٢٠٢٦ · اليوم · ‹title›». Was: aria-label="${esc(D(iso,true))}" (the date only: today and the events not read) */
+    cells+=`<button type="button" class="fcal-cell${we?' fcal-we':''}${isToday?' fcal-today':''}${isSel?' fcal-sel':''}" data-fk="cal:day:${iso}" onclick="calPick('${iso}')" aria-label="${esc([D(iso,true),isToday?t('dcalToday'):''].concat(list.map(dcalTitle)).filter(Boolean).join(' · '))}" aria-pressed="${isSel}">
       <span class="fcal-num num">${N(d)}</span><span class="fcal-evs">${labels}</span></button>`;
   }
   const head=AR_DAYS.map((_,i)=>`<div class="fcal-dow${(i===5||i===6)?' fcal-we':''}">${esc(DB.lang==='ar'?AR_DAYS[i]:EN_DAYS[i])}</div>`).join('');
   /* --- القادمة agenda: next events from TODAY (range still upcoming if its end >= TODAY), chronological --- */
   const upcoming=events.filter(e=>(e.end||e.date)>=TODAY).slice(0,6);
   const agenda=upcoming.length?upcoming.map(e=>{ const tp=dcalType(e.type), col=dcalColor(e);
-    return `<button type="button" class="dins-row" onclick="calGoto('${e.date}')">
+    return `<button type="button" class="dins-row" data-fk="cal:ag:${e.id}" onclick="calGoto('${e.date}')">
       <span class="fcal-ev-ic" style="color:${col}">${icon(tp.ic,{size:18})}</span>
       <div class="dcal-grow"><b>${esc(dcalTitle(e))}</b><small>${esc(t(tp.lbl))} · ${esc(dcalWhen(e))}</small></div>
       ${e.type==='exam'?`<span class="chip chip-gray">${t('dcalExam')}</span>`:''}
@@ -7050,15 +7614,16 @@ function districtCalendar(){
       ${dcalScope(e)}
       ${e.type==='exam'?`<span class="chip chip-gray">${t('dcalExam')}</span>`:''}
     </div>`; }).join('')
-    :`${emptyState(t('dcalNoEvents'),icon('calendar',{size:24}))}${nextEv?`<button type="button" class="dins-row fcal-next" onclick="calGoto('${nextEv.date}')">
+    :`${emptyState(t('dcalNoEvents'),icon('calendar',{size:24}))}${nextEv?`<button type="button" class="dins-row fcal-next" data-fk="cal:nextev" onclick="calGoto('${nextEv.date}')">
         <span class="fcal-next-l">${t('dcalNext')}:</span>
         <span class="fcal-ev-ic" style="color:${dcalColor(nextEv)}">${icon(dcalType(nextEv.type).ic,{size:16})}</span>
         <div class="dcal-grow"><b>${esc(dcalTitle(nextEv))}</b><small>${esc(dcalWhen(nextEv))} · ${esc(dcalCountday(nextEv))}</small></div>
       </button>`:''}`;
   const legend=DCAL_TYPES.map(x=>`<span class="fcal-leg"><span class="fcal-leg-ic">${icon(x.ic,{size:13})}</span>${t(x.lbl)}</span>`).join('');
-  const filter=`<div class="seg dcal-seg" role="group">
-    <button class="${DB.ui.calType==='all'?'on':''}" onclick="dcalFilter('all')">${t('dcalAll')}</button>
-    ${DCAL_TYPES.map(x=>`<button class="${DB.ui.calType===x.key?'on':''}" onclick="dcalFilter('${x.key}')">${t(x.lbl)}</button>`).join('')}</div>`;
+  // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-26): the type filter says which is chosen (aria-pressed) and its group is named (dcalTypeFilter «نوع الفعالية»). Was: role="group" unnamed, no aria-pressed
+  const filter=`<div class="seg dcal-seg" role="group" aria-label="${esc(t('dcalTypeFilter'))}">
+    <button class="${DB.ui.calType==='all'?'on':''}" aria-pressed="${DB.ui.calType==='all'}" data-fk="cal:type:all" onclick="dcalFilter('all')">${t('dcalAll')}</button>
+    ${DCAL_TYPES.map(x=>`<button class="${DB.ui.calType===x.key?'on':''}" aria-pressed="${DB.ui.calType===x.key}" data-fk="cal:type:${x.key}" onclick="dcalFilter('${x.key}')">${t(x.lbl)}</button>`).join('')}</div>`;
   const monthName=DB.lang==='ar'?AR_MONTHS[m-1]:EN_MONTHS[m-1];
   // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (f); owner Q213 (a); A-21, B-15): the month buttons draw the chrome's SVG chevrons, backInline() for
   // the previous month (it points right in Arabic, left in English) and chevronInline() for the next; their names dcalPrevM / dcalNextM stay.
@@ -7077,10 +7642,10 @@ function districtCalendar(){
     <div class="card" style="margin-bottom:1.2rem">
       <div class="card-h" style="flex-wrap:wrap;gap:.7rem">
         <div class="fcal-nav">
-          <button class="btn btn-ghost btn-sm" onclick="calShift(-1)" aria-label="${esc(t('dcalPrevM'))}">${backInline()}</button>
+          <button class="btn btn-ghost btn-sm" data-fk="cal:prev" onclick="calShift(-1)" aria-label="${esc(t('dcalPrevM'))}">${backInline()}</button>
           <b class="fcal-month">${esc(monthName)} <span class="num">${N(y)}</span></b>
-          <button class="btn btn-ghost btn-sm" onclick="calShift(1)" aria-label="${esc(t('dcalNextM'))}">${chevronInline()}</button>
-          ${isCur?'':`<button class="btn btn-ghost btn-sm" onclick="calToday()">${t('dcalToday')}</button>`}
+          <button class="btn btn-ghost btn-sm" data-fk="cal:next" onclick="calShift(1)" aria-label="${esc(t('dcalNextM'))}">${chevronInline()}</button>
+          ${isCur?'':`<button class="btn btn-ghost btn-sm" data-fk="cal:today" onclick="calToday()">${t('dcalToday')}</button>`}
         </div>
         ${sampleBand()}
       </div>
@@ -7123,10 +7688,14 @@ function dcRole(cv){ if(cv.role==='admin') return t('dcAdminRole');
    the thread head's and the bubbles' avatar keeps ONE letter: the shown name's first letter, the first of its P8 initials
    (initials(cv.name), cv.name = personName(c)), so the titles of both scripts («أ.» «د.» «م.», Mr. Ms. Dr. Eng.) are dropped
    by one rule: «م» / "M" for ct1. The Arabic letters are today's for all four contacts. Was: /^(أ\.|Ms\.|Mr\.)/ dropped, then
-   the name's first character (it missed «د.», «م.», Dr. and Eng.). */
-function dcRowAvatar(cv){ if(cv.role==='admin') return `<span class="conv-admin">${icon('building',{size:16})}</span>`;
+   the name's first character (it missed «د.», «م.», Dr. and Eng.).
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (c); Q217 (a), PA's Q29; the parent's cvRowAvatar(cv,row)): row=true (the list's rows, dcRow
+   and dcFeedRow) hides the avatar from screen readers, so a row's name begins with its name, not a letter; the thread head and the
+   bubbles keep it as before (row omitted), as the parent's. Was: function dcRowAvatar(cv){ … `<span class="conv-admin">…` …
+   `<span class="cvx-tav">…` } (the avatar read in every place). Backend: none — presentational. */
+function dcRowAvatar(cv,row){ const h=row?' aria-hidden="true"':''; if(cv.role==='admin') return `<span class="conv-admin"${h}>${icon('building',{size:16})}</span>`;
   const init=initials(dcConvName(cv)).slice(0,1)||'?';   // 2026-11-20 P11c (C10): the P8 initials' first letter. Was: the title-stripped name's charAt(0)
-  return `<span class="cvx-tav">${esc(init)}</span>`; }
+  return `<span class="cvx-tav"${h}>${esc(init)}</span>`; }
 /* per-school row order (grouped toggle): unread first, then most-recent activity (scoped to section) */
 function dcGroupSort(a,b){ const ua=dcIsUnread(a)?1:0, ub=dcIsUnread(b)?1:0; if(ua!==ub) return ub-ua;
   if(a.lastDate!==b.lastDate) return a.lastDate<b.lastDate?1:-1; return b.lastTime-a.lastTime; }
@@ -7134,21 +7703,29 @@ function dcGroupSort(a,b){ const ua=dcIsUnread(a)?1:0, ub=dcIsUnread(b)?1:0; if(
 /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (a); owner Q196 (a), PV Q66; B-5): in English the preview box (here and in dcFeedRow)
    keeps its text's own direction (dir="auto") and aligns with the page (.tw-own), the parent's PV form (parent.html), so a message
    shown as written in Arabic is cut at its own end; a "You:" prefix keeps the box left to right. The Arabic markup is unchanged.
-   Was: <span class="cvx-prev">, no dir. Backend: none — presentational. */
+   Was: <span class="cvx-prev">, no dir. Backend: none — presentational.
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (c), (d), §13 DI2-D1; Q217 (a), PA's Q29, Q30) — here and in dcFeedRow: the row's avatar is
+   hidden from screen readers (dcRowAvatar(cv,true)); an unread row says so as a counted word, a visually hidden «غير مقروءة: ‹n›» /
+   "unread: ‹n›" (unreadWord, n = the conversation's unread messages, cv.unread; .msg-vh, the gated attachCSS class, only used) just
+   before the navy dot, which stays drawn as it was and is hidden from screen readers (no visible count: DI2-D1). Was: ${dcRowAvatar(cv)}
+   (read as a letter) and ${unread?`<span class="cvx-udot" aria-label="${esc(t('dcFilterUnread'))}"></span>`:''} (an uncounted «غير
+   مقروء» on an empty span). Backend: none — presentational. */
 function dcRow(cv){
   const unread=dcIsUnread(cv), active=cv.key===DB.ui.convKey;
   /* «أنت:» exactly when the last message is yours; the not-sent glyph sits right after it so the
      CSS ellipsis can never swallow it. A withdrawn message previews as its placeholder text. */
   const prev = (cv.lastBody||cv.lastDeleted||(cv.lastAtt&&cv.lastAtt.length)) ? `${cv.lastMine?t('dcYou')+' ':''}${cv.lastMine&&cv.lastPending&&!cv.lastDeleted?msgNotSentIcon()+' ':''}${cv.lastDeleted?esc(t('msgDeleted')):cv.lastBody?esc(cv.lastBody):msgAttPreview(cv.lastAtt)}` : esc(t('dcNoMessages'));
   const ts = cv.lastDate ? D(cv.lastDate) : '';
-  return `<button class="cvx-row${unread?' is-unread':''}${active?' is-active':''}" onclick="dcSelect('${cv.key}')">
-    ${dcRowAvatar(cv)}
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); Q222 (a)): the row keyed data-fk="comm:row:‹key›" (here and in dcFeedRow), so
+     focus stays on it across a redraw. Was: no key. */
+  return `<button class="cvx-row${unread?' is-unread':''}${active?' is-active':''}" data-fk="comm:row:${cv.key}" onclick="dcSelect('${cv.key}')">
+    ${dcRowAvatar(cv,true)}
     <span class="cvx-main">
       <span class="cvx-r1"><span class="cvx-name">${esc(dcConvName(cv))}</span><span class="cvx-ts">${esc(ts)}</span></span>
       <span class="cvx-role">${esc(dcRole(cv))}</span>
       <span class="cvx-prev${DB.lang==='ar'?'':' tw-own'}"${DB.lang==='ar'?'':' dir="auto"'}>${prev}</span>
     </span>
-    ${unread?`<span class="cvx-udot" aria-label="${esc(t('dcFilterUnread'))}"></span>`:''}
+    ${unread?`<span class="msg-vh">${t('unreadWord')}: ${N(cv.unread)}</span><span class="cvx-udot" aria-hidden="true"></span>`:''}
   </button>`;
 }
 /* FLAT triage-feed row (default) — school-first (type chip + school name), contact + preview + date,
@@ -7161,14 +7738,16 @@ function dcFeedRow(cv){
      CSS ellipsis can never swallow it. A withdrawn message previews as its placeholder text. */
   const prev = (cv.lastBody||cv.lastDeleted||(cv.lastAtt&&cv.lastAtt.length)) ? `${cv.lastMine?t('dcYou')+' ':''}${cv.lastMine&&cv.lastPending&&!cv.lastDeleted?msgNotSentIcon()+' ':''}${cv.lastDeleted?esc(t('msgDeleted')):cv.lastBody?esc(cv.lastBody):msgAttPreview(cv.lastAtt)}` : esc(t('dcNoMessages'));
   const ts = cv.lastDate ? D(cv.lastDate) : '';
-  return `<button class="cvx-row dcf-row${unread?' is-unread':''}${active?' is-active':''}" onclick="dcSelect('${cv.key}')">
-    ${dcRowAvatar(cv)}
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (c), (d), §13 DI2-D1; Q217 (a), PA's Q29, Q30): the avatar hidden, the counted word and the
+     hidden dot, as dcRow's note says. Was: ${dcRowAvatar(cv)} and the dot's aria-label «غير مقروء» (dcFilterUnread). */
+  return `<button class="cvx-row dcf-row${unread?' is-unread':''}${active?' is-active':''}" data-fk="comm:row:${cv.key}" onclick="dcSelect('${cv.key}')">
+    ${dcRowAvatar(cv,true)}
     <span class="cvx-main">
       <span class="cvx-r1"><span class="cvx-name">${esc(s?(DB.lang==='ar'?s.name:s.en):dcConvName(cv))}</span>${s?schoolGenderHtml(s):''}<span class="cvx-ts">${esc(ts)}</span></span>
       <span class="dcf-sub"><span class="dtype-chip dtype-chip-sm" style="--tc:${c};--tk:${typeInk(s.type)}">${icon(typeMeta(s.type).ic,{size:11})} ${esc(schoolTypeName(s))}</span><span class="cvx-role dcf-role">${contact}</span></span>
       <span class="cvx-prev${DB.lang==='ar'?'':' tw-own'}"${DB.lang==='ar'?'':' dir="auto"'}>${prev}</span>
     </span>
-    ${unread?`<span class="cvx-udot" aria-label="${esc(t('dcFilterUnread'))}"></span>`:''}
+    ${unread?`<span class="msg-vh">${t('unreadWord')}: ${N(cv.unread)}</span><span class="cvx-udot" aria-hidden="true"></span>`:''}
   </button>`;
 }
 /* triage filter+sort — REAL data only: stage (school type) + tab (contact type / unread), then sort
@@ -7191,7 +7770,17 @@ function dcFeedList(convs){
     return nk(a).localeCompare(nk(b),loc); });   // 2026-11-20 P11c (C12). Was: a.name.localeCompare(b.name)
   return list;
 }
-/* thread render, reused by the standalone thread view (map/school-detail entry) AND the pane. */
+/* thread render, reused by the standalone thread view (map/school-detail entry) AND the pane.
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (c); Q217 (a), PA's Q29): the box (#dc-input) is named by msgBox («اكتب رسالة» / "Type a
+   message"), as the parent's #cv-input and the student's #msgInput; the placeholder dcTypeMessage stays as drawn. The head's avatar
+   keeps being read (dcRowAvatar(cv), row omitted), as the parent's thread head. Was: aria-label="${esc(t('dcTypeMessage'))}" (named
+   by the placeholder's words). Backend: none — presentational.
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a), §13 DI2-D4; Q223 (a); B-35): the conversation's name is a heading, <h2> in .cvx-headmeta (the
+   <b>'s look kept, its CSS), so the standalone thread (from the map and a school's page) has one, and in the two-pane page it sits under
+   the page's <h1>; msgThreadArrive's phone fallback reads it (.cvx-headmeta h2). Was: <b>${esc(dcConvName(cv))}</b>
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a); review B finding 5; §13 DI2-D4, DI2-D29): .cvx-headmeta is a <div>, since a heading
+   may not sit inside a <span> (phrasing content); its rule sets display:flex itself (.cvx-headmeta{display:flex;flex-direction:column;…}),
+   so the box, its two lines and every pixel stay; the class is unchanged for every selector that reads it. Was: <span class="cvx-headmeta">…</span> */
 function dcChat(cv, backHtml){
   const school=cv.schoolId?DB.schools.find(x=>x.id===cv.schoolId):null;
   const c=school?typeColor(school.type):'var(--brand)';
@@ -7202,7 +7791,7 @@ function dcChat(cv, backHtml){
       <div class="chat-head cvx-head">
         ${backHtml||''}
         ${dcRowAvatar(cv)}
-        <span class="cvx-headmeta"><b>${esc(dcConvName(cv))}</b><span class="cvx-headrole">${esc(dcRole(cv))}</span></span>
+        <div class="cvx-headmeta"><h2>${esc(dcConvName(cv))}</h2><span class="cvx-headrole">${esc(dcRole(cv))}</span></div>
         ${school?`<span class="cvx-childchip sch-chip" style="--cc:${c}">${icon(typeMeta(school.type).ic,{size:14})} <span class="sch-n">${esc(DB.lang==='ar'?school.name:school.en)}</span>${schoolGenderHtml(school)}</span>`:''}
         ${sampleBand()}
       </div>
@@ -7210,7 +7799,7 @@ function dcChat(cv, backHtml){
       ${msgOfflineLine()}
       ${msgChipsRow(cv.key)}
       <div class="chat-input">
-        ${msgPlusBtn(cv.key)}<input id="dc-input" type="text" placeholder="${esc(t('dcTypeMessage'))}" value="${esc(msgCompose(cv.key).text)}" oninput="msgComposeText('${cv.key}',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();dcSend('${cv.key}');}" aria-label="${esc(t('dcTypeMessage'))}">
+        ${msgPlusBtn(cv.key)}<input id="dc-input" type="text" placeholder="${esc(t('dcTypeMessage'))}" value="${esc(msgCompose(cv.key).text)}" oninput="msgComposeText('${cv.key}',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();dcSend('${cv.key}');}" aria-label="${esc(t('msgBox'))}">
         <button class="btn btn-primary" onclick="dcSend('${cv.key}')">${icon('send',{size:16})} ${t('dcSend')}</button>
       </div>
     </div>${msgReportSheet()}`;
@@ -7221,10 +7810,16 @@ function districtComm(){
   const cv=DB.ui.convKey?Q.districtConversation(DB.ui.convKey):null;
   const hasSel=!!cv;
   /* --- list pane: triage controls + feed (flat default, grouped toggle) --- */
-  const tab=(k,lbl)=>`<button class="${DB.ui.dcFilter===k?'on':''}" onclick="dcSetCommFilter('${k}')">${esc(t(lbl))}</button>`;
-  const tabs=`<div class="seg dc2-tabs" role="group">${tab('all','dcFilterAll')}${tab('unread','dcFilterUnread')}${tab('admin','dcFilterAdmins')}${tab('teacher','dcFilterTeachers')}</div>`;
-  const pill=(k,lbl)=>`<button class="dc2-pill${DB.ui.dcStage===k?' on':''}" onclick="dcSetCommStage('${k}')">${esc(lbl)}</button>`;
-  const stages=`<div class="dc2-stages">${pill('all',t('dcStageAll'))}${TYPE_ORDER.map(tp=>pill(tp,typeName(tp))).join('')}</div>`;
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); Q222 (a)): the triage controls keyed, so focus stays on the one pressed across
+     the redraw: the tabs data-fk="comm:tab:‹k›", the stage pills "comm:stage:‹k›", the grouping toggle "comm:group". Was: no keys. */
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-26): the tabs and the stage pills say which is chosen (aria-pressed), each row a named group
+     (the teacher's convFilter «تصفية المحادثات»; dStageFilter «تصفية حسب المرحلة», as the schools list's stage chips). The grouping toggle
+     keeps its words, which name the order a press switches to («حسب المدرسة» in the feed, «التدفّق الزمني» when grouped), so it takes no
+     aria-pressed (a pressed state beside words that change with it would contradict them). Was: the choice seen only (.on); the rows unnamed */
+  const tab=(k,lbl)=>`<button class="${DB.ui.dcFilter===k?'on':''}" aria-pressed="${DB.ui.dcFilter===k}" data-fk="comm:tab:${k}" onclick="dcSetCommFilter('${k}')">${esc(t(lbl))}</button>`;
+  const tabs=`<div class="seg dc2-tabs" role="group" aria-label="${esc(t('convFilter'))}">${tab('all','dcFilterAll')}${tab('unread','dcFilterUnread')}${tab('admin','dcFilterAdmins')}${tab('teacher','dcFilterTeachers')}</div>`;
+  const pill=(k,lbl)=>`<button class="dc2-pill${DB.ui.dcStage===k?' on':''}" aria-pressed="${DB.ui.dcStage===k}" data-fk="comm:stage:${k}" onclick="dcSetCommStage('${k}')">${esc(lbl)}</button>`;
+  const stages=`<div class="dc2-stages" role="group" aria-label="${esc(t('dStageFilter'))}">${pill('all',t('dcStageAll'))}${TYPE_ORDER.map(tp=>pill(tp,typeName(tp))).join('')}</div>`;
   let feedInner, count;
   if(DB.ui.dcGroup){
     const stageOk=s=>DB.ui.dcStage==='all'||schoolHasType(s,DB.ui.dcStage);
@@ -7259,7 +7854,7 @@ function districtComm(){
       ${stages}
       <div class="dc2-listhead">
         <span class="dc2-count">${t('dcConvsN')}: ${N(count)}</span>
-        <button class="dc2-grouptoggle" onclick="dcToggleGroup()">${icon(DB.ui.dcGroup?'message':'layers',{size:14})} ${DB.ui.dcGroup?t('dcGroupFeed'):t('dcGroupBySchool')}</button>
+        <button class="dc2-grouptoggle" data-fk="comm:group" onclick="dcToggleGroup()">${icon(DB.ui.dcGroup?'message':'layers',{size:14})} ${DB.ui.dcGroup?t('dcGroupFeed'):t('dcGroupBySchool')}</button>
       </div>
     </div>
     <div class="dc2-feed">${feedInner}</div>
@@ -7303,7 +7898,9 @@ function dirScope(d){
    theirs; a redraw (a type, scope or language change) draws them empty, as the two existing fields. The list in English shows a
    circular's English twin where it has one, else the title and text as written, in English with their own direction (dir="auto") aligned
    with the page (.tw-own, the parent's PV form); Arabic mode is unchanged. Was: no English fields, and in English esc(d.en) /
-   esc(d.en_body), which a circular issued here always carried as a copy of the title and text. Backend: none — per-device view. */
+   esc(d.en_body), which a circular issued here always carried as a copy of the title and text. Backend: none — per-device view.
+   2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (c); Q228 (a)): a redraw no longer draws the four fields empty — draftRestore (§drafts) writes
+   back what was typed, until a circular is issued or the officer signs out. Was: «a redraw … draws them empty» above */
 function districtReports(){
   const cfg=DB.config; const districtName=DB.lang==='ar'?cfg.districtName:cfg.districtNameEn;
   const list=Q.districtDirectives();
@@ -7319,24 +7916,30 @@ function districtReports(){
     </div>`;
   }).join(''):emptyState(t('dcNoDirectives'),icon('megaphone',{size:24}));
   const isNotice=DB.ui.dcType==='notice';
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); Q222 (a)): the composer's controls keyed, so focus stays on the one used across the
+     redraw: the kind buttons data-fk="circ:kind:‹directive|notice›", the scope radios "circ:scope:‹all|type›", «إصدار» "circ:issue".
+     Was: no keys.
+     2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-26, B-28): the kind's two choices say which is chosen (aria-pressed) in a group named
+     dcKindGroup («نوع الإصدار»); the scope radios are a radiogroup named by their visible label «النطاق:» (aria-labelledby, its span's id
+     dc-scope-l). Was: role="group" unnamed, no aria-pressed; the radios' label not tied to them */
   const composer=`<div class="card">
     <div class="card-h"><h3>${icon('megaphone',{size:18})} ${t('dcCompose')}</h3>${sampleBand()}</div>
     <div class="pad">
-      <div class="seg" role="group" style="margin-bottom:1rem">
-        <button class="${!isNotice?'on':''}" onclick="dcSetIssueType('directive')">${icon('megaphone',{size:14})} ${t('dcKindDirective')}</button>
-        <button class="${isNotice?'on':''}" onclick="dcSetIssueType('notice')">${icon('users',{size:14})} ${t('dcKindNotice')}</button>
+      <div class="seg" role="group" aria-label="${esc(t('dcKindGroup'))}" style="margin-bottom:1rem">
+        <button class="${!isNotice?'on':''}" aria-pressed="${!isNotice}" data-fk="circ:kind:directive" onclick="dcSetIssueType('directive')">${icon('megaphone',{size:14})} ${t('dcKindDirective')}</button>
+        <button class="${isNotice?'on':''}" aria-pressed="${isNotice}" data-fk="circ:kind:notice" onclick="dcSetIssueType('notice')">${icon('users',{size:14})} ${t('dcKindNotice')}</button>
       </div>
       <input id="dc-dtitle" class="dir-input" type="text" placeholder="${esc(t('dcTitlePh'))}" aria-label="${esc(t('dcTitlePh'))}">
       <textarea id="dc-dbody" class="dir-input dir-ta" rows="3" placeholder="${esc(t('dcBodyPh'))}" aria-label="${esc(t('dcBodyPh'))}"></textarea>
       <div class="field dir-field"><label for="dc-dtitle-en">${t('dcTitleEn')}</label><input id="dc-dtitle-en" class="dir-input" type="text" lang="en" dir="ltr" style="text-align:start"></div>
       <div class="field dir-field"><label for="dc-dbody-en">${t('dcBodyEn')}</label><textarea id="dc-dbody-en" class="dir-input dir-ta" lang="en" rows="3" dir="ltr" style="text-align:start"></textarea></div>
-      <div class="dir-scope">
-        <span class="dir-scope-l">${t('dcScopeLabel')}:</span>
-        <label><input type="radio" name="dc-scope" ${DB.ui.dcScope==='all'?'checked':''} onchange="dcSetScope('all')"> ${t('dcScopeAll')}</label>
-        ${TYPE_ORDER.map(tp=>`<label><input type="radio" name="dc-scope" ${DB.ui.dcScope===tp?'checked':''} onchange="dcSetScope('${tp}')"> ${typeAllName(tp)}</label>`).join('')}
+      <div class="dir-scope" role="radiogroup" aria-labelledby="dc-scope-l">
+        <span class="dir-scope-l" id="dc-scope-l">${t('dcScopeLabel')}:</span>
+        <label><input type="radio" name="dc-scope" data-fk="circ:scope:all" ${DB.ui.dcScope==='all'?'checked':''} onchange="dcSetScope('all')"> ${t('dcScopeAll')}</label>
+        ${TYPE_ORDER.map(tp=>`<label><input type="radio" name="dc-scope" data-fk="circ:scope:${tp}" ${DB.ui.dcScope===tp?'checked':''} onchange="dcSetScope('${tp}')"> ${typeAllName(tp)}</label>`).join('')}
       </div>
       ${isNotice?`<div class="cv-notice cv-notice-cascade">${icon('shield',{size:15})} ${t('dcCascadeNote')}</div>`:''}
-      <button class="btn btn-primary" onclick="dcIssue()">${icon('send',{size:16})} ${isNotice?t('dcPublishBtn'):t('dcIssueBtn')}</button>
+      <button class="btn btn-primary" data-fk="circ:issue" onclick="dcIssue()">${icon('send',{size:16})} ${isNotice?t('dcPublishBtn'):t('dcIssueBtn')}</button>
     </div>
   </div>`;
   return districtBanner()+`
@@ -7358,15 +7961,23 @@ function districtReports(){
    "قريباً" cards for backend-bound features (no dead-looking active controls). ---------- */
 function districtSettings(){
   const cfg=DB.config; const districtName=DB.lang==='ar'?cfg.districtName:cfg.districtNameEn;
-  const seg=(opts,cur,fn)=>`<div class="seg" role="group">${opts.map(([v,lbl])=>`<button class="${cur===v?'on':''}" onclick="${fn}('${v}')">${esc(lbl)}</button>`).join('')}</div>`;
-  const prefRow=(ic,label,control)=>`<div class="dset-row"><span class="dset-ic">${icon(ic,{size:17})}</span><div class="dset-grow"><b>${esc(label)}</b></div>${control}</div>`;
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); Q222 (a)): seg takes the key's head (k), so each choice is keyed data-fk="‹k›:‹v›"
+     ("set:lang:‹ar|en›", "set:theme:‹light|dark|system›") and focus stays on it across the redraw. Was: seg(opts,cur,fn), no keys. */
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a), (b); Q223 (a), Q225 (a); B-26, B-36; the school's settings, SC2 stage 3): each choice says
+     whether it is chosen (aria-pressed); each language choice carries the language of its own words (lang="ar" / lang="en", as the school's
+     langBtn); each row's words name its group of choices (role=group, aria-labelledby: seg's id, the row's <b> through prefRow). Was: no
+     aria-pressed, no lang, the groups unnamed */
+  const seg=(opts,cur,fn,k,id,lang)=>`<div class="seg" role="group" aria-labelledby="${id}">${opts.map(([v,lbl])=>`<button class="${cur===v?'on':''}" aria-pressed="${cur===v}"${lang?` lang="${v}"`:''} data-fk="${k}:${v}" onclick="${fn}('${v}')">${esc(lbl)}</button>`).join('')}</div>`;
+  const prefRow=(ic,label,control,id)=>`<div class="dset-row"><span class="dset-ic">${icon(ic,{size:17})}</span><div class="dset-grow"><b id="${id}">${esc(label)}</b></div>${control}</div>`;
   /* WORKING preferences — reuse setLang + setTheme exactly as the shell/topbar do */
-  const langSeg=seg([['ar','العربية'],['en','English']],DB.lang,'setLang');
-  const themeSeg=seg([['light',t('dSetThemeLight')],['dark',t('dSetThemeDark')],['system',t('dSetThemeAuto')]],DB.ui.theme,'setTheme');
-  const prefs=`<div class="dsec-h">${icon('settings',{size:20})} ${t('dSetPrefs')}</div>
+  const langSeg=seg([['ar','العربية'],['en','English']],DB.lang,'setLang','set:lang','dset-lang-l',true);
+  const themeSeg=seg([['light',t('dSetThemeLight')],['dark',t('dSetThemeDark')],['system',t('dSetThemeAuto')]],DB.ui.theme,'setTheme','set:theme','dset-theme-l');
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a), §13 DI2-D4; Q223 (a); A-29): the section title is an <h2> (h2.dsec-h, its look kept). Was:
+     <div class="dsec-h"> */
+  const prefs=`<h2 class="dsec-h">${icon('settings',{size:20})} ${t('dSetPrefs')}</h2>
     <div class="card dset-card"><div class="dset-list">
-      ${prefRow('globe',t('dSetLang'),langSeg)}
-      ${prefRow('sun',t('dSetTheme'),themeSeg)}
+      ${prefRow('globe',t('dSetLang'),langSeg,'dset-lang-l')}
+      ${prefRow('sun',t('dSetTheme'),themeSeg,'dset-theme-l')}
     </div></div>`;
   /* WORKING logout — clearly separated, NEUTRAL styling; calls the existing logout() */
   const logoutCard=`<div class="card card-pad dset-logout" style="margin-top:1.4rem">
@@ -7429,12 +8040,21 @@ function districtReportReview(){
   const cfg=DB.config; const districtName=DB.lang==='ar'?cfg.districtName:cfg.districtNameEn;
   const f=DB.ui.drvFilter||'new';
   let rows=Q.msgReports(); if(f!=='all') rows=rows.filter(r=>r.status===f);
-  const tab=(k,lbl)=>`<button class="${f===k?'on':''}" onclick="drvSetFilter('${k}')">${esc(t(lbl))}${k!=='all'?` <span class="num">${N(Q.msgReportCount(k))}</span>`:''}</button>`;
-  const list=rows.map(r=>{
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); Q222 (a)): the tabs keyed data-fk="rev:tab:‹k›" and «تعليم كمُراجَع»
+     "rev:mark:‹id›"; once marked the button is gone, and focus falls to the next key, as the school's renderFocusBack does. Was: no keys. */
+  // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-26): the status tabs say which is chosen (aria-pressed); their group is named drvStGroup («حالة البلاغ», below). Was: no aria-pressed, the group unnamed
+  const tab=(k,lbl)=>`<button class="${f===k?'on':''}" aria-pressed="${f===k}" data-fk="rev:tab:${k}" onclick="drvSetFilter('${k}')">${esc(t(lbl))}${k!=='all'?` <span class="num">${N(Q.msgReportCount(k))}</span>`:''}</button>`;
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (a); Q226 (a); R-20, B-31, B-32): each «تعليم كمُراجَع» is named by its report, the reporter and the
+     report's date and time as the row draws them («تعليم كمُراجَع — ‹reporter› · ‹date› · ‹time›», actName, drvActKey: the school's SC3 form),
+     then its number among the rows that still read the same (actNo, by the report's place in DB.msgReports); «راجعها» agrees with the
+     reviewer — t('drvDoneBy', dcGenderOf(reviewedBy)): «راجعتها» beside a woman, the masculine for a reviewer not found (as C14; English
+     unchanged). Was: «تمت المراجعة» named by its words alone in every row; t('drvDoneBy') («راجعها» beside every reviewer) */
+  const repKeys=rows.map(r=>drvActKey(Q.msgReportParty(r.reporter),r.reportedAt)), repNo=actNo(rows.map((r,i)=>r.status==='new'?repKeys[i]:null),rows.map(r=>recIx(DB.msgReports,r)));
+  const list=rows.map((r,ri)=>{
     const sch=DB.schools.find(x=>x.id===r.schoolId), rep=Q.msgReportParty(r.reporter), wr=Q.msgReportParty(r.writer);
     const who=(DB.officers||[]).find(o=>o.id===r.reviewedBy);
-    const act=r.status==='new'?`<button class="btn btn-primary btn-sm" onclick="A.markReportReviewed('${r.id}')">${t('drvMark')}</button>`
-      :`<span class="muted tiny">${t('drvDoneBy')} <bdi>${esc(who?personName(who):'—')}</bdi> · <span class="num">${D((r.reviewedAt||'').slice(0,10))}</span></span>`;
+    const act=r.status==='new'?`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('drvMark',repKeys[ri]+repNo[ri]))}" data-fk="rev:mark:${r.id}" onclick="A.markReportReviewed('${r.id}')">${t('drvMark')}</button>`
+      :`<span class="muted tiny">${t('drvDoneBy',dcGenderOf(r.reviewedBy))} <bdi>${esc(who?personName(who):'—')}</bdi> · <span class="num">${D((r.reviewedAt||'').slice(0,10))}</span></span>`;
     return `<div class="dir-row"><span class="dir-ic">${icon(r.kind==='referred'?'inbox':'building',{size:18})}</span>
       <div class="dir-main">
         <div class="dir-r1"><b><bdi>${esc(rep.name)}</bdi></b><span class="cvx-ts">${esc(D(r.reportedAt.slice(0,10)))}</span></div>
@@ -7454,7 +8074,7 @@ function districtReportReview(){
       <p>${t('drvLead')}</p>
     </div>${sampleBand()}</div>
     <div class="cv-notice">${icon('shield',{size:15})} ${t('drvRouteNote')}</div>
-    <div class="seg" role="group" style="margin-block-end:.9rem">${tab('new','drvStNew')}${tab('reviewed','drvStReviewed')}${tab('all','drvStAll')}</div>
+    <div class="seg" role="group" aria-label="${esc(t('drvStGroup'))}" style="margin-block-end:.9rem">${tab('new','drvStNew')}${tab('reviewed','drvStReviewed')}${tab('all','drvStAll')}</div>
     <div class="card"><div class="dir-list">${list}</div></div>`;
 }
 
@@ -7490,6 +8110,9 @@ const APP={
   navFoot:['settings'],
   navLabel:{overview:'overview',schools:'schools',schoolDetail:'dSchoolDetail',analysis:'analysis',compare:'compare',calendar:'calendar',communication:'communication',thread:'dcThread',circulars:'circulars',reportreview:'dReportReview',settings:'settings'},
   activeMap:{schools:['schoolDetail'],communication:['thread']},
+  /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (e); Q218 (a)): the «التواصل» link's count, the teacher's APP.navBadge form — the officer's
+     unread conversations (the «غير مقروء» tab's set). Was: none. Backend: none — per-device view over Q.districtConversations. */
+  navBadge:{communication:()=>Q.districtConversations().filter(dcIsUnread).length},
   bottomTabs:[['overview','dashboard'],['schools','building'],['analysis','chart'],['compare','scale'],['settings','settings']],
   portal:()=>districtPortal(),
   /* the quick sign-in reads the officer's record (session D part D2 — never a second literal of the name): the name and
