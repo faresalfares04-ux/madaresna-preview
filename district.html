@@ -820,6 +820,28 @@ html[dir="ltr"] .tw-own{text-align:left}
   .dsrch-rmeta{margin-inline-start:calc(9px + .75rem)}
 }
 
+/* ============ MODAL ============ */
+/* 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (e); Q254 (a)) — the leave notice's host (navAsk, §nav). Measured: the district had no
+   .modal-bg, .modal, .modal-actions or .btn-danger rule and no fadeIn or pop keyframes (0 hits), so nothing could draw the notice.
+   Copied by convention from parent.html (PA), byte for byte: its MODAL rules and .modal-actions (the parent's lines under its «MODAL»
+   heading, with their note), and the two rules and two keyframes they draw with that the district lacked — .btn-danger and its hover
+   («مغادرة»), fadeIn (the backdrop) and pop (the card); the global prefers-reduced-motion rule turns both animations off. The host's
+   close button takes the district's own dialog ✕, .mpick-x (the picker's, the report sheet's and the attachment panel's; 44 x 44 at
+   the phone query), not the parent's .icon-btn, a class session F removed from the district (tools/deadcheck.mjs; DECISIONS-DI3 §13
+   DI3-D22). Only the notice draws these classes in the district portal. Was: none. Backend: none — presentational. */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.96);opacity:0}60%{transform:scale(1.01)}100%{transform:scale(1);opacity:1}}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:100;padding:1rem;animation:fadeIn .2s ease}
+.modal{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-3);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;animation:pop .25s ease}
+.modal-h{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line)}
+.modal-h h3{font-size:1.1rem}
+.modal-b{padding:1.4rem}
+/* 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q22) — the leave notice's two buttons («إلغاء», «مغادرة») in one row at the end side, the
+   student's and the teacher's .modal-actions rule byte for byte. Only the notice draws this class in the parent portal. Was: none. */
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.4rem}
+.btn-danger{background:var(--red-soft);color:var(--red)}
+.btn-danger:hover{background:var(--red);color:#fff}
+
 /* ============ TOASTS ============ */
 /* §toasts (messages round 4, session 2): above every sheet (.mpick-bg 210) and the message layer (190–196) —
    it was 90, under them, so a notice about a sheet was hidden by that sheet.
@@ -1315,6 +1337,14 @@ const T = {
   dThemeToLight:{ar:'التبديل إلى الوضع الفاتح',en:'Switch to light mode'},
   dThemeToDark:{ar:'التبديل إلى الوضع الداكن',en:'Switch to dark mode'},
   noData:{ar:'لا توجد بيانات',en:'No data'},
+  /* 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (e); Q254 (a)) — the leave notice a back from the first screen shows when this page changed
+     something (navAsk, §nav): the parent's three keys and its cancel, byte for byte (parent.html, PA; the school's SC3, the student's and
+     the teacher's keys too). «إلغاء» is t('cancel'); «مغادرة» is drawn as btn-danger. Measured: the district had none of the four (only
+     msgCancel «إلغاء», the picker's and the report sheet's). Was: none. Backend: none — per-device view. */
+  cancel:{ar:'إلغاء',en:'Cancel'},
+  leaveTitle:{ar:'مغادرة البوابة؟',en:'Leave the portal?'},
+  leaveBody:{ar:'إذا غادرت الآن فستضيع التغييرات التي أُجريت في هذه الجلسة — النسخة التجريبية تحتفظ بها في هذه الصفحة فقط.',en:'If you leave now, the changes made in this session will be lost — the demo keeps them on this page only.'},
+  leaveGo:{ar:'مغادرة',en:'Leave'},
 
   /* district identity */
   dDistrict:{ar:'المنطقة التعليمية',en:'Educational District'},
@@ -4243,9 +4273,13 @@ function msgNoLoginNotice(r){ return '\u2068'+r.name+'\u2069 · '+(r.why||t('noL
    F5: a party not activated yet opens nothing (dcNoLogin): the notice says why and the picker stays open (never silently). */
 function msgPickOpen(toRole,toId){ const off=dcNoLogin(toId); if(off){ toast(msgNoLoginNotice(off),'info',6500); return; }
   DB.ui.msgPick=false; DB.ui.msgPickQ=''; dcSelect(toId); }
+/* 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (b); Q255 (a)): the standalone conversation's «رجوع» goes through navBack (§nav), the parent's
+   form for every «رجوع» — back through history when the entry just below is threadReturn's page (its view, and its school for a school's
+   page), re-applied as it was left (its filter, sort and scroll); otherwise that page opens as a new entry. Its words and look are
+   unchanged; the arrival is the heading's, as before (a view change). Was: if(r.schoolId) DB.ui.schoolId=r.schoolId;
+   setView(r.view||'communication'); (always a new screen). Backend: none — per-device view. */
 function dcBack(){ const r=DB.ui.threadReturn||{view:'communication'};
-  if(r.schoolId) DB.ui.schoolId=r.schoolId;
-  setView(r.view||'communication'); }
+  navBack(r.view||'communication',r.schoolId?{schoolId:r.schoolId}:null); }
 /* التواصل two-pane: in-screen selection (stays on 'communication', opens in the thread pane).
    2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (a); Q217 (a), PA's Q27): the selected conversation takes focus (msgThreadArrive) — the
    list's rows, the «رسالة جديدة» picker (msgPickOpen comes through here; the gated msgPickAfter then finds focus placed and leaves
@@ -4259,9 +4293,14 @@ function dcSelect(key){ A.markDistrictRead(key); DB.ui.convKey=key; render();
    (drawerGo, the gated §drawer block, only called: the row may lie below the list's fold); else (the row is not drawn, as on the
    «غير مقروء» tab once the conversation was read) the page's heading (drawerArrive, the same block; tabindex -1 only while it has
    focus). The state effect is unchanged. Was: function dcDeselect(){ DB.ui.convKey=null; render(); } (focus fell to the page body).
-   Backend: none — per-device view. */
-function dcDeselect(){ const key=DB.ui.convKey; DB.ui.convKey=null; render();
-  const r=key?[...document.querySelectorAll('.dc2-list .cvx-row')].find(x=>x.getAttribute('onclick')===`dcSelect('${key}')`):null;
+   Backend: none — per-device view.
+   2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (b), (c); Q255 (a), Q256 (a)): the «رجوع» goes through navBack (§nav), the parent's form —
+   back through history when the entry just below is the list (the conversations page with no conversation open), re-applied as it was
+   left; otherwise the list opens as a new entry — and the landing above is dcListLand, which navApply's landing (navLand) shares for a
+   browser back from a conversation to the list. Its words and look are unchanged. Was: const key=DB.ui.convKey; DB.ui.convKey=null;
+   render(); and the landing written here. Backend: none — per-device view. */
+function dcDeselect(){ const key=DB.ui.convKey; navBack('communication',{convKey:null}); dcListLand(key); }
+function dcListLand(key){ const r=key?[...document.querySelectorAll('.dc2-list .cvx-row')].find(x=>x.getAttribute('onclick')===`dcSelect('${key}')`):null;
   if(r&&drawerVis(r)) drawerGo(r); else drawerArrive(); }
 /* 2026-12-05 DI2 (DECISIONS-DI2 §0, §1 stage 1 (a); Q217 (a), PA's Q27) — an opened conversation takes focus, copied from the parent's
    msgThreadArrive (PA stage 2; the student's, ST stage 2; the teacher's, P8, P10; the owner's phone rule), district code outside every
@@ -6671,6 +6710,277 @@ const A={
   },
 };
 
+/* ===== §session changed — 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (d); Q231 (a); plan-DI3 §1.2), copied from school.html's §session
+   changed (SC3; the parent's PA, the student's ST and the teacher's P8; a copy, no shared block) — whether this page has changed anything
+   the district would lose by leaving it. Measured: the district tracked no write (no SESSION_CHANGED, no wrapper: 0 hits). The writes are
+   wrapped HERE, after the A object and outside every gated block (the gated menu, picker and report blocks reach A.msgEdit, A.msgDelete
+   and A.reportMessage through A, and A.startConversation reaches A.districtSendMessage through A, so the wrappers see them too). Only a
+   success sets SESSION_CHANGED; a refusal does not; the wrapper changes nothing else and hands back the member's own answer.
+   Wrapped (7), every A.* write a screen calls, each answering {ok:true…} on success (0: the school's fingerprint form is not needed here):
+   districtSendMessage (the send by «إرسال» or Enter, with or without attachments, and a first message through A.startConversation),
+   msgEdit (an edit counts even when the text is unchanged, as ST's Q24), msgDelete, reportMessage, markReportReviewed, issueDirective and
+   publishNotice (a circular issued).
+   Not wrapped: markDistrictRead (the read state); reportBlockedMessage (it records nothing); startConversation itself (no screen calls it;
+   it sends through districtSendMessage); a typed draft — the composer's text and the circulars draft (Q228 (a)) — and every view change
+   (per-device view state).
+   The flag is never cleared while the page lives: what an earlier sign-in changed is still on this page, and leaving loses it too. The
+   FIRST change calls navRearm (§nav), which puts the first screen back above the guard when the officer is on it. The §nav guard reads the
+   flag (navPop, navDeadPop). Was: none (no write was tracked). Backend: none — per-device view (the connected platform stores each write
+   as it is made, so it has no such flag). */
+let SESSION_CHANGED=false;
+const SES_WRITES={ // member → how its success shows (0: the answer is {ok:true…}; the student's fp form is not needed here)
+  districtSendMessage:0, msgEdit:0, msgDelete:0, reportMessage:0, markReportReviewed:0, issueDirective:0, publishNotice:0
+};
+/* The wrappers are installed one by one through sesWrap, not by a loop over A[k]: the manual's checker (tools/manualqa.mjs) reads static
+   A.x members only (the teacher's P8 review). A member that is not a function is left as it is. sesWrap is the student's, the parent's and
+   the school's byte for byte. */
+function sesWrap(f,how){ if(typeof f!=='function') return f; how=how||{};
+  return function(...a){ const was=how.fp?how.fp(a[0]):null, r=f.apply(this,a);
+    if(how.fp?how.fp(a[0])!==was:!!(r&&r.ok===true)){ const first=!SESSION_CHANGED; SESSION_CHANGED=true; if(first) navRearm(); }
+    return r; }; }
+A.districtSendMessage=sesWrap(A.districtSendMessage,SES_WRITES.districtSendMessage);
+A.msgEdit=sesWrap(A.msgEdit,SES_WRITES.msgEdit);
+A.msgDelete=sesWrap(A.msgDelete,SES_WRITES.msgDelete);
+A.reportMessage=sesWrap(A.reportMessage,SES_WRITES.reportMessage);
+A.markReportReviewed=sesWrap(A.markReportReviewed,SES_WRITES.markReportReviewed);
+A.issueDirective=sesWrap(A.issueDirective,SES_WRITES.issueDirective);
+A.publishNotice=sesWrap(A.publishNotice,SES_WRITES.publishNotice);
+/* ===== §session changed end ===== */
+
+/* 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (e); Q254 (a)) — the leave notice's host, the parent's (parent.html, PA) copied by convention,
+   byte for byte: MODAL (the one dialog it holds: {title, bodyHtml, cls, desc}; appShell draws it after the shell, as the parent's) and
+   closeModal — when the notice closes («إلغاء», its close button, Escape or the backdrop) focus goes to the page's main heading
+   (drawerArrive, the gated §drawer block's own, only called), never the page body. Measured: the district had no MODAL and no
+   closeModal (0 hits). Only the notice (navAsk, §nav) sets MODAL. Was: none. Backend: none — per-device view. */
+let MODAL=null;
+function closeModal(){ const ask=!!(MODAL&&MODAL.desc); MODAL=null; render(); if(ask&&DB.currentUser) drawerArrive(); }
+
+/* ===== §nav — 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (a)–(c), (e), (f); plan.md §2.6, plan-DI3 §1.1, §1.3; Q230 (a), Q232 (a),
+   Q254 (a)–Q258 (a)) — browser history for this single-page portal. Measured: the district had none (no pushState, replaceState,
+   popstate, pageshow or beforeunload: 0 hits), so any back from any screen left the portal at once, a write made included, with no
+   notice; and a school opened from the map's foot opened part way down (A-35: setView keeps the scroll). The school's §nav (school.html,
+   SC3: the parent's PA router with PV's fix for the reload trap, in its render form) copied by convention (not a gated block), app tag
+   'dis', adapted only in the district's own names:
+   • Every change of view, or of the item a view shows (navKey: schoolDetail — the school, schoolId; communication and thread — the
+     conversation, convKey; every other view — the view alone), is ONE history entry holding a snapshot of the screen (navSnap: the view,
+     NAV_UI's 18 items, the page scroll). So each view change and each item opener (openSchool from its six sources, openAnalysisSubject,
+     dcOpen, dcSelect, the palette's pick, the map popup's details) makes an entry, and so does dcDeselect (the conversation closed). Every
+     other NAV_UI item — the directory's filter and sort, the analysis's pivot, subject and school, the compare set, the calendar's month,
+     day and type, the conversations' tab, stage and grouping, the review's filter, the circulars' kind and scope (Q257 (a)) — is an
+     in-screen switch that rewrites the current entry (navSync, 150 ms after a render or a scroll). The URL never changes (file:// too).
+   • The screen being LEFT is the one last drawn (NAV.cur, taken by navDrawn at the end of every render), as the school's: navNote, before
+     the page is drawn, compares the screen about to be drawn (navSnap) with the one last drawn (navCur) and adds the entry (navPush) when
+     their keys differ; a redraw of the same screen adds none, and navApply's own render is never an entry (NAV.apply). setView, navTo and
+     the openers are unchanged. A NEW entry opens at the top of the page (Q230 (a); A-35): navNote scrolls to the top where it pushes one
+     (the school's port records scrollY 0 and scrolls nothing); a back or a forward restores the entry's own scroll (navApply), and its
+     render pushes nothing, so a restore never scrolls to the top.
+   • Typed text is in no entry (R-19; Q258 (a)): palQuery, cmpQuery, anQuery, msgPickQ, the composer (msgCompose), the report note
+     (msgReportNote) and the circulars draft (DB.ui.drafts) are never in a snapshot, so a search field keeps its current text across back
+     and forward; the sign-out empties them (navReset).
+   • Never an entry, and never surviving a back (navLayersClose; Q120 (a)'s reading, SC3-S1-5: one back closes the layers and steps back):
+     the palette (palOpen, PAL_BACK and palIndex, as palClose and palOpen set them), the map popup (mapSchool), the account menu, the
+     drawer, the «رسالة جديدة» picker and the report sheet (each as its own close sets them, msgPickToggle(false) and msgReportClose: the
+     parent's navApply line) and the notice; render() already closes the message menu and the attachment layers. An open message edit
+     (DB.ui.msgEdit) is left as the parent's navApply leaves it: it stays open on its own message, drawn again whenever its conversation
+     is on show (the gated menu block's state; what is typed in it is in no entry).
+   • Landings (navLand; Q256 (a); no arrival draws a ring, DI2-D14): a back or forward that changes the view lands on the new view's main
+     heading (drawerArrive; with the drawer open, drawerAfterNav does it), the school's SC3-D17 line; inside one view, as the in-page
+     action: between two schools' pages on the heading; from a conversation back to the list on that conversation's row (dcListLand, as
+     dcDeselect); onto a conversation msgThreadArrive (the parent's navApply line, which on the standalone conversation also follows the
+     heading's landing, as dcOpen does).
+   • «رجوع» (navBack, the parent's, with the school's items `to`): the school page's «دليل المدارس», the standalone conversation's dcBack and
+     the phone's dcDeselect go back through history when the entry just below is where they lead (re-applied at once; that popstate is
+     then skipped: NAV.skip); otherwise their page opens as a new entry (Q255 (a)).
+   • The guard, the sign-in (setSession → navStart), the sign-out (logout → navReset, navOut) and PV's reload-trap fix (navPidOf, navDeadOf,
+     navDeadPop, NAV.base) are the school's (the parent's) line for line but for the app tag, with their known limits (Q122 (a): a jump
+     into a life two reloads back, and Chrome's 50 entries). A back onto the guard while signed in: if this page changed nothing
+     (SESSION_CHANGED, §session changed) the portal steps back past all of this page life's entries in ONE traversal (navLeave), so the
+     browser shows whatever came before; if it changed something, it steps onto the first screen again (navFirst) and shows the notice
+     «مغادرة البوابة؟» (navAsk): «إلغاء» closes it and stays, «مغادرة» leaves the same way in one step (navLeaveGo), another back asks
+     again; with nothing before the portal a changed page stays on its first screen with no notice, and an unchanged one goes to this page
+     life's first entry (navBottom, navGuardStay). While signed out every entry of this page life shows the sign-in page only, a back from
+     it leaves this page life, a forward stays, and before any sign-in a back is the browser's own.
+   • The notice is the parent's on the parent's MODAL host (Q254 (a); MODAL and closeModal above, the CSS under «MODAL», appShell's
+     markup): navAsk, navLeaveGo, navAskDlg, navAskDrawn and navAskKey byte for byte — role dialog, aria-modal, named by its title
+     (#modalT) and described by its text (#leaveP), the page behind it inert, focus on «إلغاء» when it opens, Tab and Shift+Tab kept
+     inside, Escape as «إلغاء», focus on the page's main heading when it closes (closeModal → drawerArrive). Not copied: the school's
+     navNotice (it draws on the school's own dialog helper, which the district does not have), the parent's navView (the district has no
+     view alias), and the parent's setView and navTo (the district's own stay).
+   Was: none. Backend: none — per-device view (history entries are UI state on this device; nothing is sent, no Q/A seam, no clock). ===== */
+const NAV={ready:false,sid:'',n:0,pid:Math.random().toString(36).slice(2),depth:0,stack:[],cur:null,skip:null,t:0,pos:0,top:0,g:0,ask:false,base:null,deadAt:null,leaving:false,apply:false}; // the parent's NAV, and apply: navApply's own render is under way (navNote adds no entry)
+const NAV_UI=['schoolId','convKey','threadReturn',
+  'schoolFilter','schoolSort','anMode','anSubject','anSchool','cmpSchools','calYM','calSel','calType','dcFilter','dcStage','dcGroup','drvFilter','dcType','dcScope']; // the 18 screen items (plan-DI3 §1.1; Q257 (a)): the 3 items, then the 15 view keys; threadReturn {view, schoolId}, cmpSchools [ids] and calYM {y, m} are copied (navClone)
+function navClone(v){ return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v; }
+function navSnap(){ const o={app:'dis',sid:NAV.sid,view:DB.view,scrollY:Math.round(window.scrollY||0)}; NAV_UI.forEach(k=>{ if(DB.ui[k]!==undefined) o[k]=navClone(DB.ui[k]); }); return o; } // an item never set (threadReturn before the first dcOpen) is left out of the snapshot
+/* which screen a snapshot shows: the view + its item (two snapshots with the same key are the same screen) */
+function navKey(s){ const v=s.view, it={schoolDetail:s.schoolId,communication:s.convKey,thread:s.convKey}[v];
+  return v+'|'+(it==null?'':it); }
+/* the screen on show as it was last drawn, with the scroll of this moment */
+function navCur(){ return Object.assign({},NAV.cur||navSnap(),{scrollY:Math.round(window.scrollY||0)}); }
+/* after every render: the drawn screen is the current entry (its depth kept); the browser entry follows 150 ms later */
+function navDrawn(){ if(!DB.currentUser) return; NAV.cur=navSnap(); NAV.stack[NAV.depth]=Object.assign({},NAV.cur,{depth:NAV.depth}); navSoon(); }
+/* before every signed-in render draws the page: a new screen (navKey) becomes a history entry — the screen left as it was last drawn, the
+   new one above it (navPush) — and opens at the top of the page (A-35); the district's single place for an entry, as the school's */
+function navNote(){ if(!DB.currentUser||!NAV.cur||NAV.apply) return; const leaving=navCur(), next=navSnap(); if(navKey(next)!==navKey(leaving)){ navPush(leaving,next); window.scrollTo(0,0); } }
+function navSync(){ if(!DB.currentUser||!NAV.cur) return; const s=Object.assign(navCur(),{depth:NAV.depth}); NAV.stack[NAV.depth]=s;
+  try{ const st=history.state; if(st&&st.app==='dis'&&!st.guard&&st.sid===NAV.sid&&st.depth===NAV.depth) history.replaceState(Object.assign(s,{pos:st.pos}),''); }catch(e){} } // only a screen entry of this sign-in at the router's depth (never a guard), and it keeps its pos
+function navSoon(){ clearTimeout(NAV.t); NAV.t=setTimeout(navSync,150); }
+/* the sign-in (setSession, inside the sign-in tap): the current entry becomes the guard, the first screen goes above it */
+function navStart(){ NAV.sid=NAV.pid+'.'+(++NAV.n); NAV.depth=0; NAV.stack=[]; NAV.cur=null; NAV.skip=null; NAV.ask=false; NAV.g=NAV.pos;
+  try{ history.replaceState({app:'dis',sid:NAV.sid,guard:true,pos:NAV.g},''); history.pushState(Object.assign(navSnap(),{depth:0,pos:NAV.g+1}),''); }catch(e){} navAt(NAV.g+1); }
+/* the sign-out (logout, inside the sign-out tap): the current entry becomes a signed-out guard and the sign-in screen goes above it
+   (the forward entries go) */
+function navOut(){ clearTimeout(NAV.t); NAV.depth=0; NAV.stack=[]; NAV.cur=null; NAV.skip=null; NAV.ask=false; const p=NAV.pos;
+  try{ history.replaceState({app:'dis',sid:NAV.sid,guard:true,out:true,pos:p},''); history.pushState({app:'dis',sid:NAV.sid,out:true,pos:p+1},''); }catch(e){} navAt(p+1); }
+/* a new screen's entry (navNote): the screen left and the new one carry depth and pos; on the guard (navGuardStay) the first screen goes
+   back above it first; when the browser refuses the entry (its rate limit on state changes) the mirror stays true to the history */
+function navPush(leaving,next){ const s0=history.state, onG=navOnGuard(s0);
+  leaving.depth=NAV.depth; next.depth=NAV.depth+1; next.scrollY=0; leaving.pos=onG?s0.pos+1:NAV.pos; next.pos=leaving.pos+1;
+  try{ if(onG) history.pushState(leaving,''); else history.replaceState(leaving,''); history.pushState(next,''); }catch(e){}
+  const st=history.state; if(!(st&&st.app==='dis'&&st.sid===next.sid&&st.depth===next.depth)){ if(onG&&navAt(leaving.pos)){ NAV.g=s0.pos; NAV.stack=[leaving]; } return; }
+  if(onG) NAV.g=s0.pos;
+  NAV.pos=NAV.top=next.pos; NAV.stack.length=NAV.depth; NAV.stack.push(leaving,next); NAV.depth++; NAV.skip=null; }
+/* what never survives a back (Q120 (a); the §nav note above): the notice, the palette (as palClose, with its highlight back to palOpen's
+   first row), the map popup, the account menu, the drawer, the picker and the report sheet (as their own closes) — each only set, so no
+   new DB.ui key is made (the report's reason and note only when the sheet is open, as palOpen) */
+function navLayersClose(){ const u=DB.ui; MODAL=null; u.palOpen=false; PAL_BACK=null; u.palIndex=0; u.mapSchool=null; u.acctMenu=false; u.sbOpen=false;
+  if(u.msgPick){ u.msgPick=false; u.msgPickQ=''; }
+  if(u.msgReport){ u.msgReport=null; u.msgReportReason=''; u.msgReportNote=''; } }
+/* re-apply a snapshot: the screen, its items and its scroll (the entry's own, so «رجوع» and the browser's back land at the same place); the
+   layers above close first (navLayersClose); then the landing (navLand) */
+function navApply(st){
+  const d=drawerSnap(), was=RENDERED_VIEW, left=NAV.cur; navLayersClose();
+  DB.view=st.view; NAV_UI.forEach(k=>{ if(k in st) DB.ui[k]=navClone(st[k]); }); NAV.depth=st.depth||0;
+  NAV.apply=true; try{ render(); }finally{ NAV.apply=false; }
+  const y=st.scrollY||0; window.scrollTo(0,y); if(NAV.cur) NAV.cur.scrollY=y; if(NAV.stack[NAV.depth]) NAV.stack[NAV.depth].scrollY=y; // render's navDrawn took the scroll before this scrollTo
+  drawerAfterNav(d);
+  navLand(d,was,left); }
+/* where focus lands after navApply (the §nav note above; Q256 (a)): d — the drawer was open (drawerAfterNav has landed on the heading);
+   was — the view drawn before; left — the screen left (NAV.cur before the render). Signed out, or with a layer still above the page, the
+   heading is not taken (setView's rule) */
+function navLand(d,was,left){ if(!DB.currentUser) return; const vw=was!==DB.view, conv=(DB.view==='thread'||DB.view==='communication')&&!!DB.ui.convKey;
+  if(!d&&!drawerAbove()){
+    if(vw||DB.view==='schoolDetail') drawerArrive(); // a view change (SC3-D17), or another school's page: the heading
+    else if(DB.view==='communication'&&!conv&&left&&left.convKey) dcListLand(left.convKey); } // back to the list: that conversation's row
+  if(conv&&(!vw||DB.view==='thread')) msgThreadArrive(); } // onto a conversation (the parent's line): the list's pane, or the standalone conversation after its heading
+/* the guard's helpers, the parent's (the §nav note above):
+   • navStay: the first screen pushed again on the entry the browser stands on, which becomes this sign-in's guard.
+   • navLife: an entry this page life wrote (its pid, a pos). navAt: the browser took the entry at p (else the counts stay).
+   • navBefore: the entries below this page life (history.length counts every entry; NAV.top is this page life's last).
+   • navLeave: step back past every entry of this page life (p + 1 of them) in ONE traversal; false when nothing lies below.
+   • navFirst: back onto this sign-in's first screen (NAV.g + 1); ask = show the notice once it is re-applied; navStay when the
+     browser could not step there. navAsk: the notice (the parent's, below). navLeaveGo: «مغادرة».
+   • navShow: a page the browser brings back from its cache onto the guard, or onto an older entry, steps onto the first screen. */
+function navStay(){ const s=history.state, p=navLife(s)?s.pos:NAV.pos, f=Object.assign({},NAV.stack[0]||navSnap(),{app:'dis',sid:NAV.sid,depth:0,pos:p+1}); delete f.guard; delete f.out;
+  try{ history.replaceState({app:'dis',sid:NAV.sid,guard:true,pos:p},''); history.pushState(f,''); }catch(e){} NAV.g=p; navAt(p+1); NAV.stack=[f]; navApply(f); }
+function navLife(s){ return !!(s&&s.app==='dis'&&typeof s.sid==='string'&&s.sid.indexOf(NAV.pid+'.')===0&&typeof s.pos==='number'); }
+function navAt(p){ const s=history.state; if(s&&s.app==='dis'&&s.sid===NAV.sid&&s.pos===p){ NAV.pos=NAV.top=p; return true; } return false; }
+function navBefore(){ return history.length-(NAV.top+1); }
+function navLeave(p){ if(navBefore()<=0) return false; NAV.leaving=true; try{ history.go(-(p+1)); }catch(e){ NAV.leaving=false; return false; } return true; }
+function navFirst(p,ask){ NAV.ask=!!ask; NAV.depth=0; try{ history.go(NAV.g+1-p); }catch(x){}
+  setTimeout(()=>{ const s=history.state; if(DB.currentUser&&!(s&&s.app==='dis'&&s.sid===NAV.sid&&!s.guard)){ navStay(); navAsk(); } },250); }
+/* the notice «مغادرة البوابة؟», the parent's navAsk byte for byte: its title, its text and its two buttons (the parent's three T keys and
+   its cancel, byte for byte), its text describing it (desc 'leaveP'), set on MODAL and drawn by render (appShell); navLeaveGo, «مغادرة» */
+function navAsk(){ if(!NAV.ask) return; NAV.ask=false; if(!DB.currentUser) return;
+  MODAL={title:t('leaveTitle'),bodyHtml:`<p id="leaveP">${esc(t('leaveBody'))}</p><div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button><button class="btn btn-danger" onclick="navLeaveGo()">${t('leaveGo')}</button></div>`,cls:'',desc:'leaveP'}; render(); }
+function navLeaveGo(){ MODAL=null; render(); navLeave(NAV.pos); }
+function navShow(e){ if(!e.persisted) return; const s=history.state; NAV.ask=false; if(!navLife(s)) return; NAV.pos=s.pos;
+  if(DB.currentUser&&!(s.sid===NAV.sid&&!s.guard)) navFirst(s.pos,false); }
+/* the notice's dialog behaviour, the notice only — the parent's helper (the student's, ST stage 4; Q14) byte for byte:
+   • navAskDlg: the notice on screen (drawn with role="dialog" aria-modal="true" because MODAL.desc is set), else null.
+   • navAskDrawn (from render(), after every draw with the notice up): the page behind it (#app's other children, the .shell) is inert,
+     so Tab, a click and a screen reader's reading cannot reach it (the toasts live outside #app and are still read); focus goes to
+     «إلغاء» unless it is already inside the notice.
+   • navAskKey (one keydown listener): Tab and Shift+Tab wrap inside the notice; Escape closes it as «إلغاء» does (closeModal: stay,
+     focus on the page's main heading). A key another handler already took is left alone; the drawer's and the account menu's keys give
+     way to it by themselves (drawerAbove), and the palette's and the map popup's are closed under it (navLayersClose; boot's U+2318 K /
+     Ctrl K opens no palette while it is up). */
+function navAskDlg(){ return MODAL&&MODAL.desc?document.querySelector('#app .modal[aria-modal="true"]'):null; }
+function navAskDrawn(){ const d=navAskDlg(), bg=d&&d.closest('.modal-bg'); if(!bg) return;
+  for(const x of bg.parentElement.children) if(x!==bg) x.inert=true;
+  if(!d.contains(document.activeElement)){ const c=d.querySelector('.modal-actions .btn-ghost'); if(c) c.focus({preventScroll:true}); } }
+function navAskKey(e){ if(e.defaultPrevented||(e.key!=='Tab'&&e.key!=='Escape')) return; const d=navAskDlg(); if(!d) return;
+  if(e.key==='Escape'){ if(e.isComposing) return; e.preventDefault(); closeModal(); return; }
+  const f=[...d.querySelectorAll('button:not([disabled])')].filter(drawerVis); if(!f.length){ e.preventDefault(); return; }
+  const i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); }
+  else if(!e.shiftKey&&(i<0||i===f.length-1)){ e.preventDefault(); f[0].focus(); } }
+document.addEventListener('keydown',navAskKey);
+/* as the parent's:
+   • navOnGuard: the current entry is this sign-in's guard with the first screen drawn on it.
+   • navBottom: nothing lies below this page life — step to its first entry (pos 0) in one traversal (false when already there).
+   • navGuardStay: the first screen drawn on the entry the browser stands on, which becomes this sign-in's guard (no step forward).
+   • navRearm: the page's first change while the officer is on the guard (sesWrap) — the first screen goes back above it. */
+function navOnGuard(s){ return !!(DB.currentUser&&s&&s.app==='dis'&&s.guard&&!s.out&&s.sid===NAV.sid&&typeof s.pos==='number'); }
+function navBottom(p){ if(!(p>0)) return false; try{ history.go(-p); }catch(e){ return false; } return true; }
+function navGuardStay(){ const s=history.state; if(!navLife(s)) return; const f=Object.assign({},NAV.stack[0]||navSnap(),{app:'dis',sid:NAV.sid,depth:0}); delete f.guard; delete f.out; delete f.pos;
+  try{ history.replaceState({app:'dis',sid:NAV.sid,guard:true,pos:s.pos},''); }catch(e){} NAV.pos=s.pos; NAV.stack=[f]; navApply(f); }
+function navRearm(){ const s=history.state; if(!navOnGuard(s)) return; const f=Object.assign(navCur(),{app:'dis',sid:NAV.sid,depth:0,pos:s.pos+1}); delete f.guard; delete f.out;
+  try{ history.pushState(f,''); }catch(e){} if(navAt(s.pos+1)){ NAV.g=s.pos; NAV.depth=0; NAV.stack=[f]; } }
+/* entries an EARLIER page life of this address left in the tab (a reload, or a load of the same address), the parent's with PV's fix:
+   • navDeadOf: an entry of an earlier page life (this portal's state, another pid). navPidOf: its pid.
+   • navDeadPop: a BACK onto one steps past the whole of that life in one traversal (history.go(−(pos + 1))), or, when nothing lies below
+     it, after 300 ms to that life's first entry; a FORWARD onto one moves nothing (direction: its pos against NAV.deadAt, else NAV.base,
+     the entry this page was reloaded onto, read at load). A back that JUMPS past the guard onto an entry of NAV.base's life while this page
+     changed something comes back to the first screen WITH the notice and keeps the trail (navFirst(s.pos − NAV.base.pos, …): the reload
+     trap fixed); a jump into a life two reloads back still falls to navStay — the first screen with no notice (the known limit, Q122 (a)). */
+function navPidOf(s){ return String(s.sid).split('.')[0]; }
+function navDeadOf(s){ return !!(s&&s.app==='dis'&&typeof s.sid==='string'&&typeof s.pos==='number'&&!navLife(s)); }
+function navDeadPop(s){ const pid=navPidOf(s), b=NAV.base;
+  if(b&&navPidOf(b)===pid&&s.pos===b.pos){ NAV.deadAt=null; return; } // this page's own first entry, not yet rewritten by a sign-in
+  const was=NAV.deadAt||(b&&navPidOf(b)===pid?{pid,pos:b.pos}:null), back=!(was&&was.pid===pid&&s.pos>=was.pos);
+  NAV.deadAt={pid,pos:s.pos};
+  if(!back) return; // a forward: nothing moves
+  if(DB.currentUser&&SESSION_CHANGED&&!NAV.leaving){ // jumped past the guard with a change on the page
+    if(b&&navPidOf(b)===pid){ navFirst(s.pos-b.pos,navBefore()>0); return; } // NAV.base's life — the first screen with the notice, the trail kept (above)
+    navStay(); NAV.ask=navBefore()>0; navAsk(); return; } // an older life: the known limit (above)
+  NAV.leaving=true; const at=pid+'#'+s.pos;
+  try{ history.go(-(s.pos+1)); }catch(e){}
+  setTimeout(()=>{ const h=history.state; if(!(navDeadOf(h)&&navPidOf(h)+'#'+h.pos===at)||!(s.pos>0)) return; // it stepped (or the page is gone), or already at the bottom
+    try{ history.go(-s.pos); }catch(e){} },300); }
+/* the popstate handler, the parent's navPop: an entry of this sign-in re-applies its screen (navApply) and shows the notice when navFirst
+   asked for it — unless «رجوع» has already drawn it (NAV.skip); the guard, or an entry of an earlier sign-in, is a step out of the portal; an
+   entry of an earlier page life is navDeadPop's; while signed out nothing is drawn */
+function navPop(e){
+  const st=e.state, life=navLife(st), back=life&&st.pos<NAV.pos; if(life){ NAV.pos=st.pos; NAV.deadAt=null; NAV.leaving=false; }
+  if(navDeadOf(st)){ navDeadPop(st); return; } // an entry of an earlier page life (above)
+  if(!DB.currentUser){ // signed out
+    if(!NAV.n||!life) return; // no sign-in yet in this page life: the browser's own back
+    if(back&&!navLeave(st.pos)) navBottom(st.pos); // after a sign-out every entry shows the sign-in page, and a back from it leaves this page life (nothing below: its first entry, then the browser's own)
+    return; } // a forward stays on the sign-in page
+  const sk=NAV.skip; NAV.skip=null;
+  if(life&&st.sid===NAV.sid&&!st.guard){ if(sk&&sk.depth===st.depth&&sk.key===navKey(st)) return; // «رجوع» has already drawn this screen
+    NAV.stack[st.depth]=st; navApply(st); navAsk(); return; }
+  if(life){ // the guard, or an entry of an earlier sign-in of this page life: a step out of the portal
+    if(back&&!SESSION_CHANGED){ if(!navLeave(st.pos)&&!navBottom(st.pos)) navGuardStay(); return; } // this page changed nothing: leave (nothing below: the first screen on the page life's first entry; the next back is the browser's own)
+    navFirst(st.pos,back&&SESSION_CHANGED&&navBefore()>0); return; } // changed: the first screen again, with the notice; nothing below: no notice (it could not leave)
+  navStay(); }
+function navInit(){ if(NAV.ready) return; NAV.ready=true;
+  { const s0=history.state; NAV.base=navDeadOf(s0)?{sid:s0.sid,pos:s0.pos}:null; } // the entry this page was reloaded onto (navDeadPop)
+  try{ history.scrollRestoration='manual'; }catch(e){}
+  window.addEventListener('popstate',navPop);
+  window.addEventListener('pageshow',navShow); // a page brought back from the browser's cache (navShow)
+  window.addEventListener('scroll',navSoon,{passive:true}); }
+/* «رجوع» — the parent's navBack with the school's items: back to view v with the DB.ui items `to` over the screen on show — through
+   history when the entry just below is that screen (navKey), drawn at once (so the page is on screen, and the focus can be set, when
+   navBack returns), else by opening it (setView: render's navNote makes it a new entry). Its three callers: the school page's «دليل
+   المدارس» (navBack('schools')), dcBack (threadReturn's page) and dcDeselect (the list). */
+function navBack(v,to){ const p=NAV.depth>0?NAV.stack[NAV.depth-1]:null;
+  if(DB.currentUser&&p&&navKey(p)===navKey(Object.assign(navSnap(),to,{view:v}))){ NAV.skip={depth:p.depth,key:navKey(p)}; navApply(p); try{ history.back(); }catch(e){} return; }
+  Object.assign(DB.ui,to); setView(v); }
+/* the sign-out's reset (logout, Q232 (a)), so the next sign-in never walks the earlier trail: the notice closes; NAV_OUT — NAV_UI's 18
+   items, then the layers (the palette, the map popup, the account menu, the drawer, the picker, the report sheet, the message menu and an
+   open edit) and the searches and highlights (palQuery, palIndex, cmpQuery, cmpIndex, anQuery, anIndex, msgPickQ), recentSchools and the
+   report's reason and note — goes back to its sign-in default (NAV_UI0, read from the DB literal when the page loads: nothing writes
+   DB.ui before), and a key the literal does not hold (threadReturn, cmpIndex, anIndex, msgReportReason, msgReportNote) is removed again
+   where a later write made it, so no DB.ui key outlives the sign-out; the palette's opener (PAL_BACK) resets; logout clears the composer
+   and the circulars draft itself, as before. The theme (DB.ui.theme) and the language (DB.lang) stay. */
+const NAV_OUT=NAV_UI.concat(['palOpen','palQuery','palIndex','cmpQuery','cmpIndex','anQuery','anIndex','recentSchools','mapSchool','acctMenu','sbOpen',
+  'msgPick','msgPickQ','msgReport','msgReportReason','msgReportNote','msgMenu','msgMenuConfirm','msgEdit']);
+const NAV_UI0=navClone(Object.fromEntries(NAV_OUT.map(k=>[k,DB.ui[k]])));
+function navReset(){ MODAL=null; PAL_BACK=null; NAV_OUT.forEach(k=>{ if(k in NAV_UI0) DB.ui[k]=navClone(NAV_UI0[k]); else if(k in DB.ui) delete DB.ui[k]; }); }
+/* ===== §nav end ===== */
+
 /* =========================================================
    SESSION
    ========================================================= */
@@ -6682,14 +6992,24 @@ function setSession(role,id){
      per-device view. */
   if(!u){ authNoteSet({email:(document.getElementById('au_email')||{}).value||''}); return false; }
   AUTH_NOTE=false;
-  msgComposeReset(); DB.currentUser={role:'district',id:u.id}; DB.view='overview'; render();
+  msgComposeReset(); DB.currentUser={role:'district',id:u.id}; DB.view='overview'; navStart(); render(); // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (f); Q230 (a), Q232 (a)): navStart — inside the sign-in tap (the form, loginByEmail, and the demo chip; both through here, on success only) the current entry becomes the guard and the first screen goes above it, as the school's SC3 and the parent's PA (§nav): a sign-in starts a fresh back trail. Was: no history step (a back from any screen left the portal). Backend: none — per-device view.
   /* 2026-11-20 P11c (DECISIONS-P11c §1 "The welcome toasts", §1.2; C17, QD4): the words come from T (welcome, the other
      portals' key and value); in English the full titled name is personName(u), isolated with U+2068 / U+2069 (a toast is
      plain text; msgNoLoginNotice's way) — "Welcome Dr. Saad Al-Failakawi"; the Arabic toast is byte-identical. Was: the words
      written here ('مرحباً ' / 'Welcome ') and the Arabic name in both languages, not isolated. Backend: none — per-device view. */
   toast(DB.lang==='ar'?t('welcome')+' '+u.name:t('welcome')+' \u2068'+personName(u)+'\u2069'); return true;
 }
-function logout(){ msgComposeReset(); if(DB.ui.drafts) DB.ui.drafts=null; DB.currentUser=null; DB.view='overview'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; render(); } // the drawer and the account menu never survive a sign-out; 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (c); Q228 (a)): nor does the circulars draft (DB.ui.drafts, the school's logout line, beside msgComposeReset). Was: msgComposeReset(); DB.currentUser=null; …
+/* 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (f); Q232 (a); plan-DI3 §1.3): a sign-out resets the trail (navReset, §nav) — the notice
+   closes; every NAV_UI item (the school, the conversation and its return, the filters, sorts, the analysis, the compare set, the
+   calendar, the review's filter, the circulars' kind and scope), every layer (the palette, the map popup, the picker, the report sheet,
+   the message menu, an open edit), the searches, their highlights and recentSchools return to their sign-in defaults; the theme and the
+   language stay — and navOut, inside the sign-out tap, turns the current entry into a signed-out guard with the sign-in screen above it,
+   as the school's SC3 and the parent's PA (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next
+   sign-in never walks this trail. Nothing is focused after it (SC3-D11): its three call sites (the account menu, the sidebar's foot,
+   settings) are unchanged. Was: logout cleared the composer, the circulars draft, the user, the view, the drawer and the account menu
+   only, so every item, filter, layer, search and the recent schools were kept for the next sign-in; no history step. Backend: none —
+   per-device view. */
+function logout(){ msgComposeReset(); if(DB.ui.drafts) DB.ui.drafts=null; DB.currentUser=null; DB.view='overview'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; navReset(); navOut(); render(); } // the drawer and the account menu never survive a sign-out; 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (c); Q228 (a)): nor does the circulars draft (DB.ui.drafts, the school's logout line, beside msgComposeReset). Was: msgComposeReset(); DB.currentUser=null; …
 function me(){ const cu=DB.currentUser; if(!cu)return null; return (DB.officers||[]).find(o=>o.id===cu.id); }
 function requireRole(role){ return DB.currentUser && DB.currentUser.role===role; }
 
@@ -6890,7 +7210,10 @@ function appShell(body){
       <main id="main" class="content">${body}</main>
       ${bottomTabs}
     </div>
-  </div>`;
+  </div>${MODAL?`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal ${MODAL.cls||''}"${MODAL.desc?` role="dialog" aria-modal="true" aria-labelledby="modalT" aria-describedby="${MODAL.desc}"`:''}>
+    <div class="modal-h"><h3${MODAL.desc?' id="modalT"':''}>${esc(MODAL.title)}</h3><button type="button" class="mpick-x" aria-label="${esc(t('dPalClose'))}" onclick="closeModal()">✕</button></div>
+    <div class="modal-b">${MODAL.bodyHtml}</div>
+  </div></div>`:''}`; // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (e); Q254 (a)): the MODAL host, the parent's appShell markup byte for byte (after the shell, so navAskDrawn makes the shell inert and not the notice) but for its close button, the district's dialog ✕ (type="button" class="mpick-x", DI3-D22), named by the district's dPalClose («إغلاق» / "Close", the words the parent writes inline). Was: no host. Backend: none — per-device view.
 }
 /* ⌘K command-palette overlay — scrim + centred dialog + live results (typeahead).
    2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (a); Q221 (a)): the field is a combobox over the results' listbox (role=combobox,
@@ -6927,6 +7250,7 @@ function render(){
      none — per-device view. */
   if(!DB.currentUser){ const kl=!!document.activeElement&&document.activeElement.id==='au_lang'; $app().innerHTML=authScreen(); RENDERED_VIEW=null; // 2026-12-05 DI2 stage 2 (d): no view on screen
     if(kl){ const x=document.getElementById('au_lang'); if(x) x.focus({preventScroll:true}); } return; }
+  navNote(); // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (a); Q230 (a)): before the page is drawn, a new screen (navKey: a view, or the item it shows) becomes a history entry — the screen left as it was last drawn — and opens at the top (§nav, the school's render form). The district's one place for an entry: its openers call setView or render() alone. Was: none. Backend: none — per-device view.
   $app().innerHTML=appShell(APP.portal());
   RENDERED_VIEW=DB.view; // 2026-12-05 DI2 stage 2 (d): the view this render drew (renderFocusKey's view check)
   draftRestore(); // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (c); Q228 (a)): the circulars draft, back into the fields drawn — the school's place, before renderFocusBack (the values move the caret). Was: none
@@ -6934,11 +7258,17 @@ function render(){
   renderFocusBack(fk); // 2026-12-05 DI2 stage 2 (d): the focused control by its key, the caret where it was — before the palette's own focus (it wins while the palette is open)
   if(DB.ui.palOpen){ palAria(); const el=document.getElementById('dpal-input'); if(el && document.activeElement!==el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); } } // 2026-12-05 DI2 stage 2 (a): palAria, the listbox's and the field's state. Was: no palAria()
   chatPin();
+  navDrawn(); // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (a); Q230 (a)): the screen as drawn is the current entry; the browser entry follows 150 ms later (§nav, the school's and the parent's place, after chatPin). Was: none. Backend: none — per-device view.
+  if(MODAL&&MODAL.desc) navAskDrawn(); // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (e); Q254 (a)): the leave notice drawn — the page behind it inert, focus on «إلغاء» (§nav, the parent's line). Was: none. Backend: none — per-device view.
 }
-function boot(){ restoreLang(); applyTheme();
+/* 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (a), (e)): navInit — the popstate, pageshow and scroll listeners and NAV.base (§nav), as the
+   school's and the parent's boot; and while the leave notice is up (MODAL) U+2318 K / Ctrl K opens no palette under it, so the notice
+   keeps the keyboard (drawerAbove's rule for a layer above). Was: no navInit, and the shortcut's only test was the sign-in. Backend:
+   none — per-device view. */
+function boot(){ restoreLang(); applyTheme(); navInit();
   /* global ⌘K / Ctrl+K opens the palette from anywhere; Escape closes it (belt-and-braces with input). */
   document.addEventListener('keydown', e=>{
-    if((e.metaKey||e.ctrlKey) && (e.key==='k'||e.key==='K')){ if(!DB.currentUser) return; e.preventDefault(); DB.ui.palOpen?palClose():palOpen(); }
+    if((e.metaKey||e.ctrlKey) && (e.key==='k'||e.key==='K')){ if(!DB.currentUser||MODAL) return; e.preventDefault(); DB.ui.palOpen?palClose():palOpen(); }
     else if(e.key==='Escape' && DB.ui.palOpen){ palClose(); }
   });
   render();
@@ -7213,7 +7543,7 @@ function districtSchoolDetail(){
   const s=Q.school(DB.ui.schoolId);
   if(!s){ DB.view='schools'; return districtSchools(); }
   const c=s.typeColor;
-  const back=`<button class="cvx-back" onclick="setView('schools')">${backInline()} ${t('schools')}</button>`;
+  const back=`<button class="cvx-back" onclick="navBack('schools')">${backInline()} ${t('schools')}</button>`; // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (b); Q255 (a)): «دليل المدارس» goes through navBack (§nav), the parent's form for every «رجوع» — back through history when the entry just below is the directory (its filter, sort and scroll as left), otherwise the directory opens as a new entry; its words and look unchanged. Was: onclick="setView('schools')" (always a new screen). Backend: none — per-device view.
 
   const stats=`<div class="dov-stats">
     ${statCard(icon('award',{size:22}),'var(--brand-soft)','var(--brand)',pct2(s.overall)||'—',t('dPerformance'))}
