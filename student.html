@@ -1579,7 +1579,9 @@ const T = {
   tasks:{ar:'المهام',en:'Tasks'},
   overdue:{ar:'متأخرة عن الموعد',en:'Overdue'},
   upcomingT:{ar:'قادمة',en:'Upcoming'},
-  noTasks:{ar:'لا توجد مهام — أحسنت! 🎉',en:'No tasks — all caught up! 🎉'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): a full stop for the em dash (the student's emoji stays, as designed). Was: «لا توجد مهام — أحسنت! 🎉» / "No tasks — all caught up! 🎉".
+     2026-12-11 PO1 fix 3 (DECISIONS-PO1 §17 PO1-D17; po1-review-words-2 S2): corrected: no other copy has these words; the school's copy (byte-identical with this one on main 30a2527) and the teacher's (its own words, no emoji), read by no code, keep their em dash (Q264 case (10)) and PO5 removes them. Was: "byte-identical with the other portals' copies". */
+  noTasks:{ar:'لا توجد مهام. أحسنت! 🎉',en:'No tasks. All caught up! 🎉'},
   assignment:{ar:'تفاصيل الواجب',en:'Assignment'},
   back:{ar:'رجوع',en:'Back'},
   description:{ar:'الوصف والتعليمات',en:'Description & instructions'},
@@ -1658,21 +1660,34 @@ const T = {
      (navAsk, §nav): the teacher's three keys byte for byte (teacher pass P8; leaveBody as P9 worded it). «إلغاء» is t('cancel') above;
      «مغادرة» is drawn as btn-danger. Was: none. Backend: none — per-device view. */
   leaveTitle:{ar:'مغادرة البوابة؟',en:'Leave the portal?'},
-  leaveBody:{ar:'إذا غادرت الآن فستضيع التغييرات التي أُجريت في هذه الجلسة — النسخة التجريبية تحتفظ بها في هذه الصفحة فقط.',en:'If you leave now, the changes made in this session will be lost — the demo keeps them on this page only.'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): byte-identical with the other portals' copies; «؛» / ";" for the em dash. Was: «إذا غادرت الآن فستضيع التغييرات التي أُجريت في هذه الجلسة — النسخة التجريبية تحتفظ بها في هذه الصفحة فقط.» / "If you leave now, the changes made in this session will be lost — the demo keeps them on this page only.". */
+  leaveBody:{ar:'إذا غادرت الآن فستضيع التغييرات التي أُجريت في هذه الجلسة؛ النسخة التجريبية تحتفظ بها في هذه الصفحة فقط.',en:'If you leave now, the changes made in this session will be lost; the demo keeps them on this page only.'},
   leaveGo:{ar:'مغادرة',en:'Leave'},
   add:{ar:'إضافة',en:'Add'},
   edit:{ar:'تعديل',en:'Edit'},
   delete:{ar:'حذف',en:'Delete'},
   search:{ar:'بحث…',en:'Search…'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §5; Q267 (a)): the results page's heading names the query, without the placeholder's dots and with the English
+     quotes in English. Was: the heading drew t('search'), «بحث… «‹q›»» / "Search… «‹q›»".
+     2026-12-11 PO1 fix 3 (DECISIONS-PO1 §17; po1-review-words-2 B1): corrected: search stays, with main 30a2527's words, because the phone top bar's title reads
+     it too (APP.navLabel's search:'search', drawn by .tb-page on the search view); only the heading moved to searchHead. Was: "search removed (freed: its one
+     reader was this heading). Was: search:{ar:'بحث…',en:'Search…'}", and no search line. */
+  searchHead:{ar:'نتائج البحث عن «{q}»',en:'Results for “{q}”'},
   cls:{ar:'الصف',en:'Class'},
   subject:{ar:'المادة',en:'Subject'},
   stage:{ar:'المرحلة',en:'Stage'},
   termL:{ar:'الفصل الدراسي',en:'Term'},
   unit:{ar:'الوحدة',en:'Unit'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-6, the subject card's units as a label («الوحدات: ‹n›» / "Units: ‹n›"). Was: none (the card drew «‹n› الوحدة» with unit). */
+  unitsN:{ar:'الوحدات',en:'Units'},
   lesson:{ar:'الدرس',en:'Lesson'},
-  lessonsN:{ar:'دروس',en:'lessons'},
-  filesN:{ar:'ملفات',en:'files'},
-  browseMaterials:{ar:'تصفّح مواضيع المادة وحمّل المواد التي تحتاجها — بأي ترتيب.',en:'Browse the subject’s topics and download the materials you need — in any order.'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-5, ST-6: a label before its count («الدروس: ‹n›» / "Lessons: ‹n›", SC1 Q141, DI1 Q200); the teacher's lessonsLbl words. Was: «دروس» / "lessons". */
+  lessonsN:{ar:'الدروس',en:'Lessons'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-5, ST-6: a label before its count («الملفات: ‹n›» / "Files: ‹n›"); the teacher's card's words. Was: «ملفات» / "files". */
+  filesN:{ar:'الملفات',en:'Files'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): a comma for the em dash. Was: «تصفّح مواضيع المادة وحمّل المواد التي تحتاجها — بأي ترتيب.» / "Browse the subject’s topics and download the materials you need — in any order.".
+     2026-12-11 PO1 fix 3 (DECISIONS-PO1 §17 PO1-D17; po1-review-words-2 S2): corrected: the only other copy, the parent's (byte-identical with this one on main 30a2527), is read by no parent code, keeps its em dash (Q264 case (10)) and PO5 removes it. Was: "byte-identical with the other portals' copies". */
+  browseMaterials:{ar:'تصفّح مواضيع المادة وحمّل المواد التي تحتاجها، بأي ترتيب.',en:'Browse the subject’s topics and download the materials you need, in any order.'},
   score:{ar:'الدرجة',en:'Score'},
   outOf:{ar:'من',en:'out of'},
   passMark:{ar:'حد النجاح',en:'Pass mark'},
@@ -1704,7 +1719,8 @@ const T = {
   totalStudents:{ar:'إجمالي الطلبة',en:'Total students'},
   totalTeachers:{ar:'إجمالي المعلّمين',en:'Total teachers'},
   totalClasses:{ar:'عدد الصفوف',en:'Total classes'},
-  schoolAtt:{ar:'حضور المدرسة اليوم',en:"Today's attendance"},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §4; Q267 (a); the lead's integration, item 6): the typographic apostrophe (U+2019), as the other three copies (Appendix D: the four copies agree; this one has no reader). Was: «حضور المدرسة اليوم» / "Today's attendance". */
+  schoolAtt:{ar:'حضور المدرسة اليوم',en:'Today’s attendance'},
   printReport:{ar:'طباعة الكشف',en:'Print report'},
   reportCard:{ar:'كشف الدرجات',en:'Report card'},
   finalGrade:{ar:'التقدير',en:'Grade'},
@@ -1715,16 +1731,20 @@ const T = {
   /* §8 student account activation (school-provisioned claim — the MINIMAL flow) */
   stuEntry:{ar:'لديك رمز تفعيل من مدرستك؟ فعّل حسابك',en:'Have an activation code from your school? Activate your account'},
   stuTitle:{ar:'تفعيل حساب الطالب',en:'Activate your student account'},
-  stuLead:{ar:'حسابك أنشأته مدرستك من سجل القيد — أدخل الرمز وعيّن كلمة مرورك فقط، لا نطلب أي بيانات أخرى.',en:'Your school created your account from the enrollment roster — enter the code and set your password; nothing else is asked.'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §2; Q264): a full stop and a new sentence for the em dash. Was: «حسابك أنشأته مدرستك من سجل القيد — أدخل الرمز وعيّن كلمة مرورك فقط، لا نطلب أي بيانات أخرى.» / "Your school created your account from the enrollment roster — enter the code and set your password; nothing else is asked.". */
+  stuLead:{ar:'حسابك أنشأته مدرستك من سجل القيد. أدخل الرمز وعيّن كلمة مرورك فقط، لا نطلب أي بيانات أخرى.',en:'Your school created your account from the enrollment roster. Enter the code and set your password; nothing else is asked.'},
   stuStep1:{ar:'رمز التفعيل',en:'Activation code'},
   stuStep2:{ar:'تعيين كلمة المرور',en:'Set password'},
-  stuCodeHelp:{ar:'تستلم رمز التفعيل من مدرستك — الرمز يثبت أن هذا حسابك المُعدّ مسبقًا.',en:'You receive the activation code from your school — it proves this is your pre-provisioned account.'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §2; Q264): «؛» / ";" for the em dash. Was: «تستلم رمز التفعيل من مدرستك — الرمز يثبت أن هذا حسابك المُعدّ مسبقًا.» / "You receive the activation code from your school — it proves this is your pre-provisioned account.". */
+  stuCodeHelp:{ar:'تستلم رمز التفعيل من مدرستك؛ الرمز يثبت أن هذا حسابك المُعدّ مسبقًا.',en:'You receive the activation code from your school; it proves this is your pre-provisioned account.'},
   /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §1; REPORT-P5 §4.1) — stuCodePending and stuPwdLocalNote say what the demo did and what the
      connected platform does (were «… عند ربط المنصة …» / "… once the platform is connected …"); no timing claim. The password
      lives in the in-memory DB only (setStudentPassword), so «في هذه الجلسة فقط» / "for this session only" is exact. */
-  stuCodePending:{ar:'لم تتحقق النسخة التجريبية من هذا الرمز؛ في المنصة المتصلة يُتحقَّق منه — للتجربة استخدم الرمز التجريبي أدناه.',en:'The demo didn’t check this code; on the connected platform it is checked — use the demo code below to try the flow.'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): byte-identical with the other portals' copies; a full stop and a new sentence for the em dash (the code-pending line, one text in four keys). Was: «لم تتحقق النسخة التجريبية من هذا الرمز؛ في المنصة المتصلة يُتحقَّق منه — للتجربة استخدم الرمز التجريبي أدناه.» / "The demo didn’t check this code; on the connected platform it is checked — use the demo code below to try the flow.". */
+  stuCodePending:{ar:'لم تتحقق النسخة التجريبية من هذا الرمز؛ في المنصة المتصلة يُتحقَّق منه. للتجربة استخدم الرمز التجريبي أدناه.',en:'The demo didn’t check this code; on the connected platform it is checked. Use the demo code below to try the flow.'},
   stuMailLbl:{ar:'معرّف الدخول الخاص بك',en:'Your sign-in identifier'},
-  stuMailNote:{ar:'هذا معرّف دخولك، مُعيَّن من مدرستك — يُعرض من سجلات المدرسة ولا يُنشئ صندوق بريد جديدًا.',en:'This is your sign-in identifier, assigned by your school — shown from school records; no new mailbox is created.'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §2; Q264): a full stop and a new sentence for the em dash. Was: «هذا معرّف دخولك، مُعيَّن من مدرستك — يُعرض من سجلات المدرسة ولا يُنشئ صندوق بريد جديدًا.» / "This is your sign-in identifier, assigned by your school — shown from school records; no new mailbox is created.". */
+  stuMailNote:{ar:'هذا معرّف دخولك، مُعيَّن من مدرستك. يُعرض من سجلات المدرسة ولا يُنشئ صندوق بريد جديدًا.',en:'This is your sign-in identifier, assigned by your school. It is shown from school records; no new mailbox is created.'},
   stuPwd:{ar:'كلمة المرور',en:'Password'},
   stuPwdConfirm:{ar:'تأكيد كلمة المرور',en:'Confirm password'},
   stuRuleLen:{ar:'٨ أحرف على الأقل',en:'At least 8 characters'},
@@ -1742,7 +1762,9 @@ const T = {
   stuBack:{ar:'رجوع خطوة',en:'Back a step'},
   stuNext:{ar:'متابعة',en:'Continue'},
   langBtn:{ar:'English',en:'العربية'},
-  ministry:{ar:'وزارة التربية — دولة الكويت',en:'Ministry of Education — State of Kuwait'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): a comma for the em dash (read by the downloaded demo file's first line). Was: «وزارة التربية — دولة الكويت» / "Ministry of Education — State of Kuwait".
+     2026-12-11 PO1 (DECISIONS-PO1 §17 PO1-D17; po1-review-words-1 S2): corrected: the student's, the teacher's and the school's copies are byte-identical; the parent's copy, read by no parent code, keeps its em dash (Q264 case (10)) and PO5 removes it. Was: "byte-identical with the other portals' copies". */
+  ministry:{ar:'وزارة التربية، دولة الكويت',en:'Ministry of Education, State of Kuwait'},
   completion:{ar:'نسبة الإنجاز',en:'Completion'},
   weekPlan:{ar:'خطة الأسبوع الدراسي',en:'This week’s plan'},
   perfBySubject:{ar:'متوسط الأداء حسب المادة',en:'Average performance by subject'},
@@ -1839,7 +1861,8 @@ const T = {
   msgGrpEmpty:{ar:'لا حسابات أخرى في هذه النسخة التجريبية.',en:'No other accounts in this demo.'},
   msgTeacherOf:{ar:'معلّم',arF:'معلّمة',en:'Teacher of'},
   /* session D part D2 (owner Q2): the reason a recipient is not messageable yet — the school portal's own wording */
-  noLoginTag:{ar:'لم يُفعَّل الحساب بعد',en:'Account not activated yet'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §4; later-yet §2.2 row 1; Q265 (a)): «بعد» / "yet" dropped, every other word kept; the owner's words, byte-identical in the five portals (the picker's greyed rows and msgNoLoginNotice draw it). Was: «لم يُفعَّل الحساب بعد» / "Account not activated yet". */
+  noLoginTag:{ar:'لم يُفعَّل الحساب',en:'Account not activated'},
   msgRoleTeacher:{ar:'معلّم',en:'Teacher'},
   msgStartWith:{ar:'ابدأ محادثة مع',en:'Start a conversation with'},
   msgActions:{ar:'خيارات الرسالة',en:'Message options'},
@@ -1863,7 +1886,8 @@ const T = {
   msgReportRThreat:{ar:'تهديد أو تنمّر',en:'Threats or bullying'},
   msgReportRPersonal:{ar:'طلب معلومات شخصية أو التواصل خارج المنصة',en:'Asking for personal details or to talk outside the platform'},
   msgReportROther:{ar:'سبب آخر',en:'Other'},
-  msgReportNote:{ar:'ملاحظة — اختيارية، ومطلوبة عند اختيار «سبب آخر»',en:'Note — optional, required for “Other”'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): byte-identical with the other portals' copies; the condition in parentheses. Was: «ملاحظة — اختيارية، ومطلوبة عند اختيار «سبب آخر»» / "Note — optional, required for “Other”". */
+  msgReportNote:{ar:'ملاحظة (اختيارية، ومطلوبة عند اختيار «سبب آخر»)',en:'Note (optional; required for “Other”)'},
   msgReportSend:{ar:'إرسال البلاغ',en:'Send report'},
   /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §1; owner) — the report sheet's three routes say where the connected platform takes the report
      (each was «عند ربط المنصة …» / "Once the platform is connected …"); msgReportSent drops «بعد» / "yet". Byte-identical in
@@ -1906,7 +1930,7 @@ const T = {
   msgAttNameBlocked:{ar:'لم تُرسل الرسالة: اسم أحد الملفات يحتوي على كلمات غير مسموح بها',en:'Not sent: a file name contains words that aren’t allowed'},
   msgAttAsgTitle:{ar:'اختر واجبًا',en:'Choose an assignment'},
   msgAttAsgSearch:{ar:'ابحث في الواجبات',en:'Search assignments'},
-  msgAttAsgNone:{ar:'لا توجد واجبات يمكن إرفاقها هنا',en:'No assignments to attach here'},
+  msgAttAsgNone:{ar:'لا توجد واجبات يمكن إرفاقها هنا. تعرض القائمة الواجبات التي يحلّ موعدها خلال ١٤ يوماً قبل اليوم أو بعده.',en:'No assignments to attach here. The list shows assignments due within 14 days before or after today.'},
   msgAttAsgNoMatch:{ar:'لا توجد نتائج',en:'No matches'},
   msgAttDue:{ar:'التسليم',en:'Due'},
   msgAttKB:{ar:'ك.ب',en:'KB'},
@@ -1924,6 +1948,9 @@ const T = {
   msgAttSampleNote:{ar:'ملف تجريبي · النسخة التجريبية غير متصلة بأنظمة الوزارة',en:'Sample file · the demo isn’t connected to the Ministry’s systems'},
   msgAttGone:{ar:'هذا المرفق لم يعد متاحًا',en:'This attachment is no longer available'},
   msgAttSample:{ar:'بيانات تجريبية',en:'Sample data'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §11; Q271 (a), PO1-D11 (1), PO1-D16): the gated attachI18n run above changes one value, byte-identical in
+     the four conversation portals: msgAttAsgNone states the picker's real window (Q.msgAssignables, R-109), «يوماً» as countNoun writes it.
+     Was: «لا توجد واجبات يمكن إرفاقها هنا» / "No assignments to attach here". */
   missingSub:{ar:'تسليمات ناقصة',en:'Missing submissions'},
   lateSub:{ar:'تسليمات متأخرة',en:'Late submissions'},
   recentlySubmitted:{ar:'سُلِّم حديثاً',en:'Recently submitted'},
@@ -1969,7 +1996,8 @@ const T = {
   exTypeAssess:{ar:'تقويمي',en:'Formative'},
   exTypeFinal:{ar:'نهائي',en:'Final exam'},
   examDuration:{ar:'المدة',en:'Duration'},
-  examMinutes:{ar:'دقيقة',en:'min'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): examMinutes removed (freed: the exam row's duration draws through countNoun(…,'minute'), ST-8). Was:
+     examMinutes:{ar:'دقيقة',en:'min'}. */
   noExamsUpcoming:{ar:'لا امتحانات قادمة',en:'No upcoming exams'},
   /* 2026-11-21 ST (DECISIONS-ST §1.5; Q49) — «بعد» / "yet" dropped. Was: «لا نتائج بعد» / "No results yet". */
   noExamResults:{ar:'لا نتائج',en:'No results'},
@@ -1984,8 +2012,10 @@ const T = {
   /* 2026-11-21 ST (DECISIONS-ST §1.5; Q49) — the English drops "yet" in the empty category's word and in the note drawn beside it; the Arabic
      has no «بعد» and is unchanged. Was: "no marks yet" and "A category has no marks yet — …". */
   wgNoMarks:{ar:'بلا درجات مرصودة',en:'no marks'},
-  wgRedistNote:{ar:'فئة بلا درجات مرصودة — أُعيد توزيع وزنها على الفئات المرصودة.',en:'A category has no marks — its weight was redistributed across marked categories.'},
-  wgCurrentNote:{ar:'«الدرجة الحالية» محسوبة من درجاتك المرصودة حتى الآن فقط — التقييمات غير المرصودة لا تُحتسب، والفئات الخالية يُعاد توزيع وزنها. ليست الدرجة النهائية.',en:'Your “current grade” is computed from marks recorded so far — unmarked assessments are excluded and empty categories are redistributed. It is not the final grade.'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): byte-identical with the other portals' copies; «؛» / ";" for the em dash. Was: «فئة بلا درجات مرصودة — أُعيد توزيع وزنها على الفئات المرصودة.» / "A category has no marks — its weight was redistributed across marked categories.". */
+  wgRedistNote:{ar:'فئة بلا درجات مرصودة؛ أُعيد توزيع وزنها على الفئات المرصودة.',en:'A category has no marks; its weight was redistributed across marked categories.'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): «؛» / ";" for the em dash (the student's own words, «درجاتك» / "Your"). Was: ««الدرجة الحالية» محسوبة من درجاتك المرصودة حتى الآن فقط — التقييمات غير المرصودة لا تُحتسب، والفئات الخالية يُعاد توزيع وزنها. ليست الدرجة النهائية.» / "Your “current grade” is computed from marks recorded so far — unmarked assessments are excluded and empty categories are redistributed. It is not the final grade.". */
+  wgCurrentNote:{ar:'«الدرجة الحالية» محسوبة من درجاتك المرصودة حتى الآن فقط؛ التقييمات غير المرصودة لا تُحتسب، والفئات الخالية يُعاد توزيع وزنها. ليست الدرجة النهائية.',en:'Your “current grade” is computed from marks recorded so far; unmarked assessments are excluded and empty categories are redistributed. It is not the final grade.'},
   event:{ar:'فعالية',en:'Event'},
   noClasses:{ar:'لا حصص اليوم',en:'No classes today'},
   period:{ar:'الحصة',en:'Period'},
@@ -2015,10 +2045,15 @@ const T = {
   statusWarn:{ar:'انتبه للهامش',en:'Watch your margin'},
   statusDanger:{ar:'تجاوزت الحدّ',en:'Over the limit'},
   /* the margin line's second sentence below the required rate (owner C2a (a)): it never offers more absences */
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-2, the margin sentence's frame; the counted phrase is countNoun(n,'dayMore',true) («حتى يومين إضافيين» / "up to 2 more days").
+     Was: two literals in stuAttendance's marginLine. */
+  marginCanMiss:{ar:'يمكنك التغيّب حتى {n} قبل التأثير على وضعك.',en:'You can miss up to {n} before it affects your standing.'},
   marginBelowReq:{ar:'أيّ غياب إضافي يُبقيك دون الحدّ المطلوب.',en:'Any further absence keeps you below the required rate.'},
   requiredThreshold:{ar:'الحدّ المطلوب',en:'Required'},
-  budgetUsed:{ar:'مستخدمة من أصل',en:'used of'},
-  absenceDays:{ar:'يوم غياب',en:'absence days'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-3, the budget caption as a label: «أيام الغياب المستخدمة: ‹n› من ‹m›» / "Absence days used: ‹n› out of ‹m›" (outOf reused; the caption read «‹n› مستخدمة من أصل ‹m› يوم غياب» / "‹n› used of ‹m› absence days"). Was: «مستخدمة من أصل» / "used of". */
+  budgetUsed:{ar:'أيام الغياب المستخدمة',en:'Absence days used'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): absenceDays removed (freed: the budget caption, its one reader, takes «label: n», ST-3). Was:
+     absenceDays:{ar:'يوم غياب',en:'absence days'}. */
   termSummary:{ar:'ملخّص الفصل',en:'Term summary'},
   daysOfTerm:{ar:'أيام الفصل المسجّلة',en:'Recorded term days'},
   currentStreak:{ar:'السلسلة الحالية',en:'Current streak'},
@@ -2036,6 +2071,10 @@ const T = {
   ttDay:{ar:'يومي',en:'Day'},
   ttWeek:{ar:'أسبوعي',en:'Week'},
   ttNow:{ar:'الآن',en:'Now'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a), PO1-D1): the clock's period words, the same keys in the five portals (clockText, clockRange,
+     clockOf). Was: none. */
+  clockAM:{ar:'ص',en:'AM'},
+  clockPM:{ar:'م',en:'PM'},
   ttNext:{ar:'التالية',en:'Next'},
   ttThen:{ar:'ثم',en:'Then'},
   ttEndsIn:{ar:'تنتهي بعد',en:'Ends in'},
@@ -2048,9 +2087,11 @@ const T = {
   ttWeekendNext:{ar:'لا حصص اليوم · الحصة الأولى',en:'No lessons today · first lesson'},
   todayPill:{ar:'اليوم',en:'Today'},
   breakN:{ar:'فسحة',en:'Break'},
-  breakMinutes:{ar:'دقيقة',en:'min'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): breakMinutes removed (freed: the break row draws through countNoun(…,'minute',true), ST-9). Was:
+     breakMinutes:{ar:'دقيقة',en:'min'}. */
   viewFullWeek:{ar:'عرض الأسبوع كاملاً',en:'View full week'},
-  upcomingClasses:{ar:'حصص قادمة',en:'classes left'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-7, the day head's chip as a label («الحصص القادمة: ‹n›» / "Classes left: ‹n›"; PO1-D10: a label). Was: «حصص قادمة» / "classes left". */
+  upcomingClasses:{ar:'الحصص القادمة',en:'Classes left'},
   noSchoolToday:{ar:'لا دوام اليوم',en:'No school today'},
   activities:{ar:'الأنشطة',en:'Activities'},
   actAvailable:{ar:'المتاحة',en:'Available'},
@@ -2059,6 +2100,9 @@ const T = {
   actEnrolled:{ar:'مسجَّل',en:'Enrolled'},
   actView:{ar:'عرض',en:'View'},
   actFull:{ar:'اكتمل العدد',en:'Full'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-1, the seats' frame; the counted phrase is countNoun(n,'seat') («بقي مقعدان», «بقي ١٢ مقعداً» / "2 seats left"). Was: the
+     literal `بقي ${N(seats)} ${seats===1?'مقعد':'مقاعد'}` / `${N(seats)} seats left` in actSeatsText. */
+  actSeatsLeft:{ar:'بقي {n}',en:'{n} left'},
   actSeatsLbl:{ar:'المقاعد',en:'Seats'},
   actWithdraw:{ar:'انسحاب',en:'Withdraw'},
   /* 2026-11-21 ST (DECISIONS-ST §1.5; Q49) — «بعد» / "yet" dropped (the activities' «أنشطتي» tab, empty). The key keeps its name. Was: «لم
@@ -2066,15 +2110,20 @@ const T = {
   actNoneYet:{ar:'لم تنضمّ إلى أيّ نشاط',en:'You haven’t joined any activity'},
   actSupervisor:{ar:'المشرف',en:'Supervisor'},
   actLocation:{ar:'المكان',en:'Location'},
-  actCategory:{ar:'الفئة',en:'Category'},
+  /* 2026-12-11 PO1 fix 3 (DECISIONS-PO1 §6, §17 PO1-D17's scope note; po1-review-words-2 S1): the parent's words (small-items §6.5, S2-36: the block names the category and the seats), so the copies byte-identical on main 30a2527 stay together; no student code reads it. Was: «الفئة» / "Category". */
+  actCategory:{ar:'الفئة والمقاعد',en:'Category and seats'},
   actSchedule:{ar:'المواعيد',en:'Schedule'},
   actTasks:{ar:'مهام النشاط',en:'Activity tasks'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §1; Q267 (a), PO1-D11 (8)): a club task whose date has passed reads «انتهى موعده» / "Due date passed" on the club's
+     page (taskPill's opt.late; the state stays 'late', its class st-overdue). Was: none (the row read tsLate «متأخر» / "Late"). */
+  actTaskPassed:{ar:'انتهى موعده',en:'Due date passed'},
   actNoTasks:{ar:'لا مهام حالياً',en:'No tasks right now'},
   /* 2026-11-21 ST (DECISIONS-ST §1.3; Q47, the owner's wording) — the sign-up's toast says what the demo did: the sign-up is kept on this device
      (saveActRosters). Was: actJoinedToast «تم تسجيلك في النشاط» / "You joined the activity" (nothing else read it, so it is gone). */
   actJoinedLocal:{ar:'سُجّلت في النشاط على هذا الجهاز فقط',en:'You joined the activity on this device only'},
   actLeftToast:{ar:'تم انسحابك من النشاط',en:'You withdrew from the activity'},
-  actFullToast:{ar:'اكتمل العدد، لا مقاعد متاحة',en:'Activity is full — no seats left'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §2; Q264): English only, a comma for the em dash (as the Arabic's comma). Was: «اكتمل العدد، لا مقاعد متاحة» / "Activity is full — no seats left". */
+  actFullToast:{ar:'اكتمل العدد، لا مقاعد متاحة',en:'Activity is full, no seats left'},
   actAbout:{ar:'وصف النشاط',en:'About this activity'},
   actBenefits:{ar:'ماذا تستفيد',en:'What you’ll gain'},
   actCapLabel:{ar:'بلغت الحد الأقصى (نشاطان)',en:'Max reached (two activities)'},
@@ -2101,7 +2150,8 @@ const T = {
   rubOrganisation:{ar:'التنظيم',en:'Organisation'},
   rubCreativity:{ar:'الإبداع',en:'Creativity'},
   heroTitle:{ar:'كل ما تحتاجه ليومك الدراسي',en:'Everything you need for your school day'},
-  heroSub:{ar:'تقويمك وواجباتك ودرجاتك وجدولك ورسائلك في مكان واحد بسيط.',en:'Your calendar, assignments, grades, timetable, and messages — in one simple place.'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §2; Q264): English only, no mark for the em dash (as the Arabic). Was: «تقويمك وواجباتك ودرجاتك وجدولك ورسائلك في مكان واحد بسيط.» / "Your calendar, assignments, grades, timetable, and messages — in one simple place.". */
+  heroSub:{ar:'تقويمك وواجباتك ودرجاتك وجدولك ورسائلك في مكان واحد بسيط.',en:'Your calendar, assignments, grades, timetable, and messages in one simple place.'},
   heroLead:{ar:'سجّل دخولك لمتابعة مهامك اليوم.',en:'Sign in to see what’s due today.'},
   /* 2026-11-21 ST (DECISIONS-ST §1.6; Q50) — the demo calendar shows no exams, so the line names the tasks only. Was: «تقويم يجمع كل المهام
      والاختبارات» / "A calendar of every task & exam". */
@@ -2132,6 +2182,25 @@ const T = {
   calMore:{ar:'المزيد',en:'more'},
   calDayEmpty:{ar:'لا مهام مستحقة في هذا اليوم',en:'Nothing due on this day'},
   sampleChip:{ar:'بيانات تجريبية',en:'Sample'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §10; Q267 (a), PO1-D11 (6)): the student's literals moved into keys, every word unchanged (sampleChip and welcome
+     reused). Was: inline literals in matExt, matKind, the materials' download button, the notifications' lead and note, the exams'
+     footer, the modal's close name, setSession's refusal toast and actScheduleLine's day join. */
+  matDownload:{ar:'تحميل',en:'Download'},
+  matNoExt:{ar:'ملف',en:'FILE'},
+  matKindDoc:{ar:'مستند',en:'Document'},
+  matKindSlides:{ar:'عرض تقديمي',en:'Slides'},
+  matKindSheet:{ar:'جدول',en:'Spreadsheet'},
+  matKindImage:{ar:'صورة',en:'Image'},
+  matKindVideo:{ar:'فيديو',en:'Video'},
+  matKindAudio:{ar:'تسجيل صوتي',en:'Audio'},
+  matKindZip:{ar:'حزمة',en:'Archive'},
+  matKindFile:{ar:'ملف',en:'File'},
+  notifSortLead:{ar:'مرتّبة حسب الأولوية',en:'Sorted by priority'},
+  notifSampleNote:{ar:'العناصر الموسومة «بيانات تجريبية» أمثلة على ما يصلك في المنصة المتصلة، مثل رسالة بثّ من معلّمك إلى شعبتك أو تذكير بموعد واجب؛ النسخة التجريبية لا تستقبل إشعارات حيّة.',en:'“Sample”-marked items are examples of what reaches you on the connected platform, such as a broadcast from your teacher to your section or a task due-date reminder; the demo receives no live notices.'},
+  examsSampleNote:{ar:'العناصر أعلاه بيانات تجريبية؛ في المنصة المتصلة يصل جدول امتحاناتك ونتائجك الفعلية من معلّميك.',en:'The items above are sample data; on the connected platform your real exam schedule and results come from your teachers.'},
+  close:{ar:'إغلاق',en:'Close'},
+  acctNotFound:{ar:'الحساب غير موجود',en:'Account not found'},
+  dayJoin:{ar:' و',en:' & '},
   /* 2026-11-12 teacher pass P5 (DECISIONS-P5 §1 T-10, §5) — the stand-in download: the body's two lines and the notice
      ({f} = the saved file's name, isolated). Owner's honesty wording: what the demo did, what the connected platform does. The three
      values are byte-identical with teacher.html's (P5 review fix: one function, one text). */
@@ -2155,6 +2224,40 @@ function N(x){ // numerals: Arabic-Indic in Arabic mode; a decimal point between
   if(DB.lang!=='ar') return s;
   return s.replace(/[0-9]/g,d=>AR_D[+d]).replace(/([٠-٩])\.(?=[٠-٩])/g,'$1٫').replace(/%/g,'٪');
 }
+/* ===== §counted nouns — countNoun(n, key, obl): a count inside a sentence, with its noun (PO1, owner Q266 (a)) =====
+   A count that is a label or a tile takes «label: n» / "Label: n" instead (SC1 Q141 (a), DI1 Q200 (a)) and never calls this.
+   The form is CLDR's Arabic plural category; from 100 on the last two digits (n % 100) decide:
+     one    n = 1             the singular and «واحد» / «واحدة», no digit        «مقعد واحد»
+     two    n = 2             the dual, no digit; obl = true for the genitive and accusative dual (after «بعد», «قبل»,
+                              «حتى», or as the second noun of an idafa)           «مقعدان» / «مقعدين»
+     few    n % 100 = 3-10    the digit and the plural                          «٣ مقاعد», «١٠٣ مقاعد»
+     many   n % 100 = 11-99   the digit and the singular, accusative            «١١ مقعداً», «١١١ مقعداً»
+     other  anything else     the digit and the singular (0, 100-102, 200 ...)  «١٠٠ مقعد», «٠ مقعد»
+   English: one (n = 1) or other. The digit is N(n). Each entry holds the whole counted phrase per form, '{n}' where the digit
+   goes, so an adjective agrees with its noun. A noun is added here in all five copies at once (tools/blocks.mjs: identity x5 and a
+   value pin). An unknown key throws. */
+const COUNT_FORMS={
+  seat:{ar:{one:'مقعد واحد',two:'مقعدان',twoObl:'مقعدين',few:'{n} مقاعد',many:'{n} مقعداً',other:'{n} مقعد'},
+    en:{one:'{n} seat',other:'{n} seats'}},
+  seatLeft:{ar:{one:'مقعد واحد متبقٍّ',two:'مقعدان متبقّيان',twoObl:'مقعدين متبقّيين',few:'{n} مقاعد متبقّية',many:'{n} مقعداً متبقّياً',other:'{n} مقعد متبقٍّ'},
+    en:{one:'{n} seat left',other:'{n} seats left'}},
+  day:{ar:{one:'يوم واحد',two:'يومان',twoObl:'يومين',few:'{n} أيام',many:'{n} يوماً',other:'{n} يوم'},
+    en:{one:'{n} day',other:'{n} days'}},
+  dayMore:{ar:{one:'يوم إضافي واحد',two:'يومان إضافيان',twoObl:'يومين إضافيين',few:'{n} أيام إضافية',many:'{n} يوماً إضافياً',other:'{n} يوم إضافي'},
+    en:{one:'{n} more day',other:'{n} more days'}},
+  absenceDay:{ar:{one:'يوم واحد',two:'يومان',twoObl:'يومين',few:'{n} أيام',many:'{n} يوماً',other:'{n} يوم'},
+    en:{one:'{n} absence day',other:'{n} absence days'}},
+  minute:{ar:{one:'دقيقة واحدة',two:'دقيقتان',twoObl:'دقيقتين',few:'{n} دقائق',many:'{n} دقيقة',other:'{n} دقيقة'},
+    en:{one:'{n} min',other:'{n} min'}},
+  ofSchools:{ar:{one:'{n} من المدارس',two:'{n} من المدارس',twoObl:'{n} من المدارس',few:'{n} من المدارس',many:'{n} من المدارس',other:'{n} من المدارس'},
+    en:{one:'{n} school',other:'{n} schools'}},
+};
+function countNoun(n,key,obl){
+  const ar=DB.lang==='ar', f=COUNT_FORMS[key][ar?'ar':'en'], m=n%100;
+  const c=!ar?(n===1?'one':'other'):n===1?'one':n===2?(obl?'twoObl':'two'):m>=3&&m<=10?'few':m>=11&&m<=99?'many':'other';
+  return f[c].replace('{n}',N(n));
+}
+/* ===== §counted nouns end ===== */
 const AR_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const EN_MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const AR_DAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -2185,7 +2288,7 @@ function dueWord(iso){
 function dueWordHtml(iso){ const w=dueWord(iso); return w.today?`<b class="due-today">${esc(w.text)}</b>`:`<span class="num">${esc(w.text)}</span>`; }
 /* ===== §sample data — written by tools/sample.mjs from data/sample.json; never edit by hand =========
    ONE frozen set of plain sample records, byte-identical in all five portals (gate: tools/blocks.mjs 'sample').
-   part E3 · source md5 2123af34 · 1664 records · meta.clock.today 2026-06-14 · nowMin 575 */
+   part E3 · source md5 9294fddc · 1664 records · meta.clock.today 2026-06-14 · nowMin 575 */
 const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "meta":{"version":"E3","lineage":"seed","clock":{"today":"2026-06-14","nowMin":575,"tz":"Asia/Kuwait","schoolDays":[0,1,2,3,4]},"demoPassword":"1234","demoSchoolId":"sch_fayhaa"},
 "policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2}},
@@ -2253,10 +2356,10 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"sub_soc","name":"الاجتماعيات","nameEn":"Social Studies","short":{"ar":"اجتماعيات","en":"Social"},"icon":"🗺️","ic":"globe"}
 ],
 "sections":[
-{"id":"c3b","schoolId":"sch_mustaqbal","gradeLevelId":"gl3","letter":"ب","name":"الصف الثالث — شعبة ب"},
-{"id":"c5a","schoolId":"sch_fayhaa","gradeLevelId":"gl5","letter":"أ","name":"الصف الخامس — شعبة أ","homeRoomId":"rm_204"},
-{"id":"c5b","schoolId":"sch_fayhaa","gradeLevelId":"gl5","letter":"ب","name":"الصف الخامس — شعبة ب","homeRoomId":"rm_206"},
-{"id":"c9a","schoolId":"sch_fayhaa","gradeLevelId":"gl9","letter":"أ","name":"الصف التاسع — شعبة أ","homeRoomId":"rm_312"}
+{"id":"c3b","schoolId":"sch_mustaqbal","gradeLevelId":"gl3","letter":"ب","name":"الصف الثالث، شعبة ب"},
+{"id":"c5a","schoolId":"sch_fayhaa","gradeLevelId":"gl5","letter":"أ","name":"الصف الخامس، شعبة أ","homeRoomId":"rm_204"},
+{"id":"c5b","schoolId":"sch_fayhaa","gradeLevelId":"gl5","letter":"ب","name":"الصف الخامس، شعبة ب","homeRoomId":"rm_206"},
+{"id":"c9a","schoolId":"sch_fayhaa","gradeLevelId":"gl9","letter":"أ","name":"الصف التاسع، شعبة أ","homeRoomId":"rm_312"}
 ],
 "students":[
 {"id":"s1","schoolId":"sch_fayhaa","sectionId":"c5a","name":"عبدالعزيز الهاجري","nameEn":"Abdulaziz Al-Hajri","username":"aziz","gender":"m","avatar":null},
@@ -2477,18 +2580,18 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"mt19","lessonId":"ls_u8_2","name":"ملخص البلاغة.pdf"},
 {"id":"mt20","lessonId":"ls_u9_1","name":"Reading Passage.pdf"},
 {"id":"mt21","lessonId":"ls_u9_2","name":"Writing Guide.pdf"},
-{"id":"mt22","lessonId":"ls_u5m7_1","name":"عرض تقديمي — الكسور والأعداد الكسرية.pptx"},
-{"id":"mt23","lessonId":"ls_u5m8_1","name":"ورقة عمل — القواسم والمضاعفات.pdf"},
-{"id":"mt24","lessonId":"ls_u5m9_1","name":"عرض تقديمي — جمع الكسور وطرحها.pptx"},
-{"id":"mt25","lessonId":"ls_u5m10_1","name":"عرض تقديمي — وحدات القياس.pptx"},
-{"id":"mt26","lessonId":"ls_u5m10_2","name":"ورقة عمل — وحدات الكتلة.pdf"},
-{"id":"mt27","lessonId":"ls_u5m10_3","name":"ورقة عمل — وحدات السعة.pdf"},
-{"id":"mt28","lessonId":"ls_u5m10_4","name":"عرض تقديمي — وحدات الزمن.pptx"},
-{"id":"mt29","lessonId":"ls_u5m10_5","name":"ورقة عمل — حساب الزمن المنقضي.pdf"},
-{"id":"mt30","lessonId":"ls_u5m11_1","name":"عرض تقديمي — الأشكال الهندسية.pptx"},
-{"id":"mt31","lessonId":"ls_u5m12_1","name":"عرض تقديمي — المحيط والمساحة والحجم.pptx"},
-{"id":"mt32","lessonId":"ls_u9m6_1","name":"عرض تقديمي — المجموعات.pptx"},
-{"id":"mt33","lessonId":"ls_u9m8_1","name":"ورقة عمل — الهندسة.pdf"},
+{"id":"mt22","lessonId":"ls_u5m7_1","name":"عرض تقديمي - الكسور والأعداد الكسرية.pptx"},
+{"id":"mt23","lessonId":"ls_u5m8_1","name":"ورقة عمل - القواسم والمضاعفات.pdf"},
+{"id":"mt24","lessonId":"ls_u5m9_1","name":"عرض تقديمي - جمع الكسور وطرحها.pptx"},
+{"id":"mt25","lessonId":"ls_u5m10_1","name":"عرض تقديمي - وحدات القياس.pptx"},
+{"id":"mt26","lessonId":"ls_u5m10_2","name":"ورقة عمل - وحدات الكتلة.pdf"},
+{"id":"mt27","lessonId":"ls_u5m10_3","name":"ورقة عمل - وحدات السعة.pdf"},
+{"id":"mt28","lessonId":"ls_u5m10_4","name":"عرض تقديمي - وحدات الزمن.pptx"},
+{"id":"mt29","lessonId":"ls_u5m10_5","name":"ورقة عمل - حساب الزمن المنقضي.pdf"},
+{"id":"mt30","lessonId":"ls_u5m11_1","name":"عرض تقديمي - الأشكال الهندسية.pptx"},
+{"id":"mt31","lessonId":"ls_u5m12_1","name":"عرض تقديمي - المحيط والمساحة والحجم.pptx"},
+{"id":"mt32","lessonId":"ls_u9m6_1","name":"عرض تقديمي - المجموعات.pptx"},
+{"id":"mt33","lessonId":"ls_u9m8_1","name":"ورقة عمل - الهندسة.pdf"},
 {"id":"mt34","assignmentId":"a1","name":"ورقة عمل الكسور العشرية.pdf"},
 {"id":"mt35","assignmentId":"a2","name":"مراجعة المحيط والمساحة.pdf"},
 {"id":"mt36","assignmentId":"a4","name":"نص أرض الأجداد.pdf"},
@@ -2501,65 +2604,65 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 ],
 "weekPlans":[
 {"id":"wp_sub_ar_gl5_w01","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u2_1","title":"نص الاستماع: أرض الأجداد"},
-{"id":"wp_sub_ar_gl5_w02","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u2_1","title":"نص الاستماع: أرض الأجداد — متابعة"},
-{"id":"wp_sub_ar_gl5_w03","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u2_1","title":"نص الاستماع: أرض الأجداد — متابعة"},
-{"id":"wp_sub_ar_gl5_w04","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u2_1","title":"نص الاستماع: أرض الأجداد — متابعة"},
+{"id":"wp_sub_ar_gl5_w02","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u2_1","title":"نص الاستماع: أرض الأجداد (متابعة)"},
+{"id":"wp_sub_ar_gl5_w03","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u2_1","title":"نص الاستماع: أرض الأجداد (متابعة)"},
+{"id":"wp_sub_ar_gl5_w04","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u2_1","title":"نص الاستماع: أرض الأجداد (متابعة)"},
 {"id":"wp_sub_ar_gl5_w05","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u2_2","title":"النحو: الفاعل ونائب الفاعل"},
-{"id":"wp_sub_ar_gl5_w06","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u2_2","title":"النحو: الفاعل ونائب الفاعل — متابعة"},
-{"id":"wp_sub_ar_gl5_w07","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u2_2","title":"النحو: الفاعل ونائب الفاعل — متابعة"},
-{"id":"wp_sub_ar_gl5_w08","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u2_2","title":"النحو: الفاعل ونائب الفاعل — متابعة"},
+{"id":"wp_sub_ar_gl5_w06","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u2_2","title":"النحو: الفاعل ونائب الفاعل (متابعة)"},
+{"id":"wp_sub_ar_gl5_w07","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u2_2","title":"النحو: الفاعل ونائب الفاعل (متابعة)"},
+{"id":"wp_sub_ar_gl5_w08","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u2_2","title":"النحو: الفاعل ونائب الفاعل (متابعة)"},
 {"id":"wp_sub_ar_gl5_w09","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u2_3","title":"الإملاء: الهمزة المتوسطة"},
-{"id":"wp_sub_ar_gl5_w10","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u2_3","title":"الإملاء: الهمزة المتوسطة — متابعة"},
-{"id":"wp_sub_ar_gl5_w11","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u2_3","title":"الإملاء: الهمزة المتوسطة — متابعة"},
-{"id":"wp_sub_ar_gl5_w12","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u2_3","title":"الوحدة الثالثة: وطني الكويت — مراجعة"},
+{"id":"wp_sub_ar_gl5_w10","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u2_3","title":"الإملاء: الهمزة المتوسطة (متابعة)"},
+{"id":"wp_sub_ar_gl5_w11","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u2_3","title":"الإملاء: الهمزة المتوسطة (متابعة)"},
+{"id":"wp_sub_ar_gl5_w12","subjectId":"sub_ar","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u2_3","title":"الوحدة الثالثة: وطني الكويت (مراجعة)"},
 {"id":"wp_sub_ar_gl9_w01","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u8_1","title":"قصيدة «يا درّة الخليج»"},
-{"id":"wp_sub_ar_gl9_w02","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u8_1","title":"قصيدة «يا درّة الخليج» — متابعة"},
-{"id":"wp_sub_ar_gl9_w03","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u8_1","title":"قصيدة «يا درّة الخليج» — متابعة"},
-{"id":"wp_sub_ar_gl9_w04","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u8_1","title":"قصيدة «يا درّة الخليج» — متابعة"},
-{"id":"wp_sub_ar_gl9_w05","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u8_1","title":"قصيدة «يا درّة الخليج» — متابعة"},
-{"id":"wp_sub_ar_gl9_w06","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u8_1","title":"قصيدة «يا درّة الخليج» — متابعة"},
+{"id":"wp_sub_ar_gl9_w02","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u8_1","title":"قصيدة «يا درّة الخليج» (متابعة)"},
+{"id":"wp_sub_ar_gl9_w03","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u8_1","title":"قصيدة «يا درّة الخليج» (متابعة)"},
+{"id":"wp_sub_ar_gl9_w04","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u8_1","title":"قصيدة «يا درّة الخليج» (متابعة)"},
+{"id":"wp_sub_ar_gl9_w05","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u8_1","title":"قصيدة «يا درّة الخليج» (متابعة)"},
+{"id":"wp_sub_ar_gl9_w06","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u8_1","title":"قصيدة «يا درّة الخليج» (متابعة)"},
 {"id":"wp_sub_ar_gl9_w07","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u8_2","title":"البلاغة: التشبيه والاستعارة"},
-{"id":"wp_sub_ar_gl9_w08","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u8_2","title":"البلاغة: التشبيه والاستعارة — متابعة"},
-{"id":"wp_sub_ar_gl9_w09","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u8_2","title":"البلاغة: التشبيه والاستعارة — متابعة"},
-{"id":"wp_sub_ar_gl9_w10","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u8_2","title":"البلاغة: التشبيه والاستعارة — متابعة"},
-{"id":"wp_sub_ar_gl9_w11","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u8_2","title":"البلاغة: التشبيه والاستعارة — متابعة"},
-{"id":"wp_sub_ar_gl9_w12","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u8_2","title":"وحدة الأدب: شعراء الخليج — مراجعة"},
+{"id":"wp_sub_ar_gl9_w08","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u8_2","title":"البلاغة: التشبيه والاستعارة (متابعة)"},
+{"id":"wp_sub_ar_gl9_w09","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u8_2","title":"البلاغة: التشبيه والاستعارة (متابعة)"},
+{"id":"wp_sub_ar_gl9_w10","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u8_2","title":"البلاغة: التشبيه والاستعارة (متابعة)"},
+{"id":"wp_sub_ar_gl9_w11","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u8_2","title":"البلاغة: التشبيه والاستعارة (متابعة)"},
+{"id":"wp_sub_ar_gl9_w12","subjectId":"sub_ar","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u8_2","title":"وحدة الأدب: شعراء الخليج (مراجعة)"},
 {"id":"wp_sub_en_gl5_w01","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u4_1","title":"Vocabulary: Landmarks of Kuwait"},
-{"id":"wp_sub_en_gl5_w02","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u4_1","title":"Vocabulary: Landmarks of Kuwait — continued"},
-{"id":"wp_sub_en_gl5_w03","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u4_1","title":"Vocabulary: Landmarks of Kuwait — continued"},
-{"id":"wp_sub_en_gl5_w04","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u4_1","title":"Vocabulary: Landmarks of Kuwait — continued"},
-{"id":"wp_sub_en_gl5_w05","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u4_1","title":"Vocabulary: Landmarks of Kuwait — continued"},
-{"id":"wp_sub_en_gl5_w06","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u4_1","title":"Vocabulary: Landmarks of Kuwait — continued"},
+{"id":"wp_sub_en_gl5_w02","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u4_1","title":"Vocabulary: Landmarks of Kuwait (continued)"},
+{"id":"wp_sub_en_gl5_w03","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u4_1","title":"Vocabulary: Landmarks of Kuwait (continued)"},
+{"id":"wp_sub_en_gl5_w04","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u4_1","title":"Vocabulary: Landmarks of Kuwait (continued)"},
+{"id":"wp_sub_en_gl5_w05","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u4_1","title":"Vocabulary: Landmarks of Kuwait (continued)"},
+{"id":"wp_sub_en_gl5_w06","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u4_1","title":"Vocabulary: Landmarks of Kuwait (continued)"},
 {"id":"wp_sub_en_gl5_w07","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u4_2","title":"Grammar: Past Simple"},
-{"id":"wp_sub_en_gl5_w08","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u4_2","title":"Grammar: Past Simple — continued"},
-{"id":"wp_sub_en_gl5_w09","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u4_2","title":"Grammar: Past Simple — continued"},
-{"id":"wp_sub_en_gl5_w10","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u4_2","title":"Grammar: Past Simple — continued"},
-{"id":"wp_sub_en_gl5_w11","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u4_2","title":"Grammar: Past Simple — continued"},
-{"id":"wp_sub_en_gl5_w12","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u4_2","title":"Unit 8: My Country — review"},
+{"id":"wp_sub_en_gl5_w08","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u4_2","title":"Grammar: Past Simple (continued)"},
+{"id":"wp_sub_en_gl5_w09","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u4_2","title":"Grammar: Past Simple (continued)"},
+{"id":"wp_sub_en_gl5_w10","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u4_2","title":"Grammar: Past Simple (continued)"},
+{"id":"wp_sub_en_gl5_w11","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u4_2","title":"Grammar: Past Simple (continued)"},
+{"id":"wp_sub_en_gl5_w12","subjectId":"sub_en","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u4_2","title":"Unit 8: My Country (review)"},
 {"id":"wp_sub_en_gl9_w01","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u9_1","title":"Reading: Kuwait Towers"},
-{"id":"wp_sub_en_gl9_w02","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u9_1","title":"Reading: Kuwait Towers — continued"},
-{"id":"wp_sub_en_gl9_w03","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u9_1","title":"Reading: Kuwait Towers — continued"},
-{"id":"wp_sub_en_gl9_w04","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u9_1","title":"Reading: Kuwait Towers — continued"},
-{"id":"wp_sub_en_gl9_w05","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u9_1","title":"Reading: Kuwait Towers — continued"},
-{"id":"wp_sub_en_gl9_w06","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u9_1","title":"Reading: Kuwait Towers — continued"},
+{"id":"wp_sub_en_gl9_w02","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u9_1","title":"Reading: Kuwait Towers (continued)"},
+{"id":"wp_sub_en_gl9_w03","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u9_1","title":"Reading: Kuwait Towers (continued)"},
+{"id":"wp_sub_en_gl9_w04","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u9_1","title":"Reading: Kuwait Towers (continued)"},
+{"id":"wp_sub_en_gl9_w05","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u9_1","title":"Reading: Kuwait Towers (continued)"},
+{"id":"wp_sub_en_gl9_w06","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u9_1","title":"Reading: Kuwait Towers (continued)"},
 {"id":"wp_sub_en_gl9_w07","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph"},
-{"id":"wp_sub_en_gl9_w08","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph — continued"},
-{"id":"wp_sub_en_gl9_w09","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph — continued"},
-{"id":"wp_sub_en_gl9_w10","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph — continued"},
-{"id":"wp_sub_en_gl9_w11","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph — continued"},
-{"id":"wp_sub_en_gl9_w12","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u9_2","title":"Unit 7: Our Heritage — review"},
+{"id":"wp_sub_en_gl9_w08","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph (continued)"},
+{"id":"wp_sub_en_gl9_w09","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph (continued)"},
+{"id":"wp_sub_en_gl9_w10","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph (continued)"},
+{"id":"wp_sub_en_gl9_w11","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph (continued)"},
+{"id":"wp_sub_en_gl9_w12","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u9_2","title":"Unit 7: Our Heritage (review)"},
 {"id":"wp_sub_isl_gl5_w01","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)"},
-{"id":"wp_sub_isl_gl5_w02","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) — متابعة"},
-{"id":"wp_sub_isl_gl5_w03","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) — متابعة"},
-{"id":"wp_sub_isl_gl5_w04","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) — متابعة"},
-{"id":"wp_sub_isl_gl5_w05","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) — متابعة"},
-{"id":"wp_sub_isl_gl5_w06","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) — متابعة"},
+{"id":"wp_sub_isl_gl5_w02","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
+{"id":"wp_sub_isl_gl5_w03","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
+{"id":"wp_sub_isl_gl5_w04","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
+{"id":"wp_sub_isl_gl5_w05","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
+{"id":"wp_sub_isl_gl5_w06","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
 {"id":"wp_sub_isl_gl5_w07","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u5_2","title":"أحكام النون الساكنة"},
-{"id":"wp_sub_isl_gl5_w08","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u5_2","title":"أحكام النون الساكنة — متابعة"},
-{"id":"wp_sub_isl_gl5_w09","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u5_2","title":"أحكام النون الساكنة — متابعة"},
-{"id":"wp_sub_isl_gl5_w10","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u5_2","title":"أحكام النون الساكنة — متابعة"},
-{"id":"wp_sub_isl_gl5_w11","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u5_2","title":"أحكام النون الساكنة — متابعة"},
-{"id":"wp_sub_isl_gl5_w12","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u5_2","title":"وحدة القرآن الكريم: سورة الملك — مراجعة"},
+{"id":"wp_sub_isl_gl5_w08","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u5_2","title":"أحكام النون الساكنة (متابعة)"},
+{"id":"wp_sub_isl_gl5_w09","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u5_2","title":"أحكام النون الساكنة (متابعة)"},
+{"id":"wp_sub_isl_gl5_w10","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u5_2","title":"أحكام النون الساكنة (متابعة)"},
+{"id":"wp_sub_isl_gl5_w11","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u5_2","title":"أحكام النون الساكنة (متابعة)"},
+{"id":"wp_sub_isl_gl5_w12","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u5_2","title":"وحدة القرآن الكريم: سورة الملك (مراجعة)"},
 {"id":"wp_sub_math_gl5_w01","subjectId":"sub_math","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u5m7_1","title":"الكسور والأعداد الكسرية"},
 {"id":"wp_sub_math_gl5_w02","subjectId":"sub_math","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u5m8_1","title":"القواسم والمضاعفات"},
 {"id":"wp_sub_math_gl5_w03","subjectId":"sub_math","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u5m9_1","title":"جمع الكسور وطرحها"},
@@ -2570,44 +2673,44 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"wp_sub_math_gl5_w08","subjectId":"sub_math","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u5m10_5","title":"حساب الزمن المنقضي"},
 {"id":"wp_sub_math_gl5_w09","subjectId":"sub_math","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u5m11_1","title":"الأشكال الهندسية"},
 {"id":"wp_sub_math_gl5_w10","subjectId":"sub_math","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u5m12_1","title":"المحيط والمساحة والحجم"},
-{"id":"wp_sub_math_gl5_w11","subjectId":"sub_math","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u5m12_1","title":"المحيط والمساحة والحجم — متابعة"},
-{"id":"wp_sub_math_gl5_w12","subjectId":"sub_math","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u5m12_1","title":"الفصل الثاني عشر: المحيط والمساحة والحجم — مراجعة"},
+{"id":"wp_sub_math_gl5_w11","subjectId":"sub_math","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u5m12_1","title":"المحيط والمساحة والحجم (متابعة)"},
+{"id":"wp_sub_math_gl5_w12","subjectId":"sub_math","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u5m12_1","title":"الفصل الثاني عشر: المحيط والمساحة والحجم (مراجعة)"},
 {"id":"wp_sub_math_gl9_w01","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u9m6_1","title":"المجموعات"},
-{"id":"wp_sub_math_gl9_w02","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u9m6_1","title":"المجموعات — متابعة"},
-{"id":"wp_sub_math_gl9_w03","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u9m6_1","title":"المجموعات — متابعة"},
+{"id":"wp_sub_math_gl9_w02","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u9m6_1","title":"المجموعات (متابعة)"},
+{"id":"wp_sub_math_gl9_w03","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u9m6_1","title":"المجموعات (متابعة)"},
 {"id":"wp_sub_math_gl9_w04","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u6_1","title":"الجبر: المعادلات"},
-{"id":"wp_sub_math_gl9_w05","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u6_1","title":"الجبر: المعادلات — متابعة"},
-{"id":"wp_sub_math_gl9_w06","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u6_2","title":"الجبر: المعادلات — تطبيقات"},
-{"id":"wp_sub_math_gl9_w07","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u6_2","title":"الجبر — متابعة"},
+{"id":"wp_sub_math_gl9_w05","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u6_1","title":"الجبر: المعادلات (متابعة)"},
+{"id":"wp_sub_math_gl9_w06","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u6_2","title":"الجبر: المعادلات (تطبيقات)"},
+{"id":"wp_sub_math_gl9_w07","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u6_2","title":"الجبر (متابعة)"},
 {"id":"wp_sub_math_gl9_w08","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u9m8_1","title":"الهندسة"},
-{"id":"wp_sub_math_gl9_w09","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u9m8_1","title":"الهندسة — متابعة"},
-{"id":"wp_sub_math_gl9_w10","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u9m8_1","title":"الهندسة — مراجعة الفصل"},
-{"id":"wp_sub_math_gl9_w11","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u9m8_1","title":"الهندسة — مراجعة الفصل"},
-{"id":"wp_sub_math_gl9_w12","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u9m8_1","title":"الهندسة — مراجعة الفصل"},
+{"id":"wp_sub_math_gl9_w09","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u9m8_1","title":"الهندسة (متابعة)"},
+{"id":"wp_sub_math_gl9_w10","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u9m8_1","title":"الهندسة (مراجعة الفصل)"},
+{"id":"wp_sub_math_gl9_w11","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u9m8_1","title":"الهندسة (مراجعة الفصل)"},
+{"id":"wp_sub_math_gl9_w12","subjectId":"sub_math","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u9m8_1","title":"الهندسة (مراجعة الفصل)"},
 {"id":"wp_sub_sci_gl5_w01","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u3_1","title":"دورة الماء في الطبيعة"},
-{"id":"wp_sub_sci_gl5_w02","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u3_1","title":"دورة الماء في الطبيعة — متابعة"},
-{"id":"wp_sub_sci_gl5_w03","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u3_1","title":"دورة الماء في الطبيعة — متابعة"},
-{"id":"wp_sub_sci_gl5_w04","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u3_1","title":"دورة الماء في الطبيعة — متابعة"},
+{"id":"wp_sub_sci_gl5_w02","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u3_1","title":"دورة الماء في الطبيعة (متابعة)"},
+{"id":"wp_sub_sci_gl5_w03","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u3_1","title":"دورة الماء في الطبيعة (متابعة)"},
+{"id":"wp_sub_sci_gl5_w04","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u3_1","title":"دورة الماء في الطبيعة (متابعة)"},
 {"id":"wp_sub_sci_gl5_w05","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u3_2","title":"المخاليط والمحاليل"},
-{"id":"wp_sub_sci_gl5_w06","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u3_2","title":"المخاليط والمحاليل — متابعة"},
-{"id":"wp_sub_sci_gl5_w07","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u3_2","title":"المخاليط والمحاليل — متابعة"},
-{"id":"wp_sub_sci_gl5_w08","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u3_2","title":"المخاليط والمحاليل — متابعة"},
+{"id":"wp_sub_sci_gl5_w06","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u3_2","title":"المخاليط والمحاليل (متابعة)"},
+{"id":"wp_sub_sci_gl5_w07","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u3_2","title":"المخاليط والمحاليل (متابعة)"},
+{"id":"wp_sub_sci_gl5_w08","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u3_2","title":"المخاليط والمحاليل (متابعة)"},
 {"id":"wp_sub_sci_gl5_w09","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u3_3","title":"التغيّرات الفيزيائية والكيميائية"},
-{"id":"wp_sub_sci_gl5_w10","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u3_3","title":"التغيّرات الفيزيائية والكيميائية — متابعة"},
-{"id":"wp_sub_sci_gl5_w11","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u3_3","title":"التغيّرات الفيزيائية والكيميائية — متابعة"},
-{"id":"wp_sub_sci_gl5_w12","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u3_3","title":"الوحدة الرابعة: المادة وتحوّلاتها — مراجعة"},
+{"id":"wp_sub_sci_gl5_w10","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u3_3","title":"التغيّرات الفيزيائية والكيميائية (متابعة)"},
+{"id":"wp_sub_sci_gl5_w11","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u3_3","title":"التغيّرات الفيزيائية والكيميائية (متابعة)"},
+{"id":"wp_sub_sci_gl5_w12","subjectId":"sub_sci","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u3_3","title":"الوحدة الرابعة: المادة وتحوّلاتها (مراجعة)"},
 {"id":"wp_sub_sci_gl9_w01","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u7_1","title":"الطاقة المتجددة في الكويت"},
-{"id":"wp_sub_sci_gl9_w02","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u7_1","title":"الطاقة المتجددة في الكويت — متابعة"},
-{"id":"wp_sub_sci_gl9_w03","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u7_1","title":"الطاقة المتجددة في الكويت — متابعة"},
-{"id":"wp_sub_sci_gl9_w04","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u7_1","title":"الطاقة المتجددة في الكويت — متابعة"},
-{"id":"wp_sub_sci_gl9_w05","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u7_1","title":"الطاقة المتجددة في الكويت — متابعة"},
-{"id":"wp_sub_sci_gl9_w06","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u7_1","title":"الطاقة المتجددة في الكويت — متابعة"},
+{"id":"wp_sub_sci_gl9_w02","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u7_1","title":"الطاقة المتجددة في الكويت (متابعة)"},
+{"id":"wp_sub_sci_gl9_w03","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u7_1","title":"الطاقة المتجددة في الكويت (متابعة)"},
+{"id":"wp_sub_sci_gl9_w04","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u7_1","title":"الطاقة المتجددة في الكويت (متابعة)"},
+{"id":"wp_sub_sci_gl9_w05","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u7_1","title":"الطاقة المتجددة في الكويت (متابعة)"},
+{"id":"wp_sub_sci_gl9_w06","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u7_1","title":"الطاقة المتجددة في الكويت (متابعة)"},
 {"id":"wp_sub_sci_gl9_w07","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u7_2","title":"تحوّلات الطاقة"},
-{"id":"wp_sub_sci_gl9_w08","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u7_2","title":"تحوّلات الطاقة — متابعة"},
-{"id":"wp_sub_sci_gl9_w09","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u7_2","title":"تحوّلات الطاقة — متابعة"},
-{"id":"wp_sub_sci_gl9_w10","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u7_2","title":"تحوّلات الطاقة — متابعة"},
-{"id":"wp_sub_sci_gl9_w11","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u7_2","title":"تحوّلات الطاقة — متابعة"},
-{"id":"wp_sub_sci_gl9_w12","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u7_2","title":"وحدة الطاقة ومصادرها — مراجعة"}
+{"id":"wp_sub_sci_gl9_w08","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u7_2","title":"تحوّلات الطاقة (متابعة)"},
+{"id":"wp_sub_sci_gl9_w09","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u7_2","title":"تحوّلات الطاقة (متابعة)"},
+{"id":"wp_sub_sci_gl9_w10","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":10,"start":"2026-06-14","lessonId":"ls_u7_2","title":"تحوّلات الطاقة (متابعة)"},
+{"id":"wp_sub_sci_gl9_w11","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u7_2","title":"تحوّلات الطاقة (متابعة)"},
+{"id":"wp_sub_sci_gl9_w12","subjectId":"sub_sci","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u7_2","title":"وحدة الطاقة ومصادرها (مراجعة)"}
 ],
 "timetableSlots":[
 {"id":"tt_c5a_0_0","sectionId":"c5a","day":0,"period":0,"subjectId":"sub_ar","teacherId":"t2","roomId":"rm_204"},
@@ -2940,7 +3043,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 ],
 "assignments":[
 {"id":"a1","teachingAssignmentId":"ta_c5a_sub_math","title":"واجب الكسور العشرية","titleEn":"Decimal fractions homework","desc":"حلّ تمارين صفحة ٤٢ من كتاب الطالب.","due":"2026-06-08","max":10,"kind":"upload","categoryKey":"cont"},
-{"id":"a2","teachingAssignmentId":"ta_c5a_sub_math","title":"اختبار قصير — المحيط والمساحة والحجم","titleEn":"Quiz — Perimeter, area and volume","desc":"مراجعة الفصل الثاني عشر استعداداً للاختبار القصير.","due":"2026-06-15","max":20,"kind":"quiz","categoryKey":"cont","examId":"e6"},
+{"id":"a2","teachingAssignmentId":"ta_c5a_sub_math","title":"اختبار قصير: المحيط والمساحة والحجم","titleEn":"Quiz: Perimeter, area and volume","desc":"مراجعة الفصل الثاني عشر استعداداً للاختبار القصير.","due":"2026-06-15","max":20,"kind":"quiz","categoryKey":"cont","examId":"e6"},
 {"id":"a3","teachingAssignmentId":"ta_c5a_sub_ar","title":"تعبير كتابي: وطني الكويت","titleEn":"Writing: My homeland Kuwait","desc":"اكتب موضوعاً من عشرة أسطر عن حبّك لوطنك الكويت.","due":"2026-06-10","max":10,"kind":"upload","categoryKey":"cont"},
 {"id":"a4","teachingAssignmentId":"ta_c5a_sub_ar","title":"حفظ نصّ «أرض الأجداد»","titleEn":"Memorise the text “Land of the Ancestors”","desc":"حفظ المقطعين الأول والثاني وإلقاؤهما أمام الصف.","due":"2026-06-16","max":10,"kind":"recite","categoryKey":"cont"},
 {"id":"a5","teachingAssignmentId":"ta_c5a_sub_sci","title":"تقرير: دورة الماء في الطبيعة","titleEn":"Report: The water cycle in nature","desc":"إعداد تقرير مصوّر عن دورة الماء مع رسم توضيحي.","due":"2026-06-09","max":15,"kind":"upload","categoryKey":"cont"},
@@ -2952,7 +3055,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"a11","teachingAssignmentId":"ta_c5b_sub_sci","title":"تقرير: دورة الماء في الطبيعة","titleEn":"Report: The water cycle in nature","desc":"إعداد تقرير مصوّر عن دورة الماء.","due":"2026-06-09","max":15,"kind":"upload","categoryKey":"cont"},
 {"id":"a12","teachingAssignmentId":"ta_c9a_sub_math","title":"واجب المعادلات الخطية","titleEn":"Linear equations homework","desc":"حلّ التمارين ١–١٢ من الوحدة السابعة.","due":"2026-06-07","max":20,"kind":"upload","categoryKey":"cont"},
 {"id":"a13","teachingAssignmentId":"ta_c9a_sub_sci","title":"مشروع: الطاقة المتجددة في الكويت","titleEn":"Project: Renewable energy in Kuwait","desc":"بحث قصير عن مشروع الشقايا للطاقة المتجددة.","due":"2026-06-18","max":25,"kind":"upload","categoryKey":"cont"},
-{"id":"a14","teachingAssignmentId":"ta_c9a_sub_en","title":"Reading Comprehension — Kuwait Towers","titleEn":"Reading Comprehension — Kuwait Towers","desc":"قراءة النص والإجابة عن الأسئلة.","due":"2026-06-11","max":15,"kind":"upload","categoryKey":"cont"},
+{"id":"a14","teachingAssignmentId":"ta_c9a_sub_en","title":"Reading Comprehension: Kuwait Towers","titleEn":"Reading Comprehension: Kuwait Towers","desc":"قراءة النص والإجابة عن الأسئلة.","due":"2026-06-11","max":15,"kind":"upload","categoryKey":"cont"},
 {"id":"a15","teachingAssignmentId":"ta_c9a_sub_ar","title":"تحليل قصيدة «يا درّة الخليج»","titleEn":"Poem analysis: “O Pearl of the Gulf”","desc":"استخراج الصور البلاغية وشرح الأبيات.","due":"2026-06-16","max":15,"kind":"upload","categoryKey":"cont"},
 {"id":"a16","teachingAssignmentId":"ta_c5a_sub_math","title":"تمارين الوحدة الخامسة","titleEn":"Unit 5 exercises","desc":"حلّ تمارين الوحدة الخامسة (القياس والهندسة) وارفع صورة الحل.","due":"2026-06-11","max":10,"kind":"upload","categoryKey":"cont","sample":true},
 {"id":"a17","teachingAssignmentId":"ta_c5a_sub_math","title":"واجب الأعداد العشرية","titleEn":"Decimals homework","desc":"حلّ تمارين الوحدة من كتاب الطالب.","due":"2026-05-04","max":10,"kind":"upload","categoryKey":"cont"},
@@ -2976,7 +3079,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"a35","teachingAssignmentId":"ta_c9a_sub_math","title":"واجب الجبر: المعادلات","titleEn":"Algebra: equations homework","desc":"حلّ تمارين الوحدة من كتاب الطالب.","due":"2026-05-10","max":10,"kind":"upload","categoryKey":"cont"},
 {"id":"a36","teachingAssignmentId":"ta_c9a_sub_math","title":"واجب تمثيل المعادلات بيانياً","titleEn":"Graphing equations homework","desc":"حلّ تمارين الوحدة من كتاب الطالب.","due":"2026-05-13","max":10,"kind":"upload","categoryKey":"cont"},
 {"id":"a37","teachingAssignmentId":"ta_c9a_sub_math","title":"واجب الهندسة","titleEn":"Geometry homework","desc":"حلّ تمارين الوحدة من كتاب الطالب.","due":"2026-06-16","max":10,"kind":"upload","categoryKey":"cont"},
-{"id":"a38","teachingAssignmentId":"ta_c9a_sub_math","title":"واجب الهندسة — مراجعة الفصل","titleEn":"Geometry: chapter review homework","desc":"حلّ تمارين الوحدة من كتاب الطالب.","due":"2026-06-17","max":10,"kind":"upload","categoryKey":"cont"},
+{"id":"a38","teachingAssignmentId":"ta_c9a_sub_math","title":"واجب الهندسة: مراجعة الفصل","titleEn":"Geometry: chapter review homework","desc":"حلّ تمارين الوحدة من كتاب الطالب.","due":"2026-06-17","max":10,"kind":"upload","categoryKey":"cont"},
 {"id":"a39","teachingAssignmentId":"ta_c9a_sub_math","title":"واجب مراجعة المعادلات","titleEn":"Equations review homework","desc":"حلّ تمارين الوحدة من كتاب الطالب.","due":"2026-06-22","max":10,"kind":"upload","categoryKey":"cont"},
 {"id":"a40","teachingAssignmentId":"ta_c9a_sub_math","title":"واجب مراجعة المجموعات","titleEn":"Sets review homework","desc":"حلّ تمارين الوحدة من كتاب الطالب.","due":"2026-06-25","max":10,"kind":"upload","categoryKey":"cont"},
 {"id":"a41","teachingAssignmentId":"ta_c3b_sub_math","title":"ورقة عمل القسمة","titleEn":"Division worksheet","desc":"حلّ ورقة عمل القسمة وارفع صورة الحل.","due":"2026-06-16","max":10,"kind":"upload","categoryKey":"cont"},
@@ -3224,23 +3327,23 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"sn_s13_sub_sci","studentId":"s13","subjectId":"sub_sci","authorId":"t9","comment":"فضولية وكثيرة الأسئلة؛ يُنصح بتنظيم الملاحظات.","commentEn":"Curious and inquisitive; should organize her notes.","areas":[{"name":"تنظيم الملاحظات","nameEn":"Note organization"},{"name":"الرسم العلمي","nameEn":"Scientific drawing"}]}
 ],
 "exams":[
-{"id":"e1","teachingAssignmentId":"ta_c5a_sub_math","sectionId":"c5a","subjectId":"sub_math","title":"اختبار قصير — جمع الكسور وطرحها","titleEn":"Quiz — Adding and subtracting fractions","type":"quiz","date":"2026-04-30","durationMin":20,"max":10,"unitId":"u5m9","categoryKey":"cont","sample":true},
-{"id":"e2","teachingAssignmentId":"ta_c5a_sub_math","sectionId":"c5a","subjectId":"sub_math","title":"تقويمي — وحدات القياس","titleEn":"Formative — Measurement units","type":"assess","date":"2026-05-25","durationMin":45,"max":20,"unitId":"u5m10","categoryKey":"cont","sample":true},
-{"id":"e3","teachingAssignmentId":"ta_c5b_sub_math","sectionId":"c5b","subjectId":"sub_math","title":"اختبار قصير — القواسم والمضاعفات","titleEn":"Quiz — Factors and multiples","type":"quiz","date":"2026-05-06","durationMin":20,"max":10,"unitId":"u5m8","categoryKey":"cont","sample":true},
-{"id":"e4","teachingAssignmentId":"ta_c9a_sub_math","sectionId":"c9a","subjectId":"sub_math","title":"تقويمي — المجموعات","titleEn":"Formative — Sets","type":"assess","date":"2026-05-14","durationMin":45,"max":20,"unitId":"u9m6","categoryKey":"cont","sample":true},
-{"id":"e5","teachingAssignmentId":"ta_c5a_sub_math","sectionId":"c5a","subjectId":"sub_math","title":"اختبار قصير — الأشكال الهندسية","titleEn":"Quiz — Geometric shapes","type":"quiz","date":"2026-06-11","durationMin":20,"max":10,"unitId":"u5m11","categoryKey":"cont","sample":true},
-{"id":"e6","teachingAssignmentId":"ta_c5a_sub_math","sectionId":"c5a","subjectId":"sub_math","title":"اختبار قصير — المحيط والمساحة والحجم","titleEn":"Quiz — Perimeter, area and volume","type":"quiz","date":"2026-06-15","durationMin":20,"max":20,"unitId":"u5m12","categoryKey":"cont","sample":true},
-{"id":"e7","teachingAssignmentId":"ta_c9a_sub_math","sectionId":"c9a","subjectId":"sub_math","title":"اختبار قصير — الهندسة","titleEn":"Quiz — Geometry","type":"quiz","date":"2026-06-10","durationMin":20,"max":10,"unitId":"u9m8","categoryKey":"cont","sample":true},
-{"id":"e8","teachingAssignmentId":"ta_c5b_sub_math","sectionId":"c5b","subjectId":"sub_math","title":"اختبار قصير — الأشكال الهندسية","titleEn":"Quiz — Geometric shapes","type":"quiz","date":"2026-06-17","durationMin":20,"max":10,"unitId":"u5m11","categoryKey":"cont","sample":true},
-{"id":"e9","teachingAssignmentId":"ta_c9a_sub_math","sectionId":"c9a","subjectId":"sub_math","title":"الاختبار النهائي — الرياضيات","titleEn":"Final exam — Mathematics","type":"final","date":"2026-06-25","durationMin":90,"max":60,"categoryKey":"final","sample":true},
-{"id":"e10","teachingAssignmentId":"ta_c5a_sub_ar","sectionId":"c5a","subjectId":"sub_ar","title":"تقويمي — وطني الكويت","titleEn":"Formative — My homeland Kuwait","type":"assess","date":"2026-06-18","durationMin":45,"max":20,"unitId":"u2","categoryKey":"cont","sample":true},
-{"id":"e11","teachingAssignmentId":"ta_c5a_sub_sci","sectionId":"c5a","subjectId":"sub_sci","title":"اختبار قصير — المادة وتحوّلاتها","titleEn":"Quiz — Matter and its changes","type":"quiz","date":"2026-06-21","durationMin":20,"max":10,"unitId":"u3","categoryKey":"cont","sample":true},
-{"id":"e12","teachingAssignmentId":"ta_c5a_sub_isl","sectionId":"c5a","subjectId":"sub_isl","title":"اختبار قصير — سورة الملك","titleEn":"Quiz — Surat Al-Mulk","type":"quiz","date":"2026-05-19","durationMin":20,"max":10,"unitId":"u5","categoryKey":"cont","sample":true},
-{"id":"e13","teachingAssignmentId":"ta_c5a_sub_en","sectionId":"c5a","subjectId":"sub_en","title":"اختبار قصير — Unit 8: My Country","titleEn":"Quiz — Unit 8: My Country","type":"quiz","date":"2026-05-13","durationMin":20,"max":10,"unitId":"u4","categoryKey":"cont","sample":true},
-{"id":"e14","teachingAssignmentId":"ta_c5a_sub_math","sectionId":"c5a","subjectId":"sub_math","title":"تقويمي — القياس والهندسة","titleEn":"Formative — Measurement and geometry","type":"assess","date":"2026-04-28","durationMin":45,"max":20,"unitId":"u1","categoryKey":"cont","sample":true},
-{"id":"e15","teachingAssignmentId":"ta_c3b_sub_sci","sectionId":"c3b","subjectId":"sub_sci","title":"التقويم الثاني — العلوم","titleEn":"Formative 2 — Science","type":"assess","date":"2026-06-17","durationMin":30,"max":20,"topic":"النباتات وأجزاؤها","categoryKey":"cont","sample":true},
-{"id":"e16","teachingAssignmentId":"ta_c3b_sub_math","sectionId":"c3b","subjectId":"sub_math","title":"اختبار قصير — جدول الضرب","titleEn":"Quiz — Multiplication tables","type":"quiz","date":"2026-06-09","durationMin":20,"max":25,"topic":"جدول الضرب","categoryKey":"cont","sample":true},
-{"id":"e17","teachingAssignmentId":"ta_c3b_sub_ar","sectionId":"c3b","subjectId":"sub_ar","title":"تقويمي — نصوص القراءة","titleEn":"Formative — Reading passages","type":"assess","date":"2026-05-20","durationMin":30,"max":20,"topic":"نص «أسرتي»","categoryKey":"cont","sample":true}
+{"id":"e1","teachingAssignmentId":"ta_c5a_sub_math","sectionId":"c5a","subjectId":"sub_math","title":"اختبار قصير: جمع الكسور وطرحها","titleEn":"Quiz: Adding and subtracting fractions","type":"quiz","date":"2026-04-30","durationMin":20,"max":10,"unitId":"u5m9","categoryKey":"cont","sample":true},
+{"id":"e2","teachingAssignmentId":"ta_c5a_sub_math","sectionId":"c5a","subjectId":"sub_math","title":"تقويمي: وحدات القياس","titleEn":"Formative: Measurement units","type":"assess","date":"2026-05-25","durationMin":45,"max":20,"unitId":"u5m10","categoryKey":"cont","sample":true},
+{"id":"e3","teachingAssignmentId":"ta_c5b_sub_math","sectionId":"c5b","subjectId":"sub_math","title":"اختبار قصير: القواسم والمضاعفات","titleEn":"Quiz: Factors and multiples","type":"quiz","date":"2026-05-06","durationMin":20,"max":10,"unitId":"u5m8","categoryKey":"cont","sample":true},
+{"id":"e4","teachingAssignmentId":"ta_c9a_sub_math","sectionId":"c9a","subjectId":"sub_math","title":"تقويمي: المجموعات","titleEn":"Formative: Sets","type":"assess","date":"2026-05-14","durationMin":45,"max":20,"unitId":"u9m6","categoryKey":"cont","sample":true},
+{"id":"e5","teachingAssignmentId":"ta_c5a_sub_math","sectionId":"c5a","subjectId":"sub_math","title":"اختبار قصير: الأشكال الهندسية","titleEn":"Quiz: Geometric shapes","type":"quiz","date":"2026-06-11","durationMin":20,"max":10,"unitId":"u5m11","categoryKey":"cont","sample":true},
+{"id":"e6","teachingAssignmentId":"ta_c5a_sub_math","sectionId":"c5a","subjectId":"sub_math","title":"اختبار قصير: المحيط والمساحة والحجم","titleEn":"Quiz: Perimeter, area and volume","type":"quiz","date":"2026-06-15","durationMin":20,"max":20,"unitId":"u5m12","categoryKey":"cont","sample":true},
+{"id":"e7","teachingAssignmentId":"ta_c9a_sub_math","sectionId":"c9a","subjectId":"sub_math","title":"اختبار قصير: الهندسة","titleEn":"Quiz: Geometry","type":"quiz","date":"2026-06-10","durationMin":20,"max":10,"unitId":"u9m8","categoryKey":"cont","sample":true},
+{"id":"e8","teachingAssignmentId":"ta_c5b_sub_math","sectionId":"c5b","subjectId":"sub_math","title":"اختبار قصير: الأشكال الهندسية","titleEn":"Quiz: Geometric shapes","type":"quiz","date":"2026-06-17","durationMin":20,"max":10,"unitId":"u5m11","categoryKey":"cont","sample":true},
+{"id":"e9","teachingAssignmentId":"ta_c9a_sub_math","sectionId":"c9a","subjectId":"sub_math","title":"الاختبار النهائي: الرياضيات","titleEn":"Final exam: Mathematics","type":"final","date":"2026-06-25","durationMin":90,"max":60,"categoryKey":"final","sample":true},
+{"id":"e10","teachingAssignmentId":"ta_c5a_sub_ar","sectionId":"c5a","subjectId":"sub_ar","title":"تقويمي: وطني الكويت","titleEn":"Formative: My homeland Kuwait","type":"assess","date":"2026-06-18","durationMin":45,"max":20,"unitId":"u2","categoryKey":"cont","sample":true},
+{"id":"e11","teachingAssignmentId":"ta_c5a_sub_sci","sectionId":"c5a","subjectId":"sub_sci","title":"اختبار قصير: المادة وتحوّلاتها","titleEn":"Quiz: Matter and its changes","type":"quiz","date":"2026-06-21","durationMin":20,"max":10,"unitId":"u3","categoryKey":"cont","sample":true},
+{"id":"e12","teachingAssignmentId":"ta_c5a_sub_isl","sectionId":"c5a","subjectId":"sub_isl","title":"اختبار قصير: سورة الملك","titleEn":"Quiz: Surat Al-Mulk","type":"quiz","date":"2026-05-19","durationMin":20,"max":10,"unitId":"u5","categoryKey":"cont","sample":true},
+{"id":"e13","teachingAssignmentId":"ta_c5a_sub_en","sectionId":"c5a","subjectId":"sub_en","title":"اختبار قصير (Unit 8: My Country)","titleEn":"Quiz (Unit 8: My Country)","type":"quiz","date":"2026-05-13","durationMin":20,"max":10,"unitId":"u4","categoryKey":"cont","sample":true},
+{"id":"e14","teachingAssignmentId":"ta_c5a_sub_math","sectionId":"c5a","subjectId":"sub_math","title":"تقويمي: القياس والهندسة","titleEn":"Formative: Measurement and geometry","type":"assess","date":"2026-04-28","durationMin":45,"max":20,"unitId":"u1","categoryKey":"cont","sample":true},
+{"id":"e15","teachingAssignmentId":"ta_c3b_sub_sci","sectionId":"c3b","subjectId":"sub_sci","title":"التقويم الثاني: العلوم","titleEn":"Formative 2: Science","type":"assess","date":"2026-06-17","durationMin":30,"max":20,"topic":"النباتات وأجزاؤها","categoryKey":"cont","sample":true},
+{"id":"e16","teachingAssignmentId":"ta_c3b_sub_math","sectionId":"c3b","subjectId":"sub_math","title":"اختبار قصير: جدول الضرب","titleEn":"Quiz: Multiplication tables","type":"quiz","date":"2026-06-09","durationMin":20,"max":25,"topic":"جدول الضرب","categoryKey":"cont","sample":true},
+{"id":"e17","teachingAssignmentId":"ta_c3b_sub_ar","sectionId":"c3b","subjectId":"sub_ar","title":"تقويمي: نصوص القراءة","titleEn":"Formative: Reading passages","type":"assess","date":"2026-05-20","durationMin":30,"max":20,"topic":"نص «أسرتي»","categoryKey":"cont","sample":true}
 ],
 "examMarks":[
 {"id":"xm_e1_s1","examId":"e1","studentId":"s1","score":6},
@@ -3485,7 +3588,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"cvp_t7_p1_s13_t7","conversationId":"cv_t7_p1_s13","memberId":"t7","lastReadAt":"2026-06-11T13:20"}
 ],
 "messages":[
-{"id":"m1","conversationId":"cv_t5_s1","senderId":"t5","body":"سعود، درجتك في الاختبار القصير ٩ من ١٠ — راجع السؤال الثالث.","sentAt":"2026-06-09T11:05","delivery":"delivered","mentions":[{"kind":"exam","ref":"e12","date":"2026-05-19","value":"الاختبار القصير"}]},
+{"id":"m1","conversationId":"cv_t5_s1","senderId":"t5","body":"سعود، درجتك في الاختبار القصير ٩ من ١٠. راجع السؤال الثالث.","sentAt":"2026-06-09T11:05","delivery":"delivered","mentions":[{"kind":"exam","ref":"e12","date":"2026-05-19","value":"الاختبار القصير"}]},
 {"id":"in3","conversationId":"cv_d1_sch_kuwait","senderId":"sch_kuwait","body":"شكراً على التعميم الأخير، وقد وزّعناه على المعلّمات.","bodyEn":"Thank you for the recent circular; it has been shared with teachers.","sentAt":"2026-06-10T08:30","delivery":"delivered"},
 {"id":"m2","conversationId":"cv_t1_p3_s2","senderId":"p3","body":"درجة سعود في اختبار الكسور ظالمة ولازم تتعدّل اليوم، وإلا لي تصرّف ثاني.","sentAt":"2026-06-10T11:55","delivery":"delivered","mentions":[{"kind":"exam","ref":"e1","date":"2026-04-30","value":"اختبار الكسور"},{"kind":"day","date":"2026-06-10","value":"اليوم"}]},
 {"id":"m3","conversationId":"cv_t1_p3_s2","senderId":"t1","body":"درجة اختبار الكسور مرصودة كما هي، ويمكن مراجعة الورقة في المدرسة.","sentAt":"2026-06-10T12:10","delivery":"delivered","mentions":[{"kind":"exam","ref":"e1","date":"2026-04-30","value":"اختبار الكسور"}]},
@@ -3586,7 +3689,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"m98","conversationId":"cv_t2_s4","senderId":"t2","body":"موعد التسميع كما هو، ويمكنك أن تتدرّب عليه معي في الفسحة.","sentAt":"2026-06-11T09:27","delivery":"delivered"},
 {"id":"m99","conversationId":"cv_t2_s9","senderId":"s9","body":"أستاذة، هل نكتب الإملاء بالقلم الرصاص أم بالقلم الأزرق؟","sentAt":"2026-06-11T09:27","delivery":"delivered"},
 {"id":"m100","conversationId":"cv_t2_s3","senderId":"t2","body":"وعليكم السلام، تفضّل بسؤالك.","sentAt":"2026-06-11T09:30","delivery":"delivered"},
-{"id":"m101","conversationId":"cv_t1_s12","senderId":"s12","body":"أستاذ، هل يمكن تمديد موعد واجب الهندسة — مراجعة الفصل؟","sentAt":"2026-06-11T09:34","delivery":"delivered","mentions":[{"kind":"due","ref":"a38","date":"2026-06-17","value":"واجب الهندسة — مراجعة الفصل"}]},
+{"id":"m101","conversationId":"cv_t1_s12","senderId":"s12","body":"أستاذ، هل يمكن تمديد موعد واجب الهندسة: مراجعة الفصل؟","sentAt":"2026-06-11T09:34","delivery":"delivered","mentions":[{"kind":"due","ref":"a38","date":"2026-06-17","value":"واجب الهندسة: مراجعة الفصل"}]},
 {"id":"m102","conversationId":"cv_t2_s3","senderId":"t2","body":"محمد، الواجب مطلوب يوم الثلاثاء قبل الحصة الأولى.","sentAt":"2026-06-11T09:58","delivery":"delivered","mentions":[{"kind":"due","ref":"a4","date":"2026-06-16","value":"الواجب مطلوب يوم الثلاثاء"}]},
 {"id":"m103","conversationId":"cv_t2_s3","senderId":"s3","body":"ما فهمت الدرس أصلًا","sentAt":"2026-06-11T10:05","delivery":"delivered"},
 {"id":"m104","conversationId":"cv_t2_s1","senderId":"t2","body":"العفو، بالتوفيق دائماً.","sentAt":"2026-06-11T10:11","delivery":"delivered"},
@@ -3616,17 +3719,17 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"in1","conversationId":"cv_d1_sch_amal","senderId":"sch_amal","body":"أرسلنا لكم خطة تحسين أداء اللغة العربية، بانتظار ملاحظاتكم.","bodyEn":"We sent you the Arabic improvement plan; awaiting your feedback.","sentAt":"2026-06-13T09:05","delivery":"delivered"}
 ],
 "attachments":[
-{"id":"att_in2","messageId":"in2","kind":"file","name":"نتائج التقييم التشخيصي — الصف السابع.xlsx","size":49152,"mime":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","sample":true},
+{"id":"att_in2","messageId":"in2","kind":"file","name":"نتائج التقييم التشخيصي - الصف السابع.xlsx","size":49152,"mime":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","sample":true},
 {"id":"att_m114","messageId":"m114","kind":"photo","name":"حلّ التمرين الثالث.jpg","size":196608,"mime":"image/jpeg","sample":true},
 {"id":"att_pm2","messageId":"pm2","kind":"file","name":"ملاحظات اختبار الكسور.pdf","size":131072,"mime":"application/pdf","sample":true},
 {"id":"att_s1","messageId":"m105","kind":"file","name":"مراجعة المحيط والمساحة.pdf","size":245760,"mime":"application/pdf","sample":true},
 {"id":"att_t1","messageId":"m56","kind":"photo","name":"محاولتي في التمرين.jpg","size":182272,"mime":"image/jpeg","sample":true}
 ],
 "messageReports":[
-{"id":"rp_2026-06-08_01","schoolId":"sch_noor","reporterLabel":{"ar":"طالب — الصف الخامس","en":"Student — Grade 5"},"reporterRole":"student","writerId":"ct4","writerRole":"teacher","route":"school","kind":"referred","reason":"threat","reportedAt":"2026-06-08T13:25","snapshot":{"senderId":"ct4","at":"2026-06-08T13:05","text":"لو اشتكيت مرة ثانية بتشوف اللي ما يعجبك في الدرجات.","textEn":"Complain once more and you’ll see what happens to your grades.","context":[]},"note":"","referredById":"sch_noor","referredAt":"2026-06-09T08:30","referNote":"الحالة الثالثة للمعلّم نفسه خلال الفصل.","referNoteEn":"Third case for the same teacher this term.","status":"reviewed","reviewedById":"d1","reviewedAt":"2026-06-09T10:00","sample":true},
-{"id":"rp_2026-06-09_01","schoolId":"sch_fayhaa","reporterId":"s1","reporterRole":"student","writerId":"t5","writerRole":"teacher","route":"school","kind":"direct","messageId":"m1","reason":"other","reportedAt":"2026-06-09T11:20","snapshot":{"senderId":"t5","at":"2026-06-09T11:05","text":"سعود، درجتك في الاختبار القصير ٩ من ١٠ — راجع السؤال الثالث.","context":[]},"note":"الرسالة وصلتني بالخطأ وفيها درجة طالب آخر.","status":"reviewed","reviewedById":"ad1","reviewedAt":"2026-06-09T12:00","sample":true},
+{"id":"rp_2026-06-08_01","schoolId":"sch_noor","reporterLabel":{"ar":"طالب، الصف الخامس","en":"Student, Grade 5"},"reporterRole":"student","writerId":"ct4","writerRole":"teacher","route":"school","kind":"referred","reason":"threat","reportedAt":"2026-06-08T13:25","snapshot":{"senderId":"ct4","at":"2026-06-08T13:05","text":"لو اشتكيت مرة ثانية بتشوف اللي ما يعجبك في الدرجات.","textEn":"Complain once more and you’ll see what happens to your grades.","context":[]},"note":"","referredById":"sch_noor","referredAt":"2026-06-09T08:30","referNote":"الحالة الثالثة للمعلّم نفسه خلال الفصل.","referNoteEn":"Third case for the same teacher this term.","status":"reviewed","reviewedById":"d1","reviewedAt":"2026-06-09T10:00","sample":true},
+{"id":"rp_2026-06-09_01","schoolId":"sch_fayhaa","reporterId":"s1","reporterRole":"student","writerId":"t5","writerRole":"teacher","route":"school","kind":"direct","messageId":"m1","reason":"other","reportedAt":"2026-06-09T11:20","snapshot":{"senderId":"t5","at":"2026-06-09T11:05","text":"سعود، درجتك في الاختبار القصير ٩ من ١٠. راجع السؤال الثالث.","context":[]},"note":"الرسالة وصلتني بالخطأ وفيها درجة طالب آخر.","status":"reviewed","reviewedById":"ad1","reviewedAt":"2026-06-09T12:00","sample":true},
 {"id":"rp_2026-06-10_01","schoolId":"sch_fayhaa","reporterId":"t1","reporterRole":"teacher","writerId":"p3","writerRole":"parent","route":"school","kind":"direct","messageId":"m4","reason":"threat","reportedAt":"2026-06-10T13:15","snapshot":{"senderId":"p3","at":"2026-06-10T12:50","text":"إذا ما تغيّرت درجة سعود بتشوف شنو بيصير لك","context":[{"senderId":"p3","at":"2026-06-10T11:55","text":"درجة سعود في اختبار الكسور ظالمة ولازم تتعدّل اليوم، وإلا لي تصرّف ثاني."},{"senderId":"t1","at":"2026-06-10T12:10","text":"درجة اختبار الكسور مرصودة كما هي، ويمكن مراجعة الورقة في المدرسة."}]},"note":"تكرر الأسلوب نفسه في رسالة سابقة.","status":"new","sample":true},
-{"id":"rp_2026-06-10_02","schoolId":"sch_kuwait","reporterLabel":{"ar":"ولي أمر طالبة — الصف العاشر","en":"Guardian — Grade 10 student"},"reporterRole":"parent","writerId":"ct3","writerRole":"teacher","route":"school","kind":"referred","reason":"abuse","reportedAt":"2026-06-10T09:40","snapshot":{"senderId":"ct3","at":"2026-06-10T09:15","text":"بنتك ما تنفع للدراسة، وأنتم تضيّعون وقتي.","textEn":"Your daughter is not cut out for school, and you are wasting my time.","context":[]},"note":"تكرر الأسلوب في أكثر من رسالة.","noteEn":"The tone recurs across several messages.","referredById":"sch_kuwait","referredAt":"2026-06-11T12:00","referNote":"المعلّمة لم تستجب لمراجعة الإدارة، والولي طلب تصعيد الشكوى.","referNoteEn":"The teacher did not respond to the administration’s review; the guardian asked for escalation.","status":"new","sample":true},
+{"id":"rp_2026-06-10_02","schoolId":"sch_kuwait","reporterLabel":{"ar":"ولي أمر طالبة، الصف العاشر","en":"Guardian, Grade 10 student"},"reporterRole":"parent","writerId":"ct3","writerRole":"teacher","route":"school","kind":"referred","reason":"abuse","reportedAt":"2026-06-10T09:40","snapshot":{"senderId":"ct3","at":"2026-06-10T09:15","text":"بنتك ما تنفع للدراسة، وأنتم تضيّعون وقتي.","textEn":"Your daughter is not cut out for school, and you are wasting my time.","context":[]},"note":"تكرر الأسلوب في أكثر من رسالة.","noteEn":"The tone recurs across several messages.","referredById":"sch_kuwait","referredAt":"2026-06-11T12:00","referNote":"المعلّمة لم تستجب لمراجعة الإدارة، والولي طلب تصعيد الشكوى.","referNoteEn":"The teacher did not respond to the administration’s review; the guardian asked for escalation.","status":"new","sample":true},
 {"id":"rp_2026-06-11_01","schoolId":"sch_fayhaa","reporterId":"t2","reporterRole":"teacher","writerId":"s3","writerRole":"student","route":"school","kind":"direct","messageId":"m110","reason":"abuse","reportedAt":"2026-06-11T10:40","snapshot":{"senderId":"s3","at":"2026-06-11T10:22","text":"أنتِ فاشلة وما تعرفين تشرحين، والحصة كلها ضياع وقت","context":[{"senderId":"s3","at":"2026-06-11T09:15","text":"السلام عليكم أستاذة، لدي سؤال حول الواجب."},{"senderId":"t2","at":"2026-06-11T09:30","text":"وعليكم السلام، تفضّل بسؤالك."},{"senderId":"t2","at":"2026-06-11T09:58","text":"محمد، الواجب مطلوب يوم الثلاثاء قبل الحصة الأولى."},{"senderId":"s3","at":"2026-06-11T10:05","text":"ما فهمت الدرس أصلًا"}]},"note":"","status":"new","sample":true},
 {"id":"rp_2026-06-11_02","schoolId":"sch_fayhaa","reporterId":"p8","reporterRole":"parent","writerId":"t3","writerRole":"teacher","route":"school","kind":"direct","messageId":"m123","reason":"personal","reportedAt":"2026-06-11T15:02","snapshot":{"senderId":"t3","at":"2026-06-11T14:48","text":"أرسل لي رقم واتسابك عشان نتابع خارج المنصة","context":[{"senderId":"t3","at":"2026-06-10T18:20","text":"السلام عليكم، أرجو تشجيع فيصل على مشروع الطاقة المتجددة، فموعد تسليمه الخميس القادم."},{"senderId":"p8","at":"2026-06-10T19:20","text":"وعليكم السلام، أبشر أستاذ، سنساعده في جمع المعلومات."},{"senderId":"p8","at":"2026-06-11T14:30","text":"السلام عليكم أستاذ، هل يمكن معرفة موعد اختبار العلوم لفيصل؟"}]},"note":"","status":"new","sample":true},
 {"id":"rp_2026-06-12_01","schoolId":"sch_amal","reporterId":"ct1","reporterRole":"teacher","writerId":"sch_amal","writerRole":"admin","route":"district","kind":"direct","reason":"personal","reportedAt":"2026-06-12T11:10","snapshot":{"senderId":"sch_amal","at":"2026-06-12T10:52","text":"أرسلي رقمك الشخصي ورقم ولي الأمر لنتابع الموضوع على واتساب.","textEn":"Send your personal number and the guardian’s so we follow up on WhatsApp.","context":[{"senderId":"ct1","at":"2026-06-12T10:30","text":"أرفقت خطة علاج ضعف القراءة للصف السابع.","textEn":"Attached the Grade 7 reading-remediation plan."}]},"note":"","status":"new","sample":true}
@@ -3942,12 +4045,12 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 ],
 "calendarEvents":[
 {"id":"ev1","ownerKind":"district","districtId":"dst_capital","type":"report","date":"2026-06-11","title":"رفع بيانات الحضور الشهرية","titleEn":"Submit monthly attendance data","desc":"آخر موعد لرفع سجلات الحضور الشهرية من جميع المدارس.","descEn":"Deadline for all schools to upload monthly attendance records."},
-{"id":"ev2","ownerKind":"district","districtId":"dst_capital","type":"inspection","date":"2026-06-08","schoolId":"sch_bidaya","title":"جولة إشرافية — روضة البداية المشرقة","titleEn":"Supervisory visit — Bright Beginnings KG","desc":"زيارة إشرافية دورية لمتابعة الخطة التطويرية.","descEn":"Routine supervisory visit to follow up the improvement plan."},
+{"id":"ev2","ownerKind":"district","districtId":"dst_capital","type":"inspection","date":"2026-06-08","schoolId":"sch_bidaya","title":"جولة إشرافية: روضة البداية المشرقة","titleEn":"Supervisory visit: Bright Beginnings KG","desc":"زيارة إشرافية دورية لمتابعة الخطة التطويرية.","descEn":"Routine supervisory visit to follow up the improvement plan."},
 {"id":"ev3","ownerKind":"district","districtId":"dst_capital","type":"event","date":"2026-06-04","title":"اليوم التدريبي للمعلمين الجدد","titleEn":"Induction day for new teachers","desc":"برنامج تدريبي تعريفي للمعلمين المعيّنين حديثاً في المنطقة.","descEn":"Orientation training for newly appointed teachers in the district."},
 {"id":"ev4","ownerKind":"district","districtId":"dst_capital","type":"exam","date":"2026-06-16","title":"اختبار تشخيصي موحّد","titleEn":"Unified diagnostic test","desc":"اختبار تشخيصي موحّد في اللغة العربية والرياضيات للصفوف المنتقاة.","descEn":"Unified diagnostic test in Arabic and Mathematics for selected grades."},
 {"id":"ev5","ownerKind":"district","districtId":"dst_capital","type":"event","date":"2026-06-18","title":"ملتقى مديري المدارس","titleEn":"School principals forum","desc":"ملتقى فصلي لمديري مدارس المنطقة لمناقشة الأولويات.","descEn":"Termly forum for district principals to discuss priorities."},
 {"id":"ev6","ownerKind":"district","districtId":"dst_capital","type":"report","date":"2026-06-18","title":"تسليم تقارير الأداء الفصلية","titleEn":"Submit termly performance reports","desc":"آخر موعد لتسليم تقارير أداء الفصل الدراسي الثاني.","descEn":"Deadline for submitting second-term performance reports."},
-{"id":"ev7","ownerKind":"district","districtId":"dst_capital","type":"inspection","date":"2026-06-21","schoolId":"sch_amal","title":"زيارة تفتيشية — مدرسة الأمل المتوسطة","titleEn":"Inspection visit — Al-Amal Intermediate","desc":"زيارة تفتيشية لمتابعة خطة تحسين الأداء في اللغة العربية.","descEn":"Inspection visit to follow up the Arabic performance improvement plan."},
+{"id":"ev7","ownerKind":"district","districtId":"dst_capital","type":"inspection","date":"2026-06-21","schoolId":"sch_amal","title":"زيارة تفتيشية: مدرسة الأمل المتوسطة","titleEn":"Inspection visit: Al-Amal Intermediate","desc":"زيارة تفتيشية لمتابعة خطة تحسين الأداء في اللغة العربية.","descEn":"Inspection visit to follow up the Arabic performance improvement plan."},
 {"id":"ev8","ownerKind":"district","districtId":"dst_capital","type":"exam","date":"2026-06-24","end":"2026-07-01","title":"فترة الاختبارات النهائية","titleEn":"Final examinations period","desc":"فترة الاختبارات النهائية للفصل الدراسي الثاني على مستوى المنطقة.","descEn":"District-wide final examinations period for the second term."},
 {"id":"ev9","ownerKind":"district","districtId":"dst_capital","type":"event","date":"2026-06-28","title":"معرض المشاريع العلمية للمنطقة","titleEn":"District science projects fair","desc":"معرض يبرز أفضل المشاريع العلمية من مدارس المنطقة.","descEn":"A fair showcasing the best science projects from district schools."},
 {"id":"ev10","ownerKind":"activity","type":"event","date":"2026-06-20","activityId":"act_robotics","title":"مسابقة الروبوت الإقليمية","titleEn":"Regional robotics contest"},
@@ -4321,11 +4424,13 @@ const TAXO={
   'أ':'A','ب':'B','ج':'C','د':'D',
 };
 function tx(s){ return DB.lang==='ar' ? s : (TAXO[s]||s); }
-/* «الصف الخامس — شعبة أ» → "Grade 5 · Section A", derived through tx() so there
-   is never a second hardcoded list of grade names to drift. */
+/* «الصف الخامس، شعبة أ» → "Grade 5 · Section A", derived through tx() so there
+   is never a second hardcoded list of grade names to drift. (2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition): the data's form. Was: «الصف الخامس — شعبة أ») */
 function clsLabel(nm){
   if(DB.lang==='ar'||!nm) return nm;
-  const m=String(nm).match(/^(.*?)\s*—\s*شعبة\s*(\S+)$/);
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition): the data's section name reads «الصف الخامس، شعبة أ», so the label is
+     read at «، شعبة»; the English it draws is unchanged ("Grade 5 · Section A"). Was: \s*—\s*شعبة (the em dash) */
+  const m=String(nm).match(/^(.*?)\s*،\s*شعبة\s*(\S+)$/);
   return m ? `${tx(m[1].trim())} · Section ${tx(m[2])}` : tx(nm);
 }
 function bi(o){ return o?(DB.lang==='ar'?o.ar:(o.en||o.ar)):''; }
@@ -4337,6 +4442,16 @@ function bi(o){ return o?(DB.lang==='ar'?o.ar:(o.en||o.ar)):''; }
    deliberately does NOT swap. (An ARROW connector would also need its head
    flipped; this file's ranges use an en dash, which has no direction.) */
 function rangeBi(a,b,sep){ return `${a}${sep===undefined?' – ':sep}${b}`; }
+/* PO1 (Q268 (a)): ONE clock form — 12-hour with «ص» / «م» ("AM" / "PM"); 12:00 is «م» / PM, 00:00 is «ص» / AM. clockText(min[,l])
+   «٨:٥٠ ص» / "8:50 AM"; clockRange(a,b[,sep][,l]) one period named once «١:٣٠–٢:٣٠ م», two named each «١١:٣٠ ص–١٢:٣٠ م»; clockOf(v[,l])
+   the same from 'H:MM', 'HH:MM' or a 'YYYY-MM-DDTHH:MM[:SS]' stamp ('' when none). l ('ar' | 'en', default DB.lang) for a line built
+   in both languages at once. Storage stays 24-hour. Backend: none — display only. */
+function clockParts(min,l){ const L=l||DB.lang, h=Math.floor(min/60)%24, s=(h%12||12)+':'+String(min%60).padStart(2,'0');
+  return {hm:L==='ar'?s.replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):s, p:T[h>=12?'clockPM':'clockAM'][L]}; }
+function clockText(min,l){ if(!Number.isFinite(min)) return ''; const c=clockParts(min,l); return c.hm+' '+c.p; }
+function clockRange(a,b,sep,l){ const x=clockParts(a,l), y=clockParts(b,l), s=sep===undefined?' – ':sep;
+  return x.p===y.p?x.hm+s+y.hm+' '+y.p:x.hm+' '+x.p+s+y.hm+' '+y.p; }
+function clockOf(v,l){ const m=/(?:^|T)(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(String(v==null?'':v)); return m?clockText(+m[1]*60+(+m[2]),l):''; }
 /* Chart date tick: day + short month. A bare day number ("١٤") is ambiguous the
    moment a series crosses a month boundary. */
 function chartDay(iso){ const d=new Date(iso+'T12:00:00');
@@ -4354,8 +4469,8 @@ function chartDay(iso){ const d=new Date(iso+'T12:00:00');
    in both languages. A row without titleK or by still shows its title. */
 function nTitle(x){ return x.titleK?t(x.titleK,x.g):x.by?(personName(Q.tch(x.by))||'—'):x.title; }   // 2026-11-19 P11b (DECISIONS-P11b §1): + the by branch; '—' when Q.tch does not resolve the sender (review F5; none in the demo data). Was: x.titleK?t(x.titleK,x.g):x.title
 function nBody(x){ const b=x.bodyBi?bi(x.bodyBi):x.body;
-  return x.score?`${b} — ${N(x.score.g)}/${N(x.score.max)}`:b; }
-function fmtMin(m){const h=Math.floor(m/60),mm=m%60;return N(h+':'+String(mm).padStart(2,'0'));}
+  return x.score?`${b}: ${N(x.score.g)}/${N(x.score.max)}`:b; } // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): «‹title›: ‹g›/‹max›», the score after a colon. Was: ' — '
+function fmtMin(m){ return clockText(m); } // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): the 12-hour form «٧:٣٠ ص» / "7:30 AM". Was: N(h+':'+mm), 24-hour
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function pct(n){return `${N(Math.round(n))}${DB.lang==='ar'?'٪':'%'}`;}
@@ -5012,13 +5127,13 @@ function setSession(role,id){
   if(role==='student') u=Q.stu(id);
   else if(role==='teacher') u=Q.tch(id);
   else if(role==='admin') u=DB.admins.find(a=>a.id===id);
-  if(!u){ toast(DB.lang==='ar'?'الحساب غير موجود':'Account not found','err'); return false; }
+  if(!u){ toast(t('acctNotFound'),'err'); return false; } // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §10): the words in a key. Was: DB.lang==='ar'?'الحساب غير موجود':'Account not found'
   AUTH_NOTE=false; // 2026-11-21 ST (DECISIONS-ST §1.1; Q3): a sign-in (the form, the quick chip or the end of activation) clears the sign-in notice, as the teacher's P8. Was: no notice. Backend: none — per-device view.
   msgComposeReset(); DB.currentUser={role,id:u.id}; DB.view='dashboard'; navStart(); render(); // §nav: a sign-in starts a fresh back trail. 2026-11-21 ST (DECISIONS-ST §1, stage 4; Q15): navStart — inside the sign-in tap (the form, the quick chip or the activation's «الدخول إلى الحساب», all three through here, on success only; 2026-11-21 ST (review guard ST4-2), was «ادخل») the current entry becomes the guard and the first screen goes above it, as the teacher's P7 (§nav). Was: navReset() (the current entry replaced, no guard). Backend: none — per-device view.
   /* 2026-11-19 P11b (DECISIONS-P11b §1 "The sign-in toast"; plan §8 student, Sign-in): in English "Welcome " and the name as
      shown (personName), isolated with U+2068 / U+2069 as msgNoLoginNotice does, so an Arabic fallback keeps its order; the
      Arabic toast is byte-identical. Was: 'Welcome ' + the Arabic name, not isolated. */
-  toast(DB.lang==='ar'?'مرحباً '+u.name:'Welcome \u2068'+personName(u)+'\u2069'); return true;
+  toast(DB.lang==='ar'?t('welcome')+' '+u.name:t('welcome')+' \u2068'+personName(u)+'\u2069'); return true; // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §10): the word is welcome's. Was: 'مرحباً ' / 'Welcome '
 }
 
 function logout(){ msgComposeReset(); DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; navOut(); render(); } // the drawer and the account menu never survive a sign-out. 2026-11-21 ST (DECISIONS-ST §1, stage 4): navOut — inside the sign-out tap (the sidebar's or the account menu's) the current entry becomes a signed-out guard and the sign-in screen goes above it, as the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step (a back took one press per old entry, and a later sign-in's forward walked the earlier person's trail). Backend: none — per-device view.
@@ -6301,16 +6416,18 @@ Q.msgReportFiled=(key,id)=>(DB.msgReports||[]).some(r=>r.dir==='out'&&r.key===ke
    bubble renderer (msgBubbles) draws from. Takes a thread id; returns [] unless the thread is this
    student's. Row: {k:'<threadId>#<index>', key:threadId, id:'<index>', mine, pending, deleted, edited,
    text, att:[Attachment] (§attachments; [] once deleted), date:'YYYY-MM-DD', min:minutes since midnight|null,
-   tm:'HH:MM' in the page's numerals,
+   tm:'h:mm ص|م' / 'h:mm AM|PM' in the page's numerals,
    mode:'edit'|'own'|'report'} — the mode is decided here (Q.msgEditable), never by a view.
-   Owner once connected: the messaging service (messages, delivery state, read receipts). */
+   Owner once connected: the messaging service (messages, delivery state, read receipts).
+   2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a), PO1-D1; po1-review-words-1 N8, as the teacher's note): tm is the 12-hour
+   form clockOf draws («٤:٣٠ م» / "4:30 PM"; '' without a stamp). Was: tm:'HH:MM', the 24-hour time this note named. */
 Q.msgRows=(threadId)=>{
   const cu=DB.currentUser; if(!cu)return [];
   const th=DB.threads.find(x=>x.id===threadId); if(!th||th.studentId!==cu.id)return [];
   return (DB.msgs[threadId]||[]).map((m,i)=>{
     const at=m.at||'', hm=at.slice(11,16), h=+hm.slice(0,2), mi=+hm.slice(3), mine=m.from===cu.id;
     return {k:threadId+'#'+i,key:threadId,id:String(i),mine,pending:!!(mine&&m.pending),deleted:!!m.deleted,edited:!!m.edited,
-      text:m.deleted?'':(m.text||''),att:m.deleted?[]:(m.att||[]),date:at.slice(0,10),min:(hm.length===5&&h<24&&mi<60)?h*60+mi:null,tm:N(hm),
+      text:m.deleted?'':(m.text||''),att:m.deleted?[]:(m.att||[]),date:at.slice(0,10),min:(hm.length===5&&h<24&&mi<60)?h*60+mi:null,tm:clockOf(at), // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): the 12-hour form. Was: N(hm)
       mode:mine?(Q.msgEditable(threadId,i)?'edit':'own'):'report'};
   });
 };
@@ -6703,7 +6820,7 @@ A.unsubmit=sesWrap(A.unsubmit,SES_WRITES.unsubmit);
 function downloadMaterial(name,context){
   const nm=String(name||''), file=(nm.replace(/\.[a-z0-9]+$/i,'')||'file')+'.txt', iso=x=>'\u2068'+x+'\u2069';
   try{
-    const body=[t('schoolName')+' — '+t('ministry'),t('demoNotOfficial'),context||'','',t('demoFileLabel')+' '+iso(nm),t('demoFileNote')].join('\n');
+    const body=[t('schoolName')+' · '+t('ministry'),t('demoNotOfficial'),context||'','',t('demoFileLabel')+' '+iso(nm),t('demoFileNote')].join('\n'); // 2026-12-11 PO1 (DECISIONS-PO1 §3 case 9, PO1-D5; emdash-polish §8.2): the first line joins with « · ». Was: ' — '
     const blob=new Blob(['\uFEFF'+body],{type:'text/plain;charset=utf-8'});
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a'); a.href=url; a.download=file;
@@ -6721,7 +6838,7 @@ function downloadMaterialAt(unitId,li,mi){
   const s=me(), cls=s&&Q.cls(s.classId), u=cls&&DB.units.find(x=>x.id===unitId);
   if(!u||!subjUnits(u.subjectId,cls.grade).includes(u)) return;
   const L=u.lessons[li], mt=L&&L.materials[mi]; if(!mt) return;
-  downloadMaterial(mt.name,u.title+' — '+L.title);
+  downloadMaterial(mt.name,u.title+' · '+L.title); // 2026-12-11 PO1 (DECISIONS-PO1 §3 case 9, PO1-D5, PO1-D15; emdash-polish §8.2): the file's third line (its context, not its name) joins with « · ». Was: ' — '
 }
 /* 2026-11-12 teacher pass P5 (DECISIONS-P5 §5; T-09) — an assignment's attachment buttons pass the task's id and the
    attachment's index; the helper looks the task up — only one of the signed-in student's own section (stuAssignment's own
@@ -7226,7 +7343,9 @@ function taskWord(ts){ return ts.state==='upcoming'?dueWord(ts.due).text:t(TS_WO
 /* opt.soon     → a soon task shows the amber «يقترب موعده» pill (الواجبات rows)
    opt.upcoming → a not-yet-due task shows its due day in a neutral pill (slots that always carried a pill)
    otherwise a not-yet-due task gets NO pill — its due day sits in the row's meta line (dueWordHtml)
-   opt.mark===false → no mark beside «رُصدت الدرجة» (pages that already show the grade) */
+   opt.mark===false → no mark beside «رُصدت الدرجة» (pages that already show the grade)
+   opt.late     → a key for a late task's word (the club row: actTaskPassed «انتهى موعده»); the state and its class stay 'late'
+   2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §1; Q267 (a), PO1-D11 (8)): + opt.late. Was: every late task read taskWord's «متأخر». */
 function taskPill(ts,opt){
   const o=opt||{};
   if(ts.state==='upcoming'){
@@ -7234,7 +7353,7 @@ function taskPill(ts,opt){
     if(!o.upcoming) return '';
   }
   const mark=(ts.state==='graded'&&o.mark!==false&&ts.max!=null)?` <span class="ts-mark num">${N(ts.grade)}/${N(ts.max)}</span>`:'';
-  return `<span class="st ${TS_CLASS[ts.state]}" data-state="${ts.state}">${esc(taskWord(ts))}</span>${mark}`;
+  return `<span class="st ${TS_CLASS[ts.state]}" data-state="${ts.state}">${esc(ts.state==='late'&&o.late?t(o.late):taskWord(ts))}</span>${mark}`;
 }
 
 function breadcrumb(trail){ // trail: [{label, view?, go?}] — go = the crumb's own action, e.g. "openGradeSubject('sub_math')"
@@ -7324,12 +7443,12 @@ function openGradeSubject(id){ setView('gradeSubject',{gradeSubject:id}); }
 function actConflictMsg(clash){
   const dayName=DB.lang==='ar'?AR_DAYS[clash.day]:EN_DAYS[clash.day];
   const nm=DB.lang==='ar'?clash.activity.name:(clash.activity.en||clash.activity.name);
-  return `${t('actConflictWith')} ${nm} (${dayName} ${rangeBi(N(clash.start),N(clash.end),'–')})`;
+  return `${t('actConflictWith')} ${nm} (${dayName} ${clockRange(actMin(clash.start),actMin(clash.end),'–')})`; // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): «٢:٠٠–٣:٠٠ م». Was: rangeBi(N(clash.start),N(clash.end),'–')
 }
 function actConflictNote(clash){
   const dayName=DB.lang==='ar'?AR_DAYS[clash.day]:EN_DAYS[clash.day];
   const nm=DB.lang==='ar'?clash.activity.name:(clash.activity.en||clash.activity.name);
-  return `<div class="act-conflict">${icon('alert',{size:15})} <span>${t('actConflictWith')} <b>${esc(nm)}</b> (${dayName} <span class="num" dir="ltr">${rangeBi(N(clash.start),N(clash.end),'–')}</span>)</span></div>`;
+  return `<div class="act-conflict">${icon('alert',{size:15})} <span>${t('actConflictWith')} <b>${esc(nm)}</b> (${dayName} <span class="num" dir="ltr">${clockRange(actMin(clash.start),actMin(clash.end),'–')}</span>)</span></div>`; // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): as actConflictMsg. Was: rangeBi(N(clash.start),N(clash.end),'–')
 }
 function actSignUp(id){
   const sId=DB.currentUser.id;
@@ -7595,8 +7714,8 @@ function notificationsView(u){
       <div style="flex:1;min-width:0"><b style="font-size:.92rem">${esc(nTitle(n))}</b>
         ${sub?`<span class="chip" style="background:color-mix(in srgb,${sub.color} 13%,var(--surface));color:${sub.color};font-size:.66rem;margin-inline-start:.3rem">${esc(subjectName(sub))}</span>`:''}
         ${n.section?`<span class="tiny muted" style="margin-inline-start:.3rem">· ${esc(clsLabel(n.section))}</span>`:''}
-        ${n.sample?`<span class="chip notif-sample">${DB.lang==='ar'?'بيانات تجريبية':'Sample'}</span>`:''}
-        <div class="small muted">${esc(nBody(n))}</div><div class="tiny faint num">${D(n.date)}${n.time?' · '+N(n.time):''}</div></div>
+        ${n.sample?`<span class="chip notif-sample">${t('sampleChip')}</span>`:''}
+        <div class="small muted">${esc(nBody(n))}</div><div class="tiny faint num">${D(n.date)}${n.time?' · '+clockOf(n.time):''}</div></div>
       ${isNew(n)?`<span class="unread-dot"></span><span class="vh">${t('ntfUnread')}</span>`:''}${go?`<span class="notif-go" aria-hidden="true">${chevronInline()}</span>`:''}</div>`;
   };
   const section=(key)=>{
@@ -7611,10 +7730,12 @@ function notificationsView(u){
      old text named «تغيّر معلّم المادة» and «تحديث الشعبة», the two notice types dropped in session B part B3.
      2026-11-14 teacher pass P10 (DECISIONS-P10 §1): the lead says what reaches you on the connected platform and that the demo receives no live
      notices (was «… ما سيصلك عند ربط المنصة … — لا يوجد تسليم مباشر بعد.»). */
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §10, §14): the lead and the note read notifSortLead and notifSampleNote (words unchanged); a row's time
+     (card, above) is clockOf's 12-hour form. Was: inline literals; N(n.time) */
   const head=`<div class="page-head" style="display:flex;align-items:flex-end;justify-content:space-between"><div><h1>${icon('bell',{size:18})} ${t('notifications')}</h1>
-      <p class="muted">${DB.lang==='ar'?'مرتّبة حسب الأولوية':'Sorted by priority'}</p></div>
+      <p class="muted">${t('notifSortLead')}</p></div>
     ${list.length?`<button class="btn btn-ghost btn-sm" onclick="A.markAllRead()">${t('markAllRead')}</button>`:''}</div>
-    ${list.some(n=>n.sample)?`<p class="tiny muted" style="margin:-.4rem 0 1rem;line-height:1.6">${DB.lang==='ar'?'العناصر الموسومة «بيانات تجريبية» أمثلة على ما يصلك في المنصة المتصلة، مثل رسالة بثّ من معلّمك إلى شعبتك أو تذكير بموعد واجب؛ النسخة التجريبية لا تستقبل إشعارات حيّة.':'“Sample”-marked items are examples of what reaches you on the connected platform, such as a broadcast from your teacher to your section or a task due-date reminder; the demo receives no live notices.'}</p>`:''}
+    ${list.some(n=>n.sample)?`<p class="tiny muted" style="margin:-.4rem 0 1rem;line-height:1.6">${t('notifSampleNote')}</p>`:''}
     ${list.length?`${section('urgent')}${section('important')}${section('info')}`:`<div class="card"><div class="empty"><span class="ic">${icon('bell',{size:18})}</span>${t('noNotifications')}</div></div>`}`;
   // 2026-11-21 ST (DECISIONS-ST §1, stage 2, Q61): no write while drawing — the arrival's one A.markRead runs after the draw (ntfAfterDraw,
   // from render). Was: A.markRead(u.id); here.
@@ -7761,7 +7882,7 @@ function stuForm(){ // §8 student activation — 2-step stepper (code → set p
   const stepper=`<div class="act-steps">${steps.map((s,i)=>{const n=i+1;
     const cls=n<STUACT.step?'done':(n===STUACT.step?'cur':'');
     return `<div class="act-step ${cls}"><span class="lb">${n<STUACT.step?icon('check',{size:11}):N(n)+'.'} ${s}</span><span class="bar"></span></div>`;}).join('')}</div>`;
-  const sample=`<span class="act-sample-chip">${DB.lang==='ar'?'بيانات تجريبية':'Sample'}</span>`;
+  const sample=`<span class="act-sample-chip">${t('sampleChip')}</span>`;
   const navRow=`<div style="text-align:center;margin-top:1.15rem">
       ${STUACT.step>1?`<button class="link" onclick="suBack()">${t('stuBack')}</button><span class="faint small"> · </span>`:''}
       <button class="link" onclick="suCancel()">${backInline()} ${t('backToLogin')}</button></div>`;
@@ -7798,11 +7919,14 @@ function stuForm(){ // §8 student activation — 2-step stepper (code → set p
     /* 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 student, Activation step 3): the student's name as shown (personName), in <bdi>
        inside the sentence in English; the Arabic line is unchanged (review F1). Was: the Arabic name, bare.
        2026-11-21 ST (DECISIONS-ST §1.2 (a); the P11 Q27 item) — the comma after the class is the page language's: «، » in Arabic (unchanged),
-       ", " in English, the teacher's own form (stForm's done step). Was: a hard-coded «، » in English too (owner Q27: not fixed in P11b). */
+       ", " in English, the teacher's own form (stForm's done step). Was: a hard-coded «، » in English too (owner Q27: not fixed in P11b).
+       2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition): the class in parentheses after the name, «تم ربط حسابك بـ ‹الاسم› (‹الشعبة›)، وفق سجلات المدرسة.» /
+       "Your account is linked to ‹name› (‹section›), according to school records." (the section name now holds «،» itself, so a dash
+       and two commas would read as a list; the parent's done step already draws its class in parentheses). Was: « — ‹section›» */
     body=`
       <div class="act-done-ic">${icon('check',{size:30})}</div>
       <h2 style="text-align:center">${t('stuDoneTitle')}</h2>
-      <p class="lead" style="text-align:center;margin-bottom:1rem">${t('stuDoneBound')} <b>${DB.lang==='ar'?esc(personName(s)):`<bdi>${esc(personName(s))}</bdi>`}</b>${cls?` — ${esc(clsLabel(cls.name))}`:''}${DB.lang==='ar'?'، ':', '}${t('stuDoneRecords')} ${sample}</p>
+      <p class="lead" style="text-align:center;margin-bottom:1rem">${t('stuDoneBound')} <b>${DB.lang==='ar'?esc(personName(s)):`<bdi>${esc(personName(s))}</bdi>`}</b>${cls?` (${esc(clsLabel(cls.name))})`:''}${DB.lang==='ar'?'، ':', '}${t('stuDoneRecords')} ${sample}</p>
       <button class="btn btn-primary btn-block" onclick="suFinish()">${t('stuEnter')} ${chevronInline()}</button>`;
   }
   return `<h2>${t('stuTitle')}</h2><p class="lead">${t('stuLead')}</p>${stepper}${body}${STUACT.step<3?navRow:''}`;
@@ -7957,7 +8081,7 @@ function appShell(body){
       ${bottomTabs}
     </div>
   </div>${MODAL?`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal ${MODAL.cls||''}"${MODAL.desc?` role="dialog" aria-modal="true" aria-labelledby="modalT" aria-describedby="${MODAL.desc}"`:''}>
-    <div class="modal-h"><h3${MODAL.desc?' id="modalT"':''}>${esc(MODAL.title)}</h3><button class="icon-btn" aria-label="${DB.lang==='ar'?'إغلاق':'Close'}" onclick="closeModal()">✕</button></div>
+    <div class="modal-h"><h3${MODAL.desc?' id="modalT"':''}>${esc(MODAL.title)}</h3><button class="icon-btn" aria-label="${t('close')}" onclick="closeModal()">✕</button></div>
     <div class="modal-b">${MODAL.bodyHtml}</div>
   </div></div>`:''}`;
 }
@@ -8313,7 +8437,7 @@ function ttWho(L){
 function ttFor(L,tag,cls){
   return (L&&L.substitute&&L.teacher)?`<${tag} class="${cls}">${t('ttSubFor')} <bdi>${esc(L.teacher)}</bdi></${tag}>`:'';
 }
-function ttRange(L,sep){ return `<span class="num" dir="ltr">${rangeBi(fmtMin(L.start),fmtMin(L.end),sep)}</span>`; }
+function ttRange(L,sep){ return `<span class="num" dir="ltr">${clockRange(L.start,L.end,sep)}</span>`; } // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): one period named once. Was: rangeBi(fmtMin(…),fmtMin(…),sep)
 /* ===== the «الآن» strip — three parts in reading order: الآن (filled) · التالية · ثم. Every figure comes from
    Q.timetableNow(s) (state, current/next/following lesson, minutes, progress); the home's «حصص اليوم» card
    reuses the same query in pass 2. The other states keep the same slots: break («الفسحة · تنتهي بعد N د»,
@@ -8376,6 +8500,7 @@ function ttDayView(s){
     const L=Q.lesson(s,info.dow,p), sub=Q.sub(L.subjectId);
     const isPast=L.end<=q.now, isNow=info.cur===p;
     // 2026-10-22 session D part D3 (DECISIONS-D3 §2): a covered row adds div.tl-meta.tt-for «بدلاً من <absent teacher>» (ttFor) under .tl-meta
+    // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): .tl-rng through clockRange («١١:١٠ ص – ١٢:٠٠ م»). Was: rangeBi(fmtMin(L.start),fmtMin(L.end))
     rows+=`<div class="tl-row ${isPast?'past':''} ${isNow?'now':''} ${(L.substitute||L.pending)?'has-sub':''}" style="--c:${sub.color}">
       <div class="tl-rail"><div class="tl-rt"><span class="tl-time num" dir="ltr">${fmtMin(L.start)}</span><span class="tl-node"></span></div></div>
       <div class="tl-card">
@@ -8383,11 +8508,12 @@ function ttDayView(s){
           <div class="tl-h"><b class="tl-sub">${esc(subjectName(sub))}</b>${isNow?`<span class="tl-pill">${t('ttNow')}</span>`:''}<span class="tl-emo">${sub.icon}</span></div>
           <div class="tl-meta">${ttWho(L)} · ${esc(L.room)}</div>${ttFor(L,'div','tl-meta tt-for')}
         </div>
-        <div class="tl-when"><span class="tl-pn">${t('period')} ${N(p+1)}</span><span class="tl-rng num" dir="ltr">${rangeBi(fmtMin(L.start),fmtMin(L.end))}</span></div>
+        <div class="tl-when"><span class="tl-pn">${t('period')} ${N(p+1)}</span><span class="tl-rng num" dir="ltr">${clockRange(L.start,L.end)}</span></div>
       </div></div>`;
-    if(p<row.length-1){ const g=pm[p+1][0]-pm[p][1]; if(g>0) rows+=`<div class="tl-gap"><span>☕ ${t('breakN')} ${N(g)} ${t('breakMinutes')}</span></div>`; }
+    if(p<row.length-1){ const g=pm[p+1][0]-pm[p][1]; if(g>0) rows+=`<div class="tl-gap"><span>☕ ${t('breakN')} ${countNoun(g,'minute',true)}</span></div>`; } // 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-9. Was: ${N(g)} ${t('breakMinutes')}
   }
-  return `${head}<span class="tt-count num">${N(upcoming)} ${t('upcomingClasses')}</span></div>
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-7, the chip as a label «الحصص القادمة: ‹n›». Was: «‹n› حصص قادمة». */
+  return `${head}<span class="tt-count num">${t('upcomingClasses')}: ${N(upcoming)}</span></div>
     ${ttNowStrip(s,q)}
     <div class="tl">${rows}</div>
     <button class="tt-weekbtn" onclick="DB.ui.ttView='week';render()">${t('viewFullWeek')} ${chevronInline()}</button>`;
@@ -8415,7 +8541,7 @@ function ttWeekView(s){
       const sub=Q.sub(L.subjectId);
       const top=(L.start-T0)*PX, h=(L.end-L.start)*PX, isNow=isToday&&info.cur===p;
       blocks+=`<div class="wk-block ${isNow?'now':''} ${(L.substitute||L.pending)?'has-sub':''}" style="--c:${sub.color};top:${top}px;height:${h}px">
-        <b class="wk-sub">${esc(subjectName(sub))}</b><span class="wk-rng num" dir="ltr">${rangeBi(fmtMin(L.start),fmtMin(L.end),'–')}</span><span class="wk-tch${L.substitute?' wk-tch-sub':''}">${ttWho(L)}</span><span class="wk-room">${esc(L.room)}</span></div>`;
+        <b class="wk-sub">${esc(subjectName(sub))}</b><span class="wk-rng num" dir="ltr">${clockRange(L.start,L.end,'–')}</span><span class="wk-tch${L.substitute?' wk-tch-sub':''}">${ttWho(L)}</span><span class="wk-room">${esc(L.room)}</span></div>`;
       // 2026-10-22 session D part D3 (DECISIONS-D3 §2): the block keeps the name + the marker; no «بدلاً من» line (an 85-px block is full)
     }
     /* now-line: across today's column only, above every block (z-index), centred on the time; its pill is in the
@@ -8449,15 +8575,18 @@ function stuTimetable(s){
 
 /* ===== Activities views — read via Q.*, write via A.* (through actSignUp/actWithdraw).
    Activities are NOT subjects: neutral cards, teal/brand accents only, no subject/urgency colors. ===== */
+/* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §10, §14; Q268 (a)): the join word is dayJoin (unchanged words); the time is the club's first session in
+   minutes (SAMPLE.activitySessions, the record schedule[0] is built from) through clockRange: «٢:٠٠–٣:٠٠ م» / "2:00–3:00 PM". Was: ' و' / ' & '
+   inline; rangeBi(N(tm.start),N(tm.end),'–') from the kitHM12 strings, no period. */
 function actScheduleLine(a){
   const days=a.schedule.map(sl=>DB.lang==='ar'?AR_DAYS[sl.day]:EN_DAYS[sl.day]);
-  const dayStr=days.join(DB.lang==='ar'?' و':' & ');
-  const tm=a.schedule[0];
-  return `${dayStr} · <span class="num" dir="ltr">${rangeBi(N(tm.start),N(tm.end),'–')}</span>`;
+  const dayStr=days.join(t('dayJoin'));
+  const s0=(SAMPLE.activitySessions||[]).find(x=>x.activityId===a.id);
+  return `${dayStr} · <span class="num" dir="ltr">${s0?clockRange(s0.startMin,s0.endMin,'–'):''}</span>`;
 }
 function actSeatsText(seats){
   if(seats<=0)return t('actFull');
-  return DB.lang==='ar'?`بقي ${N(seats)} ${seats===1?'مقعد':'مقاعد'}`:`${N(seats)} seats left`;
+  return t('actSeatsLeft').replace('{n}',countNoun(seats,'seat')); // 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-1. Was: DB.lang==='ar'?`بقي ${N(seats)} ${seats===1?'مقعد':'مقاعد'}`:`${N(seats)} seats left`
 }
 /* session F part F5 (DECISIONS-F5 §3.1 item 7; owner F5 answer 2): a club not open to the student says why, as «اكتمل العدد»
    does — the first rule kitClubOpen names: 'grade' «غير متاح لصفّك», 'school' «غير متاح لمدرستك», 'gender' the club's own
@@ -8529,13 +8658,14 @@ function stuActivity(s){
   const cat=DB.lang==='ar'?a.category:(a.catEn||a.category);
   const loc=DB.lang==='ar'?a.location:(a.locEn||a.location);
   // tasks REUSE the existing .task component; the status WORD comes from Q.taskStatus like every other task (pass 2:
-  // a club task has no submission or grade feed, so it reads «متأخر» once its date passes, otherwise its due day)
+  // a club task has no submission or grade feed, so once its date passes its state is 'late' and the row reads «انتهى موعده»,
+  // otherwise its due day). 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §1; Q267 (a), PO1-D11 (8)): late:'actTaskPassed'. Was: «متأخر» once its date passes
   const taskRow=tk=>{
     const ts=Q.taskStatus(tk,s.id);
     return `<div class="task" style="--c:var(--brand)">
       <span class="lead-bar"></span><span style="flex:1;min-width:0"><b style="display:block">${esc(tk.title)}</b>
       <span class="small muted">${t('due')} <span class="num">${D(tk.due)}</span></span></span>
-      ${taskPill(ts,{upcoming:true})}</div>`;
+      ${taskPill(ts,{upcoming:true,late:'actTaskPassed'})}</div>`;
   };
   // cap + clash are live-derived (no flags). Cap dominates; otherwise show a clash note when this activity
   // would overlap an already-enrolled one. Both are honest, surfaced before the sign-up action.
@@ -8674,7 +8804,7 @@ function stuWgBlock(s,subjectId){
       <td class="num">${b.hasMarks?pct2(b.average*b.effectiveWeight/100):'—'}</td>
     </tr>`).join('');
   return `<div class="sec">
-    <h4>⚖️ ${t('gradeCurrent')}: <span class="num wg-cur">${wg.current!=null?pct2(wg.current):t('pNotRecorded')}</span> <span class="act-sample-chip">${DB.lang==='ar'?'بيانات تجريبية':'Sample'}</span></h4>
+    <h4>⚖️ ${t('gradeCurrent')}: <span class="num wg-cur">${wg.current!=null?pct2(wg.current):t('pNotRecorded')}</span> <span class="act-sample-chip">${t('sampleChip')}</span></h4>
     <table class="wg-t"><thead><tr><th>${t('wgCategory')}</th><th>${t('wgWeight')}</th><th>${t('wgMarked')}</th><th>${t('wgAvg')}</th><th>${t('wgContribution')}</th></tr></thead><tbody>${rows}</tbody></table>
     ${anyEmpty?`<div class="tiny muted" style="margin-top:.45rem">${t('wgRedistNote')}</div>`:''}
     <div class="tiny muted" style="margin-top:.3rem">${t('wgCurrentNote')}</div>
@@ -8727,16 +8857,17 @@ function examTypeLbl(k){ const e=EXAM_TYPES.find(x=>x[0]===k); return e?t(e[1]):
 function stuExams(s){
   const {upcoming,past}=Q.myExams(s);
   const unitTitle=e=>{ const u=DB.units.find(x=>x.id===e.unitId); return u?u.title:''; };
-  const sample=`<span class="act-sample-chip">${DB.lang==='ar'?'بيانات تجريبية':'Sample'}</span>`;
+  const sample=`<span class="act-sample-chip">${t('sampleChip')}</span>`;
   const left=e=>{ const sub=Q.sub(e.subjectId), u=unitTitle(e);
     return `<span class="exr-ic" style="--c:${sub.color}">${sub.icon}</span>
       <div style="flex:1;min-width:0"><b>${esc(e.title)}</b>
         <div class="small muted">${esc(subjectName(sub))}${u?` · ${esc(u)}`:''}</div></div>
       <span class="chip chip-gray">${examTypeLbl(e.type)}</span>`; };
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-8, the duration through countNoun(…,'minute') (a 5-minute exam would read «٥ دقائق»). Was: ${N(e.duration)} ${t('examMinutes')}. */
   const exRow=e=>`<div class="exr">${left(e)}
       <div style="text-align:center;min-width:104px">
         <div class="num" style="font-weight:800">${D(e.date)}</div>
-        <div class="tiny muted num">${t('examDuration')}: ${N(e.duration)} ${t('examMinutes')} · ${t('score')}: ${N(e.max)}</div>
+        <div class="tiny muted num">${t('examDuration')}: ${countNoun(e.duration,'minute')} · ${t('score')}: ${N(e.max)}</div>
       </div></div>`;
   /* a held exam with no mark yet (e5) reads «بانتظار الرصد» — the tasks' own word and neutral pill (Q.taskStatus
      'awaiting', session C part C2a), never «—/١٠» */
@@ -8747,18 +8878,18 @@ function stuExams(s){
         <div class="tiny muted num">${D(e.date)}</div>
       </div></div>`; };
   /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §1) — the footer under the two cards: sample data, and what the connected platform does (no later delivery). */
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): the two card heads take «label: n» («الامتحانات القادمة: ٢», «نتائج الامتحانات: ٣»),
+     SC1's form. Was: «‹label› — ‹n›» */
   return `<div class="page-head"><div><h1>📝 ${t('exams')}</h1><p class="muted">${esc(clsLabel(Q.cls(s.classId).name))} · ${esc(tx(DB.currentTerm))}</p></div></div>
     <div class="card" style="margin-bottom:1.2rem">
-      <div class="card-h"><h3>🗓️ ${t('examsUpcoming')} — <span class="num">${N(upcoming.length)}</span></h3>${sample}</div>
+      <div class="card-h"><h3>🗓️ ${t('examsUpcoming')}: <span class="num">${N(upcoming.length)}</span></h3>${sample}</div>
       ${upcoming.length?upcoming.map(exRow).join(''):`<div class="card-pad">${emptyState(t('noExamsUpcoming'))}</div>`}
     </div>
     <div class="card">
-      <div class="card-h"><h3>🏅 ${t('examResults')} — <span class="num">${N(past.length)}</span></h3>${sample}</div>
+      <div class="card-h"><h3>🏅 ${t('examResults')}: <span class="num">${N(past.length)}</span></h3>${sample}</div>
       ${past.length?past.map(resRow).join(''):`<div class="card-pad">${emptyState(t('noExamResults'))}</div>`}
     </div>
-    <p class="tiny muted" style="margin-top:.9rem;line-height:1.6">${DB.lang==='ar'
-      ?'العناصر أعلاه بيانات تجريبية؛ في المنصة المتصلة يصل جدول امتحاناتك ونتائجك الفعلية من معلّميك.'
-      :'The items above are sample data; on the connected platform your real exam schedule and results come from your teachers.'}</p>`;
+    <p class="tiny muted" style="margin-top:.9rem;line-height:1.6">${t('examsSampleNote')}</p>`;
 }
 
 function subjUnits(subjectId,grade){
@@ -8773,13 +8904,17 @@ function stuSubjects(s){
     const lessons=units.reduce((n,u)=>n+u.lessons.length,0);
     const mats=units.reduce((n,u)=>n+u.lessons.reduce((m,L)=>m+L.materials.length,0),0);
     const tch=teacherId?Q.tch(teacherId):null;   // 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 student, Subjects): the card's teacher is the name as shown (personName). Was: tch.name
+    /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-6, the card's three counts as labels (the teacher's card in the student's dress; the paperclip count gains its label,
+       PO1-D10; the emoji stay); in Arabic «،» after each count, never « · » beside a digit (PO1-D14, T-71), English « · ». Was: «‹n› الوحدة · ‹n›
+       الدرس · ‹n›» with unit and lesson. */
+    const SEPN=DB.lang==='ar'?'،':' ·';
     return `<button class="subj-card" style="--c:${sub.color}" onclick="DB.ui.subject='${subjectId}';setView('subject')">
       <div class="sc-top">
         <span class="sc-ic" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface))">${sub.icon}</span>
         <div class="sc-title"><b>${esc(subjectName(sub))}</b>${tch?`<small>${esc(personName(tch))}</small>`:''}</div>
       </div>
       <div class="sc-foot">
-        <div class="sc-prog"><span class="small muted">📚 <span class="num">${N(units.length)}</span> ${t('unit')} · 📄 <span class="num">${N(lessons)}</span> ${t('lesson')} · 📎 <span class="num">${N(mats)}</span></span></div>
+        <div class="sc-prog"><span class="small muted">📚 ${t('unitsN')}: <span class="num">${N(units.length)}</span>${SEPN} 📄 ${t('lessonsN')}: <span class="num">${N(lessons)}</span>${SEPN} 📎 ${t('filesN')}: <span class="num">${N(mats)}</span></span></div>
       </div>
       <span class="sc-cta small">${t('viewDetails')} ${chevronInline()}</span>
     </button>`;
@@ -8789,11 +8924,11 @@ function stuSubjects(s){
 }
 
 // file-type helpers (derived from the real file name; no fabricated counts)
-function matExt(name){ const m=/\.([a-z0-9]+)$/i.exec(name||''); return m?m[1].toUpperCase():(DB.lang==='ar'?'ملف':'FILE'); }
-function matKind(name){ const e=matExt(name).toLowerCase();
-  const ar={pdf:'مستند',doc:'مستند',docx:'مستند',ppt:'عرض تقديمي',pptx:'عرض تقديمي',xls:'جدول',xlsx:'جدول',png:'صورة',jpg:'صورة',jpeg:'صورة',gif:'صورة',mp4:'فيديو',mp3:'تسجيل صوتي',zip:'حزمة'};
-  const en={pdf:'Document',doc:'Document',docx:'Document',ppt:'Slides',pptx:'Slides',xls:'Spreadsheet',xlsx:'Spreadsheet',png:'Image',jpg:'Image',jpeg:'Image',gif:'Image',mp4:'Video',mp3:'Audio',zip:'Archive'};
-  return DB.lang==='ar'?(ar[e]||'ملف'):(en[e]||'File'); }
+function matExt(name){ const m=/\.([a-z0-9]+)$/i.exec(name||''); return m?m[1].toUpperCase():t('matNoExt'); }
+/* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §10; PO1-D11 (6)): the kind words in keys (matKind*), the extension map keeps its keys; matExt's fallback is
+   matNoExt. Words unchanged. Was: two inline tables {pdf:'مستند',…} / {pdf:'Document',…} and the fallbacks 'ملف' / 'File', 'ملف' / 'FILE'. */
+const MAT_KIND={pdf:'matKindDoc',doc:'matKindDoc',docx:'matKindDoc',ppt:'matKindSlides',pptx:'matKindSlides',xls:'matKindSheet',xlsx:'matKindSheet',png:'matKindImage',jpg:'matKindImage',jpeg:'matKindImage',gif:'matKindImage',mp4:'matKindVideo',mp3:'matKindAudio',zip:'matKindZip'};
+function matKind(name){ const e=matExt(name).toLowerCase(); return t(MAT_KIND[e]||'matKindFile'); }
 
 function stuSubject(s){
   const subjectId=DB.ui.subject;
@@ -8811,7 +8946,7 @@ function stuSubject(s){
               <span class="mfile-tag">${matExt(mt.name)}</span>
               <div class="mfile-info"><div class="mfile-name">${esc(mt.name)}</div><div class="mfile-meta num">${matKind(mt.name)}</div></div>
             </div>
-            <button class="mfile-dl" onclick="downloadMaterialAt('${u.id}',${li},${mi})">${icon('download',{size:16})} ${DB.lang==='ar'?'تحميل':'Download'}</button>
+            <button class="mfile-dl" onclick="downloadMaterialAt('${u.id}',${li},${mi})">${icon('download',{size:16})} ${t('matDownload')}</button>
           </div>`).join('')}</div>`
         : `<div class="mat-empty">${t('noMaterialsYet')}</div>`;
       return `<div class="mlesson">
@@ -8819,8 +8954,10 @@ function stuSubject(s){
         ${files}
       </div>`;
     }).join('');
+    /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10, PO1-D14): ST-5, the unit head's counts as labels «الدروس: ‹n›، الملفات: ‹n›» /
+       "Lessons: ‹n› · Files: ‹n›" (in Arabic «،», never « · » beside a digit: T-71). Was: «‹n› دروس · ‹n› ملفات». */
     return `<section class="munit">
-      <div class="munit-h"><h3 class="munit-t">${esc(u.title)}</h3><span class="munit-c num">${N(lessonCount)} ${t('lessonsN')} · ${N(fileCount)} ${t('filesN')}</span></div>
+      <div class="munit-h"><h3 class="munit-t">${esc(u.title)}</h3><span class="munit-c num">${t('lessonsN')}: ${N(lessonCount)}${DB.lang==='ar'?'، ':' · '}${t('filesN')}: ${N(fileCount)}</span></div>
       ${lessons}
     </section>`;
   }).join('');
@@ -8872,9 +9009,13 @@ function stuAttendance(s){
      absences (t('marginBelowReq')), whatever the budget; a used-up budget keeps its own sentence; otherwise the margin.
      Session F part F5: both tests compare the whole percent the line prints (pct = Math.round), never the raw rate */
   const below=Math.round(att.rate)<req;
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §2; Q264): the used-up sentence takes «؛» / ";" for the em dash. Was: «لقد استنفدت
+     رصيد الغياب المسموح به — أي غياب إضافي …» / "You have used up your absence budget — any further absence …" */
   const marginLine=DB.lang==='ar'
-    ? `حضورك ${pct(att.rate)}، وهو ${!below?'أعلى من':'أقل من'} الحدّ المطلوب (${pct(req)}). ${below?t('marginBelowReq'):margin>0?`يمكنك التغيّب حتى ${N(margin)} ${margin===1?'يوم':'أيام'} إضافية قبل التأثير على وضعك.`:'لقد استنفدت رصيد الغياب المسموح به — أي غياب إضافي سيؤثّر على وضعك.'}`
-    : `Your attendance is ${pct(att.rate)}, ${!below?'above':'below'} the required threshold (${pct(req)}). ${below?t('marginBelowReq'):margin>0?`You can miss up to ${margin} more day${margin===1?'':'s'} before it affects your standing.`:'You have used up your absence budget — any further absence will affect your standing.'}`;
+    ? `حضورك ${pct(att.rate)}، وهو ${!below?'أعلى من':'أقل من'} الحدّ المطلوب (${pct(req)}). ${below?t('marginBelowReq'):margin>0?t('marginCanMiss').replace('{n}',countNoun(margin,'dayMore',true)):'لقد استنفدت رصيد الغياب المسموح به؛ أي غياب إضافي سيؤثّر على وضعك.'}`
+    : `Your attendance is ${pct(att.rate)}, ${!below?'above':'below'} the required threshold (${pct(req)}). ${below?t('marginBelowReq'):margin>0?t('marginCanMiss').replace('{n}',countNoun(margin,'dayMore',true)):'You have used up your absence budget; any further absence will affect your standing.'}`;
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-2: the margin sentence (both languages) through marginCanMiss and countNoun(margin,'dayMore',true); ST-3: the budget caption
+     «‹budgetUsed›: ‹n› ‹outOf› ‹m›». Was: «يمكنك التغيّب حتى ‹n› ‹يوم|أيام› إضافية …» / "… ‹n› more day‹s› …"; «‹n› مستخدمة من أصل ‹m› يوم غياب». */
   const dots=Array.from({length:allowed},(_,i)=>`<span class="att-dot ${i<usedAbs?'on':''}"></span>`).join('');
   // ----- month grid for the currently-viewed month -----
   const ym=DB.ui.attMonth, [y,m]=ym.split('-').map(Number);
@@ -8910,7 +9051,7 @@ function stuAttendance(s){
       </div>
       <div class="att-meter-cap" dir="ltr"><span class="num" dir="${DB.lang==='ar'?'rtl':'ltr'}">${pct(0)}</span><span class="num" dir="${DB.lang==='ar'?'rtl':'ltr'}">${pct(100)}</span></div>
       <div class="att-dots">${dots}</div>
-      <div class="att-dots-cap"><b class="num">${N(usedAbs)}</b> ${t('budgetUsed')} <b class="num">${N(allowed)}</b> ${t('absenceDays')}</div>
+      <div class="att-dots-cap">${t('budgetUsed')}: <b class="num">${N(usedAbs)}</b> ${t('outOf')} <b class="num">${N(allowed)}</b></div>
       <p class="att-margin-line">${marginLine}</p>
     </div>
     <div class="att-body">
@@ -9072,7 +9213,8 @@ function stuSearch(s){
   const subs=Q.cls(s.classId).subjects.map(x=>Q.sub(x.subjectId)).filter(su=>subjectName(su).toLowerCase().includes(q)||su.en.toLowerCase().includes(q));
   const anns=DB.announcements.filter(an=>an.classId===s.classId&&(an.title.toLowerCase().includes(q)||an.body.toLowerCase().includes(q)));
   const none=!asg.length&&!subs.length&&!anns.length;
-  return `<div class="page-head"><h1>${t('search')} «${esc(DB.ui.q)}»</h1></div>
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §5): searchHead, the query through a replacer function (a typed $& stays as typed). Was: ${t('search')} «${esc(DB.ui.q)}» */
+  return `<div class="page-head"><h1>${t('searchHead').replace('{q}',()=>esc(DB.ui.q))}</h1></div>
     ${none?emptyState(t('noResults'),icon('search',{size:24})):''}
     ${asg.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('clipboard',{size:18})} ${t('assignments')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.5rem">${asg.map(a=>{const su=Q.sub(a.subjectId);return `<button class="task" style="--c:${su.color}" onclick="openAssignment('${a.id}')"><span class="lead-bar"></span><span style="flex:1"><b>${esc(a.title)}</b><div class="small muted">${esc(subjectName(su))}</div></span>${taskPill(Q.taskStatus(a,s.id),{upcoming:true})}</button>`;}).join('')}</div></div>`:''}
     ${subs.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('award',{size:18})} ${t('subjects')}</h3></div><div class="card-pad" style="display:flex;gap:.5rem;flex-wrap:wrap">${subs.map(su=>`<span class="chip" style="background:color-mix(in srgb,${su.color} 14%,var(--surface));color:${su.color}">${subDot(su)} ${esc(subjectName(su))}</span>`).join('')}</div></div>`:''}
