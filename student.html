@@ -428,6 +428,12 @@ tbody tr:hover{background:var(--surface-2)}
 /* §badges: per-thread unread count in the list — brand (in-list accent); the nav-level badge is the red one.
    Same source as the badges (Q.threadUnread), so the list and the tab bar can never disagree. */
 .thread.unread b{font-weight:800}
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form P, PO2-D6; owner Q269 (a), Q294 (a)): an own-message preview is two flex children of the
+   box: «أنت:» / "You:" (with the not-sent glyph) keeps the page's side and its trailing space (white-space:pre), the message's
+   text follows it in its own direction and takes the ellipsis. Was: one inline run, so the prefix decided the text's direction */
+.thread small.th-two{display:flex;align-items:baseline}
+.thread small.th-two>.th-you{flex:none;white-space:pre}
+.thread small.th-two>.th-pb{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .thread-cnt{flex:none;min-width:1.3rem;height:1.3rem;padding:0 .35rem;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:#fff;border-radius:999px;font-size:.7rem;font-weight:800}
 .chat{display:flex;flex-direction:column;height:100%}
 .chat-head{padding:1rem 1.2rem;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.7rem}
@@ -1337,12 +1343,40 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 button.timeline-item{width:calc(100% + .9rem);margin-inline:-.45rem;padding-inline:.45rem;text-align:start;font:inherit;color:inherit;background:none;border:0;border-radius:10px;cursor:pointer;transition:background var(--t)}
 button.timeline-item:hover{background:var(--surface-2)}
 .ti-main{flex:1;min-width:0;display:flex;flex-direction:column}
+/* 2026-12-14 PO2 (DECISIONS-PO2 §8; survey B §C.3; the teacher's P8 rules): the skip link «تخطَّ إلى المحتوى» (.skip-link) is the page's
+   first Tab stop, off screen until it has focus; Enter puts focus on the page's main heading (skipToMain). It is fixed, so the
+   .shell grid gives it no cell. A heading focused as a landing point (tabindex -1 only while focused) draws no ring at every width
+   (the top-level copy of the §drawer rule); #main likewise. Was: no skip link; the no-ring rule at 860 px and below only.
+   2026-12-15 PO2 (PO2-D29): while hidden the link keeps no stacking order (z-index:auto); with focus it draws above everything
+   (z-index 400) as before. A hidden link with z-index 400 changed the attachment panel's corners at 390 by a few pixels (measured:
+   plans/polish/po2-skip-proof.sh). The teacher, the school and the district keep their rule: they drew it before PO2.
+   Was: .skip-link:not(:focus) without z-index:auto */
+.skip-link{position:fixed;top:.6rem;inset-inline-start:.6rem;z-index:400;padding:.65rem 1rem;border-radius:10px;background:var(--surface);color:var(--ink);border:1.5px solid var(--brand);font-weight:800;font-size:.9rem;text-decoration:none;box-shadow:var(--sh-3)}
+.skip-link:not(:focus){z-index:auto;clip-path:inset(50%);width:1px;height:1px;padding:0;border:0;overflow:hidden;white-space:nowrap}
+.content :is(h1,h2,h3)[tabindex="-1"]:focus,#main[tabindex="-1"]:focus,.auth-card h2[tabindex="-1"]:focus{outline:none}
 /* BUILD 8 — the announcement preview is the whole body, clamped to two lines by CSS: the browser draws the ONE
    ellipsis only when it cuts, and a body that fits keeps its own full stop. dir="auto" keeps a body in its own
    direction; it still aligns with the page (Chrome does not resolve match-parent — session 1's rule) */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §6; owner Q262 (b), Q299 (a)): the posts' line between the «الإعلانات» card's head and its list, at
+   the card's own inset; the list under it starts closer. Was: no line */
+.dash-anns-lang{margin:0;padding:.85rem 1.3rem 0}
+.dash-anns-lang+.card-pad{padding-top:.75rem}
 .ann-prev{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 [dir="rtl"] .ann-prev{text-align:right}
 [dir="ltr"] .ann-prev{text-align:left}
+/* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a)): a stored text keeps its own direction in both languages (dir="auto")
+   and aligns with the page: the parent's PV rule with its Arabic twin (Chrome does not resolve text-align:match-parent there).
+   Was: no rule (the class is new in this portal). */
+html[dir="rtl"] .tw-own{text-align:right}
+html[dir="ltr"] .tw-own{text-align:left}
+/* 2026-12-13 PO2 (DECISIONS-PO2 §4, PO2-D1; the owner's addition: "the fields where people type words ... take dir="auto" too, in
+   every portal"): a typing field with dir="auto" keeps the page's BOX (direction: the placeholder, the caret, the grip, the start
+   padding and the clear button stay on the page's side, so an empty field draws as before) and the page's side for its text, while
+   each line of its TEXT reads in its own direction (unicode-bidi:plaintext: Arabic typed on an English screen, English on an Arabic
+   one). Measured in plans/polish/po2-probes/. Was: no rule (no field carried dir="auto"). */
+:is(input,textarea)[dir="auto"]{direction:inherit;unicode-bidi:plaintext}
+html[dir="rtl"] :is(input,textarea)[dir="auto"]{text-align:right}
+html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 /* C — text only a screen reader hears: a calendar item's status, and its subject in month view (only a dot shows) */
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 /* ===== §attachments (css) — the +, the chips, attachments inside a bubble, the «واجب» picker, the viewer ====
@@ -1836,8 +1870,8 @@ const T = {
      an empty send silent, the count and the dot unspoken). */
   msgBox:{ar:'اكتب رسالة',en:'Type a message'},
   msgEmpty:{ar:'اكتب رسالة أو أرفق ملفًا',en:'Write a message or attach a file'},
-  unreadWord:{ar:'غير مقروءة',en:'unread'},
-  ntfUnread:{ar:'غير مقروء',en:'unread'},
+  unreadWord:{ar:'غير مقروءة',en:'Unread'}, // 2026-12-14 PO2 (DECISIONS-PO2 §7; owner Q301 (a)): "Unread" capitalised (a hidden word that opens its phrase). Was: 'unread'
+  ntfUnread:{ar:'غير مقروء',en:'Unread'}, // 2026-12-14 PO2 (DECISIONS-PO2 §7; owner Q301 (a)): "Unread". Was: 'unread'
   send:{ar:'إرسال',en:'Send'},
   selectConversation:{ar:'اختر محادثة لعرضها',en:'Select a conversation'},
   msgNotSent:{ar:'لم تُرسل',en:'Not sent'},
@@ -2160,6 +2194,13 @@ const T = {
   heroPt3:{ar:'تابع درجاتك وتقدّمك',en:'Track your grades & progress'}, // 2026-11-15 font part (DECISIONS-FONT §1.1): no timing claim — the manual (C-2) has marks reach the portal, never "live" (was «تابع درجاتك وتقدّمك لحظياً» / "Track grades & progress live")
   dashLead:{ar:'إليك ما ينتظرك اليوم',en:'Here’s what’s on your plate today'},
   menuA11y:{ar:'القائمة',en:'Menu'},
+  // 2026-12-14 PO2 (DECISIONS-PO2 §8; survey B §C.3): the skip link's words and the tab bar's name, the teacher's keys. Was: none
+  skipToContent:{ar:'تخطَّ إلى المحتوى',en:'Skip to content'},
+  tabBarA11y:{ar:'التنقّل السريع',en:'Quick navigation'},
+  // 2026-12-14 PO2 (DECISIONS-PO2 §7; owner Q273 (a), Q306 (a)): the account button's name «قائمة الحساب: ‹الاسم›» / "Account menu:
+  // ‹name›" (acctMenuA11y) and the breadcrumb's name (crumbsA11y, the teacher's key). Was: no keys
+  acctMenuA11y:{ar:'قائمة الحساب',en:'Account menu'},
+  crumbsA11y:{ar:'مسار الصفحة',en:'Breadcrumb'},
   prevMonth:{ar:'الشهر السابق',en:'Previous month'},
   nextMonth:{ar:'الشهر التالي',en:'Next month'},
   /* §tasks + §calendar — pass 2 (2026-10-05): ONE status vocabulary (Q.taskStatus), day words, the phone calendar */
@@ -2196,6 +2237,10 @@ const T = {
   matKindZip:{ar:'حزمة',en:'Archive'},
   matKindFile:{ar:'ملف',en:'File'},
   notifSortLead:{ar:'مرتّبة حسب الأولوية',en:'Sorted by priority'},
+  // 2026-12-14 PO2 (DECISIONS-PO2 §6; owner Q262 (b), Q299 (a)): the posts' line under the lead of «الإشعارات» (ntfLangNote) and on the
+  // home's «الإعلانات» card (annLangNote), shown only when a post or message there is in the other language. Was: no line
+  ntfLangNote:{ar:'تظهر المنشورات والرسائل باللغة التي كُتبت بها.',en:'Posts and messages appear in the language they were written in.'},
+  annLangNote:{ar:'تظهر المنشورات باللغة التي كُتبت بها.',en:'Posts appear in the language they were written in.'},
   notifSampleNote:{ar:'العناصر الموسومة «بيانات تجريبية» أمثلة على ما يصلك في المنصة المتصلة، مثل رسالة بثّ من معلّمك إلى شعبتك أو تذكير بموعد واجب؛ النسخة التجريبية لا تستقبل إشعارات حيّة.',en:'“Sample”-marked items are examples of what reaches you on the connected platform, such as a broadcast from your teacher to your section or a task due-date reminder; the demo receives no live notices.'},
   examsSampleNote:{ar:'العناصر أعلاه بيانات تجريبية؛ في المنصة المتصلة يصل جدول امتحاناتك ونتائجك الفعلية من معلّميك.',en:'The items above are sample data; on the connected platform your real exam schedule and results come from your teachers.'},
   close:{ar:'إغلاق',en:'Close'},
@@ -2288,7 +2333,7 @@ function dueWord(iso){
 function dueWordHtml(iso){ const w=dueWord(iso); return w.today?`<b class="due-today">${esc(w.text)}</b>`:`<span class="num">${esc(w.text)}</span>`; }
 /* ===== §sample data — written by tools/sample.mjs from data/sample.json; never edit by hand =========
    ONE frozen set of plain sample records, byte-identical in all five portals (gate: tools/blocks.mjs 'sample').
-   part E3 · source md5 9294fddc · 1664 records · meta.clock.today 2026-06-14 · nowMin 575 */
+   part E3 · source md5 cc7d8f4a · 1664 records · meta.clock.today 2026-06-14 · nowMin 575 */
 const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "meta":{"version":"E3","lineage":"seed","clock":{"today":"2026-06-14","nowMin":575,"tz":"Asia/Kuwait","schoolDays":[0,1,2,3,4]},"demoPassword":"1234","demoSchoolId":"sch_fayhaa"},
 "policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2}},
@@ -2652,11 +2697,11 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"wp_sub_en_gl9_w11","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph (continued)"},
 {"id":"wp_sub_en_gl9_w12","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u9_2","title":"Unit 7: Our Heritage (review)"},
 {"id":"wp_sub_isl_gl5_w01","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)"},
-{"id":"wp_sub_isl_gl5_w02","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w03","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w04","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w05","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w06","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
+{"id":"wp_sub_isl_gl5_w02","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w03","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w04","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w05","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w06","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
 {"id":"wp_sub_isl_gl5_w07","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u5_2","title":"أحكام النون الساكنة"},
 {"id":"wp_sub_isl_gl5_w08","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u5_2","title":"أحكام النون الساكنة (متابعة)"},
 {"id":"wp_sub_isl_gl5_w09","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u5_2","title":"أحكام النون الساكنة (متابعة)"},
@@ -4424,14 +4469,16 @@ const TAXO={
   'أ':'A','ب':'B','ج':'C','د':'D',
 };
 function tx(s){ return DB.lang==='ar' ? s : (TAXO[s]||s); }
-/* «الصف الخامس، شعبة أ» → "Grade 5 · Section A", derived through tx() so there
+/* «الصف الخامس، شعبة أ» → "Grade 5, Section A" (2026-12-13 PO2, owner Q297 (a). Was: "Grade 5 · Section A"), derived through tx() so there
    is never a second hardcoded list of grade names to drift. (2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition): the data's form. Was: «الصف الخامس — شعبة أ») */
 function clsLabel(nm){
   if(DB.lang==='ar'||!nm) return nm;
   /* 2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition): the data's section name reads «الصف الخامس، شعبة أ», so the label is
      read at «، شعبة»; the English it draws is unchanged ("Grade 5 · Section A"). Was: \s*—\s*شعبة (the em dash) */
   const m=String(nm).match(/^(.*?)\s*،\s*شعبة\s*(\S+)$/);
-  return m ? `${tx(m[1].trim())} · Section ${tx(m[2])}` : tx(nm);
+  /* 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q297 (a)): the English full label reads "Grade 5, Section A", with the comma the
+     Arabic name has; the Arabic is the stored name, unchanged. Was: "Grade 5 · Section A" */
+  return m ? `${tx(m[1].trim())}, Section ${tx(m[2])}` : tx(nm);
 }
 function bi(o){ return o?(DB.lang==='ar'?o.ar:(o.en||o.ar)):''; }
 /* A range reads START-first in both directions — and it already does with the
@@ -4469,10 +4516,24 @@ function chartDay(iso){ const d=new Date(iso+'T12:00:00');
    in both languages. A row without titleK or by still shows its title. */
 function nTitle(x){ return x.titleK?t(x.titleK,x.g):x.by?(personName(Q.tch(x.by))||'—'):x.title; }   // 2026-11-19 P11b (DECISIONS-P11b §1): + the by branch; '—' when Q.tch does not resolve the sender (review F5; none in the demo data). Was: x.titleK?t(x.titleK,x.g):x.title
 function nBody(x){ const b=x.bodyBi?bi(x.bodyBi):x.body;
-  return x.score?`${b}: ${N(x.score.g)}/${N(x.score.max)}`:b; } // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): «‹title›: ‹g›/‹max›», the score after a colon. Was: ' — '
+  return x.score?`${b}${DB.lang==='ar'?'، ':' · '}${N(x.score.g)}/${N(x.score.max)}`:b; } // 2026-12-13 PO2 (DECISIONS-PO2 §5 form 3; owner Q295 (a), Q298 (a)): «‹title›، ‹g›/‹max›» / "‹title› · ‹g›/‹max›": no second colon after a stored title, «،» in Arabic where the mark's figure follows; one line, the same in the four copies (student, teacher, parent, school). Was: `${b}: …` (PO1, Q264)
 function fmtMin(m){ return clockText(m); } // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): the 12-hour form «٧:٣٠ ص» / "7:30 AM". Was: N(h+':'+mm), 24-hour
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+/* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a), Q317 (a)): every stored text keeps its own direction, in both
+   languages. Four helpers, the same text in the five portals (not a gated block):
+   txtDir(s)  'rtl', 'ltr' or null: the direction of the first Arabic or Latin letter of s, which is what dir="auto" resolves
+              for the product's two scripts; digits (Arabic-Indic too), punctuation and symbols decide nothing.
+   ownAt(s)   the attributes of an element that holds the stored text s alone: dir="auto", and lang="ar" or lang="en" only when
+              the text's language is not the screen's.
+   ownSp(s)   the stored text s, escaped, in its own span: for a composed line. No text gives no span.
+   ownIso(s)  s between U+2068 and U+2069: for plain text that is not markup (a toast, a title, a confirm(), an option). It
+              does not escape (esc() goes around it where it lands in markup). No text gives no isolates.
+   Was: no helper read a text's direction. Backend: none (presentational). */
+function txtDir(s){ const m=/(?=\p{L})[\p{Script=Arabic}\p{Script=Latin}]/u.exec(String(s==null?'':s)); return !m?null:/\p{Script=Arabic}/u.test(m[0])?'rtl':'ltr'; }
+function ownAt(s){ const d=txtDir(s); return ' dir="auto"'+(d&&d!==(DB.lang==='ar'?'rtl':'ltr')?(d==='rtl'?' lang="ar"':' lang="en"'):''); }
+function ownSp(s){ const x=String(s==null?'':s); return x?`<span${ownAt(x)}>${esc(x)}</span>`:''; }
+function ownIso(s){ const x=String(s==null?'':s); return x?'\u2068'+x+'\u2069':''; }
 function pct(n){return `${N(Math.round(n))}${DB.lang==='ar'?'٪':'%'}`;}
 /* ---------- chart direction ----------
    A chart's horizontal axis is a reading sequence: index 0 sits on the
@@ -5410,6 +5471,8 @@ function msgAttachVet(role,list,owns){
    2026-11-19 P11b (DECISIONS-P11b §2; plan §2.5, Q6): a row is found by either spelling of its name: the portal's row may carry
    `hay` (both spellings, kitNameHay), else its name is searched; msgPickFold also drops periods, hyphens and apostrophes, so
    "al enezi", "alenezi" and "Al-Enezi" find the same row. Was: the name only, spaces only. Backend: none — per-device view. */
+/* 2026-12-13 PO2 (DECISIONS-PO2 §4; the owner's addition, PO2-D8): the search field takes dir="auto", so a typed name keeps
+   its own order on either screen. Was: no dir on the field. */
 function msgPickToggle(on){
   const was=!!DB.ui.msgPick;
   DB.ui.msgPick=(on===undefined)?!DB.ui.msgPick:!!on;
@@ -5499,7 +5562,7 @@ function msgPickOverlay(){
   return `<div class="mpick-bg" onclick="if(event.target===this)msgPickToggle(false)"><div class="mpick" role="dialog" aria-modal="true" aria-label="${esc(t('newMessage'))}">
     <div class="mpick-h"><b>${t('newMessage')}</b><button class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgPickToggle(false)">✕</button></div>
     <div class="mpick-note">${icon('users',{size:14})}<span>${t('msgPickPolicy')}</span></div>
-    <div class="mpick-s"><input id="msgPickQ" type="search" autocomplete="off" aria-label="${esc(t('msgPickSearch'))}" placeholder="${esc(t('msgPickSearch'))}" value="${esc(DB.ui.msgPickQ||'')}" oninput="msgPickSearch(this.value)"></div>
+    <div class="mpick-s"><input id="msgPickQ" type="search" dir="auto" autocomplete="off" aria-label="${esc(t('msgPickSearch'))}" placeholder="${esc(t('msgPickSearch'))}" value="${esc(DB.ui.msgPickQ||'')}" oninput="msgPickSearch(this.value)"></div>
     <div class="mpick-b" onclick="msgPickAfter(event)">${body}${q?'':msgPickEmptyGroups(all)}</div>
   </div></div>`;
 }
@@ -5517,6 +5580,10 @@ function msgPickOverlay(){
    Laptop: a round ⋯ just outside the bubble, shown on hover or keyboard focus. Phone: a long-press
    (touch or pen, 400 ms) or the small ⋯ after the time lifts a copy of the bubble over a dimmed, blurred
    conversation. Colour: the fills come from the portal's own bubble tokens; the menu is ink. */
+/* 2026-12-13 PO2 (DECISIONS-PO2 §0, §4, §5, §8; owner Q275 (a), Q298 (a), the typing fields; PO2-D8): the report sheet's quoted
+   text sits in its own span (dir="auto"); the edit box and the report note take dir="auto"; in Arabic «،» stands where a time
+   touches the separator (the caption before «لم تُرسل», msgReportedTag, and msgEditedTag unless the reported mark follows it),
+   English keeps « · ». Was: the quote a bare text run, no dir on the two fields, « · » in both languages. */
 function msgKeyParts(k){ const i=k.indexOf('#'); return [k.slice(0,i),k.slice(i+1)]; }
 /* ---- the conversation view ------------------------------------------------------------------------
    msgBubbles(rows, other) — rows from the portal's Q.msgRows, oldest first; other = {name, av}: the
@@ -5556,7 +5623,7 @@ function msgBubble(r,last,other,tab){
   if(r.deleted) return `<div class="bubble-msg msg-b ${side} gone${last?' tail':''}">${t('msgDeleted')}<div class="ts num">${esc(r.tm)}</div></div>`;
   if(DB.ui.msgEdit===r.k) return msgEditBox(r.k,r.text);
   const has=msgMenuItems(r).length;
-  const cap=`${msgEditedTag(r)}${msgReportedTag(r.key,r.id)}${esc(r.tm)}${r.pending?`${r.tm?' · ':''}<span class="msg-pend">${msgGlyph('clock',11)}${t('msgNotSent')}</span>`:''}`;
+  const cap=`${msgEditedTag(r)}${msgReportedTag(r.key,r.id)}${esc(r.tm)}${r.pending?`${r.tm?(DB.lang==='ar'?'، ':' · '):''}<span class="msg-pend">${msgGlyph('clock',11)}${t('msgNotSent')}</span>`:''}`;
   return `<div class="bubble-msg msg-b ${side}${r.pending?' pending':''}${last?' tail':''}" role="group" aria-label="${esc(r.mine?t('msgYouLabel'):((other&&other.name)||''))}" data-mk="${esc(r.k)}" tabindex="${tab?'0':'-1'}" onkeydown="msgBubbleKey(event)">`
     +`${msgAttHTML(r,tab)}<div class="msg-tx" dir="auto">${esc(r.text)}</div><div class="ts num">${cap}${has?msgMenuBtn(r.k):''}</div>${has?msgMoreBtn(r.k):''}</div>`;
 }
@@ -5766,7 +5833,7 @@ msgWire();
    sending — an edit cannot be used to slip past it. */
 function msgEditBox(k,text){
   return `<div class="bubble-msg me editing">
-    <textarea id="msgEditIn" class="msg-edit-in" aria-label="${esc(t('msgEditLabel'))}" onkeydown="if(event.key==='Escape'){event.stopPropagation();msgCancelEdit();}">${esc(text)}</textarea>
+    <textarea id="msgEditIn" class="msg-edit-in" dir="auto" aria-label="${esc(t('msgEditLabel'))}" onkeydown="if(event.key==='Escape'){event.stopPropagation();msgCancelEdit();}">${esc(text)}</textarea>
     ${msgAttEditHTML(k)}
     <div class="msg-edit-act">
       <button type="button" class="btn btn-primary btn-sm" onclick="msgSaveEdit('${k}')">${t('msgSave')}</button>
@@ -5795,7 +5862,7 @@ function msgGlyph(name,size){
 /* the «مُعدّلة» marker — FIRST in the caption's reading order, in the bubble's own text colour at
    medium weight (never the caption grey, never a status colour). It returns its own trailing
    separator so every caption can simply prepend it. */
-function msgEditedTag(m){ return m.edited?`<span class="msg-edited">${msgGlyph('pencil')}${t('msgEdited')}</span> · `:''; }
+function msgEditedTag(m){ return m.edited?`<span class="msg-edited">${msgGlyph('pencil')}${t('msgEdited')}</span>${DB.lang==='ar'&&!Q.msgReported(m.key,m.id)?'، ':' · '}`:''; }
 /* the small not-sent glyph for the conversation list, with an accessible label */
 function msgNotSentIcon(){ return `<span class="msg-notsent" role="img" aria-label="${esc(t('msgNotSent'))}" title="${esc(t('msgNotSent'))}">${msgGlyph('clock',12)}</span>`; }
 /* ONE neutral line per conversation, directly above the typing box. The bubbles themselves now say
@@ -5843,10 +5910,10 @@ function msgReportSheet(){
   return `<div class="mpick-bg" onclick="if(event.target===this)msgReportClose()"><div class="mpick mrep" role="dialog" aria-modal="true" aria-labelledby="mrepTitle" tabindex="-1" onkeydown="if(event.key==='Escape'){event.stopPropagation();msgReportClose();}">
     <div class="mpick-h"><b id="mrepTitle">${t('msgReport')}</b><button type="button" class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgReportClose()">✕</button></div>
     <div class="mpick-b mrep-b">
-      <div class="mrep-quote"><span class="mrep-who">${esc(snap.writer.name)}</span>${esc(snap.msg.text)}</div>
+      <div class="mrep-quote"><span class="mrep-who">${esc(snap.writer.name)}</span><span dir="auto">${esc(snap.msg.text)}</span></div>
       <fieldset class="mrep-f" role="radiogroup" aria-required="true"><legend class="mrep-l">${t('msgReportReason')}</legend>${opts}</fieldset>
       <label class="mrep-l" for="mrep_note">${t('msgReportNote')}</label>
-      <textarea id="mrep_note" class="mrep-ta" rows="3" oninput="DB.ui.msgReportNote=this.value">${esc(DB.ui.msgReportNote||'')}</textarea>
+      <textarea id="mrep_note" class="mrep-ta" dir="auto" rows="3" oninput="DB.ui.msgReportNote=this.value">${esc(DB.ui.msgReportNote||'')}</textarea>
       <div class="mpick-note">${msgGlyph('info',14)}<span>${t(routeKey)}</span></div>
     </div>
     <div class="mrep-act"><button type="button" class="btn btn-ghost btn-sm" onclick="msgReportClose()">${t('msgCancel')}</button><button type="button" class="btn btn-primary btn-sm" onclick="msgReportSubmit('${k}')">${t('msgReportSend')}</button></div>
@@ -5857,7 +5924,7 @@ function msgReportSheet(){
    Session D part D3 (2026-10-22; the plan's own-filing figure): a filing the portal holds as delivered — the shared
    block's sample reports, Q.msgReportFiled — reads «تم الإبلاغ» / 'Reported'; one filed on this device keeps
    «لم يُرسل البلاغ» (the demo sends nothing). */
-function msgReportedTag(key,id){ return Q.msgReported(key,id)?`<span class="msg-reported">${msgGlyph('info')}${t(Q.msgReportFiled(key,id)?'msgReportFiled':'msgReported')}</span> · `:''; }
+function msgReportedTag(key,id){ return Q.msgReported(key,id)?`<span class="msg-reported">${msgGlyph('info')}${t(Q.msgReportFiled(key,id)?'msgReportFiled':'msgReported')}</span>${DB.lang==='ar'?'، ':' · '}`:''; }
 
 /* ===== §attachments — the + beside the typing box, the chips, the attachments in a bubble, the viewer =====
    One block, byte-identical in the four conversation portals. Nothing in it decides who may do what: the rules
@@ -6097,6 +6164,9 @@ function msgAttPicked(row,input){
    break, so no typed query (a search box holds no line break) reads across the join. The match is today's lowercase indexOf,
    so an Arabic query finds exactly the rows it found before. A row without hay keeps today's data-q byte for byte (the
    student's and the teacher's rows name no person; the district has no rows). Was: the title, the subject and the group only. */
+/* 2026-12-13 PO2 (DECISIONS-PO2 §4, §5; the owner's addition, owner Q298 (a); PO2-D8): the search field takes dir="auto"; and a
+   file's line in a bubble joins its kind and its size with «،» in Arabic (the size's figure follows), « · » in English.
+   Was: no dir on the field; « · » in both languages. */
 function msgAsgOpen(ck){
   msgAttClose();
   const host=msgAttHost(), list=Q.msgAssignables(ck)||[];
@@ -6110,7 +6180,7 @@ function msgAsgOpen(ck){
   });
   host.insertAdjacentHTML('beforeend',`<div class="mpick-bg msg-asg-bg" id="msg-asg" onclick="if(event.target===this)msgAsgClose(true)"><div class="mpick msg-asg" role="dialog" aria-modal="true" aria-labelledby="msgAsgT" onkeydown="msgAsgKey(event)">
     <div class="mpick-h"><b id="msgAsgT">${t('msgAttAsgTitle')}</b><button type="button" class="mpick-x" aria-label="${esc(t('msgAttClose'))}" onclick="msgAsgClose(true)">${msgGlyph('x',16)}</button></div>
-    <div class="mpick-s"><input id="msgAsgQ" type="search" autocomplete="off" placeholder="${esc(t('msgAttAsgSearch'))}" aria-label="${esc(t('msgAttAsgSearch'))}" oninput="msgAsgFilter(this.value)"></div>
+    <div class="mpick-s"><input id="msgAsgQ" type="search" dir="auto" autocomplete="off" placeholder="${esc(t('msgAttAsgSearch'))}" aria-label="${esc(t('msgAttAsgSearch'))}" oninput="msgAsgFilter(this.value)"></div>
     <div class="mpick-b" id="msgAsgB">${list.length?rows:`<div class="mpick-empty">${t('msgAttAsgNone')}</div>`}<div class="mpick-empty msg-asg-none" hidden>${t('msgAttAsgNoMatch')}</div></div>
   </div></div>`);
   const q=document.getElementById('msgAsgQ'); if(q)q.focus();
@@ -6173,7 +6243,7 @@ function msgAttHTML(r,tab){
   L.forEach(a=>{
     if(a.kind==='file'){
       const ext=msgAttExt(a.name);
-      h+=`<button type="button" class="msg-att-f" data-att="${esc(r.k+'|'+a.id)}" tabindex="${ti}" aria-haspopup="dialog" onclick="msgAttPanel('${r.k}','${a.id}')">${msgGlyph('file',20)}<span class="msg-att-m"><b dir="auto">${esc(a.name)}</b><small>${esc(ext)}${a.size!=null?`${ext?' · ':''}${msgAttSize(a.size)}`:''}${a.sample?` <span class="msg-att-s">${t('msgAttSample')}</span>`:''}</small></span></button>`;
+      h+=`<button type="button" class="msg-att-f" data-att="${esc(r.k+'|'+a.id)}" tabindex="${ti}" aria-haspopup="dialog" onclick="msgAttPanel('${r.k}','${a.id}')">${msgGlyph('file',20)}<span class="msg-att-m"><b dir="auto">${esc(a.name)}</b><small>${esc(ext)}${a.size!=null?`${ext?(DB.lang==='ar'?'، ':' · '):''}${msgAttSize(a.size)}`:''}${a.sample?` <span class="msg-att-s">${t('msgAttSample')}</span>`:''}</small></span></button>`;
     }else if(a.kind==='assignment'){
       const q=Q.msgAssignment(a.ref)||{}, ok=!!q.ok, due=ok?q.due:a.due, sn=ok?q.subName:'';
       const inner=`<span class="msg-att-dot" style="--c:${esc(ok&&q.color?q.color:'var(--line)')}" aria-hidden="true"></span>`
@@ -6937,11 +7007,13 @@ function openDaySheet(iso){
   const s=me(); if(!s) return;
   const items=Q.studentAssignments(s).filter(a=>a.due===iso)
     .sort((a,b)=>subjectName(Q.sub(a.subjectId))<subjectName(Q.sub(b.subjectId))?-1:1);
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site S-m; owner Q269 (a), Q294 (a)): a task's title keeps its own direction on the
+     page's side (ownAt, .tw-own: a block). Was: <b style="display:block" dir="auto"> with no page-side rule */
   const body=items.length?`<div class="day-sheet">${items.map(a=>{
       const sub=Q.sub(a.subjectId), ts=Q.taskStatus(a,s.id);
       return `<button class="day-sheet-row" style="--c:${sub.color}" onclick="closeModal();openAssignment('${a.id}')">
         <span class="ds-ic" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface))">${sub.icon}</span>
-        <span style="flex:1;min-width:0;text-align:start"><b style="display:block" dir="auto">${esc(a.title)}</b><span class="small muted">${esc(subjectName(sub))}</span></span>
+        <span style="flex:1;min-width:0;text-align:start"><b style="display:block" class="tw-own"${ownAt(a.title)}>${esc(a.title)}</b><span class="small muted">${esc(subjectName(sub))}</span></span>
         ${taskPill(ts,{upcoming:true})}</button>`;
     }).join('')}</div>`:`<div class="empty"><span class="ic">${icon('party',{size:26})}</span>${t('noTasks')}</div>`;
   openModal(D(iso),body,'sheet');
@@ -7362,10 +7434,12 @@ function breadcrumb(trail){ // trail: [{label, view?, go?}] — go = the crumb's
      (measured: both languages pointed the same way). Emit the LTR-correct
      character once and let the bidi algorithm do the mirroring. */
   const sep=' › ';
-  return `<nav class="crumbs">${trail.map((c,i)=>{
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.10; owner Q306 (a)): the nav is named (crumbsA11y: «مسار الصفحة» / "Breadcrumb"),
+     the current crumb carries aria-current="page", the separator is aria-hidden (it was read aloud). Was: none of the three */
+  return `<nav class="crumbs" aria-label="${esc(t('crumbsA11y'))}">${trail.map((c,i)=>{
     const last=i===trail.length-1;
-    return last?`<span class="crumb-cur">${esc(c.label)}</span>`
-      :`<button class="crumb" onclick="${c.go||`setView('${c.view||'dashboard'}')`}">${esc(c.label)}</button><span class="crumb-sep">${sep}</span>`;
+    return last?`<span class="crumb-cur tw-own" aria-current="page"${ownAt(c.label)}>${esc(c.label)}</span>` // 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site S-n; owner Q269 (a), Q294 (a)): the current crumb (a task's title) keeps its own direction on the page's side (ownAt, .tw-own: a flex item). Was: <span class="crumb-cur"> with no dir
+      :`<button class="crumb" onclick="${c.go||`setView('${c.view||'dashboard'}')`}">${esc(c.label)}</button><span class="crumb-sep" aria-hidden="true">${sep}</span>`;
   }).join('')}</nav>`;
 }
 
@@ -7411,7 +7485,7 @@ function lineChartSVG(points,labels,opts){ // points: 0..100; opts.ref = {v,labe
 
 function donut(p,color,opts){
   const r=34,c=2*Math.PI*r,v=Math.max(0,Math.min(100,p==null?0:p));
-  /* a labelled ring (opts.label) is one image with one accessible name; the attendance ring passes no label and stays as it was.
+  /* a labelled ring (opts.label) is one image with one accessible name; the attendance ring passes no label and stays as it was (2026-12-14 PO2, DECISIONS-PO2 §7, Q306/B.9: it is now named «نسبة الحضور: ‹n٪›», heard once).
      Session C part C3 (owner: the figure is heard ONCE): Chromium still exposes the <text> inside a role="img" svg (measured,
      CDP accessibility tree), so a labelled ring's in-ring figure is aria-hidden too — the name already carries it. */
   const a11y=opts&&opts.label?` role="img" aria-label="${esc(opts.label)}"`:'';
@@ -7578,6 +7652,8 @@ function stuLiveSearch(){
    each render, so a fresh .chat-body starts at scrollTop 0. Presentational only — reads
    no data, writes no state, touches no Q.* or A.*. */
 function chatPin(){ document.querySelectorAll('.chatx .chat-body').forEach(b=>{ b.scrollTop=b.scrollHeight; }); }
+// 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1; the owner's addition): the message box #msgInput (both its sites below) takes dir="auto",
+// so typed words read in their own order on the page's side (the sheet's three field rules). Was: no dir
 function messagesView(role,u){
   const threads=Q.userThreads(u.id,role);
   let openId=DB.ui.openThread;
@@ -7589,7 +7665,14 @@ function messagesView(role,u){
     const msgs=DB.msgs[th.id]||[]; const last=msgs[msgs.length-1], lastMine=!!(last&&last.from===u.id);
     /* «أنت:» exactly when the last message is yours; the not-sent glyph sits right after it so the
        CSS ellipsis can never swallow it. A withdrawn message previews as its placeholder text. */
-    const prev=last?`${lastMine?t('msgYou')+' ':''}${lastMine&&last.pending&&!last.deleted?msgNotSentIcon()+' ':''}${last.deleted?esc(t('msgDeleted')):last.text?esc(last.text):msgAttPreview(last.att)}`:'';
+    /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form P, PO2-D6, site S-k; owner Q269 (a), Q294 (a)): prev is the whole box. An own message:
+       the prefix (with the not-sent glyph) and the body as two flex children, the body with its own direction (ownAt of the stored
+       text), the box dir="auto" (it resolves by the prefix, the page's side) and .tw-own; another's message: the box itself takes
+       ownAt and .tw-own. The box's textContent is the string it was. Was: one string inside <small> with no dir */
+    const pvOwn=last&&!last.deleted&&last.text?last.text:'', pvBody=last?(last.deleted?esc(t('msgDeleted')):last.text?esc(last.text):msgAttPreview(last.att)):'';
+    const prev=!last?'<small></small>'
+      :lastMine?`<small class="th-two tw-own" dir="auto"><span class="th-you">${t('msgYou')} ${last.pending&&!last.deleted?msgNotSentIcon()+' ':''}</span><span class="th-pb"${ownAt(pvOwn)}>${pvBody}</span></small>`
+      :`<small class="tw-own"${ownAt(pvOwn)}>${pvBody}</small>`;
     const un=Q.threadUnread(th.id,u.id); // same source as the sidebar / tab-bar badges
     /* 2026-11-21 ST (DECISIONS-ST §1, stage 2 (d), (e); Q30) — the row's avatar is hidden from screen readers (msgThreadAv's second
        argument; the chat head's stays as it is), so the row's name no longer begins with the initials; a row with unread messages carries a
@@ -7598,7 +7681,7 @@ function messagesView(role,u){
        <span class="thread-cnt num">‹n›</span>, spoken as a bare number. */
     return `<button class="thread ${openId===th.id?'on':''} ${un?'unread':''}" onclick="openThread('${th.id}')">
       ${msgThreadAv(other,true)}
-      <span style="flex:1;min-width:0"><b>${esc(other.name)}</b><small>${prev}</small></span>${un?`<span class="msg-vh">${t('unreadWord')}: ${N(un)}</span><span class="thread-cnt num" aria-hidden="true">${N(un)}</span>`:''}</button>`;
+      <span style="flex:1;min-width:0"><b>${esc(other.name)}</b>${prev}</span>${un?`<span class="msg-vh">${t('unreadWord')}: ${N(un)}</span><span class="thread-cnt num" aria-hidden="true">${N(un)}</span>`:''}</button>`;
   }).join('')||`<div class="empty" style="padding:1.5rem">${t('noResults')}</div>`;
   let chat=`<div class="empty" style="margin:auto"><span class="ic">${icon('message',{size:26})}</span>${t('selectConversation')}</div>`;
   if(openId){
@@ -7614,7 +7697,7 @@ function messagesView(role,u){
       <div class="chat-body">${msgBubbles(Q.msgRows(openId),{name:other.name,av:msgThreadAv(other)})}</div>
       ${msgOfflineLine()}
       ${msgChipsRow(openId)}
-      <div class="chat-input">${msgPlusBtn(openId)}<input id="msgInput" aria-label="${esc(t('msgBox'))}" placeholder="${t('typeMessage')}" value="${esc(msgCompose(openId).text)}" oninput="msgComposeText('${openId}',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing)msgSendNow('${openId}')"><button class="btn btn-primary" onclick="msgSendNow('${openId}')">${t('send')}</button></div>
+      <div class="chat-input">${msgPlusBtn(openId)}<input id="msgInput" dir="auto" aria-label="${esc(t('msgBox'))}" placeholder="${t('typeMessage')}" value="${esc(msgCompose(openId).text)}" oninput="msgComposeText('${openId}',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing)msgSendNow('${openId}')"><button class="btn btn-primary" onclick="msgSendNow('${openId}')">${t('send')}</button></div>
     </div>`;
   }
   /* a conversation chosen in the picker but not yet sent to: a real composer, no thread row.
@@ -7638,7 +7721,7 @@ function messagesView(role,u){
         <div class="chat-body"><div class="empty" style="margin:auto">${t('msgStartWith')} ${DB.lang==='ar'?esc(who.name):`<bdi>${esc(who.name)}</bdi>`}</div></div>
         ${msgOfflineLine()}
         ${msgChipsRow(ck)}
-        <div class="chat-input">${msgPlusBtn(ck)}<input id="msgInput" aria-label="${esc(t('msgBox'))}" placeholder="${t('typeMessage')}" value="${esc(msgCompose(ck).text)}" oninput="msgComposeText('${esc(ck)}',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing)${call}"><button class="btn btn-primary" onclick="${call}">${t('send')}</button></div>
+        <div class="chat-input">${msgPlusBtn(ck)}<input id="msgInput" dir="auto" aria-label="${esc(t('msgBox'))}" placeholder="${t('typeMessage')}" value="${esc(msgCompose(ck).text)}" oninput="msgComposeText('${esc(ck)}',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing)${call}"><button class="btn btn-primary" onclick="${call}">${t('send')}</button></div>
       </div>`;
     }
   }
@@ -7699,6 +7782,15 @@ function notificationsView(u){
   const meta={urgent:[icon('alert',{size:14}),t('priorityUrgent')],important:[icon('bell',{size:14}),t('priorityImportant')],info:[icon('check',{size:14}),t('priorityInfo')]};
   /* 2026-10-22 session D part D3 (DECISIONS-D3 §2): the «بيانات تجريبية» chip on a sample notification takes the class
      .notif-sample (the quiet recipe) instead of its inline grey fill — same words, same place, same size */
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §3 site S-e, §5 form 3; Appendix S E-11; owner Q269 (a), Q294 (a), Q295 (a), Q298 (a)): the card's
+     body. A body with a mark draws the stored title in its own span (E2, ownSp), then nBody's separator («،» in Arabic, « · » in
+     English) and the mark; a stored body alone keeps its own direction on the page's side (E1: ownAt, .tw-own: a block); a body of
+     system words (bodyBi) as before. The div's text is nBody(n), as it was. Was: <div class="small muted">${esc(nBody(n))}</div> */
+  const nCardBody=n=>{ const b=n.bodyBi?null:n.body;
+    if(b!=null&&n.score) return `<div class="small muted">${ownSp(b)}${DB.lang==='ar'?'، ':' · '}${N(n.score.g)}/${N(n.score.max)}</div>`;
+    return b?`<div class="small muted tw-own"${ownAt(b)}>${esc(b)}</div>`:`<div class="small muted">${esc(nBody(n))}</div>`; };
+  // 2026-12-14 PO2 (DECISIONS-PO2 §5, ST-1; owner Q298 (a)): the card's date line joins the date and the time with «،» in Arabic
+  // («١٠ يونيو ٢٠٢٦، ٤:٣٠ م»), English unchanged. Was: « · » in both
   const card=n=>{
     const sub=n.subjectId?Q.sub(n.subjectId):null;
     const accent=sub?sub.color:'var(--brand)';
@@ -7715,7 +7807,7 @@ function notificationsView(u){
         ${sub?`<span class="chip" style="background:color-mix(in srgb,${sub.color} 13%,var(--surface));color:${sub.color};font-size:.66rem;margin-inline-start:.3rem">${esc(subjectName(sub))}</span>`:''}
         ${n.section?`<span class="tiny muted" style="margin-inline-start:.3rem">· ${esc(clsLabel(n.section))}</span>`:''}
         ${n.sample?`<span class="chip notif-sample">${t('sampleChip')}</span>`:''}
-        <div class="small muted">${esc(nBody(n))}</div><div class="tiny faint num">${D(n.date)}${n.time?' · '+clockOf(n.time):''}</div></div>
+        ${nCardBody(n)}<div class="tiny faint num">${D(n.date)}${n.time?(DB.lang==='ar'?'، ':' · ')+clockOf(n.time):''}</div></div>
       ${isNew(n)?`<span class="unread-dot"></span><span class="vh">${t('ntfUnread')}</span>`:''}${go?`<span class="notif-go" aria-hidden="true">${chevronInline()}</span>`:''}</div>`;
   };
   const section=(key)=>{
@@ -7732,8 +7824,12 @@ function notificationsView(u){
      notices (was «… ما سيصلك عند ربط المنصة … — لا يوجد تسليم مباشر بعد.»). */
   /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §10, §14): the lead and the note read notifSortLead and notifSampleNote (words unchanged); a row's time
      (card, above) is clockOf's 12-hour form. Was: inline literals; N(n.time) */
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §6; owner Q262 (b), Q299 (a); survey A §C.2 place 2): ntfOther, a post or message of the list (an
+     announcement row's or a broadcast row's body) in the other language than the screen (txtDir); task titles do not count. The line
+     sits under the lead inside the page head's div (capB's lead check reads .content > p.tiny.muted only). Was: no line */
+  const ntfOther=list.some(n=>(n.type==='ann'||n.type==='broadcast')&&(d=>!!d&&d!==(DB.lang==='ar'?'rtl':'ltr'))(txtDir(n.body)));
   const head=`<div class="page-head" style="display:flex;align-items:flex-end;justify-content:space-between"><div><h1>${icon('bell',{size:18})} ${t('notifications')}</h1>
-      <p class="muted">${t('notifSortLead')}</p></div>
+      <p class="muted">${t('notifSortLead')}</p>${ntfOther?`<p class="small muted ntf-lang">${t('ntfLangNote')}</p>`:''}</div>
     ${list.length?`<button class="btn btn-ghost btn-sm" onclick="A.markAllRead()">${t('markAllRead')}</button>`:''}</div>
     ${list.some(n=>n.sample)?`<p class="tiny muted" style="margin:-.4rem 0 1rem;line-height:1.6">${t('notifSampleNote')}</p>`:''}
     ${list.length?`${section('urgent')}${section('important')}${section('info')}`:`<div class="card"><div class="empty"><span class="ic">${icon('bell',{size:18})}</span>${t('noNotifications')}</div></div>`}`;
@@ -7996,6 +8092,17 @@ function authScreen(){
     </div>
   </div>`;
 }
+/* 2026-12-14 PO2 (DECISIONS-PO2 §8; survey B §C.3): the skip link's action, the teacher's skipToMain: focus on the first visible
+   h1, h2 or h3 of #main (tabindex -1 while it has focus, no ring), else #main; the address does not change. Was: none */
+function skipToMain(e){ if(e) e.preventDefault();
+  const h=['h1','h2','h3'].map(x=>[...document.querySelectorAll('#main '+x)].find(drawerVis)).find(Boolean)||document.getElementById('main'); if(!h) return false;
+  h.setAttribute('tabindex','-1'); h.addEventListener('blur',()=>h.removeAttribute('tabindex'),{once:true}); h.focus({preventScroll:true});
+  if(h.scrollIntoView) h.scrollIntoView({block:'nearest'}); return false; }
+// 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1; the owner's addition): the top bar's search #globalSearch takes dir="auto". Was: no dir
+/* 2026-12-14 PO2 (DECISIONS-PO2 §8; survey B §C.3): the landmarks in the teacher's form: the skip link is the shell's first child;
+   the page is <main id="main" class="content"> (the class every reader uses is kept); the sidebar's nav is named (menuA11y) and
+   the tab bar's (tabBarA11y); the current view's sidebar link carries aria-current="page", a link lit through APP.activeMap
+   aria-current="true", a lit tab aria-current="page". Was: <div class="content">, unnamed navs, no aria-current */
 function appShell(body){
   const u=me();
   const unread = APP.showNotifs?Q.unreadNotifs(u.id):0;
@@ -8012,7 +8119,7 @@ function appShell(body){
     const active=DB.view===v || (APP.activeMap[v]||[]).includes(DB.view);
     const label=APP.navLabel[v]?t(APP.navLabel[v]):t(v);
     const iconHtml=APP.iconMode==='svg'?icon(ic,{size:18}):`<span class="ic">${ic}</span>`;
-    return `<button class="sb-link ${active?'on':''}" onclick="navTo('${v}')">${iconHtml}<span class="lbl">${label}</span>${badge}</button>`;
+    return `<button class="sb-link ${active?'on':''}"${DB.view===v?' aria-current="page"':active?' aria-current="true"':''} onclick="navTo('${v}')">${iconHtml}<span class="lbl">${label}</span>${badge}</button>`;
   };
   const nav=APP.navGroups
     ? APP.navGroups.map(g=>`${g.label?`<div class="sb-sec">${t(g.label)}</div>`:''}<div class="sb-grp">${g.items.map(navLink).join('')}</div>`).join('')
@@ -8025,9 +8132,11 @@ function appShell(body){
   // English. The colour stays the id's. Was: the Arabic name and its letters in both languages.
   // 2026-11-21 ST (DECISIONS-ST §1, stage 3; Q31) — the account button's avatar and the sidebar user's (in the shell below) take
   // avStyle(u.id): the fill, plus the dark ink where it reads better (avInk; s5 and s10's gold, white was 2.25:1). Was: style="background:${avColor(u.id)}".
+  // 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.2; owner Q273 (a)): the account button is named «قائمة الحساب: ‹الاسم›» / "Account
+  // menu: ‹name›" (acctMenuA11y, the name as shown). Was: named by the avatar's initials
   const acctMenu = APP.accountMenu? `
     <div class="acct">
-      <button class="acct-btn" onclick="acctToggle()" aria-haspopup="true" aria-expanded="${DB.ui.acctMenu?'true':'false'}">
+      <button class="acct-btn" onclick="acctToggle()" aria-haspopup="true" aria-expanded="${DB.ui.acctMenu?'true':'false'}" aria-label="${esc(t('acctMenuA11y')+': '+personName(u))}">
         <span class="av" style="${avStyle(u.id)}">${esc(initials(personName(u)))}</span>
         ${APP.iconMode==='svg'?icon('chevronDown',{size:14}):'▾'}
       </button>
@@ -8039,21 +8148,22 @@ function appShell(body){
       </div>`:''}
     </div>`:'';
   // bottom tab bar (mobile)
-  const bottomTabs = APP.bottomTabs? `<nav class="btab">${APP.bottomTabs.map(([v,ic,lblKey])=>{
+  const bottomTabs = APP.bottomTabs? `<nav class="btab" aria-label="${esc(t('tabBarA11y'))}">${APP.bottomTabs.map(([v,ic,lblKey])=>{
     const active=DB.view===v || (APP.activeMap[v]||[]).includes(DB.view);
     const bc=badgeFor(v); // same source as the sidebar badge
-    return `<button class="btab-item ${active?'on':''}" onclick="navTo('${v}')"><span class="btab-ic">${icon(ic,{size:20})}${bc?`<span class="ubadge btab-badge num">${badgeCap(bc)}</span>`:''}</span><span>${t(lblKey)}</span></button>`;
+    return `<button class="btab-item ${active?'on':''}"${active?' aria-current="page"':''} onclick="navTo('${v}')"><span class="btab-ic">${icon(ic,{size:20})}${bc?`<span class="ubadge btab-badge num">${badgeCap(bc)}</span>`:''}</span><span>${t(lblKey)}</span></button>`;
   }).join('')}</nav>`:'';
   /* 2026-11-21 ST (DECISIONS-ST §1, stage 4; Q14) — the modal is drawn as a dialog only when MODAL.desc is set (the leave notice,
      navAsk): role="dialog" aria-modal="true" aria-labelledby="modalT" (its title, id="modalT") aria-describedby="<desc>" (its text).
      Every other modal (the day sheet) is drawn byte for byte as before. Was: <div class="modal ${MODAL.cls||''}"> and <h3> for every
      modal. Backend: none — per-device view. */
   return `<div class="shell ${APP.bottomTabs?'has-btab':''}">
+    <a class="skip-link" href="#main" onclick="return skipToMain(event)">${t('skipToContent')}</a>
     ${DB.ui.acctMenu?`<div class="scrim transparent" onclick="DB.ui.acctMenu=false;render()"></div>`:''}
     ${DB.ui.sbOpen?`<div class="scrim" onclick="drawerClose()"></div>`:''}
     <aside id="sidebar" class="sidebar${DB.ui.sbOpen?' open':''}">
       <div class="sb-brand"><div class="mark">${APP.iconMode==='svg'?icon('shield',{size:20}):'م'}</div><div><b>${t('appName')}</b><small>${esc(APP.portalName())}</small></div></div>
-      <nav class="sb-nav">${nav}</nav>
+      <nav class="sb-nav" aria-label="${esc(t('menuA11y'))}">${nav}</nav>
       <div class="sb-foot">${footLink}<div class="sb-user">
         <span class="av" style="${avStyle(u.id)}">${esc(initials(personName(u)))}</span>
         <div style="flex:1;min-width:0"><b>${esc(personName(u))}</b><small>${esc(APP.sub(u))}</small></div>
@@ -8064,7 +8174,7 @@ function appShell(body){
       <header class="topbar">
         <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="drawerToggle()">☰</button>
         ${APP.showSearch?`<div class="searchbar"><span class="ic">${APP.iconMode==='svg'?icon('search',{size:16}):'🔍'}</span>
-          <input id="globalSearch" placeholder="${t('searchAll')}" value="${esc(DB.ui.q)}"
+          <input id="globalSearch" dir="auto" placeholder="${t('searchAll')}" value="${esc(DB.ui.q)}"
             oninput="DB.ui.q=this.value;stuLiveSearch()" onkeydown="if(event.key==='Enter'){runSearch()}"></div>`:''}
         <div class="topbar-title tb-slot ${APP.showSearch?'tb-phone':''}">
           <span class="tb-mark">${esc(t('appName'))}</span>
@@ -8077,7 +8187,7 @@ function appShell(body){
           ${acctMenu}
         </div>
       </header>
-      <div class="content">${body}</div>
+      <main id="main" class="content">${body}</main>
       ${bottomTabs}
     </div>
   </div>${MODAL?`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal ${MODAL.cls||''}"${MODAL.desc?` role="dialog" aria-modal="true" aria-labelledby="modalT" aria-describedby="${MODAL.desc}"`:''}>
@@ -8108,7 +8218,8 @@ function render(){
      (a language change) puts focus back on the new link, so the keyboard does not fall to the page body. Only the language link: the general
      arrival focus is not in this part (Q26). Was: focus fell to the body. Backend: none — per-device view. */
   if(!DB.currentUser){ const kl=!!document.activeElement&&document.activeElement.id==='au_lang'; $app().innerHTML=authScreen(); NTF.drawn=null; // 2026-11-21 ST (DECISIONS-ST §1, stage 2, Q61): a signed-out screen is drawn, so the next notifications page is an arrival (the teacher's RENDERED_VIEW=null). Was: none.
-    if(kl){ const x=document.getElementById('au_lang'); if(x) x.focus({preventScroll:true}); } return; }
+    if(kl){ const x=document.getElementById('au_lang'); if(x) x.focus({preventScroll:true}); }
+    document.title=t('appName')+' · '+(AUTH_SCREEN==='reset'?t('resetTitle'):AUTH_SCREEN==='activate'?t('stuTitle'):t('studentPortal')); return; }
   /* 2026-11-21 ST (DECISIONS-ST §1, stage 2, Q61) — the view is drawn first; an arrival at the notifications page is marked read once
      (ntfAfterDraw → A.markRead) before the chrome (appShell) reads the counts, as the teacher's P4. Was: $app().innerHTML=appShell(APP.portal());
      with the mark inside notificationsView. Backend: none — per-device view. */
@@ -8119,6 +8230,7 @@ function render(){
   if(DB.ui._focusEl){ const el=document.getElementById(DB.ui._focusEl); if(el){ el.focus(); if(el.setSelectionRange)try{el.setSelectionRange(el.value.length,el.value.length);}catch(e){} } DB.ui._focusEl=null; }
   chatPin();
   debounce('navSync',navSync,150); // §nav: the history entry follows what is on screen
+  document.title=t('appName')+' · '+(APP.pageTitle?APP.pageTitle():t(APP.navLabel[DB.view]||DB.view)); // 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.1; owner Q272 (a), Q302 (a)): the tab is named «مدارسنا · ‹الصفحة›» / "Madaresna · ‹page›" in the screen's language, the page's name by the top bar's own expression; signed out (above) «مدارسنا · بوابة الطالب», the reset and the activation by their titles, the teacher's form. Was: line 6's static title in both languages
   if(MODAL&&MODAL.desc) navAskDrawn(); // 2026-11-21 ST (DECISIONS-ST §1, stage 4; Q14): the leave notice drawn — the page behind it inert, focus on «إلغاء» (§nav). Was: none. Backend: none — per-device view.
 }
 function boot(){ restoreLang(); applyActRosters(); applyTheme(); navInit(); render(); }
@@ -8322,9 +8434,14 @@ function buildTimeline(s){
   Q.studentAssignments(s).forEach(a=>{
     const sub=Q.sub(a.subjectId), tid=(cls.subjects.find(x=>x.subjectId===a.subjectId)||{}).teacherId; // D1: the task's teacher (its teaching assignment), for «ملاحظات المعلّم/ة»
     const tm=Q.taskMark(a,s.id), g=tm.g;
-    if(g!=null)ev.push({id:a.id,date:a.due,ic:icon('percent',{size:14}),color:sub.color,title:`${t('gradeRecorded')}: ${esc(a.title)}`,sub:`${N(g)}/${N(tm.max)}`});
+    /* 2026-12-14 PO2 (DECISIONS-PO2 §3 forms E2 and E1, sites S-b1, S-b2, S-c; owner Q269 (a), Q294 (a)): the task's title in its own
+       span (ownSp); a comment's text (subOwn) keeps its own direction on the page's side where it is drawn (ownAt, .tw-own: a flex
+       item of .ti-main); a mark's figures as before. Was: ${esc(a.title)}; <span class="small muted"> with no dir */
+    // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q296 (a)): « · » after the label in both languages, «الدرجة المرصودة · ‹العنوان›» /
+    // "Recorded grade · ‹title›" (no figure touches the dot). Was: «‹label›: ‹title›», a second colon beside a title that may hold its own
+    if(g!=null)ev.push({id:a.id,date:a.due,ic:icon('percent',{size:14}),color:sub.color,title:`${t('gradeRecorded')} · ${ownSp(a.title)}`,sub:`${N(g)}/${N(tm.max)}`});
     const c=(DB.subComments[a.id+'|'+s.id]||[])[0];
-    if(c)ev.push({id:a.id,date:a.due,ic:icon('message',{size:14}),color:sub.color,title:`${t('teacherComments',kitGenderOf(SAMPLE,tid))}: ${esc(a.title)}`,sub:esc(c.text)});
+    if(c)ev.push({id:a.id,date:a.due,ic:icon('message',{size:14}),color:sub.color,title:`${t('teacherComments',kitGenderOf(SAMPLE,tid))} · ${ownSp(a.title)}`,sub:esc(c.text),subOwn:c.text});
   });
   return ev.sort((a,b)=>a.date<b.date?1:-1).slice(0,6);
 }
@@ -8339,12 +8456,19 @@ function stuDashboard(s){
   const soon=rows.filter(x=>x.ts.state==='upcoming'&&x.ts.soon);
   const later=rows.filter(x=>x.ts.state==='upcoming'&&!x.ts.soon);
   const anns=DB.announcements.filter(an=>an.classId===s.classId).slice(0,3);
+  // 2026-12-14 PO2 (DECISIONS-PO2 §6; owner Q262 (b), Q299 (a)): annOther, a shown announcement's title or body in the other language
+  // than the screen (txtDir, each read on its own): the card then draws the posts' line (annLangNote). Was: no line
+  const annOther=anns.some(an=>[an.title,an.body].some(x=>{ const d=txtDir(x); return !!d&&d!==(DB.lang==='ar'?'rtl':'ltr'); }));
   const tl=buildTimeline(s).slice(0,5);
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, sites S-a1 and S-d; owner Q269 (a), Q294 (a)): a task's title keeps its own direction
+     on the page's side (ownAt, .tw-own: a block); an announcement's title keeps its own direction (ownAt: inline). Was: <b> with no dir
+     2026-12-14 PO2 (DECISIONS-PO2 §5, ST-5, PO2-D10; owner Q298 (a)): the subject and the due word join with «،» in Arabic on every
+     row (the slot can hold a date: one separator for the list), English unchanged. Was: « · » in both */
   const taskRow=({a,ts})=>{const sub=Q.sub(a.subjectId);
     return `<button class="task" style="--c:${sub.color}" data-id="${a.id}" onclick="openAssignment('${a.id}')">
       <span class="lead-bar"></span>
-      <span style="flex:1;min-width:0"><b style="display:block">${esc(a.title)}</b>
-        <span class="small muted">${esc(subjectName(sub))} · ${dueWordHtml(a.due)}</span></span>
+      <span style="flex:1;min-width:0"><b style="display:block" class="tw-own"${ownAt(a.title)}>${esc(a.title)}</b>
+        <span class="small muted">${esc(subjectName(sub))}${DB.lang==='ar'?'، ':' · '}${dueWordHtml(a.due)}</span></span>
       ${taskPill(ts)}</button>`;};
   const grp=(head,list)=>list.length?`<div class="task-group">${head}${list.map(taskRow).join('')}</div>`:'';
   const hd=(ic,label,n)=>`<div class="tg-h">${ic} ${label} <span class="cnt num">${N(n)}</span></div>`;
@@ -8371,11 +8495,11 @@ function stuDashboard(s){
         <div class="card-pad">${(late.length||soon.length||later.length)?`${grp(hd('⚠️',t('overdue'),late.length),late)}${grp(soonHead,soon)}${grp(hd('🗓️',t('upcomingT'),later.length),later)}`:`<div class="empty"><span class="ic">${icon('party',{size:26})}</span>${t('noTasks')}</div>`}</div>
       </div>
       <div class="card dash-anns"><div class="card-h"><h3>📣 ${t('announcements')}</h3></div>
-        ${anns.length?`<div class="card-pad dash-anns-list">${anns.map(an=>`<div><b style="font-size:.9rem">${esc(an.title)}</b><div class="small muted ann-prev" dir="auto">${esc(an.body)}</div></div>`).join('')}</div>`:emptyState(t('noAnnouncements'),icon('megaphone',{size:24}))}
+        ${annOther?`<p class="small muted dash-anns-lang">${t('annLangNote')}</p>`:''}${anns.length?`<div class="card-pad dash-anns-list">${anns.map(an=>`<div><b style="font-size:.9rem"${ownAt(an.title)}>${esc(an.title)}</b><div class="small muted ann-prev" dir="auto">${esc(an.body)}</div></div>`).join('')}</div>`:emptyState(t('noAnnouncements'),icon('megaphone',{size:24}))}
       </div>
       <div class="card dash-feed"><div class="card-h"><h3>🕐 ${t('timeline')}</h3></div>
         ${tl.length?`<div class="card-pad" style="padding-block:.5rem">${tl.map(e=>`<button class="timeline-item" data-id="${e.id}" onclick="openAssignment('${e.id}')"><span class="ti-dot" style="background:color-mix(in srgb,${e.color} 16%,var(--surface));color:${e.color}">${e.ic}</span>
-          <span class="ti-main"><b style="font-size:.88rem">${e.title}</b><span class="small muted">${e.sub}</span></span></button>`).join('')}</div>`:emptyState(t('noRecentActivity'),icon('clock',{size:24}))}
+          <span class="ti-main"><b style="font-size:.88rem">${e.title}</b><span class="small muted${e.subOwn!=null?' tw-own':''}"${e.subOwn!=null?ownAt(e.subOwn):''}>${e.sub}</span></span></button>`).join('')}</div>`:emptyState(t('noRecentActivity'),icon('clock',{size:24}))}
       </div>
     </div>
   </div>`;
@@ -8451,11 +8575,13 @@ function ttNowStrip(s,q){
   const minTxt=m=>`<span class="num">${N(m)}</span> ${t('ttMinShort')}`;
   const tag=`<span class="tts-tag"><i class="now-dot"></i>${t('ttNow')}</span>`, tagQ=`<span class="tts-tag">${t('ttNow')}</span>`;
   const nowCard=(body,cls)=>`<div class="tts-card tts-now ${cls||''}">${body}</div>`;
+  // 2026-12-14 PO2 (DECISIONS-PO2 §5, ST-2; owner Q298 (a)): the «التالية» card's line «٧:٣٠–٨:١٥ ص، ‹room›» in Arabic, English
+  // unchanged. Was: « · » after the range in both
   const nextCard=(L,pill)=>{
     if(!L) return '';
     const sub=Q.sub(L.subjectId);
     return `<div class="tts-card tts-next" style="--c:${sub.color}"><div class="tts-head"><span class="tts-tag">${t('ttNext')}</span>${pill?`<span class="tts-pill">${pill}</span>`:''}</div>
-      <div class="tts-row"><span class="tts-ic">${sub.icon}</span><div class="tts-body"><b class="tts-sub">${esc(subjectName(sub))}</b><span class="tts-meta">${ttRange(L)} · ${esc(L.room)}</span>${(L.substitute||L.pending)?`<span class="tts-meta">${ttWho(L)}</span>`:''}${ttFor(L,'span','tts-meta tt-for')}</div></div></div>`;
+      <div class="tts-row"><span class="tts-ic">${sub.icon}</span><div class="tts-body"><b class="tts-sub">${esc(subjectName(sub))}</b><span class="tts-meta">${ttRange(L)}${DB.lang==='ar'?'، ':' · '}${esc(L.room)}</span>${(L.substitute||L.pending)?`<span class="tts-meta">${ttWho(L)}</span>`:''}${ttFor(L,'span','tts-meta tt-for')}</div></div></div>`;
   }; // 2026-10-22 session D part D3 (DECISIONS-D3 §2): + the «بدلاً من» line (ttFor) on a covered lesson; ttWho has no sample chip to opt out of
   const thenCard=L=>{
     if(!L) return '';
@@ -8582,7 +8708,8 @@ function actScheduleLine(a){
   const days=a.schedule.map(sl=>DB.lang==='ar'?AR_DAYS[sl.day]:EN_DAYS[sl.day]);
   const dayStr=days.join(t('dayJoin'));
   const s0=(SAMPLE.activitySessions||[]).find(x=>x.activityId===a.id);
-  return `${dayStr} · <span class="num" dir="ltr">${s0?clockRange(s0.startMin,s0.endMin,'–'):''}</span>`;
+  // 2026-12-14 PO2 (DECISIONS-PO2 §5, ST-3; owner Q298 (a)): «الأحد والثلاثاء، ٢:٠٠–٣:٠٠ م» in Arabic, English unchanged. Was: « · »
+  return `${dayStr}${DB.lang==='ar'?'، ':' · '}<span class="num" dir="ltr">${s0?clockRange(s0.startMin,s0.endMin,'–'):''}</span>`;
 }
 function actSeatsText(seats){
   if(seats<=0)return t('actFull');
@@ -8660,10 +8787,12 @@ function stuActivity(s){
   // tasks REUSE the existing .task component; the status WORD comes from Q.taskStatus like every other task (pass 2:
   // a club task has no submission or grade feed, so once its date passes its state is 'late' and the row reads «انتهى موعده»,
   // otherwise its due day). 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §1; Q267 (a), PO1-D11 (8)): late:'actTaskPassed'. Was: «متأخر» once its date passes
+  // 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site S-a3; owner Q269 (a), Q294 (a)): a club task's title keeps its own direction on the
+  // page's side (ownAt, .tw-own: a block). Was: <b style="display:block"> with no dir
   const taskRow=tk=>{
     const ts=Q.taskStatus(tk,s.id);
     return `<div class="task" style="--c:var(--brand)">
-      <span class="lead-bar"></span><span style="flex:1;min-width:0"><b style="display:block">${esc(tk.title)}</b>
+      <span class="lead-bar"></span><span style="flex:1;min-width:0"><b style="display:block" class="tw-own"${ownAt(tk.title)}>${esc(tk.title)}</b>
       <span class="small muted">${t('due')} <span class="num">${D(tk.due)}</span></span></span>
       ${taskPill(ts,{upcoming:true,late:'actTaskPassed'})}</div>`;
   };
@@ -8719,9 +8848,13 @@ function stuAssignments(s){
   const groupOf=x=>x.ts.state==='upcoming'?(x.ts.soon?'soon':'upcoming'):x.ts.state;
   const groups=[['late','⚠️','tsLate'],['soon','⏳','dueSoon'],['upcoming','🕘','upcomingT'],['awaiting','📝','tsAwaiting'],['submitted','✅','tsSubmitted'],['submittedLate','🕗','submittedLate'],['graded','🏅','tsGraded']];
   const by={}; asg.forEach(x=>{const g=groupOf(x);(by[g]=by[g]||[]).push(x);});
+  // 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site S-a2; owner Q269 (a), Q294 (a)): a task's title keeps its own direction on the
+  // page's side (ownAt, .tw-own: a block). Was: <b style="display:block"> with no dir
+  // 2026-12-14 PO2 (DECISIONS-PO2 §5, ST-5 and ST-6, PO2-D10; owner Q298 (a)): both joins beside the due word take «،» in Arabic on
+  // every row (the slot can hold a date), «الرياضيات، ١٦ يونيو، الدرجة ١٠»; English unchanged. Was: « · » in both
   const row=({a,ts})=>{const sub=Q.sub(a.subjectId);return `<button class="task" style="--c:${sub.color}" data-id="${a.id}" onclick="openAssignment('${a.id}')">
-    <span class="lead-bar"></span><span style="flex:1;min-width:0"><b style="display:block">${esc(a.title)}</b>
-    <span class="small muted">${esc(subjectName(sub))} · ${dueWordHtml(a.due)} · ${t('score')} <span class="num">${N(Q.taskMark(a,s.id).max)}</span></span></span>
+    <span class="lead-bar"></span><span style="flex:1;min-width:0"><b style="display:block" class="tw-own"${ownAt(a.title)}>${esc(a.title)}</b>
+    <span class="small muted">${esc(subjectName(sub))}${DB.lang==='ar'?'، ':' · '}${dueWordHtml(a.due)}${DB.lang==='ar'?'، ':' · '}${t('score')} <span class="num">${N(Q.taskMark(a,s.id).max)}</span></span></span>
     ${taskPill(ts,{soon:true})}</button>`;};
   return `<div class="page-head"><h1>${t('assignments')}</h1><p>${esc(clsLabel(Q.cls(s.classId).name))}</p></div>
     ${groups.map(([g,ic,lbl])=>by[g]&&by[g].length?`<div class="task-group" data-group="${g}"><div class="tg-h">${ic} ${t(lbl)} <span class="cnt num">${N(by[g].length)}</span></div>${by[g].map(row).join('')}</div>`:'').join('')||emptyState()}`;
@@ -8771,12 +8904,14 @@ function stuGrades(s){
       <span class="sc-cta small">${t('viewDetails')} ${chevronInline()}</span>
     </button>`;
   }).join('');
-  /* the ring is one image named «المعدّل الحالي: ٦٣٫٨٠٪ — جيد»; the caption, the figure and the band word beside it repeat
-     that name, so they are hidden from screen readers (aria-hidden) and the figure is heard ONCE (owner, session C part C3) */
+  /* the ring is one image named «المعدّل الحالي: ٦٣٫٨٠٪، جيد»; the caption, the figure and the band word beside it repeat
+     that name, so they are hidden from screen readers (aria-hidden) and the figure is heard ONCE (owner, session C part C3)
+     2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §A.3 R3; owner Q300 (a)): the name joins the figure and the band word with «،» in
+     Arabic, « · » in English ("Current average: 63.80% · Good"). Was: « — » in both */
   return `<div class="page-head"><div><h1>🏆 ${t('grades')}</h1><p class="muted">${esc(tx(DB.currentTerm))} · ${passMarkLabel()}</p></div></div>
     <div class="grid g2" style="margin-bottom:1.4rem">
       <div class="card card-pad" style="display:flex;gap:1.2rem;align-items:center">
-        ${donut(avg,'var(--brand)',{dec:true,label:avg!=null?`${t('avgScore')}: ${pct2(avg)} — ${Q.gradeWord(kitGrade(avg))}`:`${t('avgScore')}: ${t('pNotRecorded')}`})}
+        ${donut(avg,'var(--brand)',{dec:true,label:avg!=null?`${t('avgScore')}: ${pct2(avg)}${DB.lang==='ar'?'، ':' · '}${Q.gradeWord(kitGrade(avg))}`:`${t('avgScore')}: ${t('pNotRecorded')}`})}
         <div><div class="muted small" aria-hidden="true">${t('avgScore')}</div><div class="dis" aria-hidden="true" style="font-size:1.7rem;font-weight:800">${avg!=null?pct2(avg):t('pNotRecorded')}</div>
         ${/* §grades: was a hardcoded avg>=70 «فوق حدّ الإتقان / واصل الاجتهاد». Now the band word
              from the SAME table the parent uses, read off the displayed two-decimal value. */''}
@@ -8820,13 +8955,18 @@ function stuGradeSubject(s){
   const p=Q.stuSubjectGrade(s,subjectId);        // §grades: one engine
   const tr=subjectTrend(s,subjectId);
   const trendPts=graded.map(a=>{ const m=Q.taskMark(a,s.id); return 100*m.g/m.max; });
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §3, sites S-f1 and S-f2; PO2-D5; owner Q269 (a), Q294 (a)): a task's title keeps its own direction
+     (E1, ownAt: inline); a comment's text after its icon in its own span (E2, ownSp: the icon keeps its side). Was: <b> with no dir;
+     ${esc(c.text)} beside the icon
+     2026-12-14 PO2 (DECISIONS-PO2 §5, ST-4, PO2-D10; owner Q298 (a)): the due date and the status pill join with «،» in Arabic (plain
+     text beside the year, not an own-element divider), English unchanged. Was: « · » in both */
   const rows=allA.map(a=>{
     const tm=Q.taskMark(a,s.id), g=tm.g, pp=g!=null?100*g/tm.max:null;
     const c=(DB.subComments[a.id+'|'+s.id]||[])[0];
     const ts=Q.taskStatus(a,s.id); // pass 2: the status WORD from Q.taskStatus — words only, same layout
     return `<div class="assess-row" onclick="openAssignment('${a.id}')">
-      <div class="ar-main"><b>${esc(a.title)}</b><div class="small muted"><span class="num">${D(a.due)}</span> · ${taskPill(ts,{upcoming:true,mark:false})}</div>
-        ${c?`<div class="small" style="margin-top:.25rem">${icon('message',{size:13})} ${esc(c.text)}</div>`:''}</div>
+      <div class="ar-main"><b${ownAt(a.title)}>${esc(a.title)}</b><div class="small muted"><span class="num">${D(a.due)}</span>${DB.lang==='ar'?'، ':' · '}${taskPill(ts,{upcoming:true,mark:false})}</div>
+        ${c?`<div class="small" style="margin-top:.25rem">${icon('message',{size:13})} ${ownSp(c.text)}</div>`:''}</div>
       <div class="ar-grade">${g!=null?`<span class="dis num" style="font-size:1.15rem;font-weight:800">${N(g)}</span><span class="muted num">/${N(tm.max)}</span>
         <div>${pp!=null?`<span class="chip chip-gray num" style="font-size:.7rem">${pct2(pp)}</span>`:''}</div>`:`<span class="muted small">${t('notGradedYet')}</span>`}</div>
     </div>`;
@@ -8858,10 +8998,12 @@ function stuExams(s){
   const {upcoming,past}=Q.myExams(s);
   const unitTitle=e=>{ const u=DB.units.find(x=>x.id===e.unitId); return u?u.title:''; };
   const sample=`<span class="act-sample-chip">${t('sampleChip')}</span>`;
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §3, sites S-g1 and S-g2; owner Q269 (a), Q294 (a)): an exam's title keeps its own direction (E1,
+     ownAt: inline); the unit's title after the subject in its own span (E2, ownSp). Was: <b> with no dir; ${esc(u)} */
   const left=e=>{ const sub=Q.sub(e.subjectId), u=unitTitle(e);
     return `<span class="exr-ic" style="--c:${sub.color}">${sub.icon}</span>
-      <div style="flex:1;min-width:0"><b>${esc(e.title)}</b>
-        <div class="small muted">${esc(subjectName(sub))}${u?` · ${esc(u)}`:''}</div></div>
+      <div style="flex:1;min-width:0"><b${ownAt(e.title)}>${esc(e.title)}</b>
+        <div class="small muted">${esc(subjectName(sub))}${u?` · ${ownSp(u)}`:''}</div></div>
       <span class="chip chip-gray">${examTypeLbl(e.type)}</span>`; };
   /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-8, the duration through countNoun(…,'minute') (a 5-minute exam would read «٥ دقائق»). Was: ${N(e.duration)} ${t('examMinutes')}. */
   const exRow=e=>`<div class="exr">${left(e)}
@@ -8939,25 +9081,28 @@ function stuSubject(s){
   const body=units.map(u=>{
     const lessonCount=u.lessons.length;
     const fileCount=u.lessons.reduce((n,L)=>n+L.materials.length,0); // live count of real materials
+    /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, sites S-h1, S-h2, S-h3; owner Q269 (a), Q294 (a)): a material's name (a block), a
+       lesson's title and the unit's title (flex items) keep their own direction on the page's side (ownAt, .tw-own). Was:
+       .mfile-name, .mlesson-t and .munit-t with no dir */
     const lessons=u.lessons.map((L,li)=>{
       const files=L.materials.length
         ? `<div class="mfiles">${L.materials.map((mt,mi)=>`<div class="mfile">
             <div class="mfile-main">
               <span class="mfile-tag">${matExt(mt.name)}</span>
-              <div class="mfile-info"><div class="mfile-name">${esc(mt.name)}</div><div class="mfile-meta num">${matKind(mt.name)}</div></div>
+              <div class="mfile-info"><div class="mfile-name tw-own"${ownAt(mt.name)}>${esc(mt.name)}</div><div class="mfile-meta num">${matKind(mt.name)}</div></div>
             </div>
             <button class="mfile-dl" onclick="downloadMaterialAt('${u.id}',${li},${mi})">${icon('download',{size:16})} ${t('matDownload')}</button>
           </div>`).join('')}</div>`
         : `<div class="mat-empty">${t('noMaterialsYet')}</div>`;
       return `<div class="mlesson">
-        <div class="mlesson-h"><span class="mlesson-no num">${t('lesson')} ${N(li+1)}</span><span class="mlesson-t">${esc(L.title)}</span></div>
+        <div class="mlesson-h"><span class="mlesson-no num">${t('lesson')} ${N(li+1)}</span><span class="mlesson-t tw-own"${ownAt(L.title)}>${esc(L.title)}</span></div>
         ${files}
       </div>`;
     }).join('');
     /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10, PO1-D14): ST-5, the unit head's counts as labels «الدروس: ‹n›، الملفات: ‹n›» /
        "Lessons: ‹n› · Files: ‹n›" (in Arabic «،», never « · » beside a digit: T-71). Was: «‹n› دروس · ‹n› ملفات». */
     return `<section class="munit">
-      <div class="munit-h"><h3 class="munit-t">${esc(u.title)}</h3><span class="munit-c num">${t('lessonsN')}: ${N(lessonCount)}${DB.lang==='ar'?'، ':' · '}${t('filesN')}: ${N(fileCount)}</span></div>
+      <div class="munit-h"><h3 class="munit-t tw-own"${ownAt(u.title)}>${esc(u.title)}</h3><span class="munit-c num">${t('lessonsN')}: ${N(lessonCount)}${DB.lang==='ar'?'، ':' · '}${t('filesN')}: ${N(fileCount)}</span></div>
       ${lessons}
     </section>`;
   }).join('');
@@ -9069,11 +9214,13 @@ function stuAttendance(s){
           <div class="acal-grid">${cells}</div>
         </div>
       </div>
-      <aside class="att-side">
+      ${/* 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.9; owner Q300 (a)): the attendance ring is one image named «نسبة الحضور: ٩٦٪» /
+           "Attendance rate: 96%" (donut's label; its in-ring figure is then aria-hidden), so the figure is heard once. Was: no name,
+           the bare figure read */''}<aside class="att-side">
         <div class="card">
           <div class="card-h"><h3>${icon('chart',{size:18})} ${t('termSummary')}</h3></div>
           <div class="card-pad">
-            <div class="att-side-donut">${donut(att.rate,'var(--brand)')}</div>
+            <div class="att-side-donut">${donut(att.rate,'var(--brand)',{label:`${t('attRate')}: ${pct(att.rate)}`})}</div>
             <div class="att-metrics">
               <div class="att-metric"><span class="att-metric-l">${icon('calendar',{size:16})} ${t('daysOfTerm')}</span><span class="att-metric-v num">${N(termDays)}</span></div>
               <div class="att-metric"><span class="att-metric-l">${icon('flame',{size:16})} ${t('currentStreak')}</span><span class="att-metric-v"><span class="num">${N(streak)}</span>&nbsp;${t('streakDays')}</span></div>
@@ -9133,6 +9280,8 @@ function swClearAttach(){ const inp=document.getElementById('sw_file'); if(inp)i
 function swRenderAttach(){ const inp=document.getElementById('sw_file'), box=document.getElementById('sw_attached'); if(!inp||!box)return; const v=inp.value.trim();
   box.innerHTML=v?`<span class="att-chip">${icon('paperclip',{size:13})}<span style="font-weight:600">${esc(v)}</span><button type="button" class="att-x" onclick="swClearAttach()" aria-label="${t('removeFile')}" title="${t('removeFile')}">✕</button></span>`:''; }
 
+// 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the hand-in sheet's file name #sw_file and note #sw_note
+// take dir="auto". Was: no dir
 function stuAssignment(s){
   const a=DB.assignments.find(x=>x.id===DB.ui.openAssignment);
   if(!a||a.classId!==s.classId)return `${detNav('assignments')}${emptyState()}`;
@@ -9143,14 +9292,20 @@ function stuAssignment(s){
      stays the normal submit (no amber). A quiz / recitation / class activity has no upload area at all. There is no
      self-set state any more («بدء العمل» is gone): done = a submission or a recorded grade. */
   const ts=Q.taskStatus(a,s.id), sm=ts.upload?Q.subm(a.id,s.id):null, tm=Q.taskMark(a,s.id), g=tm.g;
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, sites S-i1 to S-i4; owner Q269 (a), Q294 (a)): the task's title, its description (the
+     lone dash of an empty description as it was), each attachment's name and each teacher comment keep their own direction (ownAt;
+     .tw-own on the blocks). Was: <h2>, <p>, the attachment button and the comment's <div class="small"> with no dir */
   const rub=DB.rubrics[a.id]||[]; const comments=DB.subComments[a.id+'|'+s.id]||[];
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E2, sites S-p and S-i5; PO2-D5; owner Q269 (a), Q294 (a)): a submission's file name after
+     its icon and its note inside the guillemets, each in its own span (ownSp: the icon keeps its side). Was: ${esc(sm.file)};
+     «${esc(sm.note)}» */
   const subArea = !ts.upload ? `
     <div class="ts-noupload">${icon('clipboard',{size:16})}<span><b>${t(TASK_KINDS[ts.kind].k)}</b> · ${t('noUploadNote')}</span></div>` : sm ? `
     <div class="subm-ok">
       <div class="row-between"><b>${t('yourSubmission')}</b><span class="st st-submitted" data-state="${sm.late?'submittedLate':'submitted'}">${sm.late?t('submittedLate'):t('tsSubmitted')}</span></div>
       <div class="small muted" style="margin-top:.4rem">${t('submittedAt')}: <span class="num">${D(sm.at,true)}</span></div>
-      ${sm.file?`<div class="small" style="margin-top:.3rem">${icon('paperclip',{size:13})} ${esc(sm.file)}</div>`:''}
-      ${sm.note?`<div class="small muted" style="margin-top:.2rem">«${esc(sm.note)}»</div>`:''}
+      ${sm.file?`<div class="small" style="margin-top:.3rem">${icon('paperclip',{size:13})} ${ownSp(sm.file)}</div>`:''}
+      ${sm.note?`<div class="small muted" style="margin-top:.2rem">«${ownSp(sm.note)}»</div>`:''}
       <div style="margin-top:.7rem"><button class="btn btn-subtle btn-sm" onclick="A.unsubmit('${a.id}')">↺ ${t('unsubmit')}</button></div>
     </div>` : `
     ${ts.state==='late'?`<div class="ts-late-line" data-state="late">${t('tsLateLine')}</div>`:''}
@@ -9159,12 +9314,12 @@ function stuAssignment(s){
       <div class="field" style="text-align:start;margin-top:.6rem"><label>${t('attachFile')}</label>
         <div class="attach-row">
           <label class="btn btn-ghost btn-sm attach-btn">${icon('paperclip',{size:14})} ${t('attachFile')}<input type="file" id="sw_picker" onchange="swPickFile(this)"></label>
-          <input class="inp" id="sw_file" placeholder="${t('orTypeFileName')}" oninput="swRenderAttach()">
+          <input class="inp" id="sw_file" dir="auto" placeholder="${t('orTypeFileName')}" oninput="swRenderAttach()">
         </div>
         <div id="sw_attached" class="attach-list"></div>
         <div class="tiny faint attach-note">${t('attachDemoNote')}</div>
       </div>
-      <div class="field" style="text-align:start"><label>${t('yourNote',kitGenderOf(SAMPLE,tid))}</label><textarea class="inp" id="sw_note" rows="2"></textarea></div>
+      <div class="field" style="text-align:start"><label>${t('yourNote',kitGenderOf(SAMPLE,tid))}</label><textarea class="inp" id="sw_note" dir="auto" rows="2"></textarea></div>
       <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
         <button class="btn btn-primary" onclick="A.submitWork('${a.id}')">${t('submit')} ${chevronInline()}</button>
       </div>
@@ -9187,7 +9342,7 @@ function stuAssignment(s){
   <div class="card detail" style="margin-top:.8rem;--c:${sub.color}">
     <div class="detail-head" style="--c:${sub.color}">
       <span class="avatar" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface));width:50px;height:50px;font-size:1.3rem">${sub.icon}</span>
-      <div style="flex:1;min-width:0"><h2>${esc(a.title)}</h2>
+      <div style="flex:1;min-width:0"><h2 class="tw-own"${ownAt(a.title)}>${esc(a.title)}</h2>
         <div class="small muted">${subDot(sub)} ${esc(subjectName(sub))} · ${esc(clsLabel(cls.name))} · ${t('assignTeacher',kitGenderOf(SAMPLE,tid))}: ${DB.lang==='ar'?esc(tid?personName(Q.tch(tid)):'—'):`<bdi>${esc(tid?personName(Q.tch(tid)):'—')}</bdi>`}</div></div>
       <div class="ts-head">${a.sample?`<span class="act-sample-chip">${t('sampleChip')}</span>`:''}${taskPill(ts,{upcoming:true,mark:false})}</div>
     </div>
@@ -9196,13 +9351,13 @@ function stuAssignment(s){
       <span>${icon('percent',{size:14})} ${t('score')}: <b class="num">${N(tm.max)}</b></span>
       <span>${icon('clipboard',{size:14})} ${t('progressStatus')}: <b>${esc(taskWord(ts))}</b></span>
     </div>
-    <div class="sec"><h4>${icon('reports',{size:16})} ${t('description')}</h4><p>${esc(a.desc)||'—'}</p></div>
-    ${a.materials.length?`<div class="sec"><h4>${icon('paperclip',{size:16})} ${t('attachments')}</h4>${a.materials.map((mt,mi)=>`<button class="btn btn-ghost btn-sm" onclick="downloadAssignmentMaterialAt('${a.id}',${mi})"> ${esc(mt.name)}</button>`).join(' ')}</div>`:''}
+    <div class="sec"><h4>${icon('reports',{size:16})} ${t('description')}</h4><p${a.desc?` class="tw-own"${ownAt(a.desc)}`:''}>${esc(a.desc)||'—'}</p></div>
+    ${a.materials.length?`<div class="sec"><h4>${icon('paperclip',{size:16})} ${t('attachments')}</h4>${a.materials.map((mt,mi)=>`<button class="btn btn-ghost btn-sm" onclick="downloadAssignmentMaterialAt('${a.id}',${mi})"${ownAt(mt.name)}> ${esc(mt.name)}</button>`).join(' ')}</div>`:''}
     ${rub.length?`<div class="sec"><h4>${icon('clipboard',{size:16})} ${t('rubric')}</h4>${rub.map(r=>`<div class="rubric-row"><span>${esc(r.critK?t(r.critK):r.crit)}</span><span class="chip chip-gray num">${t('outOf')} ${N(r.max)}</span></div>`).join('')}</div>`:''}
     <div class="sec"><h4>${icon('clipboard',{size:16})} ${t('submissionArea')}</h4>${subArea}</div>
     <div class="sec"><h4>${icon('award',{size:16})} ${t('gradeRecorded')}</h4>${g!=null?`<div class="row-between"><span class="dis" style="font-size:1.4rem;font-weight:800">${N(g)} / ${N(tm.max)}</span><span class="chip chip-gray">${Q.gradeWord(kitGrade(100*g/tm.max))}</span></div>`:`<div class="muted small">${t('notGradedYet')}</div>`}</div>
     <div class="sec"><h4>${icon('message',{size:16})} ${t('teacherComments',kitGenderOf(SAMPLE,tid))}</h4>
-      ${comments.length?comments.map(c=>`<div class="comment"><span class="avatar" style="${avStyle(c.by||'t')};width:34px;height:34px;font-size:.75rem">${esc(initials(Q.tch(c.by)?personName(Q.tch(c.by)):(DB.lang==='ar'?'؟':'?')))}</span><div class="bubble"><div class="small">${esc(c.text)}</div><div class="tiny faint num" style="margin-top:.2rem">${D(c.date)}</div></div></div>`).join(''):`<div class="muted small">${t('noComments')}</div>`}
+      ${comments.length?comments.map(c=>`<div class="comment"><span class="avatar" style="${avStyle(c.by||'t')};width:34px;height:34px;font-size:.75rem">${esc(initials(Q.tch(c.by)?personName(Q.tch(c.by)):(DB.lang==='ar'?'؟':'?')))}</span><div class="bubble"><div class="small tw-own"${ownAt(c.text)}>${esc(c.text)}</div><div class="tiny faint num" style="margin-top:.2rem">${D(c.date)}</div></div></div>`).join(''):`<div class="muted small">${t('noComments')}</div>`}
     </div>
   </div>`;
 }
@@ -9214,11 +9369,14 @@ function stuSearch(s){
   const anns=DB.announcements.filter(an=>an.classId===s.classId&&(an.title.toLowerCase().includes(q)||an.body.toLowerCase().includes(q)));
   const none=!asg.length&&!subs.length&&!anns.length;
   /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §5): searchHead, the query through a replacer function (a typed $& stays as typed). Was: ${t('search')} «${esc(DB.ui.q)}» */
-  return `<div class="page-head"><h1>${t('searchHead').replace('{q}',()=>esc(DB.ui.q))}</h1></div>
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §3, sites S-o, S-j1 to S-j3; owner Q269 (a), Q294 (a)): the typed query inside the quotation marks
+     in its own span (E2, ownSp); a task's and an announcement's title (E1, ownAt: inline) and the announcement's body (E1, ownAt,
+     .tw-own: a block) keep their own direction. Was: esc(DB.ui.q); <b> and <div class="small muted"> with no dir */
+  return `<div class="page-head"><h1>${t('searchHead').replace('{q}',()=>ownSp(DB.ui.q))}</h1></div>
     ${none?emptyState(t('noResults'),icon('search',{size:24})):''}
-    ${asg.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('clipboard',{size:18})} ${t('assignments')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.5rem">${asg.map(a=>{const su=Q.sub(a.subjectId);return `<button class="task" style="--c:${su.color}" onclick="openAssignment('${a.id}')"><span class="lead-bar"></span><span style="flex:1"><b>${esc(a.title)}</b><div class="small muted">${esc(subjectName(su))}</div></span>${taskPill(Q.taskStatus(a,s.id),{upcoming:true})}</button>`;}).join('')}</div></div>`:''}
+    ${asg.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('clipboard',{size:18})} ${t('assignments')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.5rem">${asg.map(a=>{const su=Q.sub(a.subjectId);return `<button class="task" style="--c:${su.color}" onclick="openAssignment('${a.id}')"><span class="lead-bar"></span><span style="flex:1"><b${ownAt(a.title)}>${esc(a.title)}</b><div class="small muted">${esc(subjectName(su))}</div></span>${taskPill(Q.taskStatus(a,s.id),{upcoming:true})}</button>`;}).join('')}</div></div>`:''}
     ${subs.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('award',{size:18})} ${t('subjects')}</h3></div><div class="card-pad" style="display:flex;gap:.5rem;flex-wrap:wrap">${subs.map(su=>`<span class="chip" style="background:color-mix(in srgb,${su.color} 14%,var(--surface));color:${su.color}">${subDot(su)} ${esc(subjectName(su))}</span>`).join('')}</div></div>`:''}
-    ${anns.length?`<div class="card"><div class="card-h"><h3>${icon('megaphone',{size:18})} ${t('announcements')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.7rem">${anns.map(an=>`<div><b>${esc(an.title)}</b><div class="small muted">${esc(an.body)}</div></div>`).join('')}</div></div>`:''}`;
+    ${anns.length?`<div class="card"><div class="card-h"><h3>${icon('megaphone',{size:18})} ${t('announcements')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.7rem">${anns.map(an=>`<div><b${ownAt(an.title)}>${esc(an.title)}</b><div class="small muted tw-own"${ownAt(an.body)}>${esc(an.body)}</div></div>`).join('')}</div></div>`:''}`;
 }
 
 function studentPortal(){

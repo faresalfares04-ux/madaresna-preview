@@ -626,6 +626,13 @@ button.dan-row:hover{background:var(--surface-2)}
 .cvx-row.is-unread{background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
 .cvx-row.is-unread .cvx-name{font-weight:800}
 .cvx-row.is-unread .cvx-prev{color:var(--ink-2);font-weight:600}
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form P, PO2-D6; owner Q269 (a), Q294 (a)): an own-message preview (.cvx-prev in dcRow and
+   dcFeedRow) is two flex children of the box: «أنت:» / "You:" (with the not-sent glyph) keeps the page's side and its trailing space
+   (white-space:pre), the message's text follows it in its own direction and takes the ellipsis. Was: one inline run, so the prefix
+   decided the text's direction */
+.pv-two{display:flex;align-items:baseline}
+.pv-two>.pv-you{flex:none;white-space:pre}
+.pv-two>.pv-pb{min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (d), §11 (d), DI2-D4; Q217 (a)): an unread row holds its hidden «غير مقروءة: ‹n›» (.msg-vh,
    the gated attachCSS class: position:absolute), so the row is made its containing block: the 1 px box stays inside the row and scrolls
    with the list. Without it, once .content's fadeUp has ended (its transform gone), the box's containing block is the page, and a row
@@ -638,7 +645,18 @@ button.dan-row:hover{background:var(--surface-2)}
 /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (a); owner Q196 (a), PV Q66; B-5): a text people wrote, shown as written in English, keeps
    its own direction (dir="auto", drawn in English only) but aligns with the page, the parent's PV rule (parent.html): the inbox
    previews, the report review's texts and the circulars. Was: none (the inbox showed the English twin). Backend: none — presentational. */
+/* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a)): the page-side rule's Arabic twin. A stored text keeps its own
+   direction in both languages (dir="auto") and aligns with the page. Was: the English rule alone (the text was drawn so in English only). */
+html[dir="rtl"] .tw-own{text-align:right}
 html[dir="ltr"] .tw-own{text-align:left}
+/* 2026-12-13 PO2 (DECISIONS-PO2 §4, PO2-D1; the owner's addition: "the fields where people type words ... take dir="auto" too, in
+   every portal"): a typing field with dir="auto" keeps the page's BOX (direction: the placeholder, the caret, the grip, the start
+   padding and the clear button stay on the page's side, so an empty field draws as before) and the page's side for its text, while
+   each line of its TEXT reads in its own direction (unicode-bidi:plaintext: Arabic typed on an English screen, English on an Arabic
+   one). Measured in plans/polish/po2-probes/. Was: no rule (no field carried dir="auto"). */
+:is(input,textarea)[dir="auto"]{direction:inherit;unicode-bidi:plaintext}
+html[dir="rtl"] :is(input,textarea)[dir="auto"]{text-align:right}
+html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 .cvx-dot{flex-shrink:0;min-width:1.3rem;height:1.3rem;padding:0 .35rem;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:var(--on-brand);border-radius:999px;font-size:.72rem;font-weight:700} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand. Was: color:#fff */
 /* thread head: always-visible back + recipient + role + which-school chip */
 .cvx-head{flex-wrap:wrap;gap:.55rem .7rem}
@@ -1307,6 +1325,10 @@ const T = {
      sign-in notice (dNoAcctNotice), never a toast. Was: pwdWrong «كلمة المرور غير صحيحة» / "Incorrect password". */
   langBtn:{ar:'English',en:'العربية'},
   menuA11y:{ar:'القائمة',en:'Menu'},
+  // 2026-12-14 PO2 (DECISIONS-PO2 §7; owner Q273 (a), Q304 (a)): the account button's name «قائمة الحساب: ‹الاسم›» / "Account menu: ‹name›"
+  // (acctMenuA11y, the student's and the parent's key) and the compare matrix's own name (dCmpTable, F10). Was: no keys
+  acctMenuA11y:{ar:'قائمة الحساب',en:'Account menu'},
+  dCmpTable:{ar:'جدول المقارنة',en:'Comparison table'},
   /* 2026-12-05 DI2 (DECISIONS-DI2 §0, §1 stage 3 (a); Q223 (a); A-28) — the school's skipToContent (SC2, the teacher's P8; byte for byte):
      the skip link's words; the teacher's tabBarA11y (P8; byte for byte): the phone tab bar's name. Was: none. */
   skipToContent:{ar:'تخطَّ إلى المحتوى',en:'Skip to content'},
@@ -1709,9 +1731,9 @@ const T = {
      Q28); unreadWord is the counted word hidden on an unread conversation row («غير مقروءة: ‹n›», PA's Q30) and spoken in the «التواصل»
      link's name (countName, the teacher's). unreadWord is feminine (a conversation, محادثة). Was: none (the box named by its placeholder,
      an empty send silent, the row's dot named «غير مقروء» with no count). */
-  msgBox:{ar:'اكتب رسالة',en:'Type a message'},
+  msgBox:{ar:'اكتب رسالة رسمية',en:'Write an official message'}, // 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.6 F1; owner Q274 (a)): the message box is named by its placeholder's words without the dots (dcTypeMessage). Was: ar 'اكتب رسالة', en 'Type a message'
   msgEmpty:{ar:'اكتب رسالة أو أرفق ملفًا',en:'Write a message or attach a file'},
-  unreadWord:{ar:'غير مقروءة',en:'unread'},
+  unreadWord:{ar:'غير مقروءة',en:'Unread'}, // 2026-12-14 PO2 (DECISIONS-PO2 §7; owner Q301 (a)): "Unread" capitalised (a hidden word that opens its phrase). Was: 'unread'
   dcThread:{ar:'محادثة',en:'Conversation'},
   dcMessageAdmin:{ar:'مراسلة إدارة المدرسة',en:'Message the administration'},
   dcContactsN:{ar:'المراسلات',en:'Threads'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a), "with the drafts as written"; B-9): a label before the number («المراسلات: ١» / "Threads: 1"). Was: «مراسلات» / "threads" after it
@@ -1819,7 +1841,7 @@ function D(iso,withDay){
 }
 /* ===== §sample data — written by tools/sample.mjs from data/sample.json; never edit by hand =========
    ONE frozen set of plain sample records, byte-identical in all five portals (gate: tools/blocks.mjs 'sample').
-   part E3 · source md5 9294fddc · 1664 records · meta.clock.today 2026-06-14 · nowMin 575 */
+   part E3 · source md5 cc7d8f4a · 1664 records · meta.clock.today 2026-06-14 · nowMin 575 */
 const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "meta":{"version":"E3","lineage":"seed","clock":{"today":"2026-06-14","nowMin":575,"tz":"Asia/Kuwait","schoolDays":[0,1,2,3,4]},"demoPassword":"1234","demoSchoolId":"sch_fayhaa"},
 "policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2}},
@@ -2183,11 +2205,11 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"wp_sub_en_gl9_w11","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph (continued)"},
 {"id":"wp_sub_en_gl9_w12","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u9_2","title":"Unit 7: Our Heritage (review)"},
 {"id":"wp_sub_isl_gl5_w01","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)"},
-{"id":"wp_sub_isl_gl5_w02","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w03","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w04","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w05","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w06","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
+{"id":"wp_sub_isl_gl5_w02","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w03","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w04","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w05","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w06","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
 {"id":"wp_sub_isl_gl5_w07","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u5_2","title":"أحكام النون الساكنة"},
 {"id":"wp_sub_isl_gl5_w08","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u5_2","title":"أحكام النون الساكنة (متابعة)"},
 {"id":"wp_sub_isl_gl5_w09","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u5_2","title":"أحكام النون الساكنة (متابعة)"},
@@ -3908,6 +3930,20 @@ function kitNameHay(S,p){
 const TODAY=SAMPLE.meta.clock.today; /* the one app date (meta.clock: 2026-06-14, a Sunday — a Kuwait school day). App "now" (NOT the real clock). */
 const DIST_POLICY=kitClone(SAMPLE.policy.district); /* attendance floor % + subject/school review threshold — the shared policy record (session B part B1) */
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+/* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a), Q317 (a)): every stored text keeps its own direction, in both
+   languages. Four helpers, the same text in the five portals (not a gated block):
+   txtDir(s)  'rtl', 'ltr' or null: the direction of the first Arabic or Latin letter of s, which is what dir="auto" resolves
+              for the product's two scripts; digits (Arabic-Indic too), punctuation and symbols decide nothing.
+   ownAt(s)   the attributes of an element that holds the stored text s alone: dir="auto", and lang="ar" or lang="en" only when
+              the text's language is not the screen's.
+   ownSp(s)   the stored text s, escaped, in its own span: for a composed line. No text gives no span.
+   ownIso(s)  s between U+2068 and U+2069: for plain text that is not markup (a toast, a title, a confirm(), an option). It
+              does not escape (esc() goes around it where it lands in markup). No text gives no isolates.
+   Was: no helper read a text's direction. Backend: none (presentational). */
+function txtDir(s){ const m=/(?=\p{L})[\p{Script=Arabic}\p{Script=Latin}]/u.exec(String(s==null?'':s)); return !m?null:/\p{Script=Arabic}/u.test(m[0])?'rtl':'ltr'; }
+function ownAt(s){ const d=txtDir(s); return ' dir="auto"'+(d&&d!==(DB.lang==='ar'?'rtl':'ltr')?(d==='rtl'?' lang="ar"':' lang="en"'):''); }
+function ownSp(s){ const x=String(s==null?'':s); return x?`<span${ownAt(x)}>${esc(x)}</span>`:''; }
+function ownIso(s){ const x=String(s==null?'':s); return x?'\u2068'+x+'\u2069':''; }
 function pct(n){return `${N(Math.round(n))}${DB.lang==='ar'?'٪':'%'}`;}
 /* a GRADE's text, two decimals rounded half up through the §sample kit — «٧٦٫١٢٪» / '76.12%', null for no grade; the
    teacher's pct2, byte-identical (session C part C3). Attendance and enrolment stay whole (pct / N). */
@@ -4169,7 +4205,7 @@ function skipToMain(e){ if(e) e.preventDefault();
    • recIx(list, r) — the record's place in its stored list (by identity or id; 1e9 when it is not there).
    The district's two lists: the review's «تحديد كمُراجَع» (drvActKey, the reporter, the date and the time) and compare's pills' «إزالة» (the
    school). Was: none (each «تمت المراجعة» read alike, and both «إزالة» read «إزالة»). Backend: none — per-device view. */
-function actName(k,x){ return x?`${t(k)} — ${x}`:t(k); }
+function actName(k,x){ return x?`${t(k)}: ${x}`:t(k); } // 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §A.3 R1; owner Q300 (a)): an action before its item takes a colon («إزالة: ‹المدرسة› · …», «تحديد كمُراجَع: ‹المبلّغ› · …»; a name only). Was: ' — '
 function actNo(keys,ranks){ const g=new Map(); keys.forEach((k,i)=>{ if(k!=null){ if(!g.has(k)) g.set(k,[]); g.get(k).push(i); } });
   const out=keys.map(()=>''), rk=i=>ranks?ranks[i]:i;
   g.forEach(ix=>{ if(ix.length>1) ix.sort((a,b)=>{ const x=rk(a), y=rk(b); return x<y?-1:x>y?1:a-b; }).forEach((i,n)=>{ out[i]=` (${N(n+1)})`; }); });
@@ -4181,7 +4217,7 @@ function recIx(list,r){ const i=(list||[]).findIndex(x=>x===r||(!!r&&x.id!=null&
    person not found). Was: none. Backend: none — per-device view. */
 /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): the time through clockOf, as the school's mrvActKey (the same text, by
    convention). Was: …+' · '+N(at.slice(11,16)) */
-function drvActKey(p,at){ return (p?p.name:'—')+' · '+D(at.slice(0,10))+' · '+clockOf(at); }
+function drvActKey(p,at){ const s=DB.lang==='ar'?'، ':' · '; return (p?p.name:'—')+s+D(at.slice(0,10))+s+clockOf(at); } // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): the school's mrvActKey, byte for byte: «،» in Arabic before the date and before the time (a name only, no image). Was: ' · ' twice
 /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (b), (e); Q221 (a), Q222 (a)) — the school's setView and navTo (SC2 stage 2, school.html; the
    teacher's P8 §1), copied by convention: a NEW screen (the view changed, or navTo's arrival, which clears RENDERED_VIEW) puts focus on its
    main heading through drawerArrive (the §drawer block is only called) when no layer is open above the page — on a laptop as on a phone, so
@@ -4788,7 +4824,7 @@ function statCard(ic,bg,fg,value,label){
    grades' rows, the analysis's by-school rows) is one image (role="img") read as its label, then its figure, in one name, the count-label
    colon form («اللغة العربية: ٧٢٫٥٠٪»), then what else the row draws in words after a middle dot (the «الأدنى» flag, the gap to the
    district's average). Was: none (the label and the figure read as separate pieces, the figure alone). Backend: none — presentational. */
-function dBarName(label,fig,more){ return [`${label}: ${fig}`].concat(more||[]).join(' · '); }
+function dBarName(label,fig,more){ return [`${label}: ${fig}`].concat(more||[]).join(DB.lang==='ar'?'، ':' · '); } // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S, the names): «،» after the figure in Arabic (a name only, no image). Was: .join(' · ')
 /* ---------- charts (SVG, from the school portals) ---------- */
 /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b), §13 DI2-D5; Q225 (a); A-30): lineChartSVG(points, labels, title) — the chart (role="img") is
    named by its card's heading and its first and last points, one key (dChartName): «‹title›: من ‹v1› في ‹l1› إلى ‹vn› في ‹ln›», the
@@ -5232,7 +5268,8 @@ const Q={
            countNoun(w,'ofSchools'): the Arabic «… في ‹w› من المدارس» unchanged for every w, the English "below target in 1 school" at 1;
            dOfSchools removed (freed). Was: the count by N() and the key dOfSchools after it («من المدارس» / 'schools') */
         /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §8.2; Q267 (a)): the average after its label and a colon. Was: ${t('dAvg')} ${pct2(lowSub.avg)} */
-        detail:`${t('dAvg')}: ${pct2(lowSub.avg)} · ${t('dInWeakSubject')} ${countNoun(lowSub.weakCount,'ofSchools')}` });
+        /* 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S D-2): «،» after the average in Arabic. Was: ' · ' */
+        detail:`${t('dAvg')}: ${pct2(lowSub.avg)}${DB.lang==='ar'?'، ':' · '}${t('dInWeakSubject')} ${countNoun(lowSub.weakCount,'ofSchools')}` });
     }
     /* 2) lowest-performing school */
     const schools=Q.schools().filter(s=>s.overall!=null);   /* a school with no overall is never «the lowest» */
@@ -5251,6 +5288,8 @@ const Q={
     /* 3) attendance concern (lowest below the floor) */
     const concern=DB.schools.map(schoolWithMetrics).filter(s=>s&&s.attendance<DIST_POLICY.attnConcern).sort((a,b)=>a.attendance-b.attendance)[0];
     if(concern){
+      // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S D-3): «،» after the school's figure in Arabic («الحضور: ٨٦٪، حدّ
+      // المتابعة: ٩٠٪»); the outer join (a word on both sides) stays. Was: ' · '
       const gapA=DIST_POLICY.attnConcern - concern.attendance;
       out.push({ id:'ins_attn', icon:'clock', target:'schoolDetail', schoolId:concern.id,
         severe: gapA >= 5,
@@ -5260,7 +5299,7 @@ const Q={
            («الحضور: ٨٦٪ · حدّ المتابعة: ٩٠٪» / "Attendance: 86% · follow-up floor: 90%"), so 90 no longer reads as the school's average;
            the «+» goes; the gender before them stays. Was: ${pct(concern.attendance)} · ${t('dStatAttendance')} ${pct(DIST_POLICY.attnConcern)}+
            («٨٦٪ · متوسط الحضور ٩٠٪+» / "86% · Avg. attendance 90%+") */
-        detail:[schoolGender(concern),`${t('dAttendance')}: ${pct(concern.attendance)} · ${t('dFollowUpFloor')}: ${pct(DIST_POLICY.attnConcern)}`].filter(Boolean).join(' · ') });
+        detail:[schoolGender(concern),`${t('dAttendance')}: ${pct(concern.attendance)}${DB.lang==='ar'?'، ':' · '}${t('dFollowUpFloor')}: ${pct(DIST_POLICY.attnConcern)}`].filter(Boolean).join(' · ') });
     }
     return out;
   },
@@ -5582,6 +5621,8 @@ function msgAttachVet(role,list,owns){
    2026-11-19 P11b (DECISIONS-P11b §2; plan §2.5, Q6): a row is found by either spelling of its name: the portal's row may carry
    `hay` (both spellings, kitNameHay), else its name is searched; msgPickFold also drops periods, hyphens and apostrophes, so
    "al enezi", "alenezi" and "Al-Enezi" find the same row. Was: the name only, spaces only. Backend: none — per-device view. */
+/* 2026-12-13 PO2 (DECISIONS-PO2 §4; the owner's addition, PO2-D8): the search field takes dir="auto", so a typed name keeps
+   its own order on either screen. Was: no dir on the field. */
 function msgPickToggle(on){
   const was=!!DB.ui.msgPick;
   DB.ui.msgPick=(on===undefined)?!DB.ui.msgPick:!!on;
@@ -5671,7 +5712,7 @@ function msgPickOverlay(){
   return `<div class="mpick-bg" onclick="if(event.target===this)msgPickToggle(false)"><div class="mpick" role="dialog" aria-modal="true" aria-label="${esc(t('newMessage'))}">
     <div class="mpick-h"><b>${t('newMessage')}</b><button class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgPickToggle(false)">✕</button></div>
     <div class="mpick-note">${icon('users',{size:14})}<span>${t('msgPickPolicy')}</span></div>
-    <div class="mpick-s"><input id="msgPickQ" type="search" autocomplete="off" aria-label="${esc(t('msgPickSearch'))}" placeholder="${esc(t('msgPickSearch'))}" value="${esc(DB.ui.msgPickQ||'')}" oninput="msgPickSearch(this.value)"></div>
+    <div class="mpick-s"><input id="msgPickQ" type="search" dir="auto" autocomplete="off" aria-label="${esc(t('msgPickSearch'))}" placeholder="${esc(t('msgPickSearch'))}" value="${esc(DB.ui.msgPickQ||'')}" oninput="msgPickSearch(this.value)"></div>
     <div class="mpick-b" onclick="msgPickAfter(event)">${body}${q?'':msgPickEmptyGroups(all)}</div>
   </div></div>`;
 }
@@ -5689,6 +5730,10 @@ function msgPickOverlay(){
    Laptop: a round ⋯ just outside the bubble, shown on hover or keyboard focus. Phone: a long-press
    (touch or pen, 400 ms) or the small ⋯ after the time lifts a copy of the bubble over a dimmed, blurred
    conversation. Colour: the fills come from the portal's own bubble tokens; the menu is ink. */
+/* 2026-12-13 PO2 (DECISIONS-PO2 §0, §4, §5, §8; owner Q275 (a), Q298 (a), the typing fields; PO2-D8): the report sheet's quoted
+   text sits in its own span (dir="auto"); the edit box and the report note take dir="auto"; in Arabic «،» stands where a time
+   touches the separator (the caption before «لم تُرسل», msgReportedTag, and msgEditedTag unless the reported mark follows it),
+   English keeps « · ». Was: the quote a bare text run, no dir on the two fields, « · » in both languages. */
 function msgKeyParts(k){ const i=k.indexOf('#'); return [k.slice(0,i),k.slice(i+1)]; }
 /* ---- the conversation view ------------------------------------------------------------------------
    msgBubbles(rows, other) — rows from the portal's Q.msgRows, oldest first; other = {name, av}: the
@@ -5728,7 +5773,7 @@ function msgBubble(r,last,other,tab){
   if(r.deleted) return `<div class="bubble-msg msg-b ${side} gone${last?' tail':''}">${t('msgDeleted')}<div class="ts num">${esc(r.tm)}</div></div>`;
   if(DB.ui.msgEdit===r.k) return msgEditBox(r.k,r.text);
   const has=msgMenuItems(r).length;
-  const cap=`${msgEditedTag(r)}${msgReportedTag(r.key,r.id)}${esc(r.tm)}${r.pending?`${r.tm?' · ':''}<span class="msg-pend">${msgGlyph('clock',11)}${t('msgNotSent')}</span>`:''}`;
+  const cap=`${msgEditedTag(r)}${msgReportedTag(r.key,r.id)}${esc(r.tm)}${r.pending?`${r.tm?(DB.lang==='ar'?'، ':' · '):''}<span class="msg-pend">${msgGlyph('clock',11)}${t('msgNotSent')}</span>`:''}`;
   return `<div class="bubble-msg msg-b ${side}${r.pending?' pending':''}${last?' tail':''}" role="group" aria-label="${esc(r.mine?t('msgYouLabel'):((other&&other.name)||''))}" data-mk="${esc(r.k)}" tabindex="${tab?'0':'-1'}" onkeydown="msgBubbleKey(event)">`
     +`${msgAttHTML(r,tab)}<div class="msg-tx" dir="auto">${esc(r.text)}</div><div class="ts num">${cap}${has?msgMenuBtn(r.k):''}</div>${has?msgMoreBtn(r.k):''}</div>`;
 }
@@ -5938,7 +5983,7 @@ msgWire();
    sending — an edit cannot be used to slip past it. */
 function msgEditBox(k,text){
   return `<div class="bubble-msg me editing">
-    <textarea id="msgEditIn" class="msg-edit-in" aria-label="${esc(t('msgEditLabel'))}" onkeydown="if(event.key==='Escape'){event.stopPropagation();msgCancelEdit();}">${esc(text)}</textarea>
+    <textarea id="msgEditIn" class="msg-edit-in" dir="auto" aria-label="${esc(t('msgEditLabel'))}" onkeydown="if(event.key==='Escape'){event.stopPropagation();msgCancelEdit();}">${esc(text)}</textarea>
     ${msgAttEditHTML(k)}
     <div class="msg-edit-act">
       <button type="button" class="btn btn-primary btn-sm" onclick="msgSaveEdit('${k}')">${t('msgSave')}</button>
@@ -5967,7 +6012,7 @@ function msgGlyph(name,size){
 /* the «مُعدّلة» marker — FIRST in the caption's reading order, in the bubble's own text colour at
    medium weight (never the caption grey, never a status colour). It returns its own trailing
    separator so every caption can simply prepend it. */
-function msgEditedTag(m){ return m.edited?`<span class="msg-edited">${msgGlyph('pencil')}${t('msgEdited')}</span> · `:''; }
+function msgEditedTag(m){ return m.edited?`<span class="msg-edited">${msgGlyph('pencil')}${t('msgEdited')}</span>${DB.lang==='ar'&&!Q.msgReported(m.key,m.id)?'، ':' · '}`:''; }
 /* the small not-sent glyph for the conversation list, with an accessible label */
 function msgNotSentIcon(){ return `<span class="msg-notsent" role="img" aria-label="${esc(t('msgNotSent'))}" title="${esc(t('msgNotSent'))}">${msgGlyph('clock',12)}</span>`; }
 /* ONE neutral line per conversation, directly above the typing box. The bubbles themselves now say
@@ -6015,10 +6060,10 @@ function msgReportSheet(){
   return `<div class="mpick-bg" onclick="if(event.target===this)msgReportClose()"><div class="mpick mrep" role="dialog" aria-modal="true" aria-labelledby="mrepTitle" tabindex="-1" onkeydown="if(event.key==='Escape'){event.stopPropagation();msgReportClose();}">
     <div class="mpick-h"><b id="mrepTitle">${t('msgReport')}</b><button type="button" class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgReportClose()">✕</button></div>
     <div class="mpick-b mrep-b">
-      <div class="mrep-quote"><span class="mrep-who">${esc(snap.writer.name)}</span>${esc(snap.msg.text)}</div>
+      <div class="mrep-quote"><span class="mrep-who">${esc(snap.writer.name)}</span><span dir="auto">${esc(snap.msg.text)}</span></div>
       <fieldset class="mrep-f" role="radiogroup" aria-required="true"><legend class="mrep-l">${t('msgReportReason')}</legend>${opts}</fieldset>
       <label class="mrep-l" for="mrep_note">${t('msgReportNote')}</label>
-      <textarea id="mrep_note" class="mrep-ta" rows="3" oninput="DB.ui.msgReportNote=this.value">${esc(DB.ui.msgReportNote||'')}</textarea>
+      <textarea id="mrep_note" class="mrep-ta" dir="auto" rows="3" oninput="DB.ui.msgReportNote=this.value">${esc(DB.ui.msgReportNote||'')}</textarea>
       <div class="mpick-note">${msgGlyph('info',14)}<span>${t(routeKey)}</span></div>
     </div>
     <div class="mrep-act"><button type="button" class="btn btn-ghost btn-sm" onclick="msgReportClose()">${t('msgCancel')}</button><button type="button" class="btn btn-primary btn-sm" onclick="msgReportSubmit('${k}')">${t('msgReportSend')}</button></div>
@@ -6029,7 +6074,7 @@ function msgReportSheet(){
    Session D part D3 (2026-10-22; the plan's own-filing figure): a filing the portal holds as delivered — the shared
    block's sample reports, Q.msgReportFiled — reads «تم الإبلاغ» / 'Reported'; one filed on this device keeps
    «لم يُرسل البلاغ» (the demo sends nothing). */
-function msgReportedTag(key,id){ return Q.msgReported(key,id)?`<span class="msg-reported">${msgGlyph('info')}${t(Q.msgReportFiled(key,id)?'msgReportFiled':'msgReported')}</span> · `:''; }
+function msgReportedTag(key,id){ return Q.msgReported(key,id)?`<span class="msg-reported">${msgGlyph('info')}${t(Q.msgReportFiled(key,id)?'msgReportFiled':'msgReported')}</span>${DB.lang==='ar'?'، ':' · '}`:''; }
 
 /* ===== §attachments — the + beside the typing box, the chips, the attachments in a bubble, the viewer =====
    One block, byte-identical in the four conversation portals. Nothing in it decides who may do what: the rules
@@ -6269,6 +6314,9 @@ function msgAttPicked(row,input){
    break, so no typed query (a search box holds no line break) reads across the join. The match is today's lowercase indexOf,
    so an Arabic query finds exactly the rows it found before. A row without hay keeps today's data-q byte for byte (the
    student's and the teacher's rows name no person; the district has no rows). Was: the title, the subject and the group only. */
+/* 2026-12-13 PO2 (DECISIONS-PO2 §4, §5; the owner's addition, owner Q298 (a); PO2-D8): the search field takes dir="auto"; and a
+   file's line in a bubble joins its kind and its size with «،» in Arabic (the size's figure follows), « · » in English.
+   Was: no dir on the field; « · » in both languages. */
 function msgAsgOpen(ck){
   msgAttClose();
   const host=msgAttHost(), list=Q.msgAssignables(ck)||[];
@@ -6282,7 +6330,7 @@ function msgAsgOpen(ck){
   });
   host.insertAdjacentHTML('beforeend',`<div class="mpick-bg msg-asg-bg" id="msg-asg" onclick="if(event.target===this)msgAsgClose(true)"><div class="mpick msg-asg" role="dialog" aria-modal="true" aria-labelledby="msgAsgT" onkeydown="msgAsgKey(event)">
     <div class="mpick-h"><b id="msgAsgT">${t('msgAttAsgTitle')}</b><button type="button" class="mpick-x" aria-label="${esc(t('msgAttClose'))}" onclick="msgAsgClose(true)">${msgGlyph('x',16)}</button></div>
-    <div class="mpick-s"><input id="msgAsgQ" type="search" autocomplete="off" placeholder="${esc(t('msgAttAsgSearch'))}" aria-label="${esc(t('msgAttAsgSearch'))}" oninput="msgAsgFilter(this.value)"></div>
+    <div class="mpick-s"><input id="msgAsgQ" type="search" dir="auto" autocomplete="off" placeholder="${esc(t('msgAttAsgSearch'))}" aria-label="${esc(t('msgAttAsgSearch'))}" oninput="msgAsgFilter(this.value)"></div>
     <div class="mpick-b" id="msgAsgB">${list.length?rows:`<div class="mpick-empty">${t('msgAttAsgNone')}</div>`}<div class="mpick-empty msg-asg-none" hidden>${t('msgAttAsgNoMatch')}</div></div>
   </div></div>`);
   const q=document.getElementById('msgAsgQ'); if(q)q.focus();
@@ -6345,7 +6393,7 @@ function msgAttHTML(r,tab){
   L.forEach(a=>{
     if(a.kind==='file'){
       const ext=msgAttExt(a.name);
-      h+=`<button type="button" class="msg-att-f" data-att="${esc(r.k+'|'+a.id)}" tabindex="${ti}" aria-haspopup="dialog" onclick="msgAttPanel('${r.k}','${a.id}')">${msgGlyph('file',20)}<span class="msg-att-m"><b dir="auto">${esc(a.name)}</b><small>${esc(ext)}${a.size!=null?`${ext?' · ':''}${msgAttSize(a.size)}`:''}${a.sample?` <span class="msg-att-s">${t('msgAttSample')}</span>`:''}</small></span></button>`;
+      h+=`<button type="button" class="msg-att-f" data-att="${esc(r.k+'|'+a.id)}" tabindex="${ti}" aria-haspopup="dialog" onclick="msgAttPanel('${r.k}','${a.id}')">${msgGlyph('file',20)}<span class="msg-att-m"><b dir="auto">${esc(a.name)}</b><small>${esc(ext)}${a.size!=null?`${ext?(DB.lang==='ar'?'، ':' · '):''}${msgAttSize(a.size)}`:''}${a.sample?` <span class="msg-att-s">${t('msgAttSample')}</span>`:''}</small></span></button>`;
     }else if(a.kind==='assignment'){
       const q=Q.msgAssignment(a.ref)||{}, ok=!!q.ok, due=ok?q.due:a.due, sn=ok?q.subName:'';
       const inner=`<span class="msg-att-dot" style="--c:${esc(ok&&q.color?q.color:'var(--line)')}" aria-hidden="true"></span>`
@@ -7196,7 +7244,9 @@ function loginByEmail(){
 /* 2026-12-05 DI2 (DECISIONS-DI2 §0, §1 stage 1 (e); Q218 (a)) — the teacher's countName (P8; T-89), copied as written, outside every block:
    the spoken name of a control that carries a count: its label, then the count's word and the number after a colon (the count-label
    rule): «التواصل — غير مقروءة: ٣», "Communication — unread: 3". Was: none. Backend: none — per-device view. */
-function countName(label,n,word){ return `${label} — ${t(word)}: ${N(n)}`; }
+function countName(label,n,word){ return `${label} · ${t(word)}: ${N(n)}`; } // 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §A.3 R2; owner Q300 (a), Q301 (a)): the label and its counted word, two items of equal rank, joined by « · »: «التواصل · غير مقروءة: ٣» / "Communication · Unread: 3". Was: ' — '
+// 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.2; owner Q273 (a)): the account button below is named «قائمة الحساب: ‹الاسم›» /
+// "Account menu: ‹name›" (acctMenuA11y, the name as shown). Was: named by the avatar's initials
 function appShell(body){
   const u=me();
   /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (e), §13 DI2-D2; Q218 (a); the teacher's P4 / P8 form, teacher.html appShell) — ONE badge
@@ -7229,7 +7279,7 @@ function appShell(body){
      named by its visible words, the theme only («الوضع الداكن»); the language item had no lang */
   const acctMenu=`
     <div class="acct">
-      <button class="acct-btn" onclick="acctToggle()" aria-haspopup="true" aria-expanded="${DB.ui.acctMenu?'true':'false'}">
+      <button class="acct-btn" onclick="acctToggle()" aria-haspopup="true" aria-expanded="${DB.ui.acctMenu?'true':'false'}" aria-label="${esc(t('acctMenuA11y')+': '+personName(u))}">
         <span class="av" style="${avStyle(u.id)}">${esc(initials(personName(u)))}</span>${icon('chevronDown',{size:14})}
       </button>
       ${DB.ui.acctMenu?`<div class="acct-pop" role="menu">
@@ -7292,12 +7342,14 @@ function appShell(body){
    2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b), §13 DI2-D6; Q225 (a); A-31): the «Esc» key is named by its visible word «Esc» (its content;
    the aria-label goes) and says its key (aria-keyshortcuts="Escape"); «إغلاق» / "Close" (dPalClose) is its title. Was: aria-label
    dPalClose («إغلاق», not its word), no title */
+// 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the palette's search #dpal-input takes dir="auto", so a
+// typed school name reads in its own order on the page's side (the sheet's three field rules). Was: no dir
 function paletteOverlay(){
   return `<div class="dpal-scrim" onclick="palClose()"></div>
     <div class="dpal" role="dialog" aria-modal="true" aria-label="${esc(t('dPalTitle'))}">
       <div class="dpal-field">
         ${icon('search',{size:18})}
-        <input id="dpal-input" type="text" value="${esc(DB.ui.palQuery||'')}" placeholder="${esc(t('dPalPlaceholder'))}"
+        <input id="dpal-input" type="text" dir="auto" value="${esc(DB.ui.palQuery||'')}" placeholder="${esc(t('dPalPlaceholder'))}"
           autocomplete="off" spellcheck="false" oninput="palInput(this.value)" onkeydown="palKey(event)" aria-label="${esc(t('dPalPlaceholder'))}" role="combobox" aria-autocomplete="list" aria-controls="dpal-results">
         <button class="dpal-esc" onclick="palClose()" aria-keyshortcuts="Escape" title="${esc(t('dPalClose'))}">Esc</button>
       </div>
@@ -7319,7 +7371,8 @@ function render(){
      body. Only the language link. Was: if(!DB.currentUser){ $app().innerHTML=authScreen(); return; } (focus fell to the body). Backend:
      none — per-device view. */
   if(!DB.currentUser){ const kl=!!document.activeElement&&document.activeElement.id==='au_lang'; $app().innerHTML=authScreen(); RENDERED_VIEW=null; // 2026-12-05 DI2 stage 2 (d): no view on screen
-    if(kl){ const x=document.getElementById('au_lang'); if(x) x.focus({preventScroll:true}); } return; }
+    if(kl){ const x=document.getElementById('au_lang'); if(x) x.focus({preventScroll:true}); }
+    document.title=t('appName')+' · '+t('dPortal'); return; } // 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.1; owner Q272 (a), Q302 (a)): the signed-out tab «مدارسنا · بوابة المنطقة» / "Madaresna · District Portal" (the one signed-out screen), the teacher's form. Was: line 6's title
   navNote(); // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (a); Q230 (a)): before the page is drawn, a new screen (navKey: a view, or the item it shows) becomes a history entry — the screen left as it was last drawn — and opens at the top (§nav, the school's render form). The district's one place for an entry: its openers call setView or render() alone. Was: none. Backend: none — per-device view.
   $app().innerHTML=appShell(APP.portal());
   RENDERED_VIEW=DB.view; // 2026-12-05 DI2 stage 2 (d): the view this render drew (renderFocusKey's view check)
@@ -7330,7 +7383,16 @@ function render(){
   chatPin();
   navDrawn(); // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (a); Q230 (a)): the screen as drawn is the current entry; the browser entry follows 150 ms later (§nav, the school's and the parent's place, after chatPin). Was: none. Backend: none — per-device view.
   if(MODAL&&MODAL.desc) navAskDrawn(); // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (e); Q254 (a)): the leave notice drawn — the page behind it inert, focus on «إلغاء» (§nav, the parent's line). Was: none. Backend: none — per-device view.
+  document.title=t('appName')+' · '+pageLabel(); // 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.1; owner Q272 (a), Q302 (a)): the browser tab is named «مدارسنا · ‹الصفحة›» / "Madaresna · ‹page›" at the end of every render, in the screen's language, the teacher's form exactly. Was: line 6's title alone, in both languages
 }
+/* 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.1; owner Q302 (a)): pageLabel(), the teacher's shape (teacher.html, P8 T-37; the school's
+   copy): a routed page by its sidebar label (APP.navLabel's key), else the first visible h1 or h2 of #main (the fallback page's
+   «هذه الصفحة خارج النسخة التجريبية»), else the portal's name. Was: none */
+function pageLabel(){
+  const v=DB.view, k=(APP.navLabel&&APP.navLabel[v])||v;
+  if(T[k]) return t(k);
+  const h=['h1','h2'].map(x=>[...document.querySelectorAll('#main '+x)].find(drawerVis)).find(Boolean);
+  return h?h.textContent.replace(/\s+/g,' ').trim():t('dPortal'); }
 /* 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (a), (e)): navInit — the popstate, pageshow and scroll listeners and NAV.base (§nav), as the
    school's and the parent's boot; and while the leave notice is up (MODAL) U+2318 K / Ctrl K opens no palette under it, so the notice
    keeps the keyboard (drawerAbove's rule for a layer above). Was: no navInit, and the shortcut's only test was the sign-in. Backend:
@@ -7367,11 +7429,16 @@ function districtOverview(){
   /* needs review — ranked, neutral */
   /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a), §13 DI2-D4; Q223 (a); A-29): the overview's three section titles («يتطلب المراجعة», «الأداء بحسب نوع
      المدرسة», «التحليل») are <h2>s (h2.dsec-h, the class's look kept), between the page's <h1> and the cards' <h3>. Was: <div class="dsec-h"> */
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.7; owner Q310 (a)): each «يحتاج مراجعة» row is named from its own parts, in the order
+     drawn: the rank, the title, the line, then the magnitude as «‹التسمية›: ‹الرقم›» («المدارس: ٤ من ٩», «دون المتوسط: ١٠٫٥١», «دون الحد:
+     ٤»), all three rows in one form; «،» in Arabic after the rank and before the magnitude (a figure can stand there), « · » between the
+     title and the line. A name only: no text node moves. Was: the row's text as its name («… ٤ من ٩ المدارس») */
+  const insName=(o,i)=>{ const s=DB.lang==='ar'?'، ':' · '; return `${N(i+1)}${s}${o.title} · ${o.detail}${s}${o.magUnit}: ${o.magNum}`; };
   const insightsCard=`
     <h2 class="dsec-h">${icon('alert',{size:20})} ${t('dNeedsReview')}<span class="sampleband">${t('dSample')}</span></h2>
     <p class="lead small" style="margin:-.5rem 0 .9rem">${t('dNeedsReviewSub')}</p>
     <div class="card"><div class="dins-list dins-review">
-      ${insights.map((o,i)=>`<button class="dins-row${o.severe?' is-severe':''}" onclick="${o.schoolId?`openSchool('${o.schoolId}')`:o.subjectId?`openAnalysisSubject('${o.subjectId}')`:`setView('${o.target}')`}">
+      ${insights.map((o,i)=>`<button class="dins-row${o.severe?' is-severe':''}" aria-label="${esc(insName(o,i))}" onclick="${o.schoolId?`openSchool('${o.schoolId}')`:o.subjectId?`openAnalysisSubject('${o.subjectId}')`:`setView('${o.target}')`}">
         <span class="dins-rank">${N(i+1)}</span>
         <span class="dins-ico">${icon(o.icon,{size:18})}</span>
         <span class="dins-main"><b>${esc(o.title)}</b><small>${esc(o.detail)}</small></span>
@@ -7682,6 +7749,8 @@ function districtSchoolDetail(){
 }
 
 /* ---------- systemic analysis (التحليل) — the signature screen ---------- */
+// 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1; the owner's addition): the school search (.dsrch-inp) takes dir="auto" (the sheet's three
+// field rules). Was: no dir
 function districtAnalysis(){
   const cfg=DB.config; const districtName=DB.lang==='ar'?cfg.districtName:cfg.districtNameEn;
   const sum=Q.districtSummary();
@@ -7772,7 +7841,7 @@ function districtAnalysis(){
       </div>
       <div class="dsrch">
         <div class="dsrch-field">${icon('search',{size:16})}
-          <input class="dsrch-inp" type="text" value="${esc(DB.ui.anQuery||'')}" placeholder="${esc(t('dAnSearchPlaceholder'))}"
+          <input class="dsrch-inp" type="text" dir="auto" value="${esc(DB.ui.anQuery||'')}" placeholder="${esc(t('dAnSearchPlaceholder'))}"
             autocomplete="off" spellcheck="false" oninput="anSearchInput(this.value)" onkeydown="anSearchKey(event)" aria-label="${esc(t('dAnSearchPlaceholder'))}" data-fk="an:search" role="combobox" aria-autocomplete="list" aria-controls="dan-res">
         </div>
         <div class="dsrch-res" id="dan-res">${anResHtml(schId)}</div>
@@ -7829,6 +7898,8 @@ function districtAnalysis(){
 }
 
 /* ---------- school comparison (مقارنة المدارس) ---------- */
+// 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1; the owner's addition): the add-a-school search (.dsrch-inp) takes dir="auto" (the sheet's
+// three field rules). Was: no dir
 function districtCompare(){
   const cfg=DB.config; const districtName=DB.lang==='ar'?cfg.districtName:cfg.districtNameEn;
   const sel=DB.ui.cmpSchools;
@@ -7858,7 +7929,7 @@ function districtCompare(){
       ${pills}
       <div class="dsrch">
         <div class="dsrch-field${atMax?' is-disabled':''}">${icon('search',{size:16})}
-          <input class="dsrch-inp" type="text" value="${esc(DB.ui.cmpQuery||'')}" placeholder="${esc(t('dCmpAddPlaceholder'))}"
+          <input class="dsrch-inp" type="text" dir="auto" value="${esc(DB.ui.cmpQuery||'')}" placeholder="${esc(t('dCmpAddPlaceholder'))}"
             autocomplete="off" spellcheck="false" ${atMax?'disabled':''} oninput="cmpSearchInput(this.value)" onkeydown="cmpSearchKey(event)" aria-label="${esc(t('dCmpAddPlaceholder'))}" data-fk="cmp:search" role="combobox" aria-autocomplete="list" aria-controls="dcmp-res">
         </div>
         <div class="dsrch-res" id="dcmp-res">${cmpResHtml()}</div>
@@ -7917,11 +7988,13 @@ function districtCompare(){
         ${cells}
       </div>`;
     };
+    // 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.6 F10; owner Q304 (a)): the matrix (role="table") is named by its own words,
+    // «جدول المقارنة» / "Comparison table" (dCmpTable). Was: the page's h1 words (compare)
     const genRows=d.metrics.filter(mt=>mt.key!=='overall')
       .map(mt=>mxRow(mt.label,null,mt.values,mt.max,mt.pct,'var(--brand)',false,mt.key==='enrollment')).join('');   // 2026-12-03 DI1 (stage 5 (f); Q204 (a)): the enrolment row draws no badge. Was: mxRow(mt.label,null,mt.values,mt.max,mt.pct,'var(--brand)')
     const subRows=d.subjects
       .map(sub=>mxRow(sub.name,sub.color,sub.cells.map(c=>({schoolId:c.schoolId,value:c.score})),100,true,sub.color,true)).join('');
-    content=`<div class="card dmx"><div class="dmx-scroll"><div class="dmx-inner" role="table" aria-label="${esc(t('compare'))}" aria-describedby="dmx-legend" style="--cols:${cols};min-width:${140+n*170}px">
+    content=`<div class="card dmx"><div class="dmx-scroll"><div class="dmx-inner" role="table" aria-label="${esc(t('dCmpTable'))}" aria-describedby="dmx-legend" style="--cols:${cols};min-width:${140+n*170}px">
       <div class="dmx-head-row" role="row"><div class="dmx-corner" role="cell"></div>${heads}</div>
       <p class="dmx-legend" id="dmx-legend" aria-hidden="true">${icon('award',{size:14})} ${t('dCmpLegend')}</p>
       <div class="dmx-group" role="row"><span role="rowheader" aria-colspan="${n+1}">${t('dCmpMetrics')}</span></div>
@@ -7974,6 +8047,13 @@ function dcalCountday(e,mid){ const s=(()=>{ if(e.end && eventCovers(e,TODAY)) r
 /* neutral scope marker: which SCHOOL (name, never color) or district-wide. */
 function dcalScope(e){ if(e.schoolId){ const s=DB.schools.find(x=>x.id===e.schoolId); if(s) return `<span class="fcal-school">${icon('building',{size:13})} <span class="sch-n">${esc(DB.lang==='ar'?s.name:s.en)}</span>${schoolGenderHtml(s)}</span>`; }
   return `<span class="fcal-school">${icon('shield',{size:13})} ${t('dcalDistrictWide')}</span>`; }
+/* 2026-12-14 PO2 (DECISIONS-PO2 §5, §7; owner Q298 (a), Q303 (a); Appendix S, the names; survey B §B.6 F3): dcalCellName(iso, isToday,
+   list): a day cell's name. Today's cell begins with its marker as a label, «اليوم: ‹التاريخ›» / "Today: ‹date›" (F3), so no other cell's
+   name begins with «اليوم» (4 June's event «اليوم التدريبي…» comes after its date); then the events' titles, after «،» in Arabic (the
+   year touches it) and « · » in English, joined with « · » among themselves (words). Was: the date, «اليوم» on today's, and the titles,
+   all joined by ' · ' in the cell's aria-label */
+function dcalCellName(iso,isToday,list){ const d=D(iso,true), ev=list.map(dcalTitle).filter(Boolean).join(' · ');
+  return (isToday?`${t('dcalToday')}: ${d}`:d)+(ev?(DB.lang==='ar'?'، ':' · ')+ev:''); }
 function districtCalendar(){
   const [ty,tm,tdN]=TODAY.split('-').map(Number);
   if(!DB.ui.calYM) DB.ui.calYM={y:ty,m:tm};
@@ -7998,16 +8078,18 @@ function districtCalendar(){
        2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-29): each day cell is named by its date, then «اليوم» on today's (dcalToday),
        then the title of every event it holds under the type filter (the hidden ones after «+N» too), joined by a middle dot: «الخميس ١١
        يونيو ٢٠٢٦ · اليوم · ‹title›». Was: aria-label="${esc(D(iso,true))}" (the date only: today and the events not read) */
-    cells+=`<button type="button" class="fcal-cell${we?' fcal-we':''}${isToday?' fcal-today':''}${isSel?' fcal-sel':''}" data-fk="cal:day:${iso}" onclick="calPick('${iso}')" aria-label="${esc([D(iso,true),isToday?t('dcalToday'):''].concat(list.map(dcalTitle)).filter(Boolean).join(' · '))}" aria-pressed="${isSel}">
+    cells+=`<button type="button" class="fcal-cell${we?' fcal-we':''}${isToday?' fcal-today':''}${isSel?' fcal-sel':''}" data-fk="cal:day:${iso}" onclick="calPick('${iso}')" aria-label="${esc(dcalCellName(iso,isToday,list))}" aria-pressed="${isSel}">
       <span class="fcal-num num">${N(d)}</span><span class="fcal-evs">${labels}</span></button>`;
   }
   const head=AR_DAYS.map((_,i)=>`<div class="fcal-dow${(i===5||i===6)?' fcal-we':''}">${esc(DB.lang==='ar'?AR_DAYS[i]:EN_DAYS[i])}</div>`).join('');
   /* --- القادمة agenda: next events from TODAY (range still upcoming if its end >= TODAY), chronological --- */
   const upcoming=events.filter(e=>(e.end||e.date)>=TODAY).slice(0,6);
+  // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S D-4, D-5, D-6): the agenda row, the event panel's meta and the next
+  // event's line join a date with «،» in Arabic. Was: ' · '
   const agenda=upcoming.length?upcoming.map(e=>{ const tp=dcalType(e.type), col=dcalColor(e);
     return `<button type="button" class="dins-row" data-fk="cal:ag:${e.id}" onclick="calGoto('${e.date}')">
       <span class="fcal-ev-ic" style="color:${col}">${icon(tp.ic,{size:18})}</span>
-      <div class="dcal-grow"><b>${esc(dcalTitle(e))}</b><small>${esc(t(tp.lbl))} · ${esc(dcalWhen(e))}</small></div>
+      <div class="dcal-grow"><b>${esc(dcalTitle(e))}</b><small>${esc(t(tp.lbl))}${DB.lang==='ar'?'، ':' · '}${esc(dcalWhen(e))}</small></div>
       ${e.type==='exam'?`<span class="chip chip-gray">${t('dcalExam')}</span>`:''}
       <span class="chip chip-gray fcal-cd">${esc(dcalCountday(e))}</span>
     </button>`; }).join(''):emptyState(t('dcalNoUpcoming'),icon('calendar',{size:24}));
@@ -8015,7 +8097,7 @@ function districtCalendar(){
   const selList=events.filter(e=>eventCovers(e,sel));
   const nextEv=events.filter(e=>e.date>sel).sort((a,b)=>a.date<b.date?-1:1)[0];
   const detail=selList.length?selList.map(e=>{ const tp=dcalType(e.type), col=dcalColor(e);
-    const meta=[t(tp.lbl), e.end?dcalWhen(e):''].filter(Boolean).map(esc).join(' · ');
+    const meta=[t(tp.lbl), e.end?dcalWhen(e):''].filter(Boolean).map(esc).join(DB.lang==='ar'?'، ':' · ');
     return `<div class="dins-row dcal-static">
       <span class="fcal-ev-ic" style="color:${col}">${icon(tp.ic,{size:18})}</span>
       <div class="dcal-grow"><b>${esc(dcalTitle(e))}</b><small>${meta}</small><small class="dcal-desc">${esc(dcalDesc(e))}</small></div>
@@ -8025,7 +8107,7 @@ function districtCalendar(){
     :`${emptyState(t('dcalNoEvents'),icon('calendar',{size:24}))}${nextEv?`<button type="button" class="dins-row fcal-next" data-fk="cal:nextev" onclick="calGoto('${nextEv.date}')">
         <span class="fcal-next-l">${t('dcalNext')}:</span>
         <span class="fcal-ev-ic" style="color:${dcalColor(nextEv)}">${icon(dcalType(nextEv.type).ic,{size:16})}</span>
-        <div class="dcal-grow"><b>${esc(dcalTitle(nextEv))}</b><small>${esc(dcalWhen(nextEv))} · ${esc(dcalCountday(nextEv,true))}</small></div>
+        <div class="dcal-grow"><b>${esc(dcalTitle(nextEv))}</b><small>${esc(dcalWhen(nextEv))}${DB.lang==='ar'?'، ':' · '}${esc(dcalCountday(nextEv,true))}</small></div>
       </button>`:''}`;
   const legend=DCAL_TYPES.map(x=>`<span class="fcal-leg"><span class="fcal-leg-ic">${icon(x.ic,{size:13})}</span>${t(x.lbl)}</span>`).join('');
   // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-26): the type filter says which is chosen (aria-pressed) and its group is named (dcalTypeFilter «نوع الفعالية»). Was: role="group" unnamed, no aria-pressed
@@ -8124,6 +8206,14 @@ function dcRow(cv){
      CSS ellipsis can never swallow it. A withdrawn message previews as its placeholder text. */
   const prev = (cv.lastBody||cv.lastDeleted||(cv.lastAtt&&cv.lastAtt.length)) ? `${cv.lastMine?t('dcYou')+' ':''}${cv.lastMine&&cv.lastPending&&!cv.lastDeleted?msgNotSentIcon()+' ':''}${cv.lastDeleted?esc(t('msgDeleted')):cv.lastBody?esc(cv.lastBody):msgAttPreview(cv.lastAtt)}` : esc(t('dcNoMessages'));
   const ts = cv.lastDate ? D(cv.lastDate) : '';
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form P, PO2-D6, sites D-a1 and D-a2 (dcFeedRow); owner Q269 (a), Q294 (a), Q317 (a)): the box in both
+     languages. An own message: the prefix (with the not-sent glyph) and the body as two flex children (.pv-two), the body with its own
+     direction (ownAt of the stored text), the box dir="auto" (it resolves by the prefix, the page's side) and .tw-own; any other
+     preview: the box takes ownAt of the stored text (none for system words) and .tw-own. The box's textContent is the string it was
+     (prev). Was: one string, dir="auto" and .tw-own in English only */
+  const pvHas=!!(cv.lastBody||cv.lastDeleted||(cv.lastAtt&&cv.lastAtt.length)), pvOwn=pvHas&&!cv.lastDeleted&&cv.lastBody?cv.lastBody:'', pvBody=cv.lastDeleted?esc(t('msgDeleted')):cv.lastBody?esc(cv.lastBody):msgAttPreview(cv.lastAtt);
+  const pvBox=pvHas&&cv.lastMine?`<span class="cvx-prev pv-two tw-own" dir="auto"><span class="pv-you">${t('dcYou')} ${cv.lastPending&&!cv.lastDeleted?msgNotSentIcon()+' ':''}</span><span class="pv-pb"${ownAt(pvOwn)}>${pvBody}</span></span>`
+    :`<span class="cvx-prev tw-own"${ownAt(pvOwn)}>${prev}</span>`;
   /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); Q222 (a)): the row keyed data-fk="comm:row:‹key›" (here and in dcFeedRow), so
      focus stays on it across a redraw. Was: no key. */
   return `<button class="cvx-row${unread?' is-unread':''}${active?' is-active':''}" data-fk="comm:row:${cv.key}" onclick="dcSelect('${cv.key}')">
@@ -8131,7 +8221,7 @@ function dcRow(cv){
     <span class="cvx-main">
       <span class="cvx-r1"><span class="cvx-name">${esc(dcConvName(cv))}</span><span class="cvx-ts">${esc(ts)}</span></span>
       <span class="cvx-role">${esc(dcRole(cv))}</span>
-      <span class="cvx-prev${DB.lang==='ar'?'':' tw-own'}"${DB.lang==='ar'?'':' dir="auto"'}>${prev}</span>
+      ${pvBox}
     </span>
     ${unread?`<span class="msg-vh">${t('unreadWord')}: ${N(cv.unread)}</span><span class="cvx-udot" aria-hidden="true"></span>`:''}
   </button>`;
@@ -8146,6 +8236,10 @@ function dcFeedRow(cv){
      CSS ellipsis can never swallow it. A withdrawn message previews as its placeholder text. */
   const prev = (cv.lastBody||cv.lastDeleted||(cv.lastAtt&&cv.lastAtt.length)) ? `${cv.lastMine?t('dcYou')+' ':''}${cv.lastMine&&cv.lastPending&&!cv.lastDeleted?msgNotSentIcon()+' ':''}${cv.lastDeleted?esc(t('msgDeleted')):cv.lastBody?esc(cv.lastBody):msgAttPreview(cv.lastAtt)}` : esc(t('dcNoMessages'));
   const ts = cv.lastDate ? D(cv.lastDate) : '';
+  // 2026-12-14 PO2 (DECISIONS-PO2 §3 form P, PO2-D6, site D-a2): the box as dcRow's. Was: English only, one string
+  const pvHas=!!(cv.lastBody||cv.lastDeleted||(cv.lastAtt&&cv.lastAtt.length)), pvOwn=pvHas&&!cv.lastDeleted&&cv.lastBody?cv.lastBody:'', pvBody=cv.lastDeleted?esc(t('msgDeleted')):cv.lastBody?esc(cv.lastBody):msgAttPreview(cv.lastAtt);
+  const pvBox=pvHas&&cv.lastMine?`<span class="cvx-prev pv-two tw-own" dir="auto"><span class="pv-you">${t('dcYou')} ${cv.lastPending&&!cv.lastDeleted?msgNotSentIcon()+' ':''}</span><span class="pv-pb"${ownAt(pvOwn)}>${pvBody}</span></span>`
+    :`<span class="cvx-prev tw-own"${ownAt(pvOwn)}>${prev}</span>`;
   /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 1 (c), (d), §13 DI2-D1; Q217 (a), PA's Q29, Q30): the avatar hidden, the counted word and the
      hidden dot, as dcRow's note says. Was: ${dcRowAvatar(cv)} and the dot's aria-label «غير مقروء» (dcFilterUnread). */
   return `<button class="cvx-row dcf-row${unread?' is-unread':''}${active?' is-active':''}" data-fk="comm:row:${cv.key}" onclick="dcSelect('${cv.key}')">
@@ -8153,7 +8247,7 @@ function dcFeedRow(cv){
     <span class="cvx-main">
       <span class="cvx-r1"><span class="cvx-name">${esc(s?(DB.lang==='ar'?s.name:s.en):dcConvName(cv))}</span>${s?schoolGenderHtml(s):''}<span class="cvx-ts">${esc(ts)}</span></span>
       <span class="dcf-sub"><span class="dtype-chip dtype-chip-sm" style="--tc:${c};--tk:${typeInk(s.type)}">${icon(typeMeta(s.type).ic,{size:11})} ${esc(schoolTypeName(s))}</span><span class="cvx-role dcf-role">${contact}</span></span>
-      <span class="cvx-prev${DB.lang==='ar'?'':' tw-own'}"${DB.lang==='ar'?'':' dir="auto"'}>${prev}</span>
+      ${pvBox}
     </span>
     ${unread?`<span class="msg-vh">${t('unreadWord')}: ${N(cv.unread)}</span><span class="cvx-udot" aria-hidden="true"></span>`:''}
   </button>`;
@@ -8189,6 +8283,8 @@ function dcFeedList(convs){
    2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a); review B finding 5; §13 DI2-D4, DI2-D29): .cvx-headmeta is a <div>, since a heading
    may not sit inside a <span> (phrasing content); its rule sets display:flex itself (.cvx-headmeta{display:flex;flex-direction:column;…}),
    so the box, its two lines and every pixel stay; the class is unchanged for every selector that reads it. Was: <span class="cvx-headmeta">…</span> */
+// 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1; the owner's addition): the message box #dc-input takes dir="auto", so typed words read in
+// their own order on the page's side (the sheet's three field rules). Was: no dir
 function dcChat(cv, backHtml){
   const school=cv.schoolId?DB.schools.find(x=>x.id===cv.schoolId):null;
   const c=school?typeColor(school.type):'var(--brand)';
@@ -8207,7 +8303,7 @@ function dcChat(cv, backHtml){
       ${msgOfflineLine()}
       ${msgChipsRow(cv.key)}
       <div class="chat-input">
-        ${msgPlusBtn(cv.key)}<input id="dc-input" type="text" placeholder="${esc(t('dcTypeMessage'))}" value="${esc(msgCompose(cv.key).text)}" oninput="msgComposeText('${cv.key}',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();dcSend('${cv.key}');}" aria-label="${esc(t('msgBox'))}">
+        ${msgPlusBtn(cv.key)}<input id="dc-input" type="text" dir="auto" placeholder="${esc(t('dcTypeMessage'))}" value="${esc(msgCompose(cv.key).text)}" oninput="msgComposeText('${cv.key}',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();dcSend('${cv.key}');}" aria-label="${esc(t('msgBox'))}">
         <button class="btn btn-primary" onclick="dcSend('${cv.key}')">${icon('send',{size:16})} ${t('dcSend')}</button>
       </div>
     </div>${msgReportSheet()}`;
@@ -8224,6 +8320,9 @@ function districtComm(){
      (the teacher's convFilter «تصفية المحادثات»; dStageFilter «تصفية حسب المرحلة», as the schools list's stage chips). The grouping toggle
      keeps its words, which name the order a press switches to («حسب المدرسة» in the feed, «التدفّق الزمني» when grouped), so it takes no
      aria-pressed (a pressed state beside words that change with it would contradict them). Was: the choice seen only (.on); the rows unnamed */
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.6 F11; owner Q305 (a)): the grouping toggle (below) reads the same words in both states,
+     «حسب المدرسة» / "By school", and says its state with aria-pressed (true while grouped); its icon as before. Was: the words of the
+     order a press switches to (dcGroupBySchool, then dcGroupFeed) and no aria-pressed (DI2-D21) */
   const tab=(k,lbl)=>`<button class="${DB.ui.dcFilter===k?'on':''}" aria-pressed="${DB.ui.dcFilter===k}" data-fk="comm:tab:${k}" onclick="dcSetCommFilter('${k}')">${esc(t(lbl))}</button>`;
   const tabs=`<div class="seg dc2-tabs" role="group" aria-label="${esc(t('convFilter'))}">${tab('all','dcFilterAll')}${tab('unread','dcFilterUnread')}${tab('admin','dcFilterAdmins')}${tab('teacher','dcFilterTeachers')}</div>`;
   const pill=(k,lbl)=>`<button class="dc2-pill${DB.ui.dcStage===k?' on':''}" aria-pressed="${DB.ui.dcStage===k}" data-fk="comm:stage:${k}" onclick="dcSetCommStage('${k}')">${esc(lbl)}</button>`;
@@ -8262,7 +8361,7 @@ function districtComm(){
       ${stages}
       <div class="dc2-listhead">
         <span class="dc2-count">${t('dcConvsN')}: ${N(count)}</span>
-        <button class="dc2-grouptoggle" data-fk="comm:group" onclick="dcToggleGroup()">${icon(DB.ui.dcGroup?'message':'layers',{size:14})} ${DB.ui.dcGroup?t('dcGroupFeed'):t('dcGroupBySchool')}</button>
+        <button class="dc2-grouptoggle" data-fk="comm:group" aria-pressed="${DB.ui.dcGroup?'true':'false'}" onclick="dcToggleGroup()">${icon(DB.ui.dcGroup?'message':'layers',{size:14})} ${t('dcGroupBySchool')}</button>
       </div>
     </div>
     <div class="dc2-feed">${feedInner}</div>
@@ -8309,17 +8408,23 @@ function dirScope(d){
    esc(d.en_body), which a circular issued here always carried as a copy of the title and text. Backend: none — per-device view.
    2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (c); Q228 (a)): a redraw no longer draws the four fields empty — draftRestore (§drafts) writes
    back what was typed, until a circular is issued or the officer signs out. Was: «a redraw … draws them empty» above */
+// 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): a circular's title #dc-dtitle and text #dc-dbody (the first
+// fields of their twin pairs) take dir="auto" (the sheet's three field rules); the English twins keep lang="en" dir="ltr". Was: no dir
+// 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.6 F6; owner Q274 (a)): the scope radiogroup is named by aria-label from dcScopeLabel
+// («النطاق» / "Scope", no colon); the visible span keeps its colon. Was: aria-labelledby="dc-scope-l" (the name read «النطاق:»)
 function districtReports(){
   const cfg=DB.config; const districtName=DB.lang==='ar'?cfg.districtName:cfg.districtNameEn;
   const list=Q.districtDirectives();
   const kindMeta=d=> d.kind==='notice'?{ic:'users',lbl:'dcKindNotice'}:{ic:'megaphone',lbl:'dcKindDirective'};
-  const rows=list.length?list.map(d=>{ const km=kindMeta(d);
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a), Q317 (a)): the title and the text take .tw-own and their attribute (ownAt
+     of the text shown) in both languages. Was: DB.lang==='ar'?'':' class="tw-own" dir="auto"' (English only) */
+  const rows=list.length?list.map(d=>{ const km=kindMeta(d), dTi=DB.lang==='ar'?d.title:(d.en||d.title), dBo=DB.lang==='ar'?d.body:(d.en_body||d.body);
     return `<div class="dir-row${d.pending?' dir-pending':''}">
       <span class="dir-ic">${icon(km.ic,{size:18})}</span>
       <div class="dir-main">
-        <div class="dir-r1"><b${DB.lang==='ar'?'':' class="tw-own" dir="auto"'}>${esc(DB.lang==='ar'?d.title:(d.en||d.title))}</b><span class="cvx-ts">${esc(D(d.date))}</span></div>
+        <div class="dir-r1"><b class="tw-own"${ownAt(dTi)}>${esc(dTi)}</b><span class="cvx-ts">${esc(D(d.date))}</span></div>
         <div class="dir-tags"><span class="chip chip-gray">${t(km.lbl)}</span>${dirScope(d)}${d.pending?`<span class="chip chip-gray">${t('dcPendingBadge')}</span>`:''}</div>
-        <p class="dir-body${DB.lang==='ar'?'':' tw-own'}"${DB.lang==='ar'?'':' dir="auto"'}>${esc(DB.lang==='ar'?d.body:(d.en_body||d.body))}</p>
+        <p class="dir-body tw-own"${ownAt(dBo)}>${esc(dBo)}</p>
       </div>
     </div>`;
   }).join(''):emptyState(t('dcNoDirectives'),icon('megaphone',{size:24}));
@@ -8337,11 +8442,11 @@ function districtReports(){
         <button class="${!isNotice?'on':''}" aria-pressed="${!isNotice}" data-fk="circ:kind:directive" onclick="dcSetIssueType('directive')">${icon('megaphone',{size:14})} ${t('dcKindDirective')}</button>
         <button class="${isNotice?'on':''}" aria-pressed="${isNotice}" data-fk="circ:kind:notice" onclick="dcSetIssueType('notice')">${icon('users',{size:14})} ${t('dcKindNotice')}</button>
       </div>
-      <input id="dc-dtitle" class="dir-input" type="text" placeholder="${esc(t('dcTitlePh'))}" aria-label="${esc(t('dcTitlePh'))}">
-      <textarea id="dc-dbody" class="dir-input dir-ta" rows="3" placeholder="${esc(t('dcBodyPh'))}" aria-label="${esc(t('dcBodyPh'))}"></textarea>
+      <input id="dc-dtitle" class="dir-input" type="text" dir="auto" placeholder="${esc(t('dcTitlePh'))}" aria-label="${esc(t('dcTitlePh'))}">
+      <textarea id="dc-dbody" class="dir-input dir-ta" rows="3" dir="auto" placeholder="${esc(t('dcBodyPh'))}" aria-label="${esc(t('dcBodyPh'))}"></textarea>
       <div class="field dir-field"><label for="dc-dtitle-en">${t('dcTitleEn')}</label><input id="dc-dtitle-en" class="dir-input" type="text" lang="en" dir="ltr" style="text-align:start"></div>
       <div class="field dir-field"><label for="dc-dbody-en">${t('dcBodyEn')}</label><textarea id="dc-dbody-en" class="dir-input dir-ta" lang="en" rows="3" dir="ltr" style="text-align:start"></textarea></div>
-      <div class="dir-scope" role="radiogroup" aria-labelledby="dc-scope-l">
+      <div class="dir-scope" role="radiogroup" aria-label="${esc(t('dcScopeLabel'))}">
         <span class="dir-scope-l" id="dc-scope-l">${t('dcScopeLabel')}:</span>
         <label><input type="radio" name="dc-scope" data-fk="circ:scope:all" ${DB.ui.dcScope==='all'?'checked':''} onchange="dcSetScope('all')"> ${t('dcScopeAll')}</label>
         ${TYPE_ORDER.map(tp=>`<label><input type="radio" name="dc-scope" data-fk="circ:scope:${tp}" ${DB.ui.dcScope===tp?'checked':''} onchange="dcSetScope('${tp}')"> ${typeAllName(tp)}</label>`).join('')}
@@ -8435,11 +8540,14 @@ function drvMin(iso){ return clockOf(iso); } // 2026-12-11 PO1 (DECISIONS-PO1 §
    languages (rpWritten): the snapshot's and the context rows' text here, the reporter's note (a guardian's, rp_2026-06-10_02) and the
    schools' referral reasons below; in English each keeps its own direction (dir="auto") aligned with the page (.tw-own), the parent's
    PV form. The interface pairs (the senders' and the reporter's labels, the referring office) stay on rpL. Was: esc(rpL(x.text)),
-   esc(rpL(r.note)) and esc(rpL(r.referNote)) (the English twin in English), no dir. Backend: none — per-device view. */
+   esc(rpL(r.note)) and esc(rpL(r.referNote)) (the English twin in English), no dir. Backend: none — per-device view.
+   2026-12-14 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a), Q317 (a)): the three (the quoted text here, the note and the school's
+   reason below) take .tw-own and their attribute (ownAt) in both languages. Was: English only
+   2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S D-7): «،» before the time in Arabic. Was: ' · ' */
 function drvCtx(x,hit){
   const g=x.role==='teacher'&&x.senderId?dcGenderOf(x.senderId):null;
   const c=x.senderId?(DB.districtContacts||[]).find(y=>y.id===x.senderId):null, nm=c?personName(c):rpL(x.sender);   // 2026-11-20 P11c (DECISIONS-P11c §1.2): a contact by senderId. Was: rpL(x.sender)
-  return `<div class="drv-ctx-row${hit?' drv-hit':''}"><div class="drv-ctx-meta">${hit?`<b>${t('drvReportedMsg')}</b>`:''}<span>${hit?' · ':''}<bdi>${esc(nm)}</bdi> · ${esc(drvRole(x.role,g))} · </span><span class="num" dir="ltr">${drvMin(x.time)}</span> ${D((x.time||'').slice(0,10))}</div><div class="drv-ctx-text${DB.lang==='ar'?'':' tw-own'}"${DB.lang==='ar'?'':' dir="auto"'}>${esc(rpWritten(x.text))}</div></div>`;
+  return `<div class="drv-ctx-row${hit?' drv-hit':''}"><div class="drv-ctx-meta">${hit?`<b>${t('drvReportedMsg')}</b>`:''}<span>${hit?' · ':''}<bdi>${esc(nm)}</bdi> · ${esc(drvRole(x.role,g))}${DB.lang==='ar'?'، ':' · '}</span><span class="num" dir="ltr">${drvMin(x.time)}</span> ${D((x.time||'').slice(0,10))}</div><div class="drv-ctx-text tw-own"${ownAt(rpWritten(x.text))}>${esc(rpWritten(x.text))}</div></div>`;
 }
 /* 2026-10-22 session D part D3 (owner D3 #3, coordinator follow-up): every person's or office's name on this screen sits in
    <bdi>, as the reporter / writer / saved-copy senders already did — now also the row head's reporter, the referring office
@@ -8460,20 +8568,22 @@ function districtReportReview(){
      reviewer — t('drvDoneBy', dcGenderOf(reviewedBy)): «راجعتها» beside a woman, the masculine for a reviewer not found (as C14; English
      unchanged). Was: «تمت المراجعة» named by its words alone in every row; t('drvDoneBy') («راجعها» beside every reviewer) */
   const repKeys=rows.map(r=>drvActKey(Q.msgReportParty(r.reporter),r.reportedAt)), repNo=actNo(rows.map((r,i)=>r.status==='new'?repKeys[i]:null),rows.map(r=>recIx(DB.msgReports,r)));
+  // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S D-8, D-9, D-10): «راجعها ‹الاسم›، ‹التاريخ›», «التاريخ» «‹date›، ‹time›»
+  // and «أحالتها ‹الإدارة›، ‹التاريخ›» in Arabic. Was: ' · '
   const list=rows.map((r,ri)=>{
     const sch=DB.schools.find(x=>x.id===r.schoolId), rep=Q.msgReportParty(r.reporter), wr=Q.msgReportParty(r.writer);
     const who=(DB.officers||[]).find(o=>o.id===r.reviewedBy);
     const act=r.status==='new'?`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('drvMark',repKeys[ri]+repNo[ri]))}" data-fk="rev:mark:${r.id}" onclick="A.markReportReviewed('${r.id}')">${t('drvMark')}</button>`
-      :`<span class="muted tiny">${t('drvDoneBy',dcGenderOf(r.reviewedBy))} <bdi>${esc(who?personName(who):'—')}</bdi> · <span class="num">${D((r.reviewedAt||'').slice(0,10))}</span></span>`;
+      :`<span class="muted tiny">${t('drvDoneBy',dcGenderOf(r.reviewedBy))} <bdi>${esc(who?personName(who):'—')}</bdi>${DB.lang==='ar'?'، ':' · '}<span class="num">${D((r.reviewedAt||'').slice(0,10))}</span></span>`;
     return `<div class="dir-row"><span class="dir-ic">${icon(r.kind==='referred'?'inbox':'building',{size:18})}</span>
       <div class="dir-main">
         <div class="dir-r1"><b><bdi>${esc(rep.name)}</bdi></b><span class="cvx-ts">${esc(D(r.reportedAt.slice(0,10)))}</span></div>
         <div class="dir-tags"><span class="chip chip-gray drv-kind">${t(r.kind==='referred'?'drvReferred':'drvAboutAdmin')}</span><span class="chip chip-gray drv-reason">${t(DRV_REASONS[r.reason]||'msgReportROther')}</span><span class="chip chip-gray sch-chip">${icon('building',{size:12})} <span class="sch-n">${esc(sch?(DB.lang==='ar'?sch.name:sch.en):'—')}</span>${sch?schoolGenderHtml(sch):''}</span><span class="chip chip-gray">${t(r.status==='new'?'drvStNew':'drvStReviewed')}</span>${r.sample?`<span class="chip chip-sample">${t('dSample')}</span>`:''}</div>
         <div class="drv-kv"><span class="drv-k">${t('drvReporter')}</span><span><bdi>${esc(rep.name)}</bdi> · ${esc(drvRole(rep.role,rep.g))}</span>
           <span class="drv-k">${t('drvWriter')}</span><span><bdi>${esc(wr.name)}</bdi> · ${esc(drvRole(wr.role,wr.g))}</span>
-          <span class="drv-k">${t('drvWhen')}</span><span class="num">${D(r.reportedAt.slice(0,10))} · ${drvMin(r.reportedAt)}</span>
-          ${r.note?`<span class="drv-k">${t('drvNote')}</span><span${DB.lang==='ar'?'':' class="tw-own" dir="auto"'}>${esc(rpWritten(r.note))}</span>`:''}
-          ${r.kind==='referred'?`<span class="drv-k">${t('drvSchoolReason')}</span><span${DB.lang==='ar'?'':' class="tw-own" dir="auto"'}>${esc(rpWritten(r.referNote))}</span><span class="drv-k">${t('drvReferredBy')}</span><span><bdi>${esc(rpL(r.referredBy))}</bdi> · <span class="num">${D((r.referredAt||'').slice(0,10))}</span></span>`:''}</div>
+          <span class="drv-k">${t('drvWhen')}</span><span class="num">${D(r.reportedAt.slice(0,10))}${DB.lang==='ar'?'، ':' · '}${drvMin(r.reportedAt)}</span>
+          ${r.note?`<span class="drv-k">${t('drvNote')}</span><span class="tw-own"${ownAt(rpWritten(r.note))}>${esc(rpWritten(r.note))}</span>`:''}
+          ${r.kind==='referred'?`<span class="drv-k">${t('drvSchoolReason')}</span><span class="tw-own"${ownAt(rpWritten(r.referNote))}>${esc(rpWritten(r.referNote))}</span><span class="drv-k">${t('drvReferredBy')}</span><span><bdi>${esc(rpL(r.referredBy))}</bdi>${DB.lang==='ar'?'، ':' · '}<span class="num">${D((r.referredAt||'').slice(0,10))}</span></span>`:''}</div>
         <div class="drv-ctx"><div class="drv-k">${t('drvCopy')}</div>${(r.context||[]).map(x=>drvCtx(x,false)).join('')}${drvCtx(r.msg,true)}</div>
         <div class="drv-act">${act}</div>
       </div></div>`; }).join('')||`<div class="pad">${emptyState(t('drvNone'),icon('shield',{size:24}))}</div>`;

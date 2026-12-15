@@ -601,7 +601,7 @@ function applyTheme(){
   };
   const labels={light:t('ixThemeLight'),dark:t('ixThemeDark'),system:t('ixThemeSystem')};
   btn.innerHTML=icons[THEME]; btn.title=labels[THEME];
-  btn.setAttribute('aria-label',t('ixThemeToggle')+' — '+labels[THEME]);
+  btn.setAttribute('aria-label',t('ixThemeToggle')+' · '+labels[THEME]); // 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q300 (a), R2): « · » between the action and the theme's own label, «تبديل المظهر · المظهر: فاتح» / "Switch theme · Theme: light" (a colon would stand beside the label's own). Was: the em dash
 }
 function toggleTheme(){ THEME = THEME==='light' ? 'dark' : THEME==='dark' ? 'system' : 'light'; applyTheme(); }
 sysDark.addEventListener('change',()=>{ if(THEME==='system') applyTheme(); });

@@ -582,6 +582,12 @@ input:not(.mpick-s input):not(.msg-edit-in)::placeholder,textarea:not(.mrep-ta):
 .mth-sub{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-25) — the last line's preview was --faint (2.56:1) — --muted (4.76) */
 .mth-prev{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form P, PO2-D6; owner Q269 (a), Q294 (a)): an own-message preview is two flex children of the
+   box: «أنت:» / "You:" (with the not-sent glyph) keeps the page's side and its trailing space (white-space:pre), the message's
+   text follows it in its own direction and takes the ellipsis. Was: one inline run, so the prefix decided the text's direction */
+.mth-prev.mth-two{display:flex;align-items:baseline}
+.mth-prev.mth-two>.mth-you{flex:none;white-space:pre}
+.mth-prev.mth-two>.mth-pb{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .mth-meta{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;flex-shrink:0}
 .msg-thread{background:var(--surface)}
 /* 2026-10-22 session D part D3 (DECISIONS-D3 §2): the same quiet recipe at .66rem — the teacher's «بيانات تجريبية» tag
@@ -1237,6 +1243,11 @@ button.ctl:not([aria-disabled="true"]):hover{border-color:var(--brand);color:var
    drawn inside the summary (as .fu-row's) — units start closed since T-87 */
 .unit>summary:focus-visible{outline-offset:-3px}
 .unit-t{flex:1;min-width:0;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site T-k2; owner Q269 (a), Q294 (a)): the unit title's box holds the title alone and
+   now carries dir="auto"; as a flex container its main axis would turn with the text's direction and send a title of the other
+   language to the far side of the summary, so with the attribute it is a block (still the summary's flex:1 item) and .tw-own
+   keeps its lines on the page's side. Was: display:flex for every .unit-t */
+.unit-t[dir="auto"]{display:block}
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-26) — the lesson count on the unit's subject tint: --muted was 4.21:1 — --ink-2 */
 .unit-c{color:var(--ink-2);font-size:.78rem;font-weight:700;white-space:nowrap}
 .unit-body{padding:.2rem 1.2rem 1.1rem}
@@ -1640,6 +1651,19 @@ html[dir="rtl"] .gb-wrap>table.gb>thead>tr>th.gb-avg::before,html[dir="rtl"] .gb
   .chat-back{display:inline-flex}
 }
 @media print{.sidebar,.topbar,.no-print{display:none!important}.content{padding:0;max-width:none}.card{box-shadow:none}}
+/* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a)): a stored text keeps its own direction in both languages (dir="auto")
+   and aligns with the page: the parent's PV rule with its Arabic twin (Chrome does not resolve text-align:match-parent there).
+   Was: no rule (the class is new in this portal). */
+html[dir="rtl"] .tw-own{text-align:right}
+html[dir="ltr"] .tw-own{text-align:left}
+/* 2026-12-13 PO2 (DECISIONS-PO2 §4, PO2-D1; the owner's addition: "the fields where people type words ... take dir="auto" too, in
+   every portal"): a typing field with dir="auto" keeps the page's BOX (direction: the placeholder, the caret, the grip, the start
+   padding and the clear button stay on the page's side, so an empty field draws as before) and the page's side for its text, while
+   each line of its TEXT reads in its own direction (unicode-bidi:plaintext: Arabic typed on an English screen, English on an Arabic
+   one). Measured in plans/polish/po2-probes/. Was: no rule (no field carried dir="auto"). */
+:is(input,textarea)[dir="auto"]{direction:inherit;unicode-bidi:plaintext}
+html[dir="rtl"] :is(input,textarea)[dir="auto"]{text-align:right}
+html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 /* §edit/delete — declared at the END of the sheet on purpose: `.bubble-msg.gone` and
    `.bubble-msg.editing` are the same specificity as `.bubble-msg.me`, so source order is what
    decides, and anything placed earlier would silently lose. Borders use currentColor so the same
@@ -2236,7 +2260,7 @@ const T = {
   tdFuAbsent:{ar:'غائب اليوم',arF:'غائبة اليوم',en:'Absent today'},
   tdFuLate:{ar:'متأخر اليوم',arF:'متأخرة اليوم',en:'Late today'},
   tdFuLateWork:{ar:'مهام متأخرة',en:'Late tasks'},
-  tdFuMore:{ar:'عرض البقية',en:'show the rest'},
+  tdFuMore:{ar:'عرض البقية',en:'Show the rest'}, // 2026-12-14 PO2 (DECISIONS-PO2 §7; owner Q301 (a)): the English capitalised. Was: 'show the rest'
   tdFuLess:{ar:'عرض أقل',en:'Show fewer'},
   tdGradedWord:{ar:'مُصحَّح',en:'Graded'},
   tdNoRecent:{ar:'لا تسليمات حديثة',en:'No recent submissions'},
@@ -2836,12 +2860,15 @@ const T = {
   themeActionDark:{ar:'التبديل إلى الوضع الداكن',en:'Switch to dark mode'},
   themeActionSystem:{ar:'اتّباع إعداد الجهاز',en:'Use the device setting'},
   themeActionLight:{ar:'التبديل إلى الوضع الفاتح',en:'Switch to light mode'},
-  unreadWord:{ar:'غير مقروءة',en:'unread'},
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §7; owner Q301 (a)): the hidden words' English is capitalised: "Unread" (unreadWord, ntfUnread),
+     "To grade" (todoWord). Was: 'unread', 'unread', 'to grade' */
+  unreadWord:{ar:'غير مقروءة',en:'Unread'},
   /* 2026-11-13 teacher pass P9 (DECISIONS-P9 §7.3; REPORT-P8 §10) — the hidden word beside an unread notification's dot; a
      notification (إشعار) is masculine, unreadWord is feminine. */
-  ntfUnread:{ar:'غير مقروء',en:'unread'},
-  todoWord:{ar:'للتصحيح',en:'to grade'},
+  ntfUnread:{ar:'غير مقروء',en:'Unread'},
+  todoWord:{ar:'للتصحيح',en:'To grade'},
   tabBarA11y:{ar:'التنقّل السريع',en:'Quick navigation'},
+  crumbsA11y:{ar:'مسار الصفحة',en:'Breadcrumb'}, // 2026-12-14 PO2 (DECISIONS-PO2 §7; owner Q306 (a)): the breadcrumb's name (a new key)
   phSections:{ar:'الشعب',en:'Sections'},
   attHeadN:{ar:'السجلات المأخوذة',en:'Registers taken'},
   annHeadN:{ar:'إعلانات صفوفك',en:'Announcements in your classes'},
@@ -2910,7 +2937,7 @@ function D(iso,withDay){
 }
 /* ===== §sample data — written by tools/sample.mjs from data/sample.json; never edit by hand =========
    ONE frozen set of plain sample records, byte-identical in all five portals (gate: tools/blocks.mjs 'sample').
-   part E3 · source md5 9294fddc · 1664 records · meta.clock.today 2026-06-14 · nowMin 575 */
+   part E3 · source md5 cc7d8f4a · 1664 records · meta.clock.today 2026-06-14 · nowMin 575 */
 const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "meta":{"version":"E3","lineage":"seed","clock":{"today":"2026-06-14","nowMin":575,"tz":"Asia/Kuwait","schoolDays":[0,1,2,3,4]},"demoPassword":"1234","demoSchoolId":"sch_fayhaa"},
 "policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2}},
@@ -3274,11 +3301,11 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"wp_sub_en_gl9_w11","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph (continued)"},
 {"id":"wp_sub_en_gl9_w12","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u9_2","title":"Unit 7: Our Heritage (review)"},
 {"id":"wp_sub_isl_gl5_w01","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)"},
-{"id":"wp_sub_isl_gl5_w02","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w03","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w04","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w05","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w06","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
+{"id":"wp_sub_isl_gl5_w02","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w03","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w04","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w05","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w06","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
 {"id":"wp_sub_isl_gl5_w07","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u5_2","title":"أحكام النون الساكنة"},
 {"id":"wp_sub_isl_gl5_w08","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u5_2","title":"أحكام النون الساكنة (متابعة)"},
 {"id":"wp_sub_isl_gl5_w09","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u5_2","title":"أحكام النون الساكنة (متابعة)"},
@@ -5001,6 +5028,20 @@ const NOW_MIN=SAMPLE.meta.clock.nowMin; // the one app "now" (meta.clock: 09:35)
 const CLOCK=kitClock(SAMPLE); // the one writer clock (§sample kit): every stamp a write takes, from NOW_MIN on TODAY
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+/* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a), Q317 (a)): every stored text keeps its own direction, in both
+   languages. Four helpers, the same text in the five portals (not a gated block):
+   txtDir(s)  'rtl', 'ltr' or null: the direction of the first Arabic or Latin letter of s, which is what dir="auto" resolves
+              for the product's two scripts; digits (Arabic-Indic too), punctuation and symbols decide nothing.
+   ownAt(s)   the attributes of an element that holds the stored text s alone: dir="auto", and lang="ar" or lang="en" only when
+              the text's language is not the screen's.
+   ownSp(s)   the stored text s, escaped, in its own span: for a composed line. No text gives no span.
+   ownIso(s)  s between U+2068 and U+2069: for plain text that is not markup (a toast, a title, a confirm(), an option). It
+              does not escape (esc() goes around it where it lands in markup). No text gives no isolates.
+   Was: no helper read a text's direction. Backend: none (presentational). */
+function txtDir(s){ const m=/(?=\p{L})[\p{Script=Arabic}\p{Script=Latin}]/u.exec(String(s==null?'':s)); return !m?null:/\p{Script=Arabic}/u.test(m[0])?'rtl':'ltr'; }
+function ownAt(s){ const d=txtDir(s); return ' dir="auto"'+(d&&d!==(DB.lang==='ar'?'rtl':'ltr')?(d==='rtl'?' lang="ar"':' lang="en"'):''); }
+function ownSp(s){ const x=String(s==null?'':s); return x?`<span${ownAt(x)}>${esc(x)}</span>`:''; }
+function ownIso(s){ const x=String(s==null?'':s); return x?'\u2068'+x+'\u2069':''; }
 function pct(n){return `${N(Math.round(n))}${DB.lang==='ar'?'٪':'%'}`;}
 /* a GRADE's text, two decimals rounded half up through the §sample kit — «٥٩٫٠٠٪» / '59.00%', null for no grade; the student's and parent's pct2 output (session C part C2b) */
 function pct2(n){ const g=kitGrade(n); return g==null?null:kitGradeText(g,DB.lang); }
@@ -5040,7 +5081,9 @@ function clsLabel(nm){
   /* 2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition): the data's section name reads «الصف الخامس، شعبة أ», so the label is
      read at «، شعبة»; the English it draws is unchanged ("Grade 5 · Section A"). Was: \s*—\s*شعبة (the em dash) */
   const m=String(nm).match(/^(.*?)\s*،\s*شعبة\s*(\S+)$/);
-  return m ? `${tx(m[1].trim())} · Section ${tx(m[2])}` : tx(nm);
+  /* 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q297 (a)): the English full label reads "Grade 5, Section A", with the comma the
+     Arabic name has; the Arabic is the stored name, unchanged. Was: "Grade 5 · Section A" */
+  return m ? `${tx(m[1].trim())}, Section ${tx(m[2])}` : tx(nm);
 }
 function bi(o){ return o?(DB.lang==='ar'?o.ar:(o.en||o.ar)):''; }
 /* A range reads START-first in both directions — and it already does with the
@@ -5090,11 +5133,21 @@ function nTitle(x){ return x.titleK?t(x.titleK):x.title; }
 function nBody(x,html){
   if(x.cov){ const c=x.cov, cls=Q.cls(c.sectionId), ab=Q.tch(c.absentId), e=html?esc:(v=>v), nm=ab?personName(ab):'—'; // 2026-11-19 P11b (DECISIONS-P11b §1): personName. Was: ab.name
     const p=[D(c.date,true),`${t('tdPeriod')} ${N(c.period+1)}`,cls?clsLabel(cls.name):'—'].map(e); // 2026-12-11 PO1 (DECISIONS-PO1 §17 PO1-D14 widened; T-71 with Q264): «،» in Arabic, where a digit touches the separator; « · » in English. After the period's number (PO1's digit). Was: one join ' · '
-    return [p[0],p[1]+(DB.lang==='ar'?'، ':' · ')+p[2]].concat(`${e(t('tcovFor'))} ${html?`<bdi>${esc(nm)}</bdi>`:nm}`).join(' · '); }
-  if(x.type==='tosubmit'&&x.studentId!=null){ const st=Q.stu(x.studentId), nm=st?personName(st):'—', e=html?esc:(v=>v); // 2026-11-19 P11b (DECISIONS-P11b §1; owner Teacher 3): built when drawn. Was: the stored body
-    return `${e(x.taskTitle||'')} · ${html?`<bdi>${esc(nm)}</bdi>`:nm}`; } // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): « · » joins the task and the student. Was: « — »
+    /* 2026-12-14 PO2 (DECISIONS-PO2 §5, PO2-D10; owner Q298 (a), Q297 (a)): «،» in Arabic after the date's year too (a figure beside
+       the separator), so the line reads «الأحد، ١٤ يونيو ٢٠٢٦، الحصة ١، الصف التاسع، شعبة أ · بدلاً من ‹الاسم›»; the English is as it was
+       but for the class label, "Sun, 14 Jun 2026 · Period 1 · Grade 9, Section A · In place of ‹name›". Was: [p[0],p[1]+(…)+p[2]]
+       joined with ' · ', so the Arabic read «… ٢٠٢٦ · الحصة ١، …» */
+    const s=DB.lang==='ar'?'، ':' · ';
+    return [p[0]+s+p[1]+s+p[2]].concat(`${e(t('tcovFor'))} ${html?`<bdi>${esc(nm)}</bdi>`:nm}`).join(' · '); }
+  if(x.type==='tosubmit'&&x.studentId!=null){ const st=Q.stu(x.studentId), nm=st?personName(st):'—'; // 2026-11-19 P11b (DECISIONS-P11b §1; owner Teacher 3): built when drawn. Was: the stored body
+    /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): « · » joins the task and the student. Was: « — »
+       2026-12-14 PO2 (DECISIONS-PO2 §3 form E2, site T-a; owner Q269 (a), Q294 (a)): the card's form (html) draws the task title as
+       written in its own span (ownSp), then « · » and the student's name escaped, with no <bdi> (the card's body lists no bdi on
+       this row); the plain form is unchanged. Was: `${e(x.taskTitle||'')} · ${html?`<bdi>${esc(nm)}</bdi>`:nm}`, and the card
+       drew the plain form escaped, so nothing was isolated */
+    return html?`${ownSp(x.taskTitle||'')} · ${esc(nm)}`:`${x.taskTitle||''} · ${nm}`; }
   const b=x.bodyBi?bi(x.bodyBi):x.body;
-  return x.score?`${b}: ${N(x.score.g)}/${N(x.score.max)}`:b; } // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1): «‹title›: ‹g›/‹max›», as the three other copies. Was: « — »
+  return x.score?`${b}${DB.lang==='ar'?'، ':' · '}${N(x.score.g)}/${N(x.score.max)}`:b; } // 2026-12-13 PO2 (DECISIONS-PO2 §5 form 3; owner Q295 (a), Q298 (a)): «‹title›، ‹g›/‹max›» / "‹title› · ‹g›/‹max›": no second colon after a stored title, «،» in Arabic where the mark's figure follows; one line, the same in the four copies (student, teacher, parent, school). Was: `${b}: …` (PO1, Q264)
 function uid(p){return p+'_'+Math.random().toString(36).slice(2,8);}
 /* Avatar initials — first letter of the FIRST name + first letter of the FAMILY name (the last word).
    Honorifics «أ.» «د.» «م.» (stacked, the dot is required — a dot-optional strip would eat real first names
@@ -6144,6 +6197,8 @@ function msgAttachVet(role,list,owns){
    2026-11-19 P11b (DECISIONS-P11b §2; plan §2.5, Q6): a row is found by either spelling of its name: the portal's row may carry
    `hay` (both spellings, kitNameHay), else its name is searched; msgPickFold also drops periods, hyphens and apostrophes, so
    "al enezi", "alenezi" and "Al-Enezi" find the same row. Was: the name only, spaces only. Backend: none — per-device view. */
+/* 2026-12-13 PO2 (DECISIONS-PO2 §4; the owner's addition, PO2-D8): the search field takes dir="auto", so a typed name keeps
+   its own order on either screen. Was: no dir on the field. */
 function msgPickToggle(on){
   const was=!!DB.ui.msgPick;
   DB.ui.msgPick=(on===undefined)?!DB.ui.msgPick:!!on;
@@ -6233,7 +6288,7 @@ function msgPickOverlay(){
   return `<div class="mpick-bg" onclick="if(event.target===this)msgPickToggle(false)"><div class="mpick" role="dialog" aria-modal="true" aria-label="${esc(t('newMessage'))}">
     <div class="mpick-h"><b>${t('newMessage')}</b><button class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgPickToggle(false)">✕</button></div>
     <div class="mpick-note">${icon('users',{size:14})}<span>${t('msgPickPolicy')}</span></div>
-    <div class="mpick-s"><input id="msgPickQ" type="search" autocomplete="off" aria-label="${esc(t('msgPickSearch'))}" placeholder="${esc(t('msgPickSearch'))}" value="${esc(DB.ui.msgPickQ||'')}" oninput="msgPickSearch(this.value)"></div>
+    <div class="mpick-s"><input id="msgPickQ" type="search" dir="auto" autocomplete="off" aria-label="${esc(t('msgPickSearch'))}" placeholder="${esc(t('msgPickSearch'))}" value="${esc(DB.ui.msgPickQ||'')}" oninput="msgPickSearch(this.value)"></div>
     <div class="mpick-b" onclick="msgPickAfter(event)">${body}${q?'':msgPickEmptyGroups(all)}</div>
   </div></div>`;
 }
@@ -6251,6 +6306,10 @@ function msgPickOverlay(){
    Laptop: a round ⋯ just outside the bubble, shown on hover or keyboard focus. Phone: a long-press
    (touch or pen, 400 ms) or the small ⋯ after the time lifts a copy of the bubble over a dimmed, blurred
    conversation. Colour: the fills come from the portal's own bubble tokens; the menu is ink. */
+/* 2026-12-13 PO2 (DECISIONS-PO2 §0, §4, §5, §8; owner Q275 (a), Q298 (a), the typing fields; PO2-D8): the report sheet's quoted
+   text sits in its own span (dir="auto"); the edit box and the report note take dir="auto"; in Arabic «،» stands where a time
+   touches the separator (the caption before «لم تُرسل», msgReportedTag, and msgEditedTag unless the reported mark follows it),
+   English keeps « · ». Was: the quote a bare text run, no dir on the two fields, « · » in both languages. */
 function msgKeyParts(k){ const i=k.indexOf('#'); return [k.slice(0,i),k.slice(i+1)]; }
 /* ---- the conversation view ------------------------------------------------------------------------
    msgBubbles(rows, other) — rows from the portal's Q.msgRows, oldest first; other = {name, av}: the
@@ -6290,7 +6349,7 @@ function msgBubble(r,last,other,tab){
   if(r.deleted) return `<div class="bubble-msg msg-b ${side} gone${last?' tail':''}">${t('msgDeleted')}<div class="ts num">${esc(r.tm)}</div></div>`;
   if(DB.ui.msgEdit===r.k) return msgEditBox(r.k,r.text);
   const has=msgMenuItems(r).length;
-  const cap=`${msgEditedTag(r)}${msgReportedTag(r.key,r.id)}${esc(r.tm)}${r.pending?`${r.tm?' · ':''}<span class="msg-pend">${msgGlyph('clock',11)}${t('msgNotSent')}</span>`:''}`;
+  const cap=`${msgEditedTag(r)}${msgReportedTag(r.key,r.id)}${esc(r.tm)}${r.pending?`${r.tm?(DB.lang==='ar'?'، ':' · '):''}<span class="msg-pend">${msgGlyph('clock',11)}${t('msgNotSent')}</span>`:''}`;
   return `<div class="bubble-msg msg-b ${side}${r.pending?' pending':''}${last?' tail':''}" role="group" aria-label="${esc(r.mine?t('msgYouLabel'):((other&&other.name)||''))}" data-mk="${esc(r.k)}" tabindex="${tab?'0':'-1'}" onkeydown="msgBubbleKey(event)">`
     +`${msgAttHTML(r,tab)}<div class="msg-tx" dir="auto">${esc(r.text)}</div><div class="ts num">${cap}${has?msgMenuBtn(r.k):''}</div>${has?msgMoreBtn(r.k):''}</div>`;
 }
@@ -6500,7 +6559,7 @@ msgWire();
    sending — an edit cannot be used to slip past it. */
 function msgEditBox(k,text){
   return `<div class="bubble-msg me editing">
-    <textarea id="msgEditIn" class="msg-edit-in" aria-label="${esc(t('msgEditLabel'))}" onkeydown="if(event.key==='Escape'){event.stopPropagation();msgCancelEdit();}">${esc(text)}</textarea>
+    <textarea id="msgEditIn" class="msg-edit-in" dir="auto" aria-label="${esc(t('msgEditLabel'))}" onkeydown="if(event.key==='Escape'){event.stopPropagation();msgCancelEdit();}">${esc(text)}</textarea>
     ${msgAttEditHTML(k)}
     <div class="msg-edit-act">
       <button type="button" class="btn btn-primary btn-sm" onclick="msgSaveEdit('${k}')">${t('msgSave')}</button>
@@ -6529,7 +6588,7 @@ function msgGlyph(name,size){
 /* the «مُعدّلة» marker — FIRST in the caption's reading order, in the bubble's own text colour at
    medium weight (never the caption grey, never a status colour). It returns its own trailing
    separator so every caption can simply prepend it. */
-function msgEditedTag(m){ return m.edited?`<span class="msg-edited">${msgGlyph('pencil')}${t('msgEdited')}</span> · `:''; }
+function msgEditedTag(m){ return m.edited?`<span class="msg-edited">${msgGlyph('pencil')}${t('msgEdited')}</span>${DB.lang==='ar'&&!Q.msgReported(m.key,m.id)?'، ':' · '}`:''; }
 /* the small not-sent glyph for the conversation list, with an accessible label */
 function msgNotSentIcon(){ return `<span class="msg-notsent" role="img" aria-label="${esc(t('msgNotSent'))}" title="${esc(t('msgNotSent'))}">${msgGlyph('clock',12)}</span>`; }
 /* ONE neutral line per conversation, directly above the typing box. The bubbles themselves now say
@@ -6577,10 +6636,10 @@ function msgReportSheet(){
   return `<div class="mpick-bg" onclick="if(event.target===this)msgReportClose()"><div class="mpick mrep" role="dialog" aria-modal="true" aria-labelledby="mrepTitle" tabindex="-1" onkeydown="if(event.key==='Escape'){event.stopPropagation();msgReportClose();}">
     <div class="mpick-h"><b id="mrepTitle">${t('msgReport')}</b><button type="button" class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgReportClose()">✕</button></div>
     <div class="mpick-b mrep-b">
-      <div class="mrep-quote"><span class="mrep-who">${esc(snap.writer.name)}</span>${esc(snap.msg.text)}</div>
+      <div class="mrep-quote"><span class="mrep-who">${esc(snap.writer.name)}</span><span dir="auto">${esc(snap.msg.text)}</span></div>
       <fieldset class="mrep-f" role="radiogroup" aria-required="true"><legend class="mrep-l">${t('msgReportReason')}</legend>${opts}</fieldset>
       <label class="mrep-l" for="mrep_note">${t('msgReportNote')}</label>
-      <textarea id="mrep_note" class="mrep-ta" rows="3" oninput="DB.ui.msgReportNote=this.value">${esc(DB.ui.msgReportNote||'')}</textarea>
+      <textarea id="mrep_note" class="mrep-ta" dir="auto" rows="3" oninput="DB.ui.msgReportNote=this.value">${esc(DB.ui.msgReportNote||'')}</textarea>
       <div class="mpick-note">${msgGlyph('info',14)}<span>${t(routeKey)}</span></div>
     </div>
     <div class="mrep-act"><button type="button" class="btn btn-ghost btn-sm" onclick="msgReportClose()">${t('msgCancel')}</button><button type="button" class="btn btn-primary btn-sm" onclick="msgReportSubmit('${k}')">${t('msgReportSend')}</button></div>
@@ -6591,7 +6650,7 @@ function msgReportSheet(){
    Session D part D3 (2026-10-22; the plan's own-filing figure): a filing the portal holds as delivered — the shared
    block's sample reports, Q.msgReportFiled — reads «تم الإبلاغ» / 'Reported'; one filed on this device keeps
    «لم يُرسل البلاغ» (the demo sends nothing). */
-function msgReportedTag(key,id){ return Q.msgReported(key,id)?`<span class="msg-reported">${msgGlyph('info')}${t(Q.msgReportFiled(key,id)?'msgReportFiled':'msgReported')}</span> · `:''; }
+function msgReportedTag(key,id){ return Q.msgReported(key,id)?`<span class="msg-reported">${msgGlyph('info')}${t(Q.msgReportFiled(key,id)?'msgReportFiled':'msgReported')}</span>${DB.lang==='ar'?'، ':' · '}`:''; }
 
 /* ===== §attachments — the + beside the typing box, the chips, the attachments in a bubble, the viewer =====
    One block, byte-identical in the four conversation portals. Nothing in it decides who may do what: the rules
@@ -6831,6 +6890,9 @@ function msgAttPicked(row,input){
    break, so no typed query (a search box holds no line break) reads across the join. The match is today's lowercase indexOf,
    so an Arabic query finds exactly the rows it found before. A row without hay keeps today's data-q byte for byte (the
    student's and the teacher's rows name no person; the district has no rows). Was: the title, the subject and the group only. */
+/* 2026-12-13 PO2 (DECISIONS-PO2 §4, §5; the owner's addition, owner Q298 (a); PO2-D8): the search field takes dir="auto"; and a
+   file's line in a bubble joins its kind and its size with «،» in Arabic (the size's figure follows), « · » in English.
+   Was: no dir on the field; « · » in both languages. */
 function msgAsgOpen(ck){
   msgAttClose();
   const host=msgAttHost(), list=Q.msgAssignables(ck)||[];
@@ -6844,7 +6906,7 @@ function msgAsgOpen(ck){
   });
   host.insertAdjacentHTML('beforeend',`<div class="mpick-bg msg-asg-bg" id="msg-asg" onclick="if(event.target===this)msgAsgClose(true)"><div class="mpick msg-asg" role="dialog" aria-modal="true" aria-labelledby="msgAsgT" onkeydown="msgAsgKey(event)">
     <div class="mpick-h"><b id="msgAsgT">${t('msgAttAsgTitle')}</b><button type="button" class="mpick-x" aria-label="${esc(t('msgAttClose'))}" onclick="msgAsgClose(true)">${msgGlyph('x',16)}</button></div>
-    <div class="mpick-s"><input id="msgAsgQ" type="search" autocomplete="off" placeholder="${esc(t('msgAttAsgSearch'))}" aria-label="${esc(t('msgAttAsgSearch'))}" oninput="msgAsgFilter(this.value)"></div>
+    <div class="mpick-s"><input id="msgAsgQ" type="search" dir="auto" autocomplete="off" placeholder="${esc(t('msgAttAsgSearch'))}" aria-label="${esc(t('msgAttAsgSearch'))}" oninput="msgAsgFilter(this.value)"></div>
     <div class="mpick-b" id="msgAsgB">${list.length?rows:`<div class="mpick-empty">${t('msgAttAsgNone')}</div>`}<div class="mpick-empty msg-asg-none" hidden>${t('msgAttAsgNoMatch')}</div></div>
   </div></div>`);
   const q=document.getElementById('msgAsgQ'); if(q)q.focus();
@@ -6907,7 +6969,7 @@ function msgAttHTML(r,tab){
   L.forEach(a=>{
     if(a.kind==='file'){
       const ext=msgAttExt(a.name);
-      h+=`<button type="button" class="msg-att-f" data-att="${esc(r.k+'|'+a.id)}" tabindex="${ti}" aria-haspopup="dialog" onclick="msgAttPanel('${r.k}','${a.id}')">${msgGlyph('file',20)}<span class="msg-att-m"><b dir="auto">${esc(a.name)}</b><small>${esc(ext)}${a.size!=null?`${ext?' · ':''}${msgAttSize(a.size)}`:''}${a.sample?` <span class="msg-att-s">${t('msgAttSample')}</span>`:''}</small></span></button>`;
+      h+=`<button type="button" class="msg-att-f" data-att="${esc(r.k+'|'+a.id)}" tabindex="${ti}" aria-haspopup="dialog" onclick="msgAttPanel('${r.k}','${a.id}')">${msgGlyph('file',20)}<span class="msg-att-m"><b dir="auto">${esc(a.name)}</b><small>${esc(ext)}${a.size!=null?`${ext?(DB.lang==='ar'?'، ':' · '):''}${msgAttSize(a.size)}`:''}${a.sample?` <span class="msg-att-s">${t('msgAttSample')}</span>`:''}</small></span></button>`;
     }else if(a.kind==='assignment'){
       const q=Q.msgAssignment(a.ref)||{}, ok=!!q.ok, due=ok?q.due:a.due, sn=ok?q.subName:'';
       const inner=`<span class="msg-att-dot" style="--c:${esc(ok&&q.color?q.color:'var(--line)')}" aria-hidden="true"></span>`
@@ -8424,10 +8486,12 @@ function breadcrumb(trail){ // trail: [{label, view?}]
      (measured: both languages pointed the same way). Emit the LTR-correct
      character once and let the bidi algorithm do the mirroring. */
   const sep=' › ';
-  return `<nav class="crumbs">${trail.map((c,i)=>{
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §7; owner Q306 (a)): the nav is named (crumbsA11y: «مسار الصفحة» / "Breadcrumb"), the current
+     crumb carries aria-current="page", the separator is aria-hidden. Was: no name, no aria-current, the separator read aloud */
+  return `<nav class="crumbs" aria-label="${esc(t('crumbsA11y'))}">${trail.map((c,i)=>{
     const last=i===trail.length-1;
-    return last?`<span class="crumb-cur">${esc(c.label)}</span>`
-      :`<button class="crumb" onclick="navBack('${c.view||'dashboard'}')">${esc(c.label)}</button><span class="crumb-sep">${sep}</span>`;
+    return last?`<span class="crumb-cur tw-own" aria-current="page"${ownAt(c.label)}>${esc(c.label)}</span>` // 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site T-o; owner Q269 (a), Q294 (a)): the current crumb keeps its own direction on the page's side (ownAt, .tw-own: a flex item). Was: <span class="crumb-cur"> with no dir
+      :`<button class="crumb" onclick="navBack('${c.view||'dashboard'}')">${esc(c.label)}</button><span class="crumb-sep" aria-hidden="true">${sep}</span>`;
   }).join('')}</nav>`;
 }
 
@@ -8632,11 +8696,13 @@ function aiOpenScanAt(unitId,li,mi){
    dialog helper (§dialog) gives focus, Tab, Escape and the return. Backend: none — per-device view. */
 /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): the preview line «معاينة المستند: ‹اسم الصورة›» / "Document preview: ‹image›" and the result head «أُرفقت المواد
    بالدرس. عرض:» / "Materials attached to the lesson. View:". Was: « — » in each. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site T-l; owner Q269 (a), Q294 (a)): the sheet's lesson title keeps its own direction
+   on the page's side (ownAt, .tw-own: a flex item). Was: #aiScanSub with no dir */
 function aiScanOverlay(){
   const L=Q.lesson(AISCAN.unitId,AISCAN.li);
   if(!L||L.cover) return '';
   const onAnchor=aiOnAnchor(AISCAN.unitId,AISCAN.li);
-  const head=`<div class="ai-h"><b id="aiScanT">${icon('scan',{size:18})} ${t('aiScanTitle')}</b><span class="small muted ai-h-sub" id="aiScanSub">${esc(L.title)}</span><button class="x" aria-label="${esc(t('close'))}" onclick="aiScanClose()">✕</button></div>`;
+  const head=`<div class="ai-h"><b id="aiScanT">${icon('scan',{size:18})} ${t('aiScanTitle')}</b><span class="small muted ai-h-sub tw-own" id="aiScanSub"${ownAt(L.title)}>${esc(L.title)}</span><button class="x" aria-label="${esc(t('close'))}" onclick="aiScanClose()">✕</button></div>`;
   let body='';
   if(AISCAN.step===1){
     const cam=AISCAN.stream
@@ -8772,7 +8838,7 @@ function roomLabel(clsId,d,p){ const g=(DB.ttRoom||{})[clsId], r=(g&&g[d]&&g[d][
    it draws as before. Was: .replace(' — شعبة ',' ') */
 function secShort(c){ if(!c) return '';
   if(DB.lang==='ar') return c.name.replace('الصف ','').replace('، شعبة ',' ').replace('شعبة ','');
-  return clsLabel(c.name).replace('Grade ','').replace(' · Section ',' '); }
+  return clsLabel(c.name).replace('Grade ','').replace(', Section ',' '); } // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q297 (a)): read from clsLabel's new English "Grade 5, Section A"; it draws "5 A" as before. Was: .replace(' · Section ',' ')
 function fmtTime(at){ return clockOf(at); } // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a), PO1-D1): the 12-hour form («٤:٣٠ م» / "4:30 PM"). Was: N((at||'').slice(11,16))
 /* pivot / new-thread navigation — open existing thread with a person, else a draft composer
    (no thread row created until first send → no duplicates, no empty rows). */
@@ -8918,7 +8984,14 @@ function msgThreadRow(tt,th,openId){
   const msgs=DB.msgs[th.id]||[], last=msgs[msgs.length-1], unread=Q.threadUnread(th.id), lastMine=!!(last&&last.from==='me');
   /* «أنت:» exactly when the last message is yours; the not-sent glyph sits right after it so the
      CSS ellipsis can never swallow it. A withdrawn message previews as its placeholder text. */
-  const prev=last?`${lastMine?t('msgYou')+' ':''}${lastMine&&last.pending&&!last.deleted?msgNotSentIcon()+' ':''}${last.deleted?esc(t('msgDeleted')):last.text?esc(last.text):msgAttPreview(last.att)}`:'';
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form P, PO2-D6, site T-b; owner Q269 (a), Q294 (a)): prev is the whole box. An own message:
+     the prefix (with the not-sent glyph) and the body as two flex children, the body with its own direction (ownAt of the stored
+     text), the box dir="auto" (it resolves by the prefix, the page's side) and .tw-own; another's message: the box itself takes
+     ownAt and .tw-own. The box's textContent is the string it was. Was: one string inside <span class="mth-prev"> with no dir */
+  const pvOwn=last&&!last.deleted&&last.text?last.text:'', pvBody=last?(last.deleted?esc(t('msgDeleted')):last.text?esc(last.text):msgAttPreview(last.att)):'';
+  const prev=!last?'<span class="mth-prev"></span>'
+    :lastMine?`<span class="mth-prev mth-two tw-own" dir="auto"><span class="mth-you">${t('msgYou')} ${last.pending&&!last.deleted?msgNotSentIcon()+' ':''}</span><span class="mth-pb"${ownAt(pvOwn)}>${pvBody}</span></span>`
+    :`<span class="mth-prev tw-own"${ownAt(pvOwn)}>${pvBody}</span>`;
   const cls=student?Q.cls(student.classId):null, subj=Q.sub(tt.subjectId);
   const tag=other.role==='parent'?t('roleGuardian'):other.role==='teacher'?t('msgRoleTeacher',kitGenderOf(SAMPLE,other.id))
     :other.role==='admin'?t('msgGrpAdmin'):t('roleStudent');
@@ -8932,7 +9005,7 @@ function msgThreadRow(tt,th,openId){
     <span class="mth-main">
       <span class="mth-top"><b>${esc(onm)}</b><span class="mtag">${tag}</span></span>
       <span class="mth-sub">${sub}</span>
-      <span class="mth-prev">${prev}</span></span>
+      ${prev}</span>
     <span class="mth-meta"><span class="tiny faint num">${last?(last.at.slice(0,10)<TODAY?D(last.at.slice(0,10)):fmtTime(last.at)):''}</span>${unread?`<span class="msg-vh">${t('unreadWord')}: ${N(unread)}</span><span class="mbadge num" aria-hidden="true">${N(unread)}</span>`:''}</span>
   </button>`;
 }
@@ -8963,6 +9036,7 @@ function msgListSearch(el){
 }
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-46; REPORT-P4 §8) — the conversation search is named (aria-label: its placeholder's words,
    the placeholder alone is no name) and keeps the global focus ring (.msg-search:focus). Backend: none — per-device view. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the conversation list's search takes dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
 function msgListCol(tt,threads,openId,unreadTotal,sections,draft){
   const q=(DB.ui.msgQ||'').trim(), qk=msgListKey(q), flt=DB.ui.msgFilter||'all';
   const list=threads.filter(th=>{ const o=Q.threadOther(th); if(!o)return false;
@@ -8979,11 +9053,12 @@ function msgListCol(tt,threads,openId,unreadTotal,sections,draft){
   return `<div class="msg-col msg-list ${(openId||draft)?'hide-m':''}">
     <div class="msg-list-h">
       <div class="msg-list-top"><h2>${t('messages')}</h2><button class="btn btn-ghost btn-sm" onclick="msgNewToggle(true)">${DB.lang==='ar'?'بثّ للشعبة':'Broadcast'}</button>${msgPickBtn()}</div>
-      <input class="msg-search" aria-label="${DB.lang==='ar'?'بحث في المحادثات':'Search conversations'}" placeholder="${DB.lang==='ar'?'بحث في المحادثات…':'Search conversations…'}" value="${esc(DB.ui.msgQ)}" oninput="msgListSearch(this)">
+      <input class="msg-search" dir="auto" aria-label="${DB.lang==='ar'?'بحث في المحادثات':'Search conversations'}" placeholder="${DB.lang==='ar'?'بحث في المحادثات…':'Search conversations…'}" value="${esc(DB.ui.msgQ)}" oninput="msgListSearch(this)">
       ${chips}
     </div><div class="msg-list-body">${rows}</div></div>`;
 }
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-30) — the open thread's header and bubble avatar takes avStyle(id): its fill plus the readable ink (avInk). Backend: none — presentational. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the message box takes dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
 function msgThreadPane(tt,th,draft){
   if(!th&&!draft)return `<div class="msg-col msg-thread"><div class="empty" style="margin:auto"><span class="ic">${icon('message',{size:30})}</span>${DB.lang==='ar'?'اختر محادثة':'Select a conversation'}</div></div>`;
   const role=th?Q.threadOther(th).role:draft.withRole;
@@ -9044,10 +9119,12 @@ function msgThreadPane(tt,th,draft){
     <div class="chat-body">${bubbles}</div>
     ${msgOfflineLine()}
     ${ro?roLine:msgChipsRow(ck)}
-    <div class="chat-input">${ro?'':msgPlusBtn(ck)}<input id="msgInput" aria-label="${esc(t('msgBox'))}" placeholder="${DB.lang==='ar'?'اكتب رسالة…':'Type a message…'}" value="${ro?'':esc(msgCompose(ck).text)}"${ro?' disabled aria-describedby="msgRoNote"':` oninput="msgComposeText('${ck}',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing){${sendCall};}"`}><button class="btn btn-primary"${ro?` aria-disabled="true" aria-describedby="msgRoNote" onclick="toast(t('msgReadOnly'),'info',6500)"`:` onclick="${sendCall}"`}>${DB.lang==='ar'?'إرسال':'Send'}</button></div>
+    <div class="chat-input">${ro?'':msgPlusBtn(ck)}<input id="msgInput" dir="auto" aria-label="${esc(t('msgBox'))}" placeholder="${DB.lang==='ar'?'اكتب رسالة…':'Type a message…'}" value="${ro?'':esc(msgCompose(ck).text)}"${ro?' disabled aria-describedby="msgRoNote"':` oninput="msgComposeText('${ck}',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing){${sendCall};}"`}><button class="btn btn-primary"${ro?` aria-disabled="true" aria-describedby="msgRoNote" onclick="toast(t('msgReadOnly'),'info',6500)"`:` onclick="${sendCall}"`}>${DB.lang==='ar'?'إرسال':'Send'}</button></div>
   </div>`;
 }
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-30) — the context column's avatar takes avStyle(id): its fill plus the readable ink (avInk). Backend: none — presentational. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site T-c; owner Q269 (a), Q294 (a)): a last mark's task title keeps its own direction
+   on the page's side (ownAt, .tw-own). Was: <span class="small muted"> with no dir */
 function msgContextCol(tt,th,draft){
   const studentId=th?th.studentId:(draft?draft.studentId:null);
   if(!studentId)return `<div class="msg-col msg-ctx hide-lg"><div class="empty" style="margin:auto;padding:1rem"><span class="ic">${icon('users',{size:30})}</span>${DB.lang==='ar'?'سياق الطالب':'Student context'}</div></div>`;
@@ -9059,7 +9136,7 @@ function msgContextCol(tt,th,draft){
      in one of the teacher's own sections. Backend: none — per-device view. */
   const asg=Q.classAssignments(cls.id,subId), tl=Q.studentTaskTally(s.id,cls.id);
   const sheetLnk=sheetAllowed(s.id,cls.id)?`<button class="link ctx-sheet" onclick="sheetOpen('${s.id}','${cls.id}')">${t('studentSheet')} ${chevronInline()}</button>`:'';
-  const marks=asg.filter(a=>Q.taskMark(a,s.id).g!=null).slice(-3).map(a=>{ const tm=Q.taskMark(a,s.id); return `<div class="ctx-mark"><span class="small muted">${esc(a.title)}</span><span class="num" style="font-weight:800">${N(tm.g)}/${N(tm.max)}</span></div>`; }).join('')||`<div class="small muted">${DB.lang==='ar'?'لا درجات':'No grades'}</div>`; // 2026-12-11 PO1 (DECISIONS-PO1 §4; later-yet §2.2; Q265 (a)): «بعد» / "yet" dropped, every other word kept; Was: «لا درجات بعد» / "No grades yet"
+  const marks=asg.filter(a=>Q.taskMark(a,s.id).g!=null).slice(-3).map(a=>{ const tm=Q.taskMark(a,s.id); return `<div class="ctx-mark"><span class="small muted tw-own"${ownAt(a.title)}>${esc(a.title)}</span><span class="num" style="font-weight:800">${N(tm.g)}/${N(tm.max)}</span></div>`; }).join('')||`<div class="small muted">${DB.lang==='ar'?'لا درجات':'No grades'}</div>`; // 2026-12-11 PO1 (DECISIONS-PO1 §4; later-yet §2.2; Q265 (a)): «بعد» / "yet" dropped, every other word kept; Was: «لا درجات بعد» / "No grades yet"
   const guardians=Q.studentGuardians(s.id);
   const openRole=th?Q.threadOther(th).role:(draft?draft.withRole:null), openWith=th?Q.threadOther(th).id:(draft?draft.withId:null);
   const studentPivot=(openRole==='student')?'':`<button class="ctx-pivot" onclick="msgOpenPerson('student','${s.id}','${s.id}')">${DB.lang==='ar'?'فتح محادثة الطالب':'Open student chat'} ${chevronInline()}</button>`;
@@ -9092,6 +9169,9 @@ function msgContextCol(tt,th,draft){
    ‹bdi›name‹/bdi›، …» (bcReachNoGd, Q.broadcastReach's noGuardian) — shown when the audience includes guardians, worded as
    a missing record, the way the not-activated are named. Backend: none — per-device view (the read is Q.broadcastReach). */
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-30) — each roster row's avatar takes avStyle(id): its fill plus the readable ink (avInk). Backend: none — presentational. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site T-d; owner Q269 (a), Q294 (a)): a sent broadcast's text stays on the page's side
+   (.tw-own) and takes ownAt. Was: <div class="small" dir="auto"> */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the broadcast's text takes dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
 function msgRosterComposer(tt,sections,inWin){
   const secId=(DB.ui.msgSection&&sections.find(c=>c.id===DB.ui.msgSection))?DB.ui.msgSection:(sections[0]||{}).id;
   const cls=secId?Q.cls(secId):null;
@@ -9128,17 +9208,19 @@ function msgRosterComposer(tt,sections,inWin){
   const sepAr=DB.lang==='ar'?'، ':' · ', rr=secId?Q.broadcastReach(secId,aud):null; // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): no em dash (the reach counts and the sent rows); 2026-12-11 PO1 (DECISIONS-PO1 §17 PO1-D14 widened; T-71 with Q264): «،» in Arabic, where a digit touches the separator; « · » in English. Was: DB.lang==='ar'?' — ':' · '
   const reachTxt=rr?[aud!=='parents'&&t('bcReachSt').replace('{n}',N(rr.students.length)),aud!=='students'&&t('bcReachGd').replace('{n}',N(rr.guardians.length))].filter(Boolean).join(sepAr):'';
   const rName=p=>{ const r=p.role==='parent'?Q.guardian(p.id):Q.stu(p.id); return r?personName(r):p.name; }; // 2026-11-19 P11b: by id. Was: p.name
-  const reach=rr?`<div class="rc-reach" id="bcReach"><div class="small">${esc(t('bcReach'))}: ${esc(reachTxt)}</div>${rr.skipped.length?`<div class="small muted">${esc(t('bcReachSkip')).replace('{names}',rr.skipped.map(p=>`<bdi>${esc(rName(p))}</bdi>`).join(DB.lang==='ar'?'، ':', '))}</div>`:''}${rr.noGuardian.length?`<div class="small muted">${esc(t('bcReachNoGd')).replace('{names}',rr.noGuardian.map(p=>`<bdi>${esc(rName(p))}</bdi>`).join(DB.lang==='ar'?'، ':', '))}</div>`:''}</div>`:''; // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): «يصل إلى: ‹…›» / "Reaches: ‹…›". Was: « — »
+  /* 2026-12-14 PO2 (DECISIONS-PO2 §5 form 1; owner Q295 (a)): the reach line's head loses its colon, «يصل إلى الطلاب: ٥، أولياء الأمور: ٤» /
+     "Reaches students: 5 · guardians: 4": no second colon before the counted pairs. Was: «يصل إلى: الطلاب: ٥…» / "Reaches: students: 5…" */
+  const reach=rr?`<div class="rc-reach" id="bcReach"><div class="small">${esc(t('bcReach'))} ${esc(reachTxt)}</div>${rr.skipped.length?`<div class="small muted">${esc(t('bcReachSkip')).replace('{names}',rr.skipped.map(p=>`<bdi>${esc(rName(p))}</bdi>`).join(DB.lang==='ar'?'، ':', '))}</div>`:''}${rr.noGuardian.length?`<div class="small muted">${esc(t('bcReachNoGd')).replace('{names}',rr.noGuardian.map(p=>`<bdi>${esc(rName(p))}</bdi>`).join(DB.lang==='ar'?'، ':', '))}</div>`:''}</div>`:''; // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): «يصل إلى: ‹…›» / "Reaches: ‹…›". Was: « — »
   const audW={students:t('bcAudStudents'),parents:t('bcAudParents'),both:t('bcAudBoth')}, sent=secId?Q.teacherBroadcasts(tt.id,secId):[];
   const sentList=secId?`<div class="rc-sent"><div class="rc-sent-h">${esc(t('bcSent'))}</div>${sent.length?sent.map(b=>`<div class="rc-sent-row">
       <div class="rc-sent-meta tiny muted"><span><span class="num">${D(String(b.at).slice(0,10))}</span>${sepAr}${esc(audW[b.audience]||audW.both)}</span><span class="chip mchip-sample">${b.sample?(DB.lang==='ar'?'بيانات تجريبية':'Sample'):esc(t('bcNotSent'))}</span></div>
-      <div class="small" dir="auto">${esc(b.body)}</div></div>`).join(''):`<div class="small muted">${esc(t('bcSentNone'))}</div>`}</div>`:'';
+      <div class="small tw-own"${ownAt(b.body)}>${esc(b.body)}</div></div>`).join(''):`<div class="small muted">${esc(t('bcSentNone'))}</div>`}</div>`:'';
   return `<div class="rc"><div class="rc-secs" role="group" aria-label="${esc(t('attSection'))}">${secChips}</div>
     <div class="rc-roster">${roster||`<div class="empty" style="padding:1rem">${DB.lang==='ar'?'لا طلاب':'No students'}</div>`}</div>
     <div class="rc-broadcast">
       <div class="rc-bh"><b>${inWin?esc(secShort(cls)):esc(t('bcTitle'))}</b>
         <div class="mseg-group" role="group" aria-label="${esc(t('bcAudience'))}">${ab('students',DB.lang==='ar'?'الطلاب':'Students')}${ab('parents',DB.lang==='ar'?'أولياء الأمور':'Guardians')}${ab('both',DB.lang==='ar'?'الجميع':'All')}</div></div>
-      <textarea id="bcInput" class="rc-textarea" aria-label="${esc(t('bcBody'))}" placeholder="${DB.lang==='ar'?'اكتب رسالة البثّ…':'Write the broadcast…'}"${rr?' aria-describedby="bcReach"':''} oninput="DB.ui.msgBcDraft=this.value">${esc(DB.ui.msgBcDraft||'')}</textarea>
+      <textarea id="bcInput" class="rc-textarea" dir="auto" aria-label="${esc(t('bcBody'))}" placeholder="${DB.lang==='ar'?'اكتب رسالة البثّ…':'Write the broadcast…'}"${rr?' aria-describedby="bcReach"':''} oninput="DB.ui.msgBcDraft=this.value">${esc(DB.ui.msgBcDraft||'')}</textarea>
       ${reach}
       <div class="rc-note tiny muted">${esc(t('bcLocalNote'))}</div>
       <button class="btn btn-primary btn-sm" onclick="msgDoBroadcast()">${t('send')}</button>
@@ -9212,6 +9294,8 @@ function ntfAfterDraw(){
   const id=NTF.mark; NTF.mark=null;
   if(id&&DB.view==='notifications'&&DB.currentUser&&DB.currentUser.id===id) A.markRead(id);
 }
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3, site T-a; owner Q269 (a), Q294 (a)): a «to submit» card draws nBody's card form too (the task
+   title in its own span), as a cover card does. Was: esc(nBody(n)) for every row but a cover */
 function notificationsView(u){
   const list=Q.notifications(u.id);
   ntfArrive(u,list);
@@ -9245,7 +9329,7 @@ function notificationsView(u){
       <div style="flex:1;min-width:0"><b style="font-size:.92rem">${esc(nTitle(n))}</b>
         ${sub?`<span class="chip subj-ink subj-ink-t" style="--c:${sub.color};background:color-mix(in srgb,${sub.color} 13%,var(--surface));color:${sub.color};font-size:.66rem;margin-inline-start:.3rem">${esc(subjectName(sub))}</span>`:''}
         ${!allSmp&&n.sample?`<span class="chip mchip-sample" style="margin-inline-start:.3rem">${DB.lang==='ar'?'بيانات تجريبية':'Sample'}</span>`:''}
-        <div class="small muted">${n.cov?nBody(n,true):esc(nBody(n))}</div><div class="tiny faint num">${D(n.date)}</div></div>
+        <div class="small muted">${n.cov||(n.type==='tosubmit'&&n.studentId!=null)?nBody(n,true):esc(nBody(n))}</div><div class="tiny faint num">${D(n.date)}</div></div>
       ${isNew(n)?`<span class="unread-dot"></span><span class="vh">${t('ntfUnread')}</span>`:''}${go?`<span class="notif-go" aria-hidden="true">${chevronInline()}</span>`:''}</div>`;
   };
   const section=(key)=>{
@@ -9511,10 +9595,13 @@ function authScreen(){
 }
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-89; REPORT-P7 §9) — the spoken name of a control that carries a count: its label, then the count's word
    and the number after a colon (the count-label rule): «الإشعارات — غير مقروءة: ١», "Messages — unread: 2". Backend: none — per-device view. */
-function countName(label,n,word){ return `${label} — ${t(word)}: ${N(n)}`; }
+/* 2026-12-14 PO2 (DECISIONS-PO2 §7 R2; owner Q300 (a), Q301 (a)): « · » joins the label and its counted word, «الرسائل · غير مقروءة: ٢» /
+   "Messages · Unread: 2", "Grading · To grade: 3". Was: `${label} — ${t(word)}: ${N(n)}` */
+function countName(label,n,word){ return `${label} · ${t(word)}: ${N(n)}`; }
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-89) — a delete button's spoken name: «حذف — ‹what it deletes›» (the row's own title or file name, looked up
    from the ids at render — never a title inside an onclick); plain «حذف» when the row has no name. Backend: none — per-device view. */
-function delName(x){ return x?`${t('delete')} — ${x}`:t('delete'); }
+/* 2026-12-14 PO2 (DECISIONS-PO2 §7 R1; owner Q300 (a)): a colon after the action, «حذف: ‹العنصر›» / "Delete: ‹item›". Was: `${t('delete')} — ${x}` */
+function delName(x){ return x?`${t('delete')}: ${x}`:t('delete'); }
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-92) — the page-head pattern for the pages that had no h1 («صفوفي», «تسجيل الحضور», «سجل الدرجات»,
    «الإعلانات»): the h1, then one muted line of "label: number" parts (the number after a colon), joined by « — » in Arabic
    (never «·» beside a digit) and " · " in English, as the bylines; an optional action at the end side. Backend: none — per-device view. */
@@ -9523,6 +9610,7 @@ function pageHead(title,parts,act){ return `<div class="page-head"><div><h1>${es
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-30) — the sidebar user's avatar takes avStyle(id): its fill plus the readable ink (avInk). Backend: none — presentational. */
 /* 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 teacher §3 Shell): the sidebar's name and avatar letters take personName(u) — KE /
    "Mr. Khaled Al-Enezi" in English. Was: the name as written in both languages. Backend: none — presentational. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the top bar's search takes dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
 function appShell(body){
   const u=me();
   const unread = APP.showNotifs?Q.unreadNotifs(u.id):0;
@@ -9587,7 +9675,7 @@ function appShell(body){
       <header class="topbar">
         <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="drawerToggle()">☰</button>
         ${APP.showSearch?`<div class="searchbar"><span class="ic">${icon('search',{size:16})}</span>
-          <input id="globalSearch" aria-label="${esc(t('searchAll'))}" placeholder="${t('searchAll')}" value="${esc(DB.ui.q)}"
+          <input id="globalSearch" dir="auto" aria-label="${esc(t('searchAll'))}" placeholder="${t('searchAll')}" value="${esc(DB.ui.q)}"
             oninput="DB.ui.q=this.value" onkeydown="if(event.key==='Enter'){runSearch()}"></div>`:'<div style="flex:1"></div>'}
         <div class="topbar-actions">
           <button class="icon-btn" title="${esc(themeAct)}" aria-label="${esc(themeAct)}" data-fk="top:theme" onclick="toggleTheme()">${DB.ui.theme==='light'?icon('sun',{size:18}):DB.ui.theme==='dark'?icon('moon',{size:18}):icon('monitor',{size:18})}</button>
@@ -9940,6 +10028,8 @@ function tdPlanToggle(k){ const m=DB.ui.tdPlan||(DB.ui.tdPlan={}); m[k]=!m[k]; r
 /* 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 teacher §3 Home; owner Teacher 1): the greeting's first name is
    firstName(personName(tt)) — "Good morning, Khaled" (firstName drops the English title too); the absence and cover lines read
    tName (personName); «تسليمات حديثة» names the student by personName. Was: the names as written in both languages. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site T-e1; owner Q269 (a), Q294 (a)): a «to grade» row's task title keeps its own
+   direction on the page's side (ownAt, .tw-own: a flex item). Was: <small> with no dir */
 function tchDashboard(tt){
   const queue=gradingQueue(tt);
   const recent=recentSubs(tt);
@@ -10168,7 +10258,7 @@ function tchDashboard(tt){
           return `
           <button class="row-item rw" onclick="openAssignment('${a.id}')">
             <span class="dot" style="background:${Q.sub(a.subjectId).color}"></span>
-            <span class="grow"><b>${esc(personName(s))}</b><small>${esc(a.title)}</small></span>
+            <span class="grow"><b>${esc(personName(s))}</b><small class="tw-own"${ownAt(a.title)}>${esc(a.title)}</small></span>
             <span class="rw-act"><span class="muted small num">${at===TODAY?t('tdToday'):D(at,true)}</span>
               <span class="rs-st small">${tm.g!=null?`${t('tdGradedWord')}: <span class="num">${N(tm.g)}${tm.max!=null?` ${t('tdOf')} ${N(tm.max)}`:''}</span>`:t('needsGrading')}</span>
               ${late?`<span class="status status-late">${t('late')}</span>`:''}</span>
@@ -10191,6 +10281,8 @@ function tchDashboard(tt){
    Backend: none — per-device view. */
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-30) — each follow-up row's avatar takes avStyle(id): its fill plus the readable ink (avInk). Backend: none — presentational. */
 /* 2026-11-19 P11b (DECISIONS-P11b §1): each follow-up row's name and avatar letters take personName(s). Was: s.name. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §7 R3; owner Q300 (a), Q301 (a)): the expander's hidden words follow the count with «،» in Arabic
+   (a figure beside the separator) and « · » in English: «+‹n›، عرض البقية» / "+‹n› · Show the rest". Was: ' — ' in both */
 function tchFollowBlock(tt){
   const all=Q.followUps(tt.id), MAX=6, more=all.length-MAX, open=!!DB.ui.tdFollowAll&&more>0;
   const row=r=>{ const s=Q.stu(r.studentId), g=kitGenderOf(SAMPLE,s.id);
@@ -10202,7 +10294,7 @@ function tchFollowBlock(tt){
         <span class="grow"><b><bdi>${esc(personName(s))}</bdi></b><small>${esc(secShort(Q.cls(r.sectionId)))}</small></span>
         <span class="rw-act fu-why">${why}<span class="fu-go">${r.today?attLinkLbl(r.sectionId):t('gradebook')} ${chevronInline()}</span></span></button>`; };
   const body=all.length?`<div class="list">${all.slice(0,MAX).map(row).join('')}${open?`<div class="list" id="fuMore">${all.slice(MAX).map(row).join('')}</div>`:''}</div>
-    ${more>0?`<div class="fu-foot"><button type="button" class="fu-more" data-fk="fu:more" aria-expanded="${open}"${open?' aria-controls="fuMore"':''} onclick="tdFollowMore()">${open?t('tdFuLess'):`<span class="num">+${N(more)}</span><span class="vh"> — ${t('tdFuMore')}</span>`}</button></div>`:''}`
+    ${more>0?`<div class="fu-foot"><button type="button" class="fu-more" data-fk="fu:more" aria-expanded="${open}"${open?' aria-controls="fuMore"':''} onclick="tdFollowMore()">${open?t('tdFuLess'):`<span class="num">+${N(more)}</span><span class="vh">${DB.lang==='ar'?'، ':' · '}${t('tdFuMore')}</span>`}</button></div>`:''}`
     :`<p class="fu-empty">${icon('check',{size:16})} ${t('tdFollowEmpty')}</p>`;
   return `<section class="card td-fu" id="follow" aria-labelledby="follow-h">
     <div class="card-h"><h3 id="follow-h">${icon('users',{size:17})} ${t('tdFollow')}</h3></div>${body}</section>`;
@@ -10256,11 +10348,13 @@ function smpHead(rows){ return rows.some(r=>r.sample)?smpChip():''; }
    two rows read «رصد الدرجات» alike). Backend: none — per-device view. */
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §4): rowChip — the list mixes (smpMix), so a sample row carries its own chip;
    otherwise the list's heading carries the one chip. Backend: none — per-device view. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site T-e2; owner Q269 (a), Q294 (a)): the exam's title keeps its own direction on the
+   page's side (ownAt, .tw-own: a flex item). Was: <b id="hxt_…"> with no dir */
 function homeExamRow(e,rowChip){
   const c=Q.examMarkCounts(e);
   return `<div class="row-item rw" onclick="rowTap(event,this,'${e.id}')">
             <span class="dot" style="background:${Q.sub(e.subjectId).color}"></span>
-            <span class="grow"><b id="hxt_${e.id}">${esc(e.title)}</b><small>${esc(secShort(Q.cls(e.classId)))} · <span class="num">${t('marksEntered')}: ${N(c.entered)} ${t('tdOf')} ${N(c.total)}</span></small></span>
+            <span class="grow"><b id="hxt_${e.id}" class="tw-own"${ownAt(e.title)}>${esc(e.title)}</b><small>${esc(secShort(Q.cls(e.classId)))} · <span class="num">${t('marksEntered')}: ${N(c.entered)} ${t('tdOf')} ${N(c.total)}</span></small></span>
             <span class="rw-act">${rowChip?rowSmp(e):''}
               <button class="btn btn-ghost btn-sm" data-fk="hx:${e.id}" aria-describedby="hxt_${e.id}" onclick="goDeepExam('${e.id}')">${t('marksEntry')} ${chevronInline()}</button></span>
           </div>`;
@@ -10272,8 +10366,10 @@ function homeExamRow(e,rowChip){
    English), named «‹student› — ‹task or exam›», data-fk g:<task>:<student> or x:<exam>:<student> for render()'s focus
    keeping. o = {kind:'g'|'x', id, sId, v (the stored mark or null), name, title, w (px, optional), cls (optional)}.
    Backend: none — per-device view. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §7 R2; owner Q300 (a)): the mark field is named «‹الطالب› · ‹عنوان المهمة›» / "‹student› · ‹task or exam›".
+   Was: ' — ' between the two */
 function markField(o){
-  return `<input class="g-input num${o.cls?' '+o.cls:''}" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" spellcheck="false" data-fk="${o.kind}:${o.id}:${o.sId}" value="${o.v!=null?N(o.v):''}" placeholder="—" aria-label="${esc(o.name)} — ${esc(o.title)}"${o.w?` style="width:${o.w}px"`:''} onchange="markCommit(this)" onkeydown="markKey(event,this)">`;
+  return `<input class="g-input num${o.cls?' '+o.cls:''}" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" spellcheck="false" data-fk="${o.kind}:${o.id}:${o.sId}" value="${o.v!=null?N(o.v):''}" placeholder="—" aria-label="${esc(o.name)} · ${esc(o.title)}"${o.w?` style="width:${o.w}px"`:''} onchange="markCommit(this)" onkeydown="markKey(event,this)">`;
 }
 /* 2026-11-10 teacher pass P2 (DECISIONS-P2 §2, §3; T-01, T-03): a mark field's change. The write goes through A.setGrade /
    A.setExamMark (they parse, refuse with a notice and keep the stored mark); a saved or cleared mark is read out on the
@@ -10331,11 +10427,13 @@ function rowTap(e,el,exId){
    2026-11-11 teacher pass P3 (DECISIONS-P3 §7; T-72): the always-true «تم التسليم» pill is gone (every row of this list is
    a submission awaiting its mark); the protected «متأخر» chip stays. Backend: none — per-device view (the write is A.setGrade). */
 /* 2026-11-19 P11b (DECISIONS-P11b §1): the row's name and its mark field's name (aria-label) take personName(s). Was: s.name. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E2, site T-e3; owner Q269 (a), Q294 (a)): the task title after the section, in its own
+   span (ownSp). Was: ${esc(a.title)} */
 function homeMarkRow({a,s,late},rowChip){ // 2026-11-13 teacher pass P8 coordinator (DECISIONS-P8 §4): rowChip — the box is not all sample, so a submission to a marked task carries its own chip. Backend: none — per-device view.
   const ex=!!a.examId;
   return `<div class="row-item rw${ex?' row-static':''}"${ex?'':' onclick="rowTap(event,this)"'}>
             <span class="dot" style="background:${Q.sub(a.subjectId).color}"></span>
-            <span class="grow"><b>${esc(personName(s))}</b><small>${esc(secShort(Q.cls(a.classId)))} · ${esc(a.title)}</small></span>
+            <span class="grow"><b>${esc(personName(s))}</b><small>${esc(secShort(Q.cls(a.classId)))} · ${ownSp(a.title)}</small></span>
             <span class="rw-act">${rowChip&&a.sample?smpChip():''}${late?`<span class="status status-late">${t('late')}</span>`:''}
               ${ex?`<span class="small muted">${t('markedInExam')}</span>`:`${markField({kind:'g',id:a.id,sId:s.id,v:null,name:personName(s),title:a.title,w:64})}<span class="muted small num">/ ${N(a.max)}</span>`}
               <button class="btn btn-ghost btn-sm" data-fk="go:${a.id}:${s.id}" onclick="openAssignment('${a.id}','${s.id}')">${t('open')} ${chevronInline()}</button></span>
@@ -10350,6 +10448,11 @@ function homeMarkRow({a,s,late},rowChip){ // 2026-11-13 teacher pass P8 coordina
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-30) — each marking row's avatar takes avStyle(id): its fill plus the readable ink (avInk). Backend: none — presentational. */
 /* 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 teacher §3 Coursework grading): each row's avatar letters, name and mark field
    name take personName(s). Was: s.name. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §5, PO2-D10; owner Q298 (a)): an exam row's date follows «،» in Arabic (the day's figure beside the
+   separator), « · » in English as before: «‹الشعبة› · ‹النوع›، ١٦ يونيو ٢٠٢٦». Was: ' · ' in both languages */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3, sites T-f1 and T-f2; PO2-D5; owner Q269 (a), Q294 (a)): a task card's title in its own span
+   after the subject's icon (E2, ownSp: the icon keeps its side); an exam row's title keeps its own direction on the page's side
+   (E1: ownAt, .tw-own). Was: ${esc(a.title)} beside the icon; <b> with no dir */
 function tchGradingBody(tt){
   /* §exams restructure: TWO always-visible labeled sections — homework grading first (the
      daily job), exam marks entry below (periodic). Both counts are REAL and both follow the
@@ -10361,7 +10464,7 @@ function tchGradingBody(tt){
   const blocks=Object.values(groups).map(({a,items})=>`
     <section class="card">
       <div class="card-h" style="--c:${Q.sub(a.subjectId).color};border-inline-start:4px solid var(--c)">
-        <h3>${Q.sub(a.subjectId).icon} ${esc(a.title)}</h3>
+        <h3>${Q.sub(a.subjectId).icon} ${ownSp(a.title)}</h3>
         <span class="chip chip-navy num">${N(items.length)} ${DB.lang==='ar'?'بانتظار':'pending'}</span></div>
       <div class="list">
         ${items.map(({s,late,at})=>`<div class="row-item rw${a.examId?' row-static':''}"${a.examId?'':' onclick="rowTap(event,this)"'}>
@@ -10378,7 +10481,7 @@ function tchGradingBody(tt){
   const exRows=awaitEx.map(e=>{ const c=Q.examMarkCounts(e), sub=Q.sub(e.subjectId);
     return `<div class="row-item rw" onclick="rowTap(event,this,'${e.id}')">
       <span class="dot" style="background:${sub.color}"></span>
-      <span class="grow"><b>${esc(e.title)}</b><small>${esc(clsLabel(Q.cls(e.classId).name))} · ${examTypeLbl(e.type)} · <span class="num">${D(e.date)}</span></small></span>
+      <span class="grow"><b class="tw-own"${ownAt(e.title)}>${esc(e.title)}</b><small>${esc(clsLabel(Q.cls(e.classId).name))} · ${examTypeLbl(e.type)}${DB.lang==='ar'?'، ':' · '}<span class="num">${D(e.date)}</span></small></span>
       <span class="rw-act">${exMix?rowSmp(e):''}<span class="small muted num">${t('marksEntered')}: ${N(c.entered)}/${N(c.total)}</span>
       <button class="btn btn-primary btn-sm" onclick="goDeepExam('${e.id}')">${t('marksEntry')} ${chevronInline()}</button></span>
     </div>`; }).join('');
@@ -10571,6 +10674,7 @@ function dlgFocus(r,map){
    buttons, which stay in view at the dialog's foot (.ma-sticky). Backend: none — per-device view.
    2026-11-12 teacher pass P4 fix (§0 R1): the hint now sits INSIDE that sticky foot, on its own row above the buttons —
    on screen whenever «حفظ» is (the dialog is taller than the screen). */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the new assignment's title, description and material name take dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
 function modalNewAssignment(ctx){
   const tt=me(); const pairs=tchPairs(tt.id), pi=ctxPairIdx(ctx), sp=termSpan();
   const due=[schoolDayFrom(addDays(TODAY,7)),sp.end].sort()[0];
@@ -10578,13 +10682,13 @@ function modalNewAssignment(ctx){
   openModal(t('newAssignment'),`
     <div class="field"><label for="na_pair">${t('cls')} / ${t('subject')}</label>
       <select id="na_pair" onchange="asgCatOptions(this.value)">${pairs.map((p,i)=>`<option value="${i}"${i===pi?' selected':''}>${esc(clsLabel(p.cls.name))} · ${esc(subjectName(p.sub))}</option>`).join('')}</select></div>
-    <div class="field"><label for="na_title">${DB.lang==='ar'?'عنوان الواجب':'Title'}</label><input id="na_title" placeholder="${DB.lang==='ar'?'مثال: واجب الوحدة السادسة':'e.g. Unit 6 homework'}"></div>
-    <div class="field"><label for="na_desc">${DB.lang==='ar'?'الوصف / التعليمات':'Description'}</label><textarea id="na_desc"></textarea></div>
+    <div class="field"><label for="na_title">${DB.lang==='ar'?'عنوان الواجب':'Title'}</label><input id="na_title" dir="auto" placeholder="${DB.lang==='ar'?'مثال: واجب الوحدة السادسة':'e.g. Unit 6 homework'}"></div>
+    <div class="field"><label for="na_desc">${DB.lang==='ar'?'الوصف / التعليمات':'Description'}</label><textarea id="na_desc" dir="auto"></textarea></div>
     <div class="field"><label for="na_due">${t('due')}</label><input type="date" id="na_due" value="${due}" min="${TODAY}" max="${esc(sp.end)}" aria-describedby="na_due_echo" oninput="dateEcho(this)" onchange="dateEcho(this)">
       <div class="date-echo" id="na_due_echo" aria-live="polite">${dateEchoTxt(due)}</div></div>
     <div class="field"><label for="na_max">${t('maxScore')}</label><input type="text" inputmode="numeric" autocomplete="off" id="na_max" value="${N(10)}"></div>
     <div class="field"><label for="na_cat">${t('catFieldLbl')}</label><select id="na_cat"></select></div>
-    <div class="field"><label for="na_mat">${t('materials')} (${DB.lang==='ar'?'اسم ملف اختياري':'optional file name'})</label><input id="na_mat" placeholder="${esc(t('matPlaceholder'))}" aria-describedby="na_mat_note">
+    <div class="field"><label for="na_mat">${t('materials')} (${DB.lang==='ar'?'اسم ملف اختياري':'optional file name'})</label><input id="na_mat" dir="auto" placeholder="${esc(t('matPlaceholder'))}" aria-describedby="na_mat_note">
       <p class="modal-hint" id="na_mat_note">${t('materialDemoNote')}</p></div>
     <div class="modal-actions ma-sticky">
       <p class="modal-hint ma-hint">${t('asgLocalHint')}</p>
@@ -10630,6 +10734,9 @@ function asgShowNew(id){
    width, in violet (progressBar's modifier .bar-cw); the maximum column reads «الدرجة العظمى»; the delete button (named
    «حذف») goes through confirmDeleteAsg(id) — no title in the onclick; the card is headed «الواجبات» (the place itself is
    «الواجبات والامتحانات», the page's h1 — «الواجبات والمواد» named it a second way). Backend: none — per-device view. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3, sites T-g1, T-g2, T-q; owner Q269 (a), Q294 (a)): a task row's title (E1, ownAt) and
+   description (E1, ownAt and .tw-own) keep their own direction; each material name in its own span (E2, ownSp). Was: <b> and
+   .cw-desc with no dir; ${esc(m.name)} joined */
 function tchCoursework(tt){
   let myAsg=DB.assignments.filter(a=>teacherOwns(tt.id,a.classId,a.subjectId));
   if(DB.ui.cwSec) myAsg=myAsg.filter(a=>a.classId===DB.ui.cwSec);              // class chip
@@ -10646,8 +10753,8 @@ function tchCoursework(tt){
        .cw-desc / .cw-mat, .cw-chip, .cw-m, .cw-st, .cw-act) and a figure's label (data-lbl, the column's own heading, shown
        before it at 1080 px and below where the head row is hidden). Same cells, same order. Backend: none — per-device view. */
     return `<tr>
-      <td class="cw-main"><button class="link-btn cw-ti" onclick="openAssignment('${a.id}')"><b>${esc(a.title)}</b></button>${rowSmp(a)?`<div class="small muted cw-unit">${rowSmp(a)}</div>`:''}<div class="small muted cw-desc">${esc(a.desc)}</div>
-        ${a.materials.length?`<div class="small cw-mat" style="margin-top:.2rem">${icon('paperclip',{size:12})} ${joinBi(a.materials.map(m=>esc(m.name)))}</div>`:''}</td>
+      <td class="cw-main"><button class="link-btn cw-ti" onclick="openAssignment('${a.id}')"><b${ownAt(a.title)}>${esc(a.title)}</b></button>${rowSmp(a)?`<div class="small muted cw-unit">${rowSmp(a)}</div>`:''}<div class="small muted cw-desc tw-own"${ownAt(a.desc)}>${esc(a.desc)}</div>
+        ${a.materials.length?`<div class="small cw-mat" style="margin-top:.2rem">${icon('paperclip',{size:12})} ${joinBi(a.materials.map(m=>ownSp(m.name)))}</div>`:''}</td>
       <td class="cw-m">${esc(clsLabel(Q.cls(a.classId).name))}</td>
       <td class="cw-chip"><span class="chip subj-ink subj-ink-t" style="--c:${Q.sub(a.subjectId).color};background:${kitSubjectTint(Q.sub(a.subjectId).color,10)};color:${Q.sub(a.subjectId).color}">${esc(subjectName(Q.sub(a.subjectId)))}</span></td>
       <td class="num cw-m" data-lbl="${esc(t('due'))}" style="white-space:nowrap">${D(a.due)}</td>
@@ -10752,6 +10859,9 @@ function goDeepExam(id){ DB.ui.openExam=id; goDeep('examResults'); } // origin-a
    confirm (confirmDeleteExam) says the exam's recorded marks go too. Backend: none — per-device view.
    2026-11-12 teacher pass P5 (DECISIONS-P5 §4.3): the delete button calls confirmDeleteExam(id) — ids only in the onclick;
    the confirm names the exam — and gains aria-label «حذف» (it had a title only). Backend: none — per-device view. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3, sites T-g3 and T-p1; owner Q269 (a), Q294 (a)): an exam row's title keeps its own direction
+   (E1, ownAt); the unit's title as written in its own span (E2, ownSp), the «comprehensive» words as before (what examUnitLbl
+   returns, drawn here part by part). Was: <b> with no dir; ${esc(examUnitLbl(e))} */
 function tchExamsBody(tt){
   let list=Q.teacherExams(tt.id);
   if(DB.ui.cwSec) list=list.filter(e=>e.classId===DB.ui.cwSec);      // shares the class chip
@@ -10769,8 +10879,8 @@ function tchExamsBody(tt){
     /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §4; T-63) — the stacked-card hooks, as the task list's (the unit line with its
        sample chip is .cw-unit, the meta line's first item). Same cells, same order. Backend: none — per-device view. */
     return `<tr>
-      <td class="cw-main"><button class="link-btn cw-ti" onclick="goDeepExam('${e.id}')"><b>${esc(e.title)}</b></button>
-        <div class="small muted cw-unit">${esc(examUnitLbl(e))}${e.sample||SES_OWN.has(e.id)?' '+rowSmp(e):''}</div></td>
+      <td class="cw-main"><button class="link-btn cw-ti" onclick="goDeepExam('${e.id}')"><b${ownAt(e.title)}>${esc(e.title)}</b></button>
+        <div class="small muted cw-unit">${(u=>u?ownSp(u.title):esc(t('comprehensiveUnit')))(Q.examUnit(e))}${e.sample||SES_OWN.has(e.id)?' '+rowSmp(e):''}</div></td>
       <td class="cw-m">${esc(clsLabel(Q.cls(e.classId).name))}</td>
       <td class="cw-chip"><span class="chip subj-ink subj-ink-t" style="--c:${sub.color};background:${kitSubjectTint(sub.color,10)};color:${sub.color}">${esc(subjectName(sub))}</span></td>
       <td class="cw-m"><span class="chip chip-gray">${examTypeLbl(e.type)}</span></td>
@@ -10827,6 +10937,7 @@ function examUnitDefault(p,units){
 /* 2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition); case (5): the title's placeholder follows the new exam titles, «مثل اختبار قصير: وحدات القياس» /
    "e.g. Quiz: Measurement units" («مثل» with no colon of its own, so one colon, the form of markNaN's «…، مثل ٧ أو ٧٫٥»).
    Was: «مثال: اختبار قصير — وحدات القياس» / "e.g. Quiz — Measurement units" */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the new exam's title takes dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
 function modalNewExam(ctx){
   const tt=me(); const pairs=tchPairs(tt.id), pi=ctxPairIdx(ctx), sp=termSpan();
   const d1=schoolDayFrom(addDays(TODAY,1)), day=d1<=sp.end?d1:TODAY;
@@ -10834,7 +10945,7 @@ function modalNewExam(ctx){
   openModal(t('newExam'),`
     <div class="field"><label for="ne_pair">${t('cls')} / ${t('subject')}</label>
       <select id="ne_pair" onchange="examUnitOptions(this.value);examCatOptions(this.value)">${pairs.map((p,i)=>`<option value="${i}"${i===pi?' selected':''}>${esc(clsLabel(p.cls.name))} · ${esc(subjectName(p.sub))}</option>`).join('')}</select></div>
-    <div class="field"><label for="ne_title">${DB.lang==='ar'?'عنوان الامتحان':'Title'}</label><input id="ne_title" placeholder="${DB.lang==='ar'?'مثل اختبار قصير: وحدات القياس':'e.g. Quiz: Measurement units'}"></div>
+    <div class="field"><label for="ne_title">${DB.lang==='ar'?'عنوان الامتحان':'Title'}</label><input id="ne_title" dir="auto" placeholder="${DB.lang==='ar'?'مثل اختبار قصير: وحدات القياس':'e.g. Quiz: Measurement units'}"></div>
     <div class="field"><label for="ne_type">${t('examType')}</label><select id="ne_type" onchange="examCatDefault()">${EXAM_TYPES.map(([k,lb])=>`<option value="${k}">${t(lb)}</option>`).join('')}</select></div>
     <div class="field"><label for="ne_date">${t('date')}</label><input type="date" id="ne_date" value="${day}" min="${esc(sp.start)}" max="${esc(DB.termEnd)}" aria-describedby="ne_date_echo" oninput="dateEcho(this)" onchange="dateEcho(this)">
       <div class="date-echo" id="ne_date_echo" aria-live="polite">${dateEchoTxt(day)}</div></div>
@@ -10877,6 +10988,9 @@ function submitNewExam(){
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-30) — each result row's avatar takes avStyle(id): its fill plus the readable ink (avInk). Backend: none — presentational. */
 /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §4; T-101) — the head's title block is .dh-main (it was an inline flex:1), so at 760 px and below the count chip «الدرجات المرصودة: …» takes its own line under the title. Backend: none — per-device view. */
 /* 2026-11-19 P11b (DECISIONS-P11b §1): each row's avatar letters, name and mark field name take personName(s). Was: s.name. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3, sites T-h1 and T-p2; owner Q269 (a), Q294 (a)): the exam's title keeps its own direction on
+   the page's side (E1: ownAt, .tw-own); the unit's title in its own span after the section (E2, ownSp), the «comprehensive»
+   words as before. Was: <h2> with no dir; ${esc(examUnitLbl(e))} */
 function tchExamResults(tt){
   const e=Q.exam(DB.ui.openExam);
   if(!e||!teacherOwns(tt.id,e.classId,e.subjectId))return emptyState();
@@ -10896,8 +11010,8 @@ function tchExamResults(tt){
     <div class="detail-head" style="--c:${sub.color}">
       <span class="avatar" style="background:${sub.color};width:46px;height:46px;font-size:1.3rem">${sub.icon}</span>
       <div class="dh-main">
-        <h2 style="font-family:Cairo">${esc(e.title)}</h2>
-        <div class="small muted">${esc(subjectName(sub))} · ${esc(clsLabel(cls.name))} · ${esc(examUnitLbl(e))}${e.sample?` <span class="chip mchip-sample">${DB.lang==='ar'?'بيانات تجريبية':'Sample'}</span>`:''}</div>
+        <h2 class="tw-own" role="heading" aria-level="1" style="font-family:Cairo"${ownAt(e.title)}>${esc(e.title)}</h2>
+        <div class="small muted">${esc(subjectName(sub))} · ${esc(clsLabel(cls.name))} · ${(u=>u?ownSp(u.title):esc(t('comprehensiveUnit')))(Q.examUnit(e))}${e.sample?` <span class="chip mchip-sample">${DB.lang==='ar'?'بيانات تجريبية':'Sample'}</span>`:''}</div>
       </div>
       <span class="chip chip-navy num">${t('marksEntered')}: ${N(c.entered)}/${N(c.total)}</span>
     </div>
@@ -10927,9 +11041,10 @@ function catLabel(c){ return c&&c.nameK&&T[c.nameK]?t(c.nameK):(c&&c.name)||''; 
    A.setGradeCategories; the weight is a text field with the numeric keypad, its value through N() («٦٠» in Arabic), read by
    parseMark. Both fields are named. Backend: none — per-device view. */
 /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.2; Q266 (a)): TE-1, the row's count as a label: «التقييمات: ‹n›» / "Assessments: ‹n›". Was: «‹n› تقييمات» / "‹n› assessments". */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): a category's name takes dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
 function wgRowHtml(c,count){
   return `<div class="wg-row" data-cid="${c.id}" data-namek="${esc(c.nameK||'')}">
-    <input class="wg-name" value="${esc(catLabel(c))}" placeholder="${t('catName')}" aria-label="${t('catName')}" oninput="wgRecalc()">
+    <input class="wg-name" dir="auto" value="${esc(catLabel(c))}" placeholder="${t('catName')}" aria-label="${t('catName')}" oninput="wgRecalc()">
     <input class="wg-w num" type="text" inputmode="numeric" autocomplete="off" value="${N(c.weight)}" aria-label="${t('catWeight')}" oninput="wgRecalc()">
     <span class="wg-cnt tiny muted num">${t('wgAssessments')}: ${N(count)}</span>
     <button class="btn btn-danger btn-sm wg-del" title="${t('delete')}" aria-label="${esc(delName(catLabel(c)))}" onclick="wgDel(this)">${icon('trash',{size:13})}</button>
@@ -11106,6 +11221,11 @@ let GB_BK_R=0; window.addEventListener('resize',()=>{ cancelAnimationFrame(GB_BK
    «سجل الدرجات» h3 is gone (the h1 says it); its head keeps «أوزان الدرجات» and the pair picker. Backend: none — per-device view. */
 /* 2026-11-19 P11b (DECISIONS-P11b §1): the sticky name cell (avatar letters and name) and each mark field's name take
    personName(s). Was: s.name. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §7 R1, R2; owner Q300 (a)): the scroll region is named «سجل الدرجات: ‹الشعبة› · ‹المادة›» / "Gradebook:
+   ‹section› · ‹subject›"; the two English tooltips of a waiting cell take a comma ("Submitted, awaiting your grading", "Held,
+   awaiting your mark"). Was: ' — ' twice in the region's name; ' — ' in the two tooltips */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site T-i; owner Q269 (a), Q294 (a)): a column head's task title keeps its own
+   direction (ownAt). Was: <div class="gb-aname"> with no dir */
 function tchGradebook(tt){
   const pairs=tchPairs(tt.id);
   if(!pairs.length)return pageHead(t('gradebook'))+emptyState();
@@ -11117,7 +11237,7 @@ function tchGradebook(tt){
   const none=!asg.length&&!Q.gradeItems(p.cls.id,p.sub.id,null).length; // T-113: nothing to grade in this pair yet
   /* a task marked in its linked exam (a2 → e6, Q9 — session C part C2b): its column says so in place of the tally, and
      its cells are read-only — the exam's mark as entered (muted), «—» until there is one; A.setGrade refuses it */
-  const head=asg.map(a=>`<th class="gb-asg"><div class="gb-aname">${esc(a.title)}</div><div class="gb-max num">${t('outOf')} ${N(a.max)}</div><div class="gb-ameta num">${D(a.due)}</div>${a.examId?`<div class="gb-sum"><span class="s-upcoming">${t('markedInExam')}</span></div>`:gbColSummary(a,stus)}</th>`).join('');
+  const head=asg.map(a=>`<th class="gb-asg"><div class="gb-aname"${ownAt(a.title)}>${esc(a.title)}</div><div class="gb-max num">${t('outOf')} ${N(a.max)}</div><div class="gb-ameta num">${D(a.due)}</div>${a.examId?`<div class="gb-sum"><span class="s-upcoming">${t('markedInExam')}</span></div>`:gbColSummary(a,stus)}</th>`).join('');
   const rows=stus.map(s=>{
     const cells=asg.map(a=>{
       if(a.examId){ const tm=Q.taskMark(a,s.id);
@@ -11129,11 +11249,11 @@ function tchGradebook(tt){
       const mark=graded
         ?`<span class="gb-mark graded" title="${DB.lang==='ar'?'تم رصد الدرجة':'Grade recorded'}">${icon('check',{size:11})} ${DB.lang==='ar'?'مُرصدة':'Graded'}</span>`
         :(ts.state==='submitted'||ts.state==='submittedLate')
-          ?`<span class="gb-mark pending" title="${DB.lang==='ar'?'سلّم الطالب وبانتظار تصحيحك':'Submitted — awaiting your grading'}">${icon('clock',{size:11})} ${t('awaitingGrade')}</span>`
+          ?`<span class="gb-mark pending" title="${DB.lang==='ar'?'سلّم الطالب وبانتظار تصحيحك':'Submitted, awaiting your grading'}">${icon('clock',{size:11})} ${t('awaitingGrade')}</span>`
           :ts.state==='late'
             ?`<span class="gb-mark missing" title="${DB.lang==='ar'?'فات موعد التسليم ولم يُسلّم الطالب':'Past due and not submitted'}">${icon('x',{size:11})} ${t('notSubmitted')}</span>`
             :ts.state==='awaiting'
-              ?`<span class="gb-mark pending" title="${DB.lang==='ar'?'مضى موعدها وبانتظار رصد درجتك':'Held — awaiting your mark'}">${icon('clock',{size:11})} ${t('awaitingMarks')}</span>`
+              ?`<span class="gb-mark pending" title="${DB.lang==='ar'?'مضى موعدها وبانتظار رصد درجتك':'Held, awaiting your mark'}">${icon('clock',{size:11})} ${t('awaitingMarks')}</span>`
               :`<span class="gb-mark upcoming" title="${DB.lang==='ar'?'لم يحن موعد التسليم':'Not due'}">${t('notDueYet')}</span>`; // 2026-12-11 PO1 (DECISIONS-PO1 §4; later-yet §2.2; Q265 (a)): «بعد» / "yet" dropped, every other word kept; the pill's leading «—» dropped (Q264 (4); PO1-D6). Was: title «لم يحن موعد التسليم بعد» / "Not due yet", «— ‹notDueYet›»
       return `<td class="gb-cell">
         <div style="display:flex;align-items:center;justify-content:center;gap:.25rem">
@@ -11171,7 +11291,7 @@ function tchGradebook(tt){
     ${none?`<div class="card-pad gb-none">${emptyState(t('gbEmpty'),icon('clipboard',{size:34}))}
       <div class="gb-none-act"><button class="btn btn-primary btn-sm" onclick="gbAddFor('asg',${pi})">${t('gbAddAsg')}</button><button class="btn btn-ghost btn-sm" onclick="gbAddFor('exam',${pi})">${t('gbAddExam')}</button></div></div>`
       :`<div class="card-pad small muted" style="padding-bottom:0">${t('gbHint')}${markLive()}</div>`}
-    <div class="gb-frame"><div class="t-wrap gb-wrap" id="gbWrap" role="region" tabindex="0" aria-label="${esc(t('gradebook'))} — ${esc(clsLabel(p.cls.name))} — ${esc(subjectName(p.sub))}" data-gbk="${p.cls.id}:${p.sub.id}" onscroll="gbFade(this)"><table class="gb"><thead><tr><th>${t('name')}</th>${head}${none?'':`<th class="gb-avg">${t('gradeCurrent')}</th>`}</tr></thead><tbody>
+    <div class="gb-frame"><div class="t-wrap gb-wrap" id="gbWrap" role="region" tabindex="0" aria-label="${esc(t('gradebook'))}: ${esc(clsLabel(p.cls.name))} · ${esc(subjectName(p.sub))}" data-gbk="${p.cls.id}:${p.sub.id}" onscroll="gbFade(this)"><table class="gb"><thead><tr><th>${t('name')}</th>${head}${none?'':`<th class="gb-avg">${t('gradeCurrent')}</th>`}</tr></thead><tbody>
       ${rows||`<tr><td>${emptyState()}</td></tr>`}</tbody></table></div></div>
     <div class="card-pad small muted" style="border-top:1px solid var(--line-2)">${t('demoRosterNote')}</div>
     ${none?'':`<div class="card-pad small muted" style="border-top:1px solid var(--line-2)">${t('wgCurrentNote')}</div>`}</div>`;
@@ -11428,6 +11548,8 @@ function tchStudentSheet(tt){
    2026-11-12 teacher pass P4 fix (§0 R1): a row that is not seeded was posted in this session and reached nobody — it
    carries «لم يُرسل — هذه الجلسة فقط» (annNotSent) in the same quiet chip, as the sent broadcasts do. */
 /* 2026-11-19 P11b (DECISIONS-P11b §1): «بواسطة ‹name›» takes personName(w). Was: w.name. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, sites T-j1 and T-j2; owner Q269 (a), Q294 (a)): an announcement's title and body keep
+   their own direction on the page's side (ownAt, .tw-own). Was: <b> and <div class="small"> with no dir */
 function tchAnnouncements(tt){
   const classes=Q.teacherClasses(tt.id), sec=classes.some(c=>c.id===DB.ui.annClass)?DB.ui.annClass:null;
   const all=Q.classAnnouncements(tt.id), list=sec?Q.classAnnouncements(tt.id,sec):all;
@@ -11439,8 +11561,8 @@ function tchAnnouncements(tt){
   return `${backBtnAuto('myClasses')}${pageHead(t('announcements'),[[t('annHeadN'),all.length]],`<button class="btn btn-teal btn-sm" onclick="modalNewAnnouncement()">＋ ${t('newAnnouncement')}</button>`)}<div class="card">
     <div class="card-pad">${chips}
       ${list.length?list.map(an=>`<div class="ann"><div style="display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap">
-        <b>${esc(an.title)}</b><span class="ann-tags">${an.sample?`<span class="chip mchip-sample">${DB.lang==='ar'?'بيانات تجريبية':'Sample'}</span>`:`<span class="chip mchip-sample">${esc(t('annNotSent'))}</span>`}<span class="chip chip-navy">${esc(clsLabel(Q.cls(an.classId).name))}</span></span></div>
-        <div class="small">${esc(an.body)}</div>
+        <b class="tw-own"${ownAt(an.title)}>${esc(an.title)}</b><span class="ann-tags">${an.sample?`<span class="chip mchip-sample">${DB.lang==='ar'?'بيانات تجريبية':'Sample'}</span>`:`<span class="chip mchip-sample">${esc(t('annNotSent'))}</span>`}<span class="chip chip-navy">${esc(clsLabel(Q.cls(an.classId).name))}</span></span></div>
+        <div class="small tw-own"${ownAt(an.body)}>${esc(an.body)}</div>
         <div class="small muted" style="margin-top:.25rem">${by(an)}</div></div>`).join(''):sec?emptyState(t('annNoneSec'),icon('megaphone',{size:34})):emptyState()}
     </div></div>`;
 }
@@ -11478,6 +11600,7 @@ function submitNewAnnouncement(){
    the first pair). The honest hint annLocalHint, the button «نشر محليًا» (annPostLocal); the title is focused on open.
    Backend: none — per-device view. */
 /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §4; T-69) — the honest hint annLocalHint is the sticky foot's first row (.ma-hint), on screen whenever «نشر محليًا» is. Same words, same reading order. Backend: none — per-device view. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the new announcement's title and body take dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
 function modalNewAnnouncement(ctx){
   const tt=me(); const classes=Q.teacherClasses(tt.id), has=id=>!!id&&classes.some(c=>c.id===id);
   const pre=(ctx&&has(ctx.classId)&&ctx.classId)||(DB.view==='announcements'&&has(DB.ui.annClass)&&DB.ui.annClass)||(ctxPair()||{}).classId||(classes[0]||{}).id;
@@ -11487,8 +11610,8 @@ function modalNewAnnouncement(ctx){
         <button type="button" class="mchip" id="nn_all" aria-pressed="false" onclick="annChipAll()">${DB.lang==='ar'?'كل صفوفي':'All my classes'}</button>
         ${classes.map(c=>`<button type="button" class="mchip ann-cls${c.id===pre?' on':''}" aria-pressed="${c.id===pre}" data-cid="${c.id}" onclick="annChipToggle(this)">${esc(clsLabel(c.name))}</button>`).join('')}
       </div></div>
-    <div class="field"><label for="nn_title">${DB.lang==='ar'?'العنوان':'Title'}</label><input id="nn_title"></div>
-    <div class="field"><label for="nn_body">${DB.lang==='ar'?'نص الإعلان':'Body'}</label><textarea id="nn_body"></textarea></div>
+    <div class="field"><label for="nn_title">${DB.lang==='ar'?'العنوان':'Title'}</label><input id="nn_title" dir="auto"></div>
+    <div class="field"><label for="nn_body">${DB.lang==='ar'?'نص الإعلان':'Body'}</label><textarea id="nn_body" dir="auto"></textarea></div>
     <div class="modal-actions">
       <p class="modal-hint ma-hint">${t('annLocalHint')}</p>
       <button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
@@ -11510,6 +11633,10 @@ function modalNewAnnouncement(ctx){
    the «التسليمات: ‹n›/‹m›» count chip is .chip-navy (was the student teal .chip-teal, 2.71:1). Backend: none — presentational. */
 /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §4; T-101) — the head's title block is .dh-main, so at 760 px and below the count chip «التسليمات: …» takes its own line under the title. Backend: none — per-device view. */
 /* 2026-11-19 P11b (DECISIONS-P11b §1): each row's avatar letters, name and mark field name take personName(s). Was: s.name. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3, sites T-h2, T-h3, T-h4, T-r; PO2-D5; owner Q269 (a), Q294 (a)): the task's title and its
+   description keep their own direction on the page's side (E1: ownAt, .tw-own; the lone dash of an empty description as it was);
+   a submission's file name after its icon and its note inside the guillemets in their own spans (E2, ownSp). Was: <h2> and <p>
+   with no dir; ${esc(sm.file)}; «${esc(sm.note)}» */
 function tchAssignment(tt){
   const a=DB.assignments.find(x=>x.id===DB.ui.openAssignment);
   if(!a||!teacherOwns(tt.id,a.classId,a.subjectId))return emptyState();
@@ -11529,7 +11656,7 @@ function tchAssignment(tt){
     /* the score: a task marked in its linked exam (a2 → e6, Q9 — session C part C2b) is read-only, its mark is the exam's */
     return `<tr>
       <td><div style="display:flex;align-items:center;gap:.55rem"><span class="avatar" style="${avStyle(s.id)};width:30px;height:30px;font-size:.75rem">${esc(initials(personName(s)))}</span><b>${esc(personName(s))}</b></div></td>
-      <td>${statusPill(st)}${sm&&sm.file?`<div class="small muted" style="margin-top:.2rem">${icon('paperclip',{size:12})} ${esc(sm.file)}</div>`:''}${sm&&sm.note?`<div class="small muted">«${esc(sm.note)}»</div>`:''}</td>
+      <td>${statusPill(st)}${sm&&sm.file?`<div class="small muted" style="margin-top:.2rem">${icon('paperclip',{size:12})} ${ownSp(sm.file)}</div>`:''}${sm&&sm.note?`<div class="small muted">«${ownSp(sm.note)}»</div>`:''}</td>
       <td class="num${sm?'':' mk-nil'}"${sm?` data-lbl="${esc(t('submittedAt'))}"`:''}>${sm?D(sm.at,true):'—'}</td>
       <td>${a.examId?`<span class="small muted">${t('markedInExam')}</span>`:`${markField({kind:'g',id:a.id,sId:s.id,v:g,name:personName(s),title:a.title,w:70})} <span class="small muted num">/ ${N(a.max)}</span>`}</td>
     </tr>`;}).join('');
@@ -11540,7 +11667,7 @@ function tchAssignment(tt){
     <div class="detail-head" style="--c:${sub.color}">
       <span class="avatar" style="background:${sub.color};width:46px;height:46px;font-size:1.3rem">${sub.icon}</span>
       <div class="dh-main">
-        <h2 style="font-family:Cairo">${esc(a.title)}</h2>
+        <h2 class="tw-own" role="heading" aria-level="1" style="font-family:Cairo"${ownAt(a.title)}>${esc(a.title)}</h2>
         <div class="small muted">${esc(subjectName(sub))} · ${esc(clsLabel(cls.name))}</div>
       </div>
       <span class="chip chip-navy num">${t('submissions')}: ${N(done)}/${N(stus.length)}</span>
@@ -11550,7 +11677,7 @@ function tchAssignment(tt){
       <span>${t('maxScore')}: <b class="num">${N(a.max)}</b></span>
     </div>
     <div class="card-pad" style="padding-top:0">
-      <h4 class="detail-sec">${t('description')}</h4><p>${esc(a.desc)||'—'}</p>
+      <h4 class="detail-sec">${t('description')}</h4><p${a.desc?` class="tw-own"${ownAt(a.desc)}`:''}>${esc(a.desc)||'—'}</p>
       ${a.materials.length?`<h4 class="detail-sec">${t('attachments')}</h4>${a.materials.map((mt,mi)=>`<button class="btn btn-ghost btn-sm asg-att" onclick="downloadAssignmentMaterialAt('${a.id}',${mi})">${icon('download',{size:13})} <bdi>${esc(mt.name)}</bdi></button>`).join(' ')}`:''}
       ${stus.some(s=>Q.subm(a.id,s.id))?`<p class="small muted">${t('asgWorkPreview')}</p>`:''}
       ${a.examId?'':markLive()}
@@ -11634,6 +11761,12 @@ function confirmDeleteMaterial(unitId,li,mi){
    visible (T-29); the name in a dir="auto" span (T-43: two-line clamp at ≤760, no indent); delete goes through
    confirmDeleteMaterial(unitId, li, mi), which names the file (T-47). The crumb is unchanged (T-94: from the subject list
    it reads «المنهج والمواد»). Backend: none — per-device view. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §7; owner Q300 (a), Q309 (a)): a material's rename button is named «إعادة تسمية: ‹اسم الملف›» /
+   "Rename: ‹file›" (R1; was ' — '); the page's <h2> is marked role="heading" aria-level="1" on the same element (a deep page had
+   no first-level heading; nothing drawn changes). The same mark on the <h2> of tchExamResults, tchAssignment and tchCoverLesson */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, sites T-k1 and T-k2; owner Q269 (a), Q294 (a)): a lesson's title (ownAt, .tw-own: a
+   flex item) and a unit's title (ownAt, .tw-own; its box a block, see the rule beside .unit-t) keep their own direction on the
+   page's side. Was: .lesson-title and .unit-t with no dir */
 function tchSubject(tt){
   const subjectId=DB.ui.subject;
   const entry=tchSubjectsList(tt.id).find(x=>x.sub.id===subjectId);
@@ -11662,7 +11795,7 @@ function tchSubject(tt){
             return `<div class="mat-row">
             <button class="mr-name" onclick="downloadMaterialAt('${u.id}',${li},${mi})">${icon('download',{size:13})} <span dir="auto">${esc(mt.name)}</span></button>
             <span class="mr-act">
-              <button class="btn btn-ghost btn-sm" title="${t('renameMaterial')}" aria-label="${esc(t('renameMaterial')+' — '+mt.name)}" onclick="modalRenameMaterial('${u.id}',${li},${mi})">${icon('pencil',{size:13})}</button>
+              <button class="btn btn-ghost btn-sm" title="${t('renameMaterial')}" aria-label="${esc(t('renameMaterial')+': '+mt.name)}" onclick="modalRenameMaterial('${u.id}',${li},${mi})">${icon('pencil',{size:13})}</button>
               ${del}
             </span></div>`;
           }).join('')
@@ -11670,14 +11803,14 @@ function tchSubject(tt){
       const foc=DB.ui.subjectFocus&&DB.ui.subjectFocus.unitId===u.id&&DB.ui.subjectFocus.li===li;
       const tags=li===curLi?`<span class="lesson-tags"><span class="chip chip-navy">${t('tdThisWeek')}</span>${sampleChip}</span>`:'';
       return `<div class="lesson${foc?' lesson-focus':''}" id="les_${u.id}_${li}"${li===curLi?' aria-current="true"':''}>
-        <div class="lesson-h"><span class="lesson-no num subj-ink subj-ink-t">${t('lesson')} ${N(li+1)}</span><span class="lesson-title">${esc(L.title)}</span>${tags}</div>
+        <div class="lesson-h"><span class="lesson-no num subj-ink subj-ink-t">${t('lesson')} ${N(li+1)}</span><span class="lesson-title tw-own"${ownAt(L.title)}>${esc(L.title)}</span>${tags}</div>
         <div class="lesson-mats">${mats}<div style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="btn btn-ghost btn-sm add-mat" onclick="modalAddMaterial('${u.id}',${li})">＋ ${t('addMaterial')}</button><button class="btn btn-ghost btn-sm add-mat" onclick="aiScanOpen('${u.id}',${li})">${icon('scan',{size:13})} ${t('aiScanBtn')}</button></div></div>
       </div>`;
     }).join('');
     const open=u.id in openM?!!openM[u.id]:curLi>-1;
     /* 2026-11-12 teacher pass P5 review fix (§0 count-label rule) — the summary's count reads «الدروس: ‹n›» / "Lessons: ‹n›".
        Backend: none — per-device view. */
-    return `<details class="unit"${open?' open':''} ontoggle="unitToggle('${u.id}',this.open)"><summary><span class="unit-t">${esc(u.title)}</span><span class="unit-c">${t('lessonsLbl')}: <span class="num">${N(u.lessons.length)}</span></span></summary><div class="unit-body">${lessons}</div></details>`;
+    return `<details class="unit"${open?' open':''} ontoggle="unitToggle('${u.id}',this.open)"><summary><span class="unit-t tw-own"${ownAt(u.title)}>${esc(u.title)}</span><span class="unit-c">${t('lessonsLbl')}: <span class="num">${N(u.lessons.length)}</span></span></summary><div class="unit-body">${lessons}</div></details>`;
   };
   const body=entry.grades.map(g=>{
     const plan=Q.weeklyPlan(subjectId,g), cw=Q.currentWeekIdx(plan), cur=cw>-1?plan[cw]:null;
@@ -11691,7 +11824,7 @@ function tchSubject(tt){
     <div class="card detail" style="margin-top:.8rem;--c:${sub.color}">
       <div class="detail-head" style="--c:${sub.color}">
         <span class="avatar" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface));width:50px;height:50px;font-size:1.4rem">${sub.icon}</span>
-        <div style="flex:1;min-width:0"><h2>${esc(subjectName(sub))}</h2>
+        <div style="flex:1;min-width:0"><h2 role="heading" aria-level="1">${esc(subjectName(sub))}</h2>
           <div class="small muted">${entry.grades.map(g=>esc(tx(g))).join(' · ')} · ${esc(tx(DB.currentTerm))}</div></div>
       </div>
       <div class="sec">${body||emptyState(t('noMaterialsYet'),icon('book',{size:34}))}</div>
@@ -11701,10 +11834,11 @@ function tchSubject(tt){
 /* 2026-11-12 teacher pass P5 (DECISIONS-P5 §2; T-36): the file name's placeholder is in the page language (matPlaceholder,
    P4's key — it was «ورقة عمل.pdf» in English too). Backend: none — per-device view (the write is A.addMaterial). */
 /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §4; T-69) — materialDemoNote is the sticky foot's first row (.ma-hint). Same words, same reading order. Backend: none — per-device view. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the material's name takes dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
 function modalAddMaterial(unitId,lessonIdx){
   openModal(t('addMaterial'),`
     <div class="field"><label for="mat_name">${t('materialName')}</label>
-      <input id="mat_name" placeholder="${esc(t('matPlaceholder'))}" autocomplete="off"></div>
+      <input id="mat_name" dir="auto" placeholder="${esc(t('matPlaceholder'))}" autocomplete="off"></div>
     <div class="modal-actions">
       <p class="modal-hint ma-hint">${t('materialDemoNote')}</p>
       <button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
@@ -11715,11 +11849,12 @@ function modalAddMaterial(unitId,lessonIdx){
    dialog has its own hint (materialRenameNote: what the demo's save did, what the connected platform does — it showed the
    add dialog's «تتم إضافة اسم الملف…»). Backend: none — per-device view (the write is A.renameMaterial). */
 /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §4; T-69) — materialRenameNote is the sticky foot's first row (.ma-hint). Same words, same reading order. Backend: none — per-device view. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the material's name takes dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
 function modalRenameMaterial(unitId,lessonIdx,matIdx){
   const L=Q.lesson(unitId,lessonIdx); const cur=(L&&L.materials[matIdx])||{name:''};
   openModal(t('renameMaterial'),`
     <div class="field"><label for="mat_name">${t('materialName')}</label>
-      <input id="mat_name" value="${esc(cur.name)}" autocomplete="off"></div>
+      <input id="mat_name" dir="auto" value="${esc(cur.name)}" autocomplete="off"></div>
     <div class="modal-actions">
       <p class="modal-hint ma-hint">${t('materialRenameNote')}</p>
       <button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
@@ -11749,6 +11884,8 @@ function covOpen(rowId){ DB.ui.covRow=rowId; goDeep('coverLesson'); window.scrol
    week), the page says why (covLessonNA) with the back button; back is back-44 and a file's button 44 px at ≤860 px. Backend: none — per-device view (the reads are
    Q.coversOn, Q.weeklyPlan via coverPlanWeek, and Q.lesson). */
 /* 2026-11-19 P11b (DECISIONS-P11b §1): «بدلاً من ‹name›» takes personName(ab). Was: ab.name. */
+/* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, sites T-k3 and T-k4; owner Q269 (a), Q294 (a)): the lesson's title and its unit's
+   title keep their own direction on the page's side (ownAt, .tw-own). Was: .lesson-title and .cov-unit with no dir */
 function tchCoverLesson(tt){
   const r=Q.coversOn(tt.id,TODAY).find(x=>x.id===DB.ui.covRow)||null, k=r?coverPlanWeek(r):null, L=k?Q.lesson(k.w.unitId,k.w.li):null;
   /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §3; §0 R11; P6 review) — back is 44 px at ≤860 px / coarse (back-44, as the
@@ -11772,7 +11909,7 @@ function tchCoverLesson(tt){
     <div class="card detail cov-lesson" style="margin-top:.8rem;--c:${sub.color}">
       <div class="detail-head" style="--c:${sub.color}">
         <span class="avatar" aria-hidden="true" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface));width:50px;height:50px;font-size:1.4rem">${sub.icon}</span>
-        <div style="flex:1;min-width:0"><h2>${esc(subjectName(sub))} · ${esc(secShort(cls))}</h2>
+        <div style="flex:1;min-width:0"><h2 role="heading" aria-level="1">${esc(subjectName(sub))} · ${esc(secShort(cls))}</h2>
           <div class="small muted num">${t('tdPeriod')} ${N(r.period+1)}${DB.lang==='ar'?'، ':' · '}${clockOf(DB.periodTimes[r.period])}</div>
           <div class="small muted">${t('tcovFor')} <bdi>${esc(ab?personName(ab):'—')}</bdi></div></div>
       </div>
@@ -11780,8 +11917,8 @@ function tchCoverLesson(tt){
       <div class="sec">
         <div class="cov-plan">${covPlanTxt(k)}${sampleChip}</div>
         <div class="lesson" id="les_${L.unitId}_${L.li}">
-          <div class="lesson-h"><span class="lesson-no num subj-ink subj-ink-t">${t('lesson')} ${N(L.li+1)}</span><span class="lesson-title">${esc(L.title)}</span></div>
-          <div class="lesson-mats"><div class="small muted cov-unit">${esc(L.unitTitle)}</div>${mats||`<div class="mat-empty">${t('noMaterialsYet')}</div>`}</div>
+          <div class="lesson-h"><span class="lesson-no num subj-ink subj-ink-t">${t('lesson')} ${N(L.li+1)}</span><span class="lesson-title tw-own"${ownAt(L.title)}>${esc(L.title)}</span></div>
+          <div class="lesson-mats"><div class="small muted cov-unit tw-own"${ownAt(L.unitTitle)}>${esc(L.unitTitle)}</div>${mats||`<div class="mat-empty">${t('noMaterialsYet')}</div>`}</div>
         </div>
       </div>
     </div>`;

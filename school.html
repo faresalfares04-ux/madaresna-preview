@@ -1164,6 +1164,7 @@ fieldset.field{border:0;min-width:0}
 .cur-ledger{width:100%;border-collapse:collapse;font-size:.88rem}
 .cur-ledger th{text-align:start;font-size:.76rem;font-weight:700;color:var(--ink-2);padding:.55rem .7rem;border-bottom:1.5px solid var(--line);white-space:nowrap} /* 2026-11-28 SC1 (SC1-D4): --ink-2 on the --brand-soft head (thead th). Was: color:var(--muted) */
 .cur-ledger td{padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.cur-ledger .cur-lc,.cur-ledger .cur-lt{display:block} /* 2026-12-13 PO2 (DECISIONS-PO2 §5 form 6; owner Q295 (a)): the lessons cell draws its count on one line and the titles under it. Was: no rule (one line) */
 .cur-nolesson-tag{display:inline-flex;align-items:center;border:1px solid var(--gray);color:var(--muted);border-radius:999px;padding:.12rem .55rem;font-size:.74rem;font-weight:700}
 /* ===== feedback round 3: breadcrumbs, subject cards, attendance cal, timetable, notif priority, mobile ===== */
 .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem;font-size:.84rem;margin-bottom:.5rem}
@@ -1372,6 +1373,19 @@ table.tt .time{text-align:center;font-weight:800}
    (measured 0x15px in .cv-notice on a narrow pane). This is the same rule student.html,
    teacher.html and parent.html already carry; it keeps an icon at the size it declares. */
 .lic{display:inline-block;vertical-align:-.18em;flex-shrink:0}
+/* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a)): a stored text keeps its own direction in both languages (dir="auto")
+   and aligns with the page: the parent's PV rule with its Arabic twin (Chrome does not resolve text-align:match-parent there).
+   Was: no rule (the class is new in this portal). */
+html[dir="rtl"] .tw-own{text-align:right}
+html[dir="ltr"] .tw-own{text-align:left}
+/* 2026-12-13 PO2 (DECISIONS-PO2 §4, PO2-D1; the owner's addition: "the fields where people type words ... take dir="auto" too, in
+   every portal"): a typing field with dir="auto" keeps the page's BOX (direction: the placeholder, the caret, the grip, the start
+   padding and the clear button stay on the page's side, so an empty field draws as before) and the page's side for its text, while
+   each line of its TEXT reads in its own direction (unicode-bidi:plaintext: Arabic typed on an English screen, English on an Arabic
+   one). Measured in plans/polish/po2-probes/. Was: no rule (no field carried dir="auto"). */
+:is(input,textarea)[dir="auto"]{direction:inherit;unicode-bidi:plaintext}
+html[dir="rtl"] :is(input,textarea)[dir="auto"]{text-align:right}
+html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 </style>
 </head>
 <body>
@@ -1809,7 +1823,7 @@ const T = {
   curViewList:{ar:'قائمة الوحدات',en:'Units list'},
   curLedgerAll:{ar:'الكل',en:'All'},
   curSearchPh:{ar:'ابحث عن وحدة أو مادة…',en:'Search a unit or subject…'},
-  curEmptyCell:{ar:'لا وحدات — أضِف أول وحدة',en:'No units — add the first unit'},
+  curEmptyCell:{ar:'لا وحدات. أضِف أول وحدة',en:'No units. Add the first unit'}, // 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q300 (a)): the empty cell's tooltip in two sentences. Was: «لا وحدات — أضِف أول وحدة» / "No units — add the first unit"
   curFooterEmpty:{ar:'الخلايا الفارغة في',en:'Empty cells in'}, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): a label before the term and the number. Was: «خلية فارغة في» / "empty cells in" after the number
   curTeacherLabel:{ar:'المعلّم',arF:'المعلّمة',en:'Teacher'},
   curNoTeacher:{ar:'لا معلّم مسند',en:'No teacher assigned'},
@@ -2110,6 +2124,7 @@ const T = {
   covGuardiansActive:{ar:'أولياء أمور مُفعّلون',en:'Guardians activated'},
   covSectionsDist:{ar:'شُعب موزّعة القسائم',en:'Sections with slips'},
   covPending:{ar:'بانتظار قرارك',en:'Awaiting your decision'},
+  covAbsentTeacher:{ar:'المعلّم الغائب',en:'Absent teacher'}, // 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q307 (a)): the coverage page's teacher select is named by what it chooses. Was: named «المعلّمون» / "Teachers" (the key teachers)
   /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §1; owner 2026-11-14) — acctCovNote, qGroupAwaiting, qGroupAwaitingSub and acctWaitLegend: no waiting or queue wording, no later-delivery promise; calm, per the §tone note (no failure feel). */
   acctCovNote:{ar:'الأرقام محسوبة من السجلّات؛ لا يغيّرها إجراءٌ لم تُرسله النسخة التجريبية.',en:'Figures are computed from records; an action the demo didn’t send doesn’t move them.'}, // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6 acctCovNote; Q264): «؛» / ";". Was: «…السجلّات — لا…» / "…records — an action…"
   qGroupAwaiting:{ar:'لا إرسال في النسخة التجريبية',en:'Not sent in the demo'},
@@ -2329,7 +2344,7 @@ const T = {
   assessmentHistory:{ar:'سجل التقييمات',en:'Assessment history'},
   feedback:{ar:'التغذية الراجعة',en:'Feedback'},
   noNotifications:{ar:'لا إشعارات جديدة',en:'No new notifications'},
-  ntfUnread:{ar:'غير مقروء',en:'unread'}, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (c); B-11, Q149 (a)): the word hidden after an unread notification's dot, the student's key. Was: none
+  ntfUnread:{ar:'غير مقروء',en:'Unread'}, // 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q301 (a)): the English hidden word capitalised. Was: 'unread' // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (c); B-11, Q149 (a)): the word hidden after an unread notification's dot, the student's key. Was: none
   markAllRead:{ar:'تعليم الكل كمقروء',en:'Mark all read'},
   newMessage:{ar:'رسالة جديدة',en:'New message'},
   missingSub:{ar:'تسليمات ناقصة',en:'Missing submissions'},
@@ -2439,7 +2454,7 @@ function D(iso,withDay){
 }
 /* ===== §sample data — written by tools/sample.mjs from data/sample.json; never edit by hand =========
    ONE frozen set of plain sample records, byte-identical in all five portals (gate: tools/blocks.mjs 'sample').
-   part E3 · source md5 9294fddc · 1664 records · meta.clock.today 2026-06-14 · nowMin 575 */
+   part E3 · source md5 cc7d8f4a · 1664 records · meta.clock.today 2026-06-14 · nowMin 575 */
 const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "meta":{"version":"E3","lineage":"seed","clock":{"today":"2026-06-14","nowMin":575,"tz":"Asia/Kuwait","schoolDays":[0,1,2,3,4]},"demoPassword":"1234","demoSchoolId":"sch_fayhaa"},
 "policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2}},
@@ -2803,11 +2818,11 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"wp_sub_en_gl9_w11","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":11,"start":"2026-06-21","lessonId":"ls_u9_2","title":"Writing: A Descriptive Paragraph (continued)"},
 {"id":"wp_sub_en_gl9_w12","subjectId":"sub_en","gradeLevelId":"gl9","termId":"trm_2025-26_2","week":12,"start":"2026-06-28","lessonId":"ls_u9_2","title":"Unit 7: Our Heritage (review)"},
 {"id":"wp_sub_isl_gl5_w01","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":1,"start":"2026-04-12","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)"},
-{"id":"wp_sub_isl_gl5_w02","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w03","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w04","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w05","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
-{"id":"wp_sub_isl_gl5_w06","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠) (متابعة)"},
+{"id":"wp_sub_isl_gl5_w02","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":2,"start":"2026-04-19","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w03","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":3,"start":"2026-04-26","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w04","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":4,"start":"2026-05-03","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w05","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":5,"start":"2026-05-10","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
+{"id":"wp_sub_isl_gl5_w06","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":6,"start":"2026-05-17","lessonId":"ls_u5_1","title":"تلاوة وحفظ (١–١٠)، متابعة"},
 {"id":"wp_sub_isl_gl5_w07","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":7,"start":"2026-05-24","lessonId":"ls_u5_2","title":"أحكام النون الساكنة"},
 {"id":"wp_sub_isl_gl5_w08","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":8,"start":"2026-05-31","lessonId":"ls_u5_2","title":"أحكام النون الساكنة (متابعة)"},
 {"id":"wp_sub_isl_gl5_w09","subjectId":"sub_isl","gradeLevelId":"gl5","termId":"trm_2025-26_2","week":9,"start":"2026-06-07","lessonId":"ls_u5_2","title":"أحكام النون الساكنة (متابعة)"},
@@ -4546,6 +4561,20 @@ const GRADE_BANDS=SAMPLE.policy.grading.bands.map(b=>({min:b.min,key:b.key})); /
 const GRADE_CATS=SAMPLE.policy.grading.nationalGradeScheme.map(c=>({key:c.key,weight:c.weight}));
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+/* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a), Q317 (a)): every stored text keeps its own direction, in both
+   languages. Four helpers, the same text in the five portals (not a gated block):
+   txtDir(s)  'rtl', 'ltr' or null: the direction of the first Arabic or Latin letter of s, which is what dir="auto" resolves
+              for the product's two scripts; digits (Arabic-Indic too), punctuation and symbols decide nothing.
+   ownAt(s)   the attributes of an element that holds the stored text s alone: dir="auto", and lang="ar" or lang="en" only when
+              the text's language is not the screen's.
+   ownSp(s)   the stored text s, escaped, in its own span: for a composed line. No text gives no span.
+   ownIso(s)  s between U+2068 and U+2069: for plain text that is not markup (a toast, a title, a confirm(), an option). It
+              does not escape (esc() goes around it where it lands in markup). No text gives no isolates.
+   Was: no helper read a text's direction. Backend: none (presentational). */
+function txtDir(s){ const m=/(?=\p{L})[\p{Script=Arabic}\p{Script=Latin}]/u.exec(String(s==null?'':s)); return !m?null:/\p{Script=Arabic}/u.test(m[0])?'rtl':'ltr'; }
+function ownAt(s){ const d=txtDir(s); return ' dir="auto"'+(d&&d!==(DB.lang==='ar'?'rtl':'ltr')?(d==='rtl'?' lang="ar"':' lang="en"'):''); }
+function ownSp(s){ const x=String(s==null?'':s); return x?`<span${ownAt(x)}>${esc(x)}</span>`:''; }
+function ownIso(s){ const x=String(s==null?'':s); return x?'\u2068'+x+'\u2069':''; }
 function pct(n){return `${N(Math.round(n))}${DB.lang==='ar'?'٪':'%'}`;}
 /* a GRADE's text, two decimals rounded half up through the §sample kit — «٥٩٫٠٠٪» / '59.00%', null for no grade; the student's and parent's pct2 output (session C part C2b) */
 function pct2(n){ const g=kitGrade(n); return g==null?null:kitGradeText(g,DB.lang); }
@@ -4612,13 +4641,15 @@ function tx(str,g){ return DB.lang==='ar' ? ((g==='f'&&TAXO_F[str])||str) : (TAX
    English SAMPLE.schools[].nameEn found by the Arabic name; a name no record holds (typed into a file) stays as written. Was: tx(name), on
    TAXO's copies of three schools */
 function schoolNameOf(ar){ if(DB.lang==='ar') return ar; const s=(SAMPLE.schools||[]).find(x=>x.name===ar); return s&&s.nameEn||ar; }
-/* «الصف الخامس، شعبة أ» → "Grade 5 · Section A" (2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition): the data's form. Was: «الصف الخامس — شعبة أ») */
+/* «الصف الخامس، شعبة أ» → "Grade 5, Section A" (2026-12-13 PO2, owner Q297 (a). Was: "Grade 5 · Section A") (2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition): the data's form. Was: «الصف الخامس — شعبة أ») */
 function clsLabel(nm){
   if(DB.lang==='ar'||!nm) return nm;
   /* 2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition): the data's section name reads «الصف الخامس، شعبة أ», so the label is
      read at «، شعبة»; the English it draws is unchanged ("Grade 5 · Section A"). Was: \s*—\s*شعبة (the em dash) */
   const m=String(nm).match(/^(.*?)\s*،\s*شعبة\s*(\S+)$/);
-  return m ? `${tx(m[1].trim())} · Section ${tx(m[2])}` : tx(nm);
+  /* 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q297 (a)): the English full label reads "Grade 5, Section A", with the comma the
+     Arabic name has; the Arabic is the stored name, unchanged. Was: "Grade 5 · Section A" */
+  return m ? `${tx(m[1].trim())}, Section ${tx(m[2])}` : tx(nm);
 }
 /* the compact section label used in tables and chart ticks («الخامس · أ» / "5 · A")
    2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition): the data's section name reads «الصف الخامس، شعبة أ», so the Arabic label
@@ -4626,7 +4657,7 @@ function clsLabel(nm){
    in a list of sections). Was: «الخامس — أ», by .replace('الصف ','').replace('شعبة ','') */
 function secLabel(nm){
   if(DB.lang==='ar') return String(nm||'').replace('الصف ','').replace('، شعبة ',' · ').replace('شعبة ','');
-  return clsLabel(nm).replace('Grade ','').replace('Section ','');
+  return clsLabel(nm).replace('Grade ','').replace(', Section ',' · '); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q297 (a)): read from clsLabel's new English "Grade 5, Section A"; it draws "5 · A" as before. Was: .replace('Section ','')
 }
 /* period ordinal — Arabic spells it out, English numbers it ("Period 1") */
 function periodOrd(p){ return DB.lang==='ar' ? PERIOD_ORD[p] : N(p+1); }
@@ -4658,7 +4689,7 @@ function joinBi(list){ return list.join(DB.lang==='ar'?'، ':', '); }
    (bodyBi); person-written parts stay exactly as written. */
 function nTitle(x){ return x.titleK?t(x.titleK):x.title; }
 function nBody(x){ const b=x.bodyBi?bi(x.bodyBi):x.body;
-  return x.score?`${b}: ${N(x.score.g)}/${N(x.score.max)}`:b; } // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1, the grade notification's score; Q264): «:» before the score, as the other three copies (no school notification carries a score). Was: `${b} — …`
+  return x.score?`${b}${DB.lang==='ar'?'، ':' · '}${N(x.score.g)}/${N(x.score.max)}`:b; } // 2026-12-13 PO2 (DECISIONS-PO2 §5 form 3; owner Q295 (a), Q298 (a)): «‹title›، ‹g›/‹max›» / "‹title› · ‹g›/‹max›": no second colon after a stored title, «،» in Arabic where the mark's figure follows; one line, the same in the four copies (student, teacher, parent, school). Was: `${b}: …` (PO1, Q264)
 function uid(p){return p+'_'+Math.random().toString(36).slice(2,8);}
 /* 2026-11-20 P11c (DECISIONS-P11c §0, §1.3; plan-P11c §2 school (d), §6.2; C13, C19): a SECTION's avatar keeps the school's
    own helper under a new name, sectionInitials (one leading «أ.» dropped, the first letters of the first two words:
@@ -5130,6 +5161,13 @@ function auditTargetHTML(a){
   return a.pieces.map(x=>{ if(typeof x==='string') return esc(x);
     const p=auditPerson(x.ref), nm=(p&&personName(p))||x.name; return solo?esc(nm):nameBdi(nm); }).join('');
 }
+/* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-f): the same cell as plain text, as auditTargetHTML draws it (the
+   target as written; in English each person as shown), for ownAt: the cell takes its own direction from what it draws, and lang only
+   when that text's language is not the screen's. Was: no such read (the cell had no dir). */
+function auditTargetOwn(a){
+  if(DB.lang==='ar'||!Array.isArray(a.pieces)) return a.target;
+  return a.pieces.map(x=>{ if(typeof x==='string') return x; const p=auditPerson(x.ref); return (p&&personName(p))||x.name; }).join('');
+}
 /* 2026-11-20 P11c (DECISIONS-P11c §1.3): an mrvPerson pointer {kind, id[, idx]} in the audit's ref grammar, for a person piece */
 function mrvAuditRef(r){ return !r?null:r.kind==='guardian'?'guardian:'+r.id+':'+(r.idx||0):r.kind+':'+r.id; }
 
@@ -5444,7 +5482,7 @@ const Q={
       route:'classes', action:'openClasses'});}
     else{ const mn=series.reduce((a,b)=>b.pct<a.pct?b:a, series[0]||{pct:100});
       if(mn && Math.round(mn.pct)<ATT_WATCH){items.push({weight:80,
-        title: ar?`أدنى حضور: ${pct(mn.pct)} · الأيام الدراسية: ${N(n)}`:`Lowest attendance: ${pct(mn.pct)} · School days: ${N(n)}`, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): each number after a colon. Was: «أدنى حضور خلال ${N(n)} أيام: …» / "Lowest attendance in ${N(n)} days: …"
+        title: ar?`أدنى حضور: ${pct(mn.pct)}، الأيام الدراسية: ${N(n)}`: /* 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» in the Arabic line (the percentage stands before the separator). Was: « · » */`Lowest attendance: ${pct(mn.pct)} · School days: ${N(n)}`, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): each number after a colon. Was: «أدنى حضور خلال ${N(n)} أيام: …» / "Lowest attendance in ${N(n)} days: …"
         context: ar?`سُجّل أدنى حضور يوم ${D(mn.day)}؛ الأيام الدراسية الأخيرة المحسوبة: ${N(n)}.`:`Recorded on ${D(mn.day)}; recent school days counted: ${N(n)}.`, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the number after a colon. Was: «…خلال آخر ${N(n)} أيام دراسية.» / "…within the last ${N(n)} school days."
         route:'classes', action:'openClasses'});}}
     return items.sort((a,b)=>b.weight-a.weight).slice(0,5);
@@ -5730,7 +5768,7 @@ const A={
     const c=Q.cls(sectionId); if(!c)return {ok:false,reason:'notfound'};
     if(cell===null){
       g[day][period]=null;
-      logAudit('auditTimetableClear',`${clsLabel(c.name)} · ${t('period')} ${N(period+1)} · ${dayName(day)}`,'section:'+sectionId); // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (b); R-7, A-30, B-32, Q135 (a)): the day in the writer's language (dayName); the stored line stays one string. Was: ${AR_DAYS[day]}. 2026-11-28 SC1 (DECISIONS-SC1 §13 SC1-D1; Q135 (a)): the section too (clsLabel). Was: ${c.name}
+      logAudit('auditTimetableClear',`${clsLabel(c.name)} · ${t('period')} ${N(period+1)}${DB.lang==='ar'?'، ':' · '}${dayName(day)}`,'section:'+sectionId); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» after the period's number in a line written in Arabic. Was: « · » // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (b); R-7, A-30, B-32, Q135 (a)): the day in the writer's language (dayName); the stored line stays one string. Was: ${AR_DAYS[day]}. 2026-11-28 SC1 (DECISIONS-SC1 §13 SC1-D1; Q135 (a)): the section too (clsLabel). Was: ${c.name}
       render(); toast(t('savedLocal')); return {ok:true,cleared:true};
     }
     // one source of truth: the subject must be assigned in THIS section, teacher must match.
@@ -5746,7 +5784,7 @@ const A={
       return {ok:false,reason:'clash'};
     }
     g[day][period]={subjectId:cell.subjectId,teacherId};
-    logAudit('auditTimetableSet',`${clsLabel(c.name)} · ${subjectName(Q.sub(cell.subjectId))} · ${t('period')} ${N(period+1)} · ${dayName(day)}`,'section:'+sectionId); // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (b); R-7, Q135 (a)): dayName. Was: ${AR_DAYS[day]}. 2026-11-28 SC1 (DECISIONS-SC1 §13 SC1-D1; Q135 (a)): the section too (clsLabel). Was: ${c.name}
+    logAudit('auditTimetableSet',`${clsLabel(c.name)} · ${subjectName(Q.sub(cell.subjectId))} · ${t('period')} ${N(period+1)}${DB.lang==='ar'?'، ':' · '}${dayName(day)}`,'section:'+sectionId); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» after the period's number in a line written in Arabic. Was: « · » // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (b); R-7, Q135 (a)): dayName. Was: ${AR_DAYS[day]}. 2026-11-28 SC1 (DECISIONS-SC1 §13 SC1-D1; Q135 (a)): the section too (clsLabel). Was: ${c.name}
     DB.ui.ttCell=null; render(); toast(t('savedLocal'));
     return {ok:true};
   },
@@ -5846,7 +5884,7 @@ const A={
     DB.duty.push({id,personRef:{kind:'teacher',id:tid},date,kind,scope:'day',periods:[],
       note:(o.note||'').trim(),recordedBy:(DB.currentUser||{}).id||null,
       recordedAt:CLOCK.at(true),sample:false});
-    logAudit('auditDutyAssign',[auditWho('teacher:'+tt.id,tt.name),` · ${t(kind==='duty'?'dutyKindDuty':'dutyKindSup')} · ${D(date)}`],'duty:'+id); // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264): « · » after the teacher. Was: « — »
+    logAudit('auditDutyAssign',[auditWho('teacher:'+tt.id,tt.name),` · ${t(kind==='duty'?'dutyKindDuty':'dutyKindSup')}${DB.lang==='ar'?'، ':' · '}${D(date)}`],'duty:'+id); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» before the date in a line written in Arabic. Was: « · » // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264): « · » after the teacher. Was: « — »
     DB.ui.dutyPick=false; render(); toast(t('savedLocal'));
     return {ok:true,delivered:false,reason:'no-backend'};
   },
@@ -5873,7 +5911,7 @@ const A={
     DB.leave.unshift({id,personRef:{kind:'teacher',id:tid},type:o.type,from,to,note:(o.note||'').trim(),
       status:'pending',source:'office',submittedAt:CLOCK.at(true),
       decidedBy:null,decidedAt:null,decisionNote:'',absenceId:null,sample:false});
-    logAudit('auditLeaveSubmit',[auditWho('teacher:'+tt.id,tt.name),` · ${kindLabel(o.type)} · ${D(from)}`],'leave:'+id); // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264): « · ». Was: « — »
+    logAudit('auditLeaveSubmit',[auditWho('teacher:'+tt.id,tt.name),` · ${kindLabel(o.type)}${DB.lang==='ar'?'، ':' · '}${D(from)}`],'leave:'+id); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» before the date in a line written in Arabic. Was: « · » // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264): « · ». Was: « — »
     closeModal(); render(); toast(t('savedLocal'));
     return {ok:true,leaveId:id};
   },
@@ -5896,7 +5934,7 @@ const A={
     lv.decidedAt=CLOCK.at(true);
     lv.decisionNote=(note||'').trim();
     logAudit(decision==='approve'?'auditLeaveApprove':'auditLeaveReject',
-      [tt?auditWho('teacher:'+tt.id,tt.name):'—',` · ${kindLabel(lv.type)} · ${D(lv.from)}`],'leave:'+id); // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264): « · » (the lone «—» for no teacher stays, §8.1). Was: « — »
+      [tt?auditWho('teacher:'+tt.id,tt.name):'—',` · ${kindLabel(lv.type)}${DB.lang==='ar'?'، ':' · '}${D(lv.from)}`],'leave:'+id); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» before the date in a line written in Arabic. Was: « · » // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264): « · » (the lone «—» for no teacher stays, §8.1). Was: « — »
     render(); toast(t('savedLocal'));
     return {ok:true};
   },
@@ -5913,7 +5951,7 @@ const A={
     m.reviewedBy=(DB.currentUser||{}).id||null;
     m.reviewedAt=CLOCK.at(true);
     const who=mrvPerson(m.from);
-    logAudit('auditMsgReviewed',[who?auditWho(mrvAuditRef(m.from),who.name):'—',` · ${D(m.at.slice(0,10))}`],'msgreview:'+id);
+    logAudit('auditMsgReviewed',[who?auditWho(mrvAuditRef(m.from),who.name):'—',`${DB.lang==='ar'?'، ':' · '}${D(m.at.slice(0,10))}`],'msgreview:'+id); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» before the date in a line written in Arabic. Was: « · »
     render(); toast(t('savedLocal'));
     return {ok:true};
   },
@@ -5933,7 +5971,7 @@ const A={
     r.status='reviewed'; r.reviewedBy=(DB.currentUser||{}).id||null;
     r.reviewedAt=CLOCK.at(true);
     const who=mrvPerson(r.reporter);
-    logAudit('auditReportReviewed',[who?auditWho(mrvAuditRef(r.reporter),who.name):'—',` · ${D(r.reportedAt.slice(0,10))}`],'msgreport:'+id);
+    logAudit('auditReportReviewed',[who?auditWho(mrvAuditRef(r.reporter),who.name):'—',`${DB.lang==='ar'?'، ':' · '}${D(r.reportedAt.slice(0,10))}`],'msgreport:'+id); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» before the date in a line written in Arabic. Was: « · »
     render(); toast(t('savedLocal'));
     return {ok:true};
   },
@@ -5946,7 +5984,7 @@ const A={
     r.referredBy=(DB.currentUser||{}).id||null;
     r.referredAt=CLOCK.at(true);
     const who=mrvPerson(r.reporter);
-    logAudit('auditReportReferred',[who?auditWho(mrvAuditRef(r.reporter),who.name):'—',` · ${D(r.reportedAt.slice(0,10))}`],'msgreport:'+id);
+    logAudit('auditReportReferred',[who?auditWho(mrvAuditRef(r.reporter),who.name):'—',`${DB.lang==='ar'?'، ':' · '}${D(r.reportedAt.slice(0,10))}`],'msgreport:'+id); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» before the date in a line written in Arabic. Was: « · »
     closeModal(); render(); toast(t('mrvReferNotice'),'info',6000);
     return {ok:true,delivered:false,reason:'no-backend'};
   },
@@ -6027,7 +6065,7 @@ const A={
     if(cand.busy){ toast(t('covClashMsg',genderOf(substituteId)),'err'); return {ok:false,reason:'busy'}; }
     entry.substituteId=substituteId; entry.sample=false;
     const sec=Q.cls(entry.sectionId);
-    logAudit('auditCoverageAssign',[auditWho('teacher:'+cand.teacher.id,cand.teacher.name),`${arrowSep()}${sec?clsLabel(sec.name):entry.sectionId} · ${t('period')} ${N(entry.period+1)} · ${D(entry.date)}`],'teacher:'+entry.absentTeacherId); // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (b); Q135 (a), every arrow): arrowSep (Arabic unchanged). Was: a fixed ' ← '. 2026-11-28 SC1 (DECISIONS-SC1 §13 SC1-D1; Q135 (a)): the section in the writer's language (clsLabel). Was: sec.name
+    logAudit('auditCoverageAssign',[auditWho('teacher:'+cand.teacher.id,cand.teacher.name),`${arrowSep()}${sec?clsLabel(sec.name):entry.sectionId} · ${t('period')} ${N(entry.period+1)}${DB.lang==='ar'?'، ':' · '}${D(entry.date)}`],'teacher:'+entry.absentTeacherId); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» between the period's number and the date in a line written in Arabic. Was: « · » // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (b); Q135 (a), every arrow): arrowSep (Arabic unchanged). Was: a fixed ' ← '. 2026-11-28 SC1 (DECISIONS-SC1 §13 SC1-D1; Q135 (a)): the section in the writer's language (clsLabel). Was: sec.name
     DB.ui.covPick=null; DB.ui.covGrid=null; render(); toast(t('savedLocal'));
     /* HONEST STUB: the assignment is a real local commit, but NOTIFYING the substitute and the
        students is the backend's job — same envelope family used across this portal. The wording
@@ -6983,7 +7021,7 @@ function schoolTrendSVG(series,label){ // slate attendance line with a hollow ma
     tip=`<div class="trend-tip ${side}" style="left:${lx.toFixed(2)}%;top:${ly.toFixed(2)}%" role="status">
       <div class="trend-tip-d">${D(s.day)}</div>
       <div class="trend-tip-p"><b class="num">${pct(s.pct)}</b> <span>${t('attRateWord')}</span></div>
-      <div class="trend-tip-s">${t('attPresentW')}: <span class="num">${N(c.p)}</span> · ${t('attLateW')}: <span class="num">${N(c.l)}</span> · ${t('attAbsentW')}: <span class="num">${N(c.a)}</span> (${t('attOutOf')} <span class="num">${N(c.total)}</span>)</div>
+      <div class="trend-tip-s">${t('attPresentW')}: <span class="num">${N(c.p)}</span>${DB.lang==='ar'?'، ':' · '}${t('attLateW')}: <span class="num">${N(c.l)}</span>${DB.lang==='ar'?'، ':' · '}${t('attAbsentW')}: <span class="num">${N(c.a)}</span> (${t('attOutOf')} <span class="num">${N(c.total)}</span>)</div>
       <div class="trend-tip-m">${t('attMetricNote')}</div>
     </div>`;
   }
@@ -7014,7 +7052,7 @@ function attTrendCard(){
   const chips=RANGES.map(([v,k])=>`<button class="seg ${r===v?'on':''}" aria-pressed="${r===v}" data-fk="att:range:${v}" onclick="attSetRange('${v}')">${t(k)}</button>`).join(''); // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): each range keeps focus across the render it makes (data-fk, §focus). Was: no key. 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; Q159 (a)): each range says whether it is chosen (aria-pressed, the teacher's T-91). Was: none
   const res=Q.attSeriesRange(r), span=res.span;
   const spanCap=span
-    ? `${t('attAvailable')}: <span class="num">${rangeBi(D(span.from),D(span.to),arrowSep())}</span> · ${t('attSchoolDays')}: <span class="num">${N(span.days)}</span>` /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the number after a colon. Was: ${N(span.days)} ${schoolDaysWord(span.days)} */
+    ? `${t('attAvailable')}: <span class="num">${rangeBi(D(span.from),D(span.to),arrowSep())}</span>${DB.lang==='ar'?'، ':' · '}${t('attSchoolDays')}: <span class="num">${N(span.days)}</span>` /* 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» in Arabic after the range's last date. Was: « · » */ /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the number after a colon. Was: ${N(span.days)} ${schoolDaysWord(span.days)} */
     : '';
   let head=t('attTrendTitle'), body;
   if(res.unset){
@@ -7032,7 +7070,7 @@ function attTrendCard(){
       const mn=Math.min(...p.map(x=>x.pct)), mnD=new Date(p.find(x=>x.pct===mn).day+'T12:00:00');
       const avg=p.reduce((a,x)=>a+x.pct,0)/p.length;
       /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the school-day count after a colon («الأيام الدراسية: ١٠»). Was: ${N(p.length)} ${schoolDaysWord(p.length)} */
-      body=`<div class="trend-stat">${t('avgLabel')} ${pct(avg)} · ${t('minLabel')} ${pct(mn)} ${t('inWord')} <span class="num">${N(mnD.getDate())}/${N(mnD.getMonth()+1)}</span> · ${t('attSchoolDays')}: <span class="num">${N(p.length)}</span></div>
+      body=`<div class="trend-stat">${t('avgLabel')} ${pct(avg)}${DB.lang==='ar'?'، ':' · '}${t('minLabel')} ${pct(mn)} ${t('inWord')} <span class="num">${N(mnD.getDate())}/${N(mnD.getMonth()+1)}</span>${DB.lang==='ar'?'، ':' · '}${t('attSchoolDays')}: <span class="num">${N(p.length)}</span></div>
         ${schoolTrendSVG(p,head)}${res.shortfall?acxNote(t('attShortfall')):''}`;
     }
   }
@@ -7330,6 +7368,12 @@ function backInline(){ return DB.lang==='ar' ? icon('chevron') : `<svg class="li
    name and the count were. The ☰ stays (the polish pass, PA-39). Was: the emoji and glyphs as text. 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (d);
    A-13, Q150 (a)): the user row's avatar takes avStyle (its ink) and its letters are hidden from screen readers. Was: background:${avColor(u.id)}.
    Backend: none — presentational. */
+/* 2026-12-13 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition: "the fields where people type words ... take dir="auto"
+   too, in every portal"): the school's typing fields for words carry dir="auto" (the sheet's three rules keep the box on the page's
+   side): the top bar's #globalSearch; the searches #dirSearch, #acctSearch, #st_q and the three .cls-search (classes, curriculum,
+   reports); #mu_name, #mc_sec, #ms_ar, #mun_title, #mun_edit_title, #inv_name, #inv_sec, #mn_title, #mn_body, #mn_item, #rp_refer,
+   #lv_note, #sf_name, #sf_em_name, #sf_em_rel, #abs_note, #ann_title, #ann_body, and the staff-entry dialog's words fields. The
+   number, date and identifier fields and the fixed English twins (lang="en" dir="ltr") stay as they were. Was: no dir on any. */
 function appShell(body){
   const u=me();
   const unread = APP.showNotifs?Q.unreadNotifs(u.id):0;
@@ -7379,7 +7423,7 @@ function appShell(body){
       <header class="topbar">
         <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="trendClosePt();drawerToggle()">☰</button>
         ${APP.showSearch?`<div class="searchbar"><span class="ic">${icon('search',{size:16})}</span>
-          <input id="globalSearch" placeholder="${t('searchAll')}" value="${esc(viewQ(DB.view))}"
+          <input id="globalSearch" dir="auto" placeholder="${t('searchAll')}" value="${esc(viewQ(DB.view))}"
             oninput="viewQPut(DB.view,this.value)" onkeydown="if(event.key==='Enter'){runSearch()}"></div>`:'<div style="flex:1"></div>'}
         <div class="topbar-actions">
           <button class="icon-btn" title="${esc(themeAct)}" aria-label="${esc(themeAct)}" data-fk="top:theme" onclick="toggleTheme()">${DB.ui.theme==='light'?icon('sun',{size:18}):DB.ui.theme==='dark'?icon('moon',{size:18}):icon('monitor',{size:18})}</button>
@@ -7481,12 +7525,18 @@ function renderFocusBack(o){
 function fkEl(k){ const app=$app(); if(!k||!app) return null; const el=[...app.querySelectorAll('[data-fk]')].find(x=>x.getAttribute('data-fk')===k);
   return el&&!el.disabled&&drawerVis(el)?el:null; }
 function fkFocus(k){ const el=fkEl(k); if(el) el.focus({preventScroll:true}); return !!el; }
+/* 2026-12-13 PO2 (DECISIONS-PO2 §7; survey B §B.3): a search field's spoken name is its placeholder's words without the three dots at their
+   end (the placeholder stays as drawn): phName(key). The six searches: users, classes, curriculum, reports, accounts, staff. Was: the
+   name was the placeholder, dots included. Backend: none (per-device view). */
+function phName(k){ return t(k).replace(/\s*(?:…|\.\.\.)$/,''); }
 /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-21, A-29, B-15, B-23, A-39, B-29; Q159 (a)) — a row button's spoken name names its item: the
    teacher's delName (teacher pass P8, DECISIONS-P8 §1; T-89), copied by convention — «حذف — ‹what it deletes›», plain «حذف» when there is no
    name — and actName, the same form for the school's other row buttons («فتح — ‹section›», «نقل إلى شعبة أخرى — ‹student›», «طباعة الكشف
    — ‹student›»). x is text already escaped for an attribute. Backend: none — per-device view. */
-function delName(x){ return x?`${t('delete')} — ${x}`:t('delete'); }
-function actName(k,x){ return x?`${t(k)} — ${x}`:t(k); }
+/* 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q300 (a), R1): a colon after the action, «حذف: ‹العنصر›» / "Delete: ‹item›", «‹الفعل›: ‹العنصر›» /
+   "‹action›: ‹item›", in the two helpers only (every caller and actNo's keys follow). Was: «حذف — ‹العنصر›», «‹الفعل› — ‹العنصر›» (the em dash) */
+function delName(x){ return x?`${t('delete')}: ${x}`:t('delete'); }
+function actName(k,x){ return x?`${t(k)}: ${x}`:t(k); }
 /* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): actNo(keys) — what keeps a row button's spoken name unique however the data looks.
    keys holds, for the list being drawn, what each row's button reads after its words (actName's x, its item's identifying fields joined by
    « · »), or null for a row that draws no such button; where two rows read the same, each of them gains its number (N2 below), « (٢)» /
@@ -7589,7 +7639,8 @@ function render(){
      document.activeElement.id==='au_lang'; … if(kl){ const x=document.getElementById('au_lang'); if(x) x.focus({preventScroll:true}); } */
   if(!DB.currentUser){ $app().innerHTML=authScreen(); RENDERED_VIEW=null; NTF.drawn=null; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (c); B-11, Q149 (a)): a signed-out screen is drawn, so the next notifications page is an arrival (the student's ST). Was: none.
     DLG.sig=null; DLG.opener=null; // SC2 stage 1: no dialog on a signed-out screen
-    renderFocusBack(fk); authArrive(fk); return; } // SC2 stage 2: the teacher's signed-out line
+    renderFocusBack(fk); authArrive(fk);
+    document.title=t('appName')+' · '+(AUTH_SCREEN==='reset'?t('resetTitle'):t('adminPortal')); return; } // SC2 stage 2: the teacher's signed-out line. 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q302 (a)): the browser tab's name on a signed-out screen, the teacher's form, in the screen's language. Was: line 6's Arabic title in both languages
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (c); B-11, Q149 (a)) — the view is drawn first; an arrival at the notifications page is marked read
      once (ntfAfterDraw → A.markRead) before the chrome (appShell) reads the counts, as the student's ST. Was: $app().innerHTML=appShell(APP.portal());
      with the mark inside notificationsView. Backend: none — per-device view. */
@@ -7602,9 +7653,18 @@ function render(){
   if(MODAL) document.querySelectorAll('.modal-b textarea').forEach(autoGrow);
   renderFocusBack(fk); // 2026-12-01 SC2 stage 2: the focused control by its key, the caret where it was — after the drafts (their values move the caret) and before the dialog helper (its focus wins while a dialog is open)
   dlgAfterDraw(dk); // SC2 stage 1: a dialog opened, redrawn or closed — focus in, kept, or back on its opener
+  document.title=t('appName')+' · '+pageLabel(); // 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q302 (a)): the browser tab is named «مدارسنا · ‹الصفحة›» / "Madaresna · ‹page›" at the end of every render, the teacher's form exactly (P8, T-37). Was: line 6's Arabic title in both languages
   repPrintSweep(); // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; B-17; Q154 (a)): once the print question has ended (answered, closed, or its page left), the print-only container is emptied (§report prints). Was: none
   navDrawn(); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1; Q117 (a)): the screen as drawn is the current entry; the browser entry follows 150 ms later (§nav, the parent's). Was: none. Backend: none — per-device view.
 }
+/* 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q302 (a)): the page's name for the browser tab, a function of the teacher's shape (teacher pass
+   P8, T-37): a sidebar page by its sidebar label (APP.navLabel), else by its visible heading, else the portal's name. Was: none.
+   Backend: none (per-device view). */
+function pageLabel(){
+  const v=DB.view, k=(APP.navLabel&&APP.navLabel[v])||v;
+  if(T[k]) return t(k);
+  const h=['h1','h2'].map(x=>[...document.querySelectorAll('#main '+x)].find(drawerVis)).find(Boolean);
+  return h?h.textContent.replace(/\s+/g,' ').trim():t('adminPortal'); }
 // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1): navInit — the popstate, pageshow and scroll listeners and NAV.base (§nav), as the parent's boot. Was: no navInit. Backend: none — per-device view.
 function boot(){ restoreLang(); applyTheme(); navInit(); render();
   /* ONE document-level listener, attached once at boot (never per-render): a tap anywhere outside
@@ -7815,7 +7875,7 @@ function dirDetail(p){
   else if(p.role==='teacher'){midLabel=t('dirSubjectCell');midVal=esc(p.ctx);midSub=`${t('classes')}: ${N(Q.teacherClasses(p.id).length)}`;} // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the number after a colon. Was: ${N(…)} ${t('classes')}
   else{const cc=Q.cls(p.child.classId);midLabel=t('dirChildCell');midVal=esc(personName(p.child));midSub=esc(cc?secLabel(cc.name):'');}
   const civilVal=p.civil?maskCivil(p.civil):`<span class="muted">${t('notOnFile')}</span>`; // masked only where the real record has it
-  const sub=p.role==='guardian'?`${roleLbl} · ${nameBdi(personName(p.child))}`:`${p.username?`<span dir="ltr">@${esc(p.username)}</span> · `:''}${esc(p.ctx)}`; // no username (t10, t11): no «@», as in the list row
+  const sub=p.role==='guardian'?`${roleLbl} · ${nameBdi(personName(p.child))}`:`${p.username?`<span dir="ltr">@${esc(p.username)}</span> · `:''}${esc(p.role==='student'?String(p.ctx).replace(' · ',' '):p.ctx)}`; // no username (t10, t11): no «@», as in the list row. 2026-12-13 PO2 (DECISIONS-PO2 §5 form 5; owner Q295 (a)): inside this dot-joined line a student's section reads in the compact form without its own dot, «@aziz · الخامس أ» / "@aziz · 5 A" (the «الشعبة» cell below keeps «الخامس · أ»). Was: esc(p.ctx)
   let note='';
   if(p.role==='teacher'){
     if(p.state==='suspended')note=acxPending(t('revokeNotApplied'));
@@ -7884,9 +7944,9 @@ function admUsers(){
   const rows=vhNth(list.map(p=>`<button class="dir-row${sel&&p.key===sel.key?' on':''}" data-fk="dir:${p.key}"${sel&&p.key===sel.key?' aria-current="true"':''} onclick="dirSelect('${p.key}')">
     <span class="dir-av" aria-hidden="true">${esc(initials(personName(p.rec)))}</span>
     <span class="dir-row-main"><span class="dir-name">${esc(personName(p.rec))}</span>
-      <span class="dir-sub">${p.username?`<span dir="ltr">@${esc(p.username)}</span> · `:''}${dirRoleLabel(p.role,p.id)} · ${p.role==='guardian'?nameBdi(personName(p.child)):esc(p.ctx)}</span></span>
+      <span class="dir-sub">${p.username?`<span dir="ltr">@${esc(p.username)}</span> · `:''}${dirRoleLabel(p.role,p.id)} · ${p.role==='guardian'?nameBdi(personName(p.child)):esc(p.role==='student'?String(p.ctx).replace(' · ',' '):p.ctx)}</span></span>
     ${dirTag(p.state,genderOf(p.id))}</button>`),list.map(p=>p.key)).join('')||`<div class="card-pad">${emptyState(q?t('noMatch'):'')}</div>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (c); B-8, Q142 (a)): a search that finds no one says so (noMatch); an empty tab keeps noData. Was: emptyState() (noData) for both
-  const cov=`${t('stateActive')}: ${N(cnt.active)} · ${t('statePendingInvite')}: ${N(cnt.pending)} · ${t('stateNotInvited')}: ${N(cnt.notinvited)}${cnt.suspended?` · ${t('stateRevokePending')}: ${N(cnt.suspended)}`:''}`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): each number after a colon. Was: ${N(cnt.active)} ${t('stateActive')} · …
+  const cov=`${t('stateActive')}: ${N(cnt.active)}${DB.lang==='ar'?'، ':' · '}${t('statePendingInvite')}: ${N(cnt.pending)}${DB.lang==='ar'?'، ':' · '}${t('stateNotInvited')}: ${N(cnt.notinvited)}${cnt.suspended?`${DB.lang==='ar'?'، ':' · '}${t('stateRevokePending')}: ${N(cnt.suspended)}`:''}`; // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» in Arabic after each count («مفعّل: ٩، بانتظار القبول: ٢، …»). Was: « · » // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): each number after a colon. Was: ${N(cnt.active)} ${t('stateActive')} · …
   return `<div class="dir-top">
     <div class="dir-title"><h1>${t('users')}</h1><span class="dash-demo">${t('demoData')}</span></div>
     <div class="dir-tabs">
@@ -7895,7 +7955,7 @@ function admUsers(){
       <button class="dir-tab${tab==='guardians'?' on':''}" aria-pressed="${tab==='guardians'}" data-fk="dir:tab:guardians" onclick="dirTab('guardians')">${t('dirGuardians')}<span class="dir-count num">${N(cG)}</span></button>
     </div>
     <div class="dir-tools">
-      <input id="dirSearch" placeholder="${t('dirSearchPh')}" aria-label="${esc(t('dirSearchPh'))}" value="${esc(viewQ('users'))}" data-fk="dir:search" oninput="viewQSet('users',this.value)">
+      <input id="dirSearch" dir="auto" placeholder="${t('dirSearchPh')}" aria-label="${esc(phName('dirSearchPh'))}" value="${esc(viewQ('users'))}" data-fk="dir:search" oninput="viewQSet('users',this.value)">
       ${tab!=='guardians'?`<button class="btn btn-primary btn-sm" onclick="modalUser('${tab==='students'?'student':'teacher'}')">${icon('plus',{size:14})} ${t('add')}</button>`:''}
     </div>
   </div>
@@ -7918,7 +7978,7 @@ function modalUser(role,editId,preCls){
   const subSel=DB.subjects.map((s,i)=>`<option value="${s.id}" ${u&&u.subjectId===s.id?'selected':''}>${esc(subjectName(s))}${usNo[i]}</option>`).join('');
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, modalUser's title; Q264): «إضافة: الطالب» / "Add: Student". Was: ' — ' */
   openModal((editId?t('edit'):t('add'))+': '+(role==='student'?t('student'):t('teacher',editId?genderOf(editId):null)),`
-    <div class="field"><label for="mu_name">${t('name')}</label><input id="mu_name" value="${u?esc(u.name):''}" placeholder="${role==='teacher'?'أ. ':''}الاسم الثلاثي"></div>
+    <div class="field"><label for="mu_name">${t('name')}</label><input id="mu_name" dir="auto" value="${u?esc(u.name):''}" placeholder="${role==='teacher'?'أ. ':''}الاسم الثلاثي"></div>
     <div class="field"><label for="mu_user">${DB.lang==='ar'?'اسم المستخدم':'Username'}</label><input id="mu_user" value="${u?esc(u.username):''}" dir="ltr" style="text-align:start"></div>
     ${role==='student'
       ?`<div class="field"><label for="mu_cls">${t('cls')}</label><select id="mu_cls">${clsSel}</select></div>`
@@ -8032,7 +8092,7 @@ function clsDetail(c){
     if(cur){
       const elig=DB.teachers.filter(tt=>tt.subjectId===s.id), eligNo=tchOptNo(elig,tt=>personName(tt)); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, N7): the subject's teacher select, as the class pop's (tchOptNo). Was: the name alone on both
       /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the class detail's teacher select, its empty option two lines below; Q264): «(غير مُسندة)» / "(Unassigned)". Was: «— غير مُسندة —». The select's aria-label on the next line is PO2's (emdash-polish §10) */
-      ctrl=`<div class="cls-asg-wrap"><select data-fk="cls:tch:${c.id}:${s.id}" aria-label="${esc(t('assignTeacher'))} — ${esc(subjectName(s))}" onkeydown="clsTchKey(event,this,'${c.id}','${s.id}')" onchange="clsTchChange(this,'${c.id}','${s.id}')" onblur="clsTchBlur(this,'${c.id}','${s.id}')" style="border:1.5px solid var(--line);border-radius:8px;padding:.35rem .5rem;font:inherit;background:var(--surface);color:var(--ink)">
+      ctrl=`<div class="cls-asg-wrap"><select data-fk="cls:tch:${c.id}:${s.id}" aria-label="${esc(t('assignTeacher'))}: ${esc(subjectName(s))}" onkeydown="clsTchKey(event,this,'${c.id}','${s.id}')" onchange="clsTchChange(this,'${c.id}','${s.id}')" onblur="clsTchBlur(this,'${c.id}','${s.id}')" style="border:1.5px solid var(--line);border-radius:8px;padding:.35rem .5rem;font:inherit;background:var(--surface);color:var(--ink)">
         <option value="">(${t('clsUnassigned')})</option>
         ${elig.map((tt,i)=>`<option value="${tt.id}" ${cur.teacherId===tt.id?'selected':''}>${esc(personName(tt))}${eligNo[i]}</option>`).join('')}
       </select></div>`;
@@ -8148,9 +8208,9 @@ function admClasses(){
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): each count after a colon. Was: <b>${N(totSec)}</b> ${t('clsSectionsN')} · <b>${N(totStu)}</b> ${t('clsStudentsN')} · <b>${N(totGap)}</b> ${t('clsGapsN')} */
   return `<div class="cls-top">
     <div class="cls-tt"><h1>${t('classes')}</h1>
-      <div class="cls-sub">${t('clsSectionsN')}: <b>${N(totSec)}</b> · ${t('clsStudentsN')}: <b>${N(totStu)}</b> · ${t('clsGapsN')}: <b>${N(totGap)}</b></div></div>
+      <div class="cls-sub">${t('clsSectionsN')}: <b>${N(totSec)}</b>${DB.lang==='ar'?'، ':' · '}${t('clsStudentsN')}: <b>${N(totStu)}</b>${DB.lang==='ar'?'، ':' · '}${t('clsGapsN')}: <b>${N(totGap)}</b></div></div>
     <div class="cls-tools">
-      <input class="cls-search" placeholder="${t('clsSearchPh')}" aria-label="${esc(t('clsSearchPh'))}" value="${esc(viewQ('classes'))}" data-fk="cls:search" oninput="viewQSet('classes',this.value)">
+      <input class="cls-search" dir="auto" placeholder="${t('clsSearchPh')}" aria-label="${esc(phName('clsSearchPh'))}" value="${esc(viewQ('classes'))}" data-fk="cls:search" oninput="viewQSet('classes',this.value)">
       <button class="cls-toggle" data-fk="cls:matrix" onclick="clsToggleMatrix()">${DB.ui.classMatrix?t('clsViewRegister'):t('clsViewMatrix')}</button>
       <button class="btn btn-primary btn-sm" onclick="modalClass()">${icon('plus',{size:14})} ${t('clsNewSection')}</button>
       <span class="dash-demo">${t('demoData')}</span>
@@ -8168,7 +8228,7 @@ function modalClass(){
   openModal(DB.lang==='ar'?'إضافة صف جديد':'New class',`
     <div class="field"><label for="mc_grade">${t('stage')} / ${t('cls')}</label>
       <select id="mc_grade">${grades.map((x,i)=>`<option value="${i}">${esc(tx(x.st))} · ${esc(tx(x.g))}</option>`).join('')}</select></div>
-    <div class="field"><label for="mc_sec">${DB.lang==='ar'?'اسم الشعبة':'Section name'}</label><input id="mc_sec" placeholder="${DB.lang==='ar'?'مثال: شعبة ج':'e.g. Section C'}"></div>
+    <div class="field"><label for="mc_sec">${DB.lang==='ar'?'اسم الشعبة':'Section name'}</label><input id="mc_sec" dir="auto" placeholder="${DB.lang==='ar'?'مثال: شعبة ج':'e.g. Section C'}"></div>
     <div class="modal-acts">
       <button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button class="btn btn-primary" onclick="(function(){const gs=DB.stages.flatMap(st=>st.grades.map(g=>({st:st.name,g})));const x=gs[+document.getElementById('mc_grade').value];const sec=document.getElementById('mc_sec').value.trim();if(!sec){toast(t('clsNeedSection'),'err');return;}A.saveClass({name:x.g+'، '+sec,stage:x.st,grade:x.g});})()">${t('save')}</button></div>`,null,['modalClass']); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q128 (a), Q129 (a)): opened with its opener and arguments (from), so render() draws it again (dlgRedraw) and its draft comes back. Was: openModal(title, body); 2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition): a new class is stored as «‹الصف›، ‹الشعبة›», the data's section form, which clsLabel reads. Was: x.g+' — '+sec
@@ -8212,8 +8272,9 @@ function curOutline(s,grade,term){
       <button class="cur-add-first" onclick="modalUnit({subjectId:'${s.id}',grade:'${esc(grade)}',term:'${esc(term)}'})">${icon('plus',{size:14})} ${t('curAddFirstUnit')}</button></div></div>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (a); A-7, Q147 (a)): the ＋ glyph is gone from the words; the button draws icon('plus') before them. Was: ＋ ${t('curAddFirstUnit')}
     // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; B-13; Q155 (a)): the form opens on the cell's own grade and term — the raw keys, which modalUnit's options hold as their values (SC1); in English tx() gave the English words, no option matched, and Save filed the unit under the first grade and term. Was: grade:'${esc(tx(grade))}',term:'${esc(tx(term))}'
   }
-  const units=cell.units.map(u=>`<div class="cur-unit"><div class="cur-unit-t">${esc(u.title)}</div>
-    ${u.lessons.length?u.lessons.map(l=>{const files=lessonFiles(l);return `<div class="cur-lesson"><span class="cur-lz">${esc(l.title)}</span>${files.map(f=>`<span class="cur-file">${fileGlyph()}<span dir="auto">${esc(f)}</span></span>`).join('')}</div>`;}).join(''):`<div class="cur-nolesson muted small">${t('curNoLessons')}</div>`}
+  /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-d1, A-d2): a unit's title and each lesson's title keep their own direction in both languages (ownAt) and stay on the page's side (.tw-own: the unit's title is a block, the lesson's a flex item of .cur-lesson). Was: no dir */
+  const units=cell.units.map(u=>`<div class="cur-unit"><div class="cur-unit-t tw-own"${ownAt(u.title)}>${esc(u.title)}</div>
+    ${u.lessons.length?u.lessons.map(l=>{const files=lessonFiles(l);return `<div class="cur-lesson"><span class="cur-lz tw-own"${ownAt(l.title)}>${esc(l.title)}</span>${files.map(f=>`<span class="cur-file">${fileGlyph()}<span dir="auto">${esc(f)}</span></span>`).join('')}</div>`;}).join(''):`<div class="cur-nolesson muted small">${t('curNoLessons')}</div>`}
   </div>`).join('');
   return `<div class="cur-out">${head}${units}<div class="cur-auth-note small muted">${t('curLessonAuthNote')}</div></div>`;
 }
@@ -8242,9 +8303,10 @@ function curMatrix(){
     const dot=`<span class="cur-dot" style="background:${s.color}"></span>`;
     const cells=grades.map(g=>{
       const cell=curCell(s.id,g.grade,term),on=DB.ui.curSel===s.id+'|'+g.grade;
-      if(!cell.units.length){empty++;return `<td><button class="cur-empty ${on?'on':''}" title="${t('curEmptyCell')}" aria-label="${esc(subjectName(s))} — ${esc(tx(g.grade))}" data-fk="cur:cell:${s.id}:${esc(g.grade)}"${on?' aria-current="true"':''} onclick="curSelectCell('${s.id}','${esc(g.grade)}')">+</button></td>`;} // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-21, B-15; Q159 (a)): an empty cell is named by its subject and grade, not «+» (the timetable's empty cell's rule); its title stays its description. Was: named «+»
-      const cellTx=`${t('curUnitOne')}: ${N(cell.units.length)} · ${t('curLessonOne')}: ${N(cell.lessons)}`; // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S1; Q159 (a)'s principle): a filled cell is named as its empty sibling, by its subject and grade, then what it shows («‹subject› — ‹grade›: ‹units› · ‹lessons›»); its text is drawn as before. Was: named by its text alone, the same in many cells
-      return `<td><button class="cur-cell ${on?'on':''}" aria-label="${esc(subjectName(s))} — ${esc(tx(g.grade))}: ${cellTx}" data-fk="cur:cell:${s.id}:${esc(g.grade)}"${on?' aria-current="true"':''} onclick="curSelectCell('${s.id}','${esc(g.grade)}')">${cellTx}</button></td>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): each number after a colon («١ وحدة · ٣ دروس» / "1 units · 1 lessons" were wrong). Was: ${N(cell.units.length)} ${t('curUnitOne')} · ${N(cell.lessons)} ${t('curLessonOne')}
+      if(!cell.units.length){empty++;return `<td><button class="cur-empty ${on?'on':''}" title="${t('curEmptyCell')}" aria-label="${esc(subjectName(s))} · ${esc(tx(g.grade))}" data-fk="cur:cell:${s.id}:${esc(g.grade)}"${on?' aria-current="true"':''} onclick="curSelectCell('${s.id}','${esc(g.grade)}')">+</button></td>`;} // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-21, B-15; Q159 (a)): an empty cell is named by its subject and grade, not «+» (the timetable's empty cell's rule); its title stays its description. Was: named «+»
+      const cellTx=`${t('curUnitOne')}: ${N(cell.units.length)}${DB.lang==='ar'?'، ':' · '}${t('curLessonOne')}: ${N(cell.lessons)}`; // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» in Arabic after the units' count, in the cell and in its name. Was: « · » // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S1; Q159 (a)'s principle): a filled cell is named as its empty sibling, by its subject and grade, then what it shows («‹subject› — ‹grade›: ‹units› · ‹lessons›»); its text is drawn as before. Was: named by its text alone, the same in many cells
+      // 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q300 (a), R2; plan-PO2 §1.4): the cells' names join the subject, the grade and (a filled cell) its text with « · », «‹المادة› · ‹الصف› · ‹نص الخلية›», so the name holds no em dash and no second colon; an empty cell «‹المادة› · ‹الصف›». Was: «‹المادة› — ‹الصف›: ‹نص الخلية›», «‹المادة› — ‹الصف›»
+      return `<td><button class="cur-cell ${on?'on':''}" aria-label="${esc(subjectName(s))} · ${esc(tx(g.grade))} · ${cellTx}" data-fk="cur:cell:${s.id}:${esc(g.grade)}"${on?' aria-current="true"':''} onclick="curSelectCell('${s.id}','${esc(g.grade)}')">${cellTx}</button></td>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): each number after a colon («١ وحدة · ٣ دروس» / "1 units · 1 lessons" were wrong). Was: ${N(cell.units.length)} ${t('curUnitOne')} · ${N(cell.lessons)} ${t('curLessonOne')}
     }).join('');
     return `<tr><td class="cur-rh">${dot}${esc(subjectName(s))}</td>${cells}</tr>`;
   }).join('');
@@ -8263,8 +8325,10 @@ function curLedger(){
   /* 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D16; SC3-D5's form): the ledger draws two «الكل» chips at once (the subjects' and the stages'), so
      each is named by its group, in a name that draws nothing: «‹the chip's words› — ‹its group›» (aria-label). Neither chip row has a visible
      label, so the group is named by the words the ledger's table heads draw for it: «الكل — المادة» / "All — Subject" (subject), «الكل —
-     المرحلة» / "All — Stage" (stage). Was: «الكل» / "All" on both */
-  const subChips=[`<button class="cur-chip ${subF==='all'?'on':''}" aria-pressed="${subF==='all'}" aria-label="${esc(t('curLedgerAll')+' — '+t('subject'))}" data-fk="cur:sub:all" onclick="curSetSub('all')">${t('curLedgerAll')}</button>`]
+     المرحلة» / "All — Stage" (stage). Was: «الكل» / "All" on both
+     2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q300 (a), R2): the two names join with « · », «الكل · المادة» / "All · Subject", «الكل · المرحلة» /
+     "All · Stage" (a colon would stand beside nothing it labels). Was: the em dash */
+  const subChips=[`<button class="cur-chip ${subF==='all'?'on':''}" aria-pressed="${subF==='all'}" aria-label="${esc(t('curLedgerAll')+' · '+t('subject'))}" data-fk="cur:sub:all" onclick="curSetSub('all')">${t('curLedgerAll')}</button>`]
     .concat(vhNth(DB.subjects.map(s=>`<button class="cur-chip ${subF===s.id?'on subj-ink subj-ink-t':''}" aria-pressed="${subF===s.id}" data-fk="cur:sub:${s.id}" onclick="curSetSub('${s.id}')" style="${subF===s.id?`--c:${s.color};border-color:${s.color};color:${s.color}`:''}"><span class="cur-dot" style="background:${s.color}"></span>${esc(subjectName(s))}</button>`))).join(''); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, the second review X2): two subjects of one name (addSubject accepts it) — each chip ends with its number among them, visually hidden (vhNth, the stored order). Was: alike
   /* 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): each «تعديل» names its unit by the title, the subject, the grade and the term, as the
      row reads them (one title can repeat in a grade's two terms) — «تعديل — ‹unit› · ‹subject› · ‹grade› · ‹term›» — and two rows that still
@@ -8273,9 +8337,13 @@ function curLedger(){
   const rows=units.map((u,ui)=>{const s=Q.sub(u.subjectId);
     /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (d); B-12, A-31): the stage, grade and term in the reader's language (tx), the lessons joined by joinBi. Was:
        esc(gs[u.grade]||''), esc(u.grade), esc(u.term), .join('، ') */
+    /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-d3): the unit's title keeps its own direction in both languages (ownAt on its <b>, inline in the cell). Was: no dir */
     /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, curLedger's lessons line; Q264, PO1-D14): between the count and the titles « · » in English, «،» in Arabic (the count's digit stands before it). Was: « — » */
-    const lz=u.lessons.length?`${t('curLessonOne')}: ${N(u.lessons.length)}${DB.lang==='ar'?'، ':' · '}${joinBi(u.lessons.map(l=>esc(l.title)))}` /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the number after a colon, then the titles. Was: ${N(u.lessons.length)} ${t('curLessonOne')}: ${joinBi(…)} */:`<span class="cur-nolesson-tag">${t('curNoLessons')}</span>`;
-    return `<tr><td class="small">${esc(tx(gs[u.grade]||''))}</td><td>${esc(tx(u.grade))}</td><td><span class="cur-dot" style="background:${s.color}"></span>${esc(subjectName(s))}</td><td class="small">${esc(tx(u.term))}</td><td><b>${esc(u.title)}</b></td><td class="small">${lz}</td><td><button class="btn btn-ghost btn-sm" aria-label="${esc(actName('curEdit',curKeys[ui]+curNo[ui]))}" onclick="modalEditUnit('${u.id}')">${t('curEdit')}</button></td></tr>`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): each row's «تعديل» is named by its unit — the title, the subject and the grade, as the row reads them (titles repeat across subjects and grades) — «تعديل — ‹unit› · ‹subject› · ‹grade›» (actName). Was: «تعديل» in every row
+    /* 2026-12-13 PO2 (DECISIONS-PO2 §5 form 6; owner Q295 (a)): the count on its own line, the titles under it («الدروس: ٣», then the
+       titles joined by joinBi), so the count's separator no longer meets the titles' own colons and commas (.cur-lc, .cur-lt: two
+       blocks in the cell). Was: one line, «الدروس: ٣، ‹العناوين›» / "Lessons: 2 · ‹titles›" */
+    const lz=u.lessons.length?`<span class="cur-lc">${t('curLessonOne')}: ${N(u.lessons.length)}</span><span class="cur-lt">${joinBi(u.lessons.map(l=>ownSp(l.title)))}</span>` /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-d4): each lesson title in its own span (ownSp), in both languages. Was: esc(l.title) */ /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the number after a colon, then the titles. Was: ${N(u.lessons.length)} ${t('curLessonOne')}: ${joinBi(…)} */:`<span class="cur-nolesson-tag">${t('curNoLessons')}</span>`;
+    return `<tr><td class="small">${esc(tx(gs[u.grade]||''))}</td><td>${esc(tx(u.grade))}</td><td><span class="cur-dot" style="background:${s.color}"></span>${esc(subjectName(s))}</td><td class="small">${esc(tx(u.term))}</td><td><b${ownAt(u.title)}>${esc(u.title)}</b></td><td class="small">${lz}</td><td><button class="btn btn-ghost btn-sm" aria-label="${esc(actName('curEdit',curKeys[ui]+curNo[ui]))}" onclick="modalEditUnit('${u.id}')">${t('curEdit')}</button></td></tr>`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): each row's «تعديل» is named by its unit — the title, the subject and the grade, as the row reads them (titles repeat across subjects and grades) — «تعديل — ‹unit› · ‹subject› · ‹grade›» (actName). Was: «تعديل» in every row
   }).join('')||`<tr><td colspan="7"><div class="muted small" style="padding:.8rem 0">${t('curEmptyLedger')}</div></td></tr>`;
   return `<div class="cur-chips cls-chips" style="margin-bottom:.9rem">${subChips}</div>
     <div class="t-wrap"><table class="cur-ledger"><thead><tr><th>${t('stage')}</th><th>${t('cls')}</th><th>${t('subject')}</th><th>${t('termL')}</th><th>${t('unit')}</th><th>${t('curColLessons')}</th><th><span class="vh">${t('actions')}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -8292,7 +8360,7 @@ function admCurriculum(){
      principle); the list's search reads and writes the curriculum's own text, is named by its placeholder's words and keeps focus and its
      caret by its key (cur:search, §search). Was: no aria-pressed; DB.ui.q, no name, the refocus at the end after render() */
   // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D16): the stages' «الكل» named by its group, as the subjects' in curLedger («الكل — المرحلة» / "All — Stage", aria-label). Was: «الكل» / "All"
-  const stageChips=[`<button class="cur-chip ${stage==='all'?'on':''}" aria-pressed="${stage==='all'}" aria-label="${esc(t('curLedgerAll')+' — '+t('stage'))}" data-fk="cur:stage:all" onclick="curSetStage('all')">${t('curLedgerAll')}</button>`]
+  const stageChips=[`<button class="cur-chip ${stage==='all'?'on':''}" aria-pressed="${stage==='all'}" aria-label="${esc(t('curLedgerAll')+' · '+t('stage'))}" data-fk="cur:stage:all" onclick="curSetStage('all')">${t('curLedgerAll')}</button>`]
     .concat(usedStages.map(st=>`<button class="cur-chip ${stage===st?'on':''}" aria-pressed="${stage===st}" data-fk="cur:stage:${esc(st)}" onclick="curSetStage('${esc(st)}')">${esc(tx(st))}</button>`)).join('');
   const termTabs=DB.terms.map(tm=>`<button class="cur-term ${term===tm?'on':''}" aria-pressed="${term===tm}" data-fk="cur:term:${esc(tm)}" onclick="curSetTerm('${esc(tm)}')">${esc(tx(tm))}</button>`).join('');
   const isLedger=DB.ui.curView==='ledger';
@@ -8300,9 +8368,9 @@ function admCurriculum(){
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): each count after a colon, the term after them. Was: <b>${N(totU)}</b> ${t('curUnitsMany')} · <b>${N(totL)}</b> ${t('curLessonsMany')} ${DB.lang==='ar'?'في':'in'} ${esc(tx(term))} («٢٠ وحدات», «٥ درسًا») */
   return `<div class="cls-top">
     <div class="cls-tt"><h1>${t('curriculum')}</h1>
-      <div class="cls-sub">${t('curUnitsMany')}: <b>${N(totU)}</b> · ${t('curLessonsMany')}: <b>${N(totL)}</b> · ${esc(tx(term))}</div></div>
+      <div class="cls-sub">${t('curUnitsMany')}: <b>${N(totU)}</b>${DB.lang==='ar'?'، ':' · '}${t('curLessonsMany')}: <b>${N(totL)}</b>${DB.lang==='ar'?'، ':' · '}${esc(tx(term))}</div></div>
     <div class="cls-tools">
-      ${isLedger?`<input class="cls-search" placeholder="${t('curSearchPh')}" aria-label="${esc(t('curSearchPh'))}" value="${esc(viewQ('curriculum'))}" data-fk="cur:search" oninput="viewQSet('curriculum',this.value)">`:''}
+      ${isLedger?`<input class="cls-search" dir="auto" placeholder="${t('curSearchPh')}" aria-label="${esc(phName('curSearchPh'))}" value="${esc(viewQ('curriculum'))}" data-fk="cur:search" oninput="viewQSet('curriculum',this.value)">`:''}
       <button class="cls-toggle" data-fk="cur:view" onclick="curToggleView()">${isLedger?t('curViewMatrix'):t('curViewList')}</button>
       <button class="btn btn-primary btn-sm" onclick="modalSubject()">${icon('plus',{size:14})} ${t('curSubjectWord')}</button>
       <button class="btn btn-primary btn-sm" onclick="modalUnit()">${icon('plus',{size:14})} ${t('unit')}</button>
@@ -8322,7 +8390,7 @@ function admCurriculum(){
    composer's two English fields). Was: no lang */
 function modalSubject(){
   openModal(DB.lang==='ar'?'إضافة مادة':'Add subject',`
-    <div class="field"><label for="ms_ar">${DB.lang==='ar'?'اسم المادة بالعربية':'Arabic name'}</label><input id="ms_ar" placeholder="مثال: التربية البدنية"></div>
+    <div class="field"><label for="ms_ar">${DB.lang==='ar'?'اسم المادة بالعربية':'Arabic name'}</label><input id="ms_ar" dir="auto" placeholder="مثال: التربية البدنية"></div>
     <div class="field"><label for="ms_en">${t('curNameEnLbl')}</label><input id="ms_en" lang="en" dir="ltr" style="text-align:start"></div>
     <div class="modal-acts">
       <button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
@@ -8339,7 +8407,7 @@ function modalUnit(pre){
     <div class="field"><label for="mun_sub">${t('subject')}</label><select id="mun_sub">${DB.subjects.map((s,i)=>`<option value="${s.id}" ${pre.subjectId===s.id?'selected':''}>${esc(subjectName(s))}${munNo[i]}</option>`).join('')}</select></div>
     <div class="grid g2"><div class="field"><label for="mun_grade">${t('cls')}</label><select id="mun_grade">${grades.map(g=>`<option value="${esc(g)}" ${pre.grade===g?'selected':''}>${esc(tx(g))}</option>`).join('')}</select></div>
     <div class="field"><label for="mun_term">${t('termL')}</label><select id="mun_term">${DB.terms.map(x=>`<option value="${esc(x)}" ${pre.term===x?'selected':''}>${esc(tx(x))}</option>`).join('')}</select></div></div>
-    <div class="field"><label for="mun_title">${DB.lang==='ar'?'عنوان الوحدة':'Unit title'}</label><input id="mun_title" placeholder="الوحدة الأولى: …"></div>
+    <div class="field"><label for="mun_title">${DB.lang==='ar'?'عنوان الوحدة':'Unit title'}</label><input id="mun_title" dir="auto" placeholder="الوحدة الأولى: …"></div>
     <div class="modal-acts">
       <button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button class="btn btn-primary" onclick="(function(){const ti=document.getElementById('mun_title').value.trim();if(!ti){toast(t('curNeedUnit'),'err');return;}A.addUnit({subjectId:document.getElementById('mun_sub').value,grade:document.getElementById('mun_grade').value,term:document.getElementById('mun_term').value,title:ti});})()">${t('save')}</button></div>`,null,['modalUnit',pre]); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q128 (a), Q129 (a)): opened with its opener and arguments (from), so render() draws it again (dlgRedraw) and its draft comes back. Was: openModal(title, body)
@@ -8349,7 +8417,7 @@ function modalUnit(pre){
 function modalEditUnit(id){
   const u=DB.units.find(x=>x.id===id);if(!u)return;
   openModal(t('curEditUnit'),`
-    <div class="field"><label for="mun_edit_title">${DB.lang==='ar'?'عنوان الوحدة':'Unit title'}</label><input id="mun_edit_title" value="${esc(u.title)}"></div>
+    <div class="field"><label for="mun_edit_title">${DB.lang==='ar'?'عنوان الوحدة':'Unit title'}</label><input id="mun_edit_title" dir="auto" value="${esc(u.title)}"></div>
     <div class="small muted" style="margin-bottom:.6rem">${esc(subjectName(Q.sub(u.subjectId)))} · ${esc(tx(u.grade))} · ${esc(tx(u.term))}</div>
     <div class="modal-acts">
       <button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
@@ -8498,7 +8566,7 @@ function repReportCard(s){
       <div><div class="small muted">${t('attRate')}</div><b class="num">${pct(att.rate)}</b></div></div>
     <div class="t-wrap"><table class="rep-cardtable"><thead><tr><th>${t('subject')}</th><th>${t('assignTeacher')}</th><th>${t('percent')}</th><th>${t('mastery').replace('{m}',N(MASTERY_THRESHOLD))}</th><th>${t('finalGrade')}</th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="card-pad rep-cardfoot">
-      <div><b>${t('avgScore')}: </b><span class="num" style="font-weight:800">${avg!=null?pct2(avg)+' · '+Q.gradeWord(avg):'—'}</span></div>
+      <div><b>${t('avgScore')}: </b><span class="num" style="font-weight:800">${avg!=null?pct2(avg)+(DB.lang==='ar'?'، ':' · ')+Q.gradeWord(avg):'—'}</span></div>
       <div class="small muted">${t('repPrincipalSig',repPrincipalGender())}: ____________</div></div>
     <div class="card-pad no-print rep-cardacts">
       <button class="btn btn-ghost btn-sm" onclick="exportReportCard('${s.id}')">${icon('download',{size:14})} ${t('exportCsv')}</button>
@@ -8517,7 +8585,7 @@ function repSplit(cls){
   const side=vhNth(studs.map(x=>{ const d=repStudentData(x);
     return `<button class="rep-side ${x.id===sel?'on':''}" data-fk="rep:side:${x.id}"${x.id===sel?' aria-current="true"':''} onclick="DB.ui.repStudent='${x.id}';render()">
       <span class="rep-side-av" style="${avStyle(x.id)}" aria-hidden="true">${esc(initials(personName(x)))}</span>
-      <span class="rep-side-m"><b>${esc(personName(x))}</b><small class="num muted">${d.avg!=null?pct2(d.avg):'—'}${d.printed?'':' · '+t('repNotPrinted')}</small></span></button>`; }),studs.map(x=>recIx(DB.students,x))).join('');
+      <span class="rep-side-m"><b>${esc(personName(x))}</b><small class="num muted">${d.avg!=null?pct2(d.avg):'—'}${d.printed?'':(DB.lang==='ar'&&d.avg!=null?'، ':' · ')+t('repNotPrinted')}</small></span></button>`; }),studs.map(x=>recIx(DB.students,x))).join('');
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): each student in the side list keeps focus across the render it makes (data-fk rep:side:‹id›, §focus); «رجوع للقائمة» leaves the split (no key). Was: no key
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): the student whose card is shown says so (aria-current="true", the teacher's thread-list form). Was: the choice seen only (.on)
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-18; Q159 (a)): «رجوع للقائمة» passes itself (repBackList(this)), so focus returns to the roster row's button. Was: repBackList()
@@ -8550,7 +8618,7 @@ function repMatrix(cls){
 function repQueue(cls){
   const subs=Q.classSubjects(cls), studs=Q.classStudents(cls.id), items=[];
   // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D7; Q178 (a), SC3-D4's rule, the second review X2): two subjects of one name — each «فتح سجلّ المعلّم/ة — ‹subject›» ends with its number among the rows that read the same (actNo, by the subject's place in DB.subjects). Was: alike
-  const remNm=sub=>t('repRemind',sub.teacher?genderOf(sub.teacher.id):null)+' — '+subjectName(sub);
+  const remNm=sub=>t('repRemind',sub.teacher?genderOf(sub.teacher.id):null)+': '+subjectName(sub); // 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q300 (a), R1): a colon after the action, «فتح سجلّ المعلّم: ‹المادة›» / "Open teacher record: ‹subject›". Was: the em dash
   const remNo=actNo(subs.map(sub=>studs.some(s=>Q.studentSubjectPct(s,sub.id)==null)?remNm(sub):null),subs.map(sub=>recIx(DB.subjects,sub)));
   subs.forEach((sub,ri)=>{ if(studs.some(s=>Q.studentSubjectPct(s,sub.id)==null))
     items.push({w:100,glyph:icon('alert',{size:14}),title:t('repUngraded').replace('{s}',esc(subjectName(sub))),
@@ -8607,10 +8675,10 @@ function repToolbar(cls){
   const secNo=actNo(DB.classes.map(c=>clsLabel(c.name))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): two sections of one name — the chip gains aria-label «‹section› (٢)», on those chips only (the stored order). Was: the section's name on both
   const chips=DB.classes.map((c,ci)=>`<button class="cls-chip ${cls.id===c.id?'on':''}" aria-pressed="${cls.id===c.id}"${secNo[ci]?` aria-label="${esc(clsLabel(c.name)+secNo[ci])}"`:''} data-fk="rep:sec:${c.id}" onclick="repSetSection('${c.id}')">${esc(clsLabel(c.name))}</button>`).join('');
   const view=DB.ui.repView==='matrix'?'matrix':'list';
-  return `<div class="page-head"><div><h1>${t('reports')}</h1><p class="muted">${esc(clsLabel(cls.name))} · ${esc(tx(DB.currentTerm))} · ${repYear()}</p></div><span class="dash-demo">${t('demoData')}</span></div>
+  return `<div class="page-head"><div><h1>${t('reports')}</h1><p class="muted">${esc(clsLabel(cls.name))} · ${esc(tx(DB.currentTerm))}${DB.lang==='ar'?'، ':' · '}${repYear()}</p></div><span class="dash-demo">${t('demoData')}</span></div>
     <div class="rep-toolbar no-print">
       <div class="cls-chips">${chips}</div>
-      <input class="cls-search" placeholder="${t('repSearchPh')}" aria-label="${esc(t('repSearchPh'))}" value="${esc(viewQ('reports'))}" data-fk="rep:search" oninput="viewQSet('reports',this.value)">
+      <input class="cls-search" dir="auto" placeholder="${t('repSearchPh')}" aria-label="${esc(phName('repSearchPh'))}" value="${esc(viewQ('reports'))}" data-fk="rep:search" oninput="viewQSet('reports',this.value)">
       <div class="rep-tools">
         <button class="cls-toggle ${view==='list'?'on':''}" aria-pressed="${view==='list'}" data-fk="rep:view:list" onclick="repSetView('list')">${t('repViewList')}</button>
         <button class="cls-toggle ${view==='matrix'?'on':''}" aria-pressed="${view==='matrix'}" data-fk="rep:view:matrix" onclick="repSetView('matrix')">${t('repViewMatrix')}</button>
@@ -8651,7 +8719,8 @@ function admAnalytics(){
      الإتقان ‹n›٪ أو فوقه» / "Students at or above ‹n›% mastery". Was: «طلبة فوق حدّ الإتقان ‹n›٪» / "Students above ‹n›% mastery" */
   const masters=DB.students.filter(s=>{const a=Q.studentAvg(s);return a!=null&&kitGrade(a)>=MASTERY_THRESHOLD;}).length;
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-21, B-23; Q159 (a)): each chart is named by its card's heading (barChartSVG's label, lineChartSVG's label). Was: unnamed
-  return `
+  // 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q308 (a)): the page has a visible head with its <h1>, «الإحصاءات والتحليلات» / "Analytics" (the key analytics), in the form of every other school page (.page-head). Was: no head and no h1
+  return `<div class="page-head"><div><h1>${t('analytics')}</h1></div></div>
   <div class="grid g3" style="margin-bottom:1.1rem">
     ${statCard(icon('graduation',{size:22}),'var(--green-soft)','var(--green)',N(masters)+' / '+N(DB.students.length),DB.lang==='ar'?`طلبة عند حدّ الإتقان ${N(MASTERY_THRESHOLD)}٪ أو فوقه`:`Students at or above ${N(MASTERY_THRESHOLD)}% mastery`)}
     ${statCard(icon('percent',{size:22}),'var(--stat-tile)','var(--brand)',(x=>x!=null?pct2(x):'—')(Q.subjectAvg(null,null)),DB.lang==='ar'?'المعدل العام للمدرسة':'School-wide average')}
@@ -8782,7 +8851,9 @@ function fmtPhone(p){ const d=toLatin(p).replace(/\D/g,''); if(d.length!==8)retu
 function acxSample(){ return `<span class="acx-sample">${t('sampleData')}</span>`; }
 function acxPending(msg){ return `<span class="acx-pending">${esc(msg||t('notDelivered'))}</span>`; }
 function acxNote(text,sample){ return `<div class="acx-note">${sample?acxSample():''}<span>${text}</span></div>`; }
-function fmtAt(iso){ if(!iso)return '—'; return `${D(iso.slice(0,10))} · <span class="num" dir="ltr">${clockOf(iso)}</span>`; } // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a), PO1-D1): the stamp's time in the one clock form, «٧:٤٥ ص» / "7:45 AM" (accounts, the audit log, minutes, leave, staff history). Was: N(iso.slice(11,16)), «٠٧:٤٥»
+function fmtAt(iso){ if(!iso)return '—'; return `${D(iso.slice(0,10))}${DB.lang==='ar'?'، ':' · '}<span class="num" dir="ltr">${clockOf(iso)}</span>`; } // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): every stamp joins its date and its time with «،» in Arabic («١٠ يونيو ٢٠٢٦، ٨:٤٧ ص»: a figure stands on both sides), English unchanged ("10 Jun 2026 · 8:47 AM"). Was: « · » in both. // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a), PO1-D1): the stamp's time in the one clock form, «٧:٤٥ ص» / "7:45 AM" (accounts, the audit log, minutes, leave, staff history). Was: N(iso.slice(11,16)), «٠٧:٤٥»
+/* 2026-12-13 PO2 (DECISIONS-PO2 PO2-D13): the identity log's stamp no longer sits in a dir="ltr" wrapper (acctDetail): with «،» the
+   wrapper drew the comma beside the day's number; the clock keeps its own dir="ltr" inside fmtAt. Was: <span … dir="ltr">. */
 function staffStateTag(state,g){ // D1: g = the teacher's gender — «غير مدعوّة» beside a woman (owner Q9 A)
   const m={active:['acx-tag-on','stateActive'],pending:['acx-tag-pend','statePendingInvite'],notinvited:['acx-tag-none','stateNotInvited'],revokepending:['acx-tag-pend','stateRevokePending']};
   const x=m[state]||m.notinvited; return `<span class="acx-tag ${x[0]}">${t(x[1],g)}</span>`;
@@ -8803,17 +8874,18 @@ function distStateTag(state){
 function acctInviteClose(){ DB.ui.acctInvite=false; render(); fkFocus('acct:invite'); }
 /* 2026-12-11 PO1 (DECISIONS-PO1 §2; the owner's addition); case (5): the sections field's placeholder follows the data's section form,
    «مثال: الصف الخامس، شعبة أ» / "e.g. Grade 5 · Section A" (the English as every English screen draws a section, clsLabel).
+   2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q297 (a)): the English placeholder follows the new label, "e.g. Grade 5, Section A". Was: "e.g. Grade 5 · Section A"
    Was: «مثال: الصف الخامس — شعبة أ» / "e.g. Grade 5 — Section A" */
 function acctInviteForm(){
   const ivNo=optNo(DB.subjects,s=>subjectName(s)); // 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D9; Q178 (a), SC3-D7's rule): two subjects of one name — each option ends with its number (optNo). Was: alike
   const subOpts=DB.subjects.map((s,i)=>`<option value="${s.id}">${esc(subjectName(s))}${ivNo[i]}</option>`).join('');
   return `<div class="acx-form card card-pad">
     <div class="grid g2">
-      <div class="field"><label for="inv_name">${t('name')}</label><input id="inv_name" placeholder="أ. الاسم الثلاثي"></div>
+      <div class="field"><label for="inv_name">${t('name')}</label><input id="inv_name" dir="auto" placeholder="أ. الاسم الثلاثي"></div>
       <div class="field"><label for="inv_civil">${t('civilId')}</label><input id="inv_civil" dir="ltr" style="text-align:start" placeholder="2XXXXXXXXX4" inputmode="numeric"></div>
       <div class="field"><label for="inv_phone">${t('phoneOnFile')}</label><input id="inv_phone" dir="ltr" style="text-align:start" placeholder="9XXXXXXX" inputmode="numeric"></div>
       <div class="field"><label for="inv_sub">${t('subject')}</label><select id="inv_sub">${subOpts}</select></div>
-      <div class="field" style="grid-column:1/-1"><label for="inv_sec">${t('sectionsField')}</label><input id="inv_sec" placeholder="${DB.lang==='ar'?'مثال: الصف الخامس، شعبة أ':'e.g. Grade 5 · Section A'}"></div>
+      <div class="field" style="grid-column:1/-1"><label for="inv_sec">${t('sectionsField')}</label><input id="inv_sec" dir="auto" placeholder="${DB.lang==='ar'?'مثال: الصف الخامس، شعبة أ':'e.g. Grade 5, Section A'}"></div>
     </div>
     <div class="acx-hint">${t('inviteFromFile')}</div>
     <div class="modal-acts">
@@ -8849,7 +8921,7 @@ function qCivilField(civil,key,nm){
   const shown=(revealed&&full)?`<span class="acx-mask" dir="ltr">${N(full)}</span> ${acxSample()}`:maskCivil(civil);
   const w=revealed?(DB.lang==='ar'?'إخفاء':'Hide'):(DB.lang==='ar'?'إظهار':'Show');
   return `<span class="acct-f acct-f-civ"><span class="acct-f-l">${t('civilIdPlain')}</span><span class="acct-f-v">${shown}</span>`
-    +`<button class="acct-reveal" aria-label="${esc(nm?`${w} — ${nm}`:w)}" data-fk="acq:reveal:${key}" onclick="acctToggleReveal('${key}')">${w}</button></span>`;
+    +`<button class="acct-reveal" aria-label="${esc(nm?`${w}: ${nm}`:w)}" data-fk="acq:reveal:${key}" onclick="acctToggleReveal('${key}')">${w}</button></span>`; // 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q300 (a), R1): a colon after the action, «إظهار: ‹الاسم›» / "Show: ‹name›". Was: the em dash
 }
 /* 2026-11-20 P11c (DECISIONS-P11c §1, §1.3; C20; plan §8 school, Accounts §6): each item keeps `name` as written (agree's G1
    reads it) and gains `sortKey` (a person's kitNameKey 'en', a section's label); the ties sort as before in Arabic and by sortKey
@@ -8940,7 +9012,7 @@ function acctRecords(){
    visible text and in the title. Was: joinBi («، » in Arabic) in both */
 function compactScope(names){
   if(!names.length)return '—';
-  const sep=DB.lang==='ar'?' · ':', ';
+  const sep=' · '; // 2026-12-13 PO2 (DECISIONS-PO2 §5, PO2-D10; owner Q297 (a)): « · » between full labels in English too, since the English label now holds a comma itself ("Grade 5, Section A · Grade 5, Section B"), as PO1 did for the Arabic. In the visible text and in the title. Was: DB.lang==='ar'?' · ':', '
   if(names.length<=2)return names.map(esc).join(sep); // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (d); B-33, A-31): the language's own separator (joinBi). Was: .join('، ') here and in the title
   return `<span title="${esc(names.join(sep))}">${t('scopeSectionsN')}: ${N(names.length)}</span>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the number after a colon. Was: ${N(names.length)} ${t('scopeSectionsN')}
 }
@@ -9007,7 +9079,7 @@ function acctDetail(key){
   }else return '';
   const revealed=DB.ui.acctReveal===key;
   const logs=Q.accountAudit().filter(e=>e.ref===key);
-  const logHtml=logs.length?logs.map(e=>`<div class="acct-idlog-row"><span class="acct-il-a">${t(e.action,refGender(e.ref))}</span><span class="acct-il-r">${e.sample?acxSample():`<span class="acx-live">${t('sessionEntry')}</span>`} <span class="small muted num" dir="ltr">${fmtAt(e.at)}</span></span></div>`).join(''):`<div class="muted small">${t('noIdentityEvents')}</div>`;
+  const logHtml=logs.length?logs.map(e=>`<div class="acct-idlog-row"><span class="acct-il-a">${t(e.action,refGender(e.ref))}</span><span class="acct-il-r">${e.sample?acxSample():`<span class="acx-live">${t('sessionEntry')}</span>`} <span class="small muted num">${fmtAt(e.at)}</span></span></div>`).join(''):`<div class="muted small">${t('noIdentityEvents')}</div>`;
   const av=kind==='section'?sectionInitials(name):initials(name);   // 2026-11-20 P11c (DECISIONS-P11c §1.3; C13): a section keeps today's letters, a person takes P8. Was: initials(name) for both
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; Q172 (a)): the avatar letters are hidden from screen readers (aria-hidden); the name beside them is read. Was: read aloud
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; Q171 (a)): the username row's label follows the record's kind, as the third box's does
@@ -9049,7 +9121,7 @@ function acctRecordsSection(){
   const chip=(id,label)=>`<button class="acct-chip${flt===id?' on':''}" aria-pressed="${flt===id}" data-fk="acct:flt:${id}" onclick="acctSetFilter('${id}')">${label}: <span class="acct-chip-n num">${N(cnt[id])}</span></button>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a); the SC1 review): a count beside a noun in a chip, after a colon («المعلّمون: ٥» / "Teachers: 5"); the count keeps its .acct-chip-n span. Was: ${label} <span class="acct-chip-n num">…</span> («المعلّمون ٥»)
   const chips=`<div class="acct-chips">${chip('all',t('filterAll'))}${chip('needs',t('filterNeedsAction'))}${chip('teachers',t('grpTeachers'))}${chip('guardians',t('grpGuardians'))}${chip('sections',t('grpSections'))}</div>`;
   const tools=`<div class="acct-rec-tools">
-    <input id="acctSearch" placeholder="${t('recSearchPh')}" aria-label="${esc(t('recSearchPh'))}" value="${esc(viewQ('accounts'))}" data-fk="acct:search" oninput="viewQSet('accounts',this.value)">
+    <input id="acctSearch" dir="auto" placeholder="${t('recSearchPh')}" aria-label="${esc(phName('recSearchPh'))}" value="${esc(viewQ('accounts'))}" data-fk="acct:search" oninput="viewQSet('accounts',this.value)">
     <button class="btn btn-ghost btn-sm" data-fk="acct:invite" aria-expanded="${!!DB.ui.acctInvite}" onclick="DB.ui.acctInvite=!DB.ui.acctInvite;render()">${icon('plus',{size:14})} ${t('addTeacherInvite')}</button></div>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (a); A-7, Q147 (a)): the ＋ glyph is gone from the words; the button draws icon('plus') before them. Was: ${t('addTeacherInvite')} (its ＋ in the words)
   const groups=[['teachers',t('grpTeachers')],['guardians',t('grpGuardians')],['sections',t('grpSections')]];
   const sel=DB.ui.acctSel;
@@ -9065,7 +9137,7 @@ function acctRecordsSection(){
     const rows=g.map(r=>`<tr class="acct-row${sel===r.key?' on':''}" onclick="acctSelect('${r.key}')">
       <td><button class="row-go" data-fk="acct:row:${r.key}"${acLbl.get(r.key)?` aria-label="${esc(acLbl.get(r.key))}"`:''} aria-expanded="${sel===r.key}" onclick="event.stopPropagation();acctSelect('${r.key}')"><b>${esc(r.name)}</b></button></td><td>${r.roleHtml}</td><td class="small">${r.scopeHtml}</td>
       <td>${r.stateHtml}</td><td class="small" style="white-space:nowrap">${r.lastHtml}</td></tr>`).join('');
-    return `<tbody class="acct-grp"><tr class="acct-grp-h"><td colspan="5"><b>${label}</b> <span class="muted small">· ${t('itemsN')}: ${N(g.length)}${needs?` · ${t('filterNeedsAction')}: ${N(needs)}`:''}</span></td></tr>${rows}</tbody>`;
+    return `<tbody class="acct-grp"><tr class="acct-grp-h"><td colspan="5"><b>${label}</b> <span class="muted small">· ${t('itemsN')}: ${N(g.length)}${needs?`${DB.lang==='ar'?'، ':' · '}${t('filterNeedsAction')}: ${N(needs)}`:''}</span></td></tr>${rows}</tbody>`;
   }).join('');
   const table=`<div class="t-wrap"><table class="acct-table"><thead><tr><th>${t('name')}</th><th>${t('colRoleSubject')}</th><th>${t('colScope')}</th><th>${t('acctState')}</th><th>${t('colLastEvent')}</th></tr></thead>${groupHtml||`<tbody><tr><td colspan="5" class="card-pad">${emptyState()}</td></tr></tbody>`}</table></div>`;
   const detail=sel?`<div class="acct-detail-wrap">${acctDetail(sel)}</div>`:'';
@@ -9105,11 +9177,12 @@ function admAccounts(){
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-18, B-18, B-34; Q159 (a)): the «بانتظار قرارك» tile's words are a real button (.row-go, drawn as the text was), named by them
      and keyed (acct:pending); the tile keeps its click for the pointer; both scroll to the queue (acctQueueGo), at once under reduced motion.
      The three folds say whether they are open (aria-expanded). Was: the tile's div click only, always a smooth scroll; no aria-expanded */
+  // 2026-12-13 PO2 (DECISIONS-PO2 §7; survey B §B.4): the «بانتظار قرارك» button's name holds its count, «بانتظار قرارك: ‹n›» / "Awaiting your decision: ‹n›" (the count is drawn in a sibling the button does not hold). Was: named by its words alone
   const strip=`<div class="dash-stats acct-strip">
     ${ds(t('covTeachersActive'),`${N(tActive)} ${t('coverageOf')} ${N(staff.length)}`)}
     ${ds(t('covGuardiansActive'),`${N(cov.activated)} ${t('coverageOf')} ${N(cov.total)}`)}
     ${ds(t('covSectionsDist'),`${N(secDist)} ${t('coverageOf')} ${N(secs.length)}`)}
-    <div class="ds acct-ds-link" onclick="acctQueueGo()"><div class="ds-v num">${N(qDecide.length)}</div><div class="ds-l"><button class="row-go" data-fk="acct:pending" onclick="event.stopPropagation();acctQueueGo()">${t('covPending')}</button></div></div>
+    <div class="ds acct-ds-link" onclick="acctQueueGo()"><div class="ds-v num">${N(qDecide.length)}</div><div class="ds-l"><button class="row-go" data-fk="acct:pending" aria-label="${esc(t('covPending'))}: ${N(qDecide.length)}" onclick="event.stopPropagation();acctQueueGo()">${t('covPending')}</button></div></div>
   </div>`;
   // (2) بحاجة إلى إجراء — decisions/tasks, then a quieter collapsible awaiting-server block
   const qRow=it=>`<div class="acct-q-row">
@@ -9123,7 +9196,7 @@ function admAccounts(){
   const awaitBlock=qAwait.length?`<div class="acct-await">
     <button class="acct-collapse acct-await-h" data-fk="acct:await" aria-expanded="${!!awOpen}" onclick="DB.ui.acctAwaitOpen=!DB.ui.acctAwaitOpen;render()">
       <span class="acct-collapse-t">${t('qGroupAwaiting')}</span>
-      <span class="acct-collapse-sub muted">${t('itemsN')}: ${N(qAwait.length)} · ${t('qGroupAwaitingSub')}</span>
+      <span class="acct-collapse-sub muted">${t('itemsN')}: ${N(qAwait.length)}${DB.lang==='ar'?'، ':' · '}${t('qGroupAwaitingSub')}</span>
       <span class="acct-caret${awOpen?' open':''}">${icon('chevronDown',{size:16})}</span></button>
     ${awOpen?`<div class="acx-legend">${t('acctWaitLegend')}</div><div class="acct-q-list acct-await-list">${qAwait.map(qRow).join('')}</div>`:''}
   </div>`:'';
@@ -9146,10 +9219,10 @@ function admAccounts(){
      rows are not in stamp order) */
   const latest=audit.reduce((a,e)=>!a||String(e.at||'')>String(a.at||'')?e:a,null);
   const auOpen=DB.ui.acctAuditOpen;
-  const auHead=`${t('auditEventsN')}: ${N(audit.length)}${latest?` · ${t('auditLatest')}: ${t(latest.action,refGender(latest.ref))} (${fmtAt(latest.at)})`:''}`; // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, admAccounts' audit head; Q264): the latest entry's time in parentheses. Was: « — ‹الوقت›»
+  const auHead=`${t('auditEventsN')}: ${N(audit.length)}${latest?`${DB.lang==='ar'?'، ':' · '}${t('auditLatest')} (${fmtAt(latest.at)}): ${t(latest.action,refGender(latest.ref))}`:''}`; // 2026-12-13 PO2 (DECISIONS-PO2 §5 form 4; owner Q295 (a), Q298 (a)): the stamp joins the label, «الأحداث: ٤، آخرها (١٠ يونيو ٢٠٢٦، ٨:٤٧ ص): ‹الإجراء›» / "Events: 4 · latest (10 Jun 2026 · 8:47 AM): ‹action›", so an action that ends in its own parentheses is not followed by a second pair; «،» in Arabic after the count. Was: «… · آخرها: ‹الإجراء› (‹الوقت›)» // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, admAccounts' audit head; Q264): the latest entry's time in parentheses. Was: « — ‹الوقت›»
   const auRows=audit.map(a=>`<tr class="${a.sample?'':'acx-au-live'}">
     <td>${esc(auditActor(a))}</td><td>${t(a.action,refGender(a.ref))}${a.sample?' '+acxSample():` <span class="acx-live">${t('sessionEntry')}</span>`}</td>
-    <td class="small">${auditTargetHTML(a)}</td><td class="small" style="white-space:nowrap">${fmtAt(a.at)}</td></tr>`).join(''); // 2026-11-20 P11c (DECISIONS-P11c §1.3): the actor (auditActor) and the target (auditTargetHTML) in the reader's language; Arabic as before. Was: esc(a.target)
+    <td class="small tw-own"${ownAt(auditTargetOwn(a))}>${auditTargetHTML(a)}</td><td class="small" style="white-space:nowrap">${fmtAt(a.at)}</td></tr>`).join(''); // 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-f): the target cell keeps its own direction in both languages (ownAt of the text it draws) and stays on the page's side (.tw-own). Was: <td class="small"> // 2026-11-20 P11c (DECISIONS-P11c §1.3): the actor (auditActor) and the target (auditTargetHTML) in the reader's language; Arabic as before. Was: esc(a.target)
   const auditCard=`<div class="card"><button class="acct-collapse" data-fk="acct:audit" aria-expanded="${!!auOpen}" onclick="DB.ui.acctAuditOpen=!DB.ui.acctAuditOpen;render()">
     <span class="acct-collapse-t">${t('acctAudit')}</span><span class="acct-collapse-sub muted">${auHead}</span><span class="acct-caret${auOpen?' open':''}">${icon('chevronDown',{size:16})}</span></button>
     ${auOpen?`<div class="t-wrap"><table><thead><tr><th>${t('actor')}</th><th>${t('action')}</th><th>${t('target')}</th><th>${t('when')}</th></tr></thead><tbody>${auRows}</tbody></table></div>`:''}</div>`;
@@ -9282,8 +9355,9 @@ function ttSectionGrid(sectionId){
       let inner;
       if(cell){ const sub=Q.sub(cell.subjectId), tt=Q.tch(cell.teacherId);
         // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S1; Q159 (a)'s principle): a filled cell is named as its empty sibling, by its day and period, then what it holds («‹day› — الحصة ‹period›: ‹subject› · ‹teacher›»); its text is drawn as before. Was: named by its text alone
-        inner=`<button class="tt-cell filled${open?' on':''}" aria-label="${esc(dayName(d))} — ${t('schedPeriodN')} ${esc(periodOrd(p))}: ${sub?esc(subjectName(sub)):'—'} · ${tt?esc(personName(tt)):'—'}" data-fk="tt:cell:${key}" aria-expanded="${open}" onclick="ttOpenCell('${key}',this)"><span class="tt-c-top"><span class="cls-dot" style="background:${sub?sub.color:'var(--gray)'}"></span>${sub?esc(subjectName(sub)):'—'}</span><span class="tt-c-tch">${tt?esc(personName(tt)):'—'}</span></button>`;
-      } else inner=`<button class="tt-cell empty${open?' on':''}" data-fk="tt:cell:${key}" aria-expanded="${open}" onclick="ttOpenCell('${key}',this)" aria-label="${esc(dayName(d))} — ${t('schedPeriodN')} ${esc(periodOrd(p))}">+</button>`;
+        // 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q300 (a), R2): a timetable cell's name joins the day and the period with « · », «‹اليوم› · الحصة ‹الأولى›[: ‹المادة› · ‹المعلّم›]» / "‹Sun› · Period ‹1›[: …]" (the Arabic period is a word); the lone «—» for a missing subject or teacher stays. Was: the em dash after the day
+        inner=`<button class="tt-cell filled${open?' on':''}" aria-label="${esc(dayName(d))} · ${t('schedPeriodN')} ${esc(periodOrd(p))}: ${sub?esc(subjectName(sub)):'—'} · ${tt?esc(personName(tt)):'—'}" data-fk="tt:cell:${key}" aria-expanded="${open}" onclick="ttOpenCell('${key}',this)"><span class="tt-c-top"><span class="cls-dot" style="background:${sub?sub.color:'var(--gray)'}"></span>${sub?esc(subjectName(sub)):'—'}</span><span class="tt-c-tch">${tt?esc(personName(tt)):'—'}</span></button>`;
+      } else inner=`<button class="tt-cell empty${open?' on':''}" data-fk="tt:cell:${key}" aria-expanded="${open}" onclick="ttOpenCell('${key}',this)" aria-label="${esc(dayName(d))} · ${t('schedPeriodN')} ${esc(periodOrd(p))}">+</button>`;
       // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): each cell keeps focus across the render it makes, filled or empty (data-fk tt:cell:‹section›:‹day›:‹period›, §focus); the picker's choices close it (back to the cell is SC2 stage 3's pickers). Was: no key
       tds+=`<td>${inner}${open?ttCellPicker(sectionId,d,p):''}</td>`;
     }
@@ -9328,7 +9402,8 @@ function mnAgendaList(m,canEdit){
   const list=m.agenda||[];
   if(!list.length) return `<div class="st-empty muted">${t('mnNoAgenda')}</div>`;
   const agNo=actNo(list.map(a=>a.item)); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): two items that read the same — each ✕ ends with its number among them («حذف — ‹item› (٢)», actNo). Was: «حذف — ‹item›» on both
-  return `<ol class="mn-agenda">${list.map((a,i)=>`<li><span class="mn-ag-t">${esc(a.item)}</span>
+  // 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-b4): an agenda item keeps its own direction in both languages (ownAt on its span). Was: no dir
+  return `<ol class="mn-agenda">${list.map((a,i)=>`<li><span class="mn-ag-t"${ownAt(a.item)}>${esc(a.item)}</span>
     ${canEdit?`<button class="x no-print" title="${t('delete')}" aria-label="${esc(delName(a.item+agNo[i]))}" onclick="modalConfirm('agendaDel','${m.id}',${i})">${icon('x',{size:14})}</button>`:''}</li>`).join('')}</ol>`;
 } // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q159 (a)): the ✕ asks first, naming the item (modalConfirm 'agendaDel' → A.removeAgendaItem). Was: onclick="A.removeAgendaItem('${m.id}',${i})"
 // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-39, B-29; Q159 (a)): the ✕ is named by its item («حذف — ‹item›», the teacher's delName). Was: «حذف» in every row
@@ -9346,9 +9421,10 @@ function mnDetail(id){
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a); the SC1 review): the attendees section's count after a colon
      («الحضور: ٥» / "Attendees: 5"); the number keeps its place at the head's end (.st-sec-h spaces its two parts apart). Was:
      ${t('mnAttendees')} <span class="num">${N(att.length)}</span> («الحضور ٥») */
+  /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-b1, A-b2): the minute's title and its text keep their own direction in both languages (ownAt) and stay on the page's side (.tw-own); a minute with no text draws its muted line as before. Was: no dir */
   return `<div class="st-detail mn-detail" id="mn-print-area">
     <div class="st-head">
-      <div class="st-head-m"><h3>${esc(m.title)}</h3>
+      <div class="st-head-m"><h3 class="tw-own"${ownAt(m.title)}>${esc(m.title)}</h3>
         <div class="st-head-sub"><span class="dir-tag">${esc(mnKindLabel(m.kind))}</span>
           <span class="muted num">${D(m.date)}</span>${m.sample?acxSample():''}</div></div>
       ${canEdit?`<button class="btn btn-ghost btn-sm no-print" onclick="modalMinute('${m.id}')">${t('edit')}</button>`:''}
@@ -9363,8 +9439,8 @@ function mnDetail(id){
           ${canEdit?`<button class="btn btn-ghost btn-sm no-print" onclick="modalMinuteAgenda('${m.id}')">${t('mnAddItem')}</button>`:''}</div>
         ${mnAgendaList(m,canEdit)}</div>
       <div class="st-sec"><div class="st-sec-h">${t('mnBody')}</div>
-        <div class="mn-body">${m.body?esc(m.body):`<span class="muted">${t('mnNoBody')}</span>`}</div></div>
-      <div class="mn-foot muted">${t('mnRecordedBy',genderOf(m.recordedBy))} ${nameBdi(by)} · ${fmtAt(m.recordedAt)}</div>
+        ${m.body?`<div class="mn-body tw-own"${ownAt(m.body)}>${esc(m.body)}</div>`:`<div class="mn-body"><span class="muted">${t('mnNoBody')}</span></div>`}</div>
+      <div class="mn-foot muted">${t('mnRecordedBy',genderOf(m.recordedBy))} ${nameBdi(by)}${DB.lang==='ar'?'، ':' · '}${fmtAt(m.recordedAt)}</div>
       <div class="acx-note no-print"><span>${t('mnPrintNote')}</span></div>
       <div class="mn-dist no-print">${acxPending()}
         <button class="btn btn-ghost btn-sm" data-fk="mn:dist:${m.id}" onclick="A.distributeMinute('${m.id}')">${t('mnDistribute')}</button></div>
@@ -9396,12 +9472,12 @@ function modalMinute(editId){
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-20; Q159 (a)): each label is tied to its field (for); the attendees are a group of boxes, a fieldset named by its legend
      (drawn as the label was). Was: the labels not tied; <div class="field"><label>الحضور</label> over the boxes */
   openModal(editId?t('mnEdit'):t('mnNew'),`
-    <div class="field"><label for="mn_title">${t('mnTitleLbl')}</label><input id="mn_title" value="${m?esc(m.title):''}"></div>
+    <div class="field"><label for="mn_title">${t('mnTitleLbl')}</label><input id="mn_title" dir="auto" value="${m?esc(m.title):''}"></div>
     <div class="field"><label for="mn_date">${t('mnDate')}</label><input id="mn_date" type="date" value="${m?esc(m.date):esc(nextSchoolDay(TODAY))}"></div>
     <div class="field"><label for="mn_kind">${t('mnKind')}</label><select id="mn_kind">${kOpts}</select></div>
     <fieldset class="field"><legend>${t('mnAttendees')}</legend><div class="mn-cbs">${boxes}</div></fieldset>
     <div class="acx-note"><span>${t('mnAttNote')}</span></div>
-    <div class="field"><label for="mn_body">${t('mnBody')}</label><textarea id="mn_body" rows="6" oninput="autoGrow(this)">${m?esc(m.body):''}</textarea></div>
+    <div class="field"><label for="mn_body">${t('mnBody')}</label><textarea id="mn_body" dir="auto" rows="6" oninput="autoGrow(this)">${m?esc(m.body):''}</textarea></div>
     <div class="modal-acts"><button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button class="btn btn-primary" onclick="submitMinute(${editId?`'${editId}'`:'null'})">${t('save')}</button></div>`,null,['modalMinute',editId]); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q128 (a), Q129 (a)): opened with its opener and arguments (from), so render() draws it again (dlgRedraw) and its draft comes back. Was: openModal(title, body)
 }
@@ -9412,7 +9488,7 @@ function submitMinute(editId){
 }
 function modalMinuteAgenda(id){
   openModal(t('mnAddItem'),`
-    <div class="field"><label for="mn_item">${t('mnAgendaItem')}</label><input id="mn_item"></div>
+    <div class="field"><label for="mn_item">${t('mnAgendaItem')}</label><input id="mn_item" dir="auto"></div>
     <div class="modal-acts"><button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button class="btn btn-primary" onclick="A.addAgendaItem('${id}',(document.getElementById('mn_item')||{}).value)">${t('add')}</button></div>`,null,['modalMinuteAgenda',id]); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q128 (a), Q129 (a)): opened with its opener and arguments (from), so render() draws it again (dlgRedraw) and its draft comes back. Was: openModal(title, body)
 }
@@ -9422,8 +9498,8 @@ function modalReferReport(id){
   const who=mrvPerson(r.reporter,true); // 2026-11-20 P11c (DECISIONS-P11c §1): the reporter as shown. Was: mrvPerson(r.reporter)
   /* 2026-10-22 session D part D3 (DECISIONS-D3 §0/§7, English bidi): the reporter's name in <bdi> */
   openModal(t('mrvRefer'),`
-    <p class="muted small"><bdi>${esc(who?who.name:'—')}</bdi> · ${rpReasonLabel(r.reason)} · <span class="num">${D(r.reportedAt.slice(0,10))}</span></p>
-    <div class="field"><label for="rp_refer">${t('mrvReferLbl')}</label><textarea id="rp_refer" rows="4" oninput="autoGrow(this)"></textarea></div>
+    <p class="muted small"><bdi>${esc(who?who.name:'—')}</bdi> · ${rpReasonLabel(r.reason)}${DB.lang==='ar'?'، ':' · '}<span class="num">${D(r.reportedAt.slice(0,10))}</span></p>
+    <div class="field"><label for="rp_refer">${t('mrvReferLbl')}</label><textarea id="rp_refer" dir="auto" rows="4" oninput="autoGrow(this)"></textarea></div>
     <div class="modal-acts"><button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button class="btn btn-primary" onclick="A.referReport('${id}',(document.getElementById('rp_refer')||{}).value)">${t('mrvRefer')}</button></div>`,null,['modalReferReport',id]); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q128 (a), Q129 (a)): opened with its opener and arguments (from), so render() draws it again (dlgRedraw) and its draft comes back. Was: openModal(title, body)
 }
@@ -9447,13 +9523,14 @@ function admMinutes(){
   if(!v.can) return `${head}${band}<div class="card"><div class="card-pad muted">${t('mnNoAccess')}</div></div>`;
   const list=Q.minutes();
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the attendee and item counts after a colon. Was: <span class="num">${N(att)}</span> ${t('mnAttShort')} · <span class="num">${N(ag)}</span> ${t('mnAgShort')} («٥ حاضرًا», «٣ بندًا») */
+  // 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-b3): each row's title keeps its own direction in both languages (ownAt) and stays on the page's side (.tw-own: a flex item of the row's column). Was: no dir
   const rows=vhNth(list.map(m=>{
     const on=DB.ui.mnSel===m.id, att=(m.attendees||[]).length, ag=(m.agenda||[]).length;
     // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): the record shown says so (aria-current="true", the teacher's thread-list form). Was: the choice seen only (.on)
     // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): each record (mn:‹id›), and in its detail the print (mn:print:‹id›) and the distribute (mn:dist:‹id›) buttons, keep focus across the render they make (data-fk, §focus); «تعديل», «إضافة بند» and each item's ✕ open a dialog (no key). Was: no key
     return `<button class="st-row ${on?'on':''}" data-fk="mn:${m.id}"${on?' aria-current="true"':''} onclick="mnSelect('${m.id}')">
-      <span class="st-r-m"><b>${esc(m.title)}</b>
-        <small class="muted">${esc(mnKindLabel(m.kind))} · ${t('mnAttShort')}: <span class="num">${N(att)}</span> · ${t('mnAgShort')}: <span class="num">${N(ag)}</span></small></span>
+      <span class="st-r-m"><b class="tw-own"${ownAt(m.title)}>${esc(m.title)}</b>
+        <small class="muted">${esc(mnKindLabel(m.kind))} · ${t('mnAttShort')}: <span class="num">${N(att)}</span>${DB.lang==='ar'?'، ':' · '}${t('mnAgShort')}: <span class="num">${N(ag)}</span></small></span>
       <span class="st-r-no num">${D(m.date)}</span>
       <span class="dir-tag" aria-hidden="true">${esc(mnKindLabel(m.kind))}</span>
     </button>`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; B-30; Q159 (a)): the kind is read once — its tag, the same words as the line above it, is hidden from screen readers (aria-hidden); nothing seen changes. Was: read twice
@@ -9515,7 +9592,7 @@ function admDuty(){
     <span class="cov-day num">${dayName(d)}${DB.lang==='ar'?'، ':', '}${D(date)}</span></div>`;
   const span=Q.dutySpan();
   const tally=`<div class="card"><div class="card-h"><h3>${t('dutyTallyTitle')}</h3>
-      ${span?`<span class="muted tiny num">${t('dutySpan')}: ${rangeBi(D(span.from),D(span.to),arrowSep())} · ${t('dutyCountLbl')}: ${N(span.n)}</span>`:''}</div>
+      ${span?`<span class="muted tiny num">${t('dutySpan')}: ${rangeBi(D(span.from),D(span.to),arrowSep())}${DB.lang==='ar'?'، ':' · '}${t('dutyCountLbl')}: ${N(span.n)}</span>`:''}</div>
     <div class="card-pad"><div class="duty-tally">
       ${Q.dutyTally().map(x=>`<div class="duty-t"><span class="duty-t-n num">${N(x.count)}</span>
         <span class="duty-t-m">${esc(personName(x.teacher))}</span>
@@ -9527,11 +9604,14 @@ function admDuty(){
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): each «إزالة» is named by its teacher («إزالة — ‹teacher›», actName). Was: «إزالة» in every row
   // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): … and by the duty's kind, as the row's tag reads it («إزالة — ‹teacher› · مناوبة» / "Remove — ‹teacher› · Duty", dutyKindLabel; a teacher can hold a duty and a supervision on one date), and two rows that still read the same end with their number among them (actNo). Was: «إزالة — ‹teacher›»; plain «إزالة» for a teacher not found
   const dutyKeys=list.map(x=>{ const tt=Q.tch(x.personRef.id); return (tt?personName(tt):'—')+' · '+dutyKindLabel(x.kind); }), dutyNo=actNo(dutyKeys,list.map(x=>recIx(DB.duty,x))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): by the duty's place in the stored list
+  /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-c3): a duty's note keeps its own direction in both languages, in its own span
+     (ownSp); the kind, the dot and the note sit in one span, so the line stays one item of .acct-q-ctx's flex row and draws as before. A
+     duty with no note is unchanged. Was: ' · '+esc(x.note) as bare text of the row */
   const rows=list.length?list.map((x,xi)=>{
     const tt=Q.tch(x.personRef.id);
     return `<div class="acct-q-row">
       <div class="acct-q-main"><div class="acct-q-title">${esc(tt?personName(tt):'—')} ${x.sample?acxSample():''}</div>
-        <div class="acct-q-ctx">${esc(dutyKindLabel(x.kind))}${x.note?' · '+esc(x.note):''}</div></div>
+        <div class="acct-q-ctx">${x.note?`<span>${esc(dutyKindLabel(x.kind))} · ${ownSp(x.note)}</span>`:esc(dutyKindLabel(x.kind))}</div></div>
       <span class="dir-tag">${esc(dutyKindLabel(x.kind))}</span>
       <div class="acct-q-act">${acxPending()}
         <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('dutyRemove',dutyKeys[xi]+dutyNo[xi]))}" data-fk="duty:rm:${x.id}" onclick="A.removeDuty('${x.id}')">${t('dutyRemove')}</button></div>
@@ -9586,7 +9666,7 @@ function modalRecordLeave(){
     <div class="field"><label for="lv_type">${t('lvTypeLbl')}</label><select id="lv_type">${kOpts}</select></div>
     <div class="field"><label for="lv_from">${t('stFFrom')}</label><input id="lv_from" type="date" value="${esc(nextSchoolDay(TODAY))}"></div>
     <div class="field"><label for="lv_to">${t('stFTo')}</label><input id="lv_to" type="date" value="${esc(nextSchoolDay(TODAY))}"></div>
-    <div class="field"><label for="lv_note">${t('lvNoteLbl')}</label><input id="lv_note" placeholder="${t('absNotePh')}"></div>
+    <div class="field"><label for="lv_note">${t('lvNoteLbl')}</label><input id="lv_note" dir="auto" placeholder="${t('absNotePh')}"></div>
     <div class="acx-note"><span>${t('lvNoBalance')}</span></div>
     <div class="modal-acts"><button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button class="btn btn-primary" onclick="submitRecordLeave()">${t('save')}</button></div>`,null,['modalRecordLeave']); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q128 (a), Q129 (a)): opened with its opener and arguments (from), so render() draws it again (dlgRedraw) and its draft comes back. Was: openModal(title, body)
@@ -9608,11 +9688,12 @@ function lvDetail(id){
   const cov=abs?Q.absenceCoverage(abs.id):[];
   const by=lv.decidedBy?(adminNameOf(lv.decidedBy,lv.decidedBy)||lv.decidedBy):null;
   const covLine=abs
-    ? `<div class="st-kv"><span class="st-k">${t('lvLinkedAbs')}</span><span><span class="num">${abs.to&&abs.to!==abs.from?rangeBi(D(abs.from),D(abs.to),arrowSep()):D(abs.from)}</span> · ${t('lvCovRows')}: ${N(cov.length)}</span></div>`
+    ? `<div class="st-kv"><span class="st-k">${t('lvLinkedAbs')}</span><span><span class="num">${abs.to&&abs.to!==abs.from?rangeBi(D(abs.from),D(abs.to),arrowSep()):D(abs.from)}</span>${DB.lang==='ar'?'، ':' · '}${t('lvCovRows')}: ${N(cov.length)}</span></div>`
       +(cov.length?`<div class="lv-cov">${cov.map(e=>{const sec=Q.cls(e.sectionId);
-          return `<span class="lv-cov-i"><span class="num">${D(e.date)}</span> · ${t('schedPeriodN')} ${periodOrd(e.period)} · ${esc(sec?clsLabel(sec.name):'—')}${e.substituteId?' · '+nameBdi(personName(Q.tch(e.substituteId))):''}</span>`;}).join('')}</div>`:'')
+          return `<span class="lv-cov-i"><span class="num">${D(e.date)}</span>${DB.lang==='ar'?'، ':' · '}${t('schedPeriodN')} ${periodOrd(e.period)} · ${esc(sec?clsLabel(sec.name):'—')}${e.substituteId?' · '+nameBdi(personName(Q.tch(e.substituteId))):''}</span>`;}).join('')}</div>`:'')
     : `<div class="st-kv"><span class="st-k">${t('lvLinkedAbs')}</span><span class="muted">${t('lvNoAbs')}</span></div>`;
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, lvDetail's period label below; Q264 case 7): «من – إلى» / "From – To" with the en dash the period's value uses (rangeBi). Was: the em dash */
+  /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-c1, A-c5): the leave's note and its decision note keep their own direction in both languages (ownAt) and stay on the page's side (.tw-own: a flex item of the row). Was: no dir */
   return `<div class="st-detail"><div class="st-head">
       <div class="st-head-m"><h3>${esc(tt?personName(tt):'—')}</h3>
         <div class="st-head-sub"><span class="dir-tag">${esc(kindLabel(lv.type))}</span>${kindConsumesTag(lv.type)}
@@ -9622,9 +9703,9 @@ function lvDetail(id){
     <div class="card-pad">
       <div class="st-kv"><span class="st-k">${t('stFFrom')} – ${t('stFTo')}</span><span class="num">${rangeBi(D(lv.from),D(lv.to),arrowSep())}</span></div>
       <div class="st-kv"><span class="st-k">${t('lvSubmitted')}</span><span class="num">${lvAt(lv.submittedAt)}</span></div>
-      ${lv.note?`<div class="st-kv"><span class="st-k">${t('lvNoteLbl')}</span><span>${esc(lv.note)}</span></div>`:''}
-      ${by?`<div class="st-kv"><span class="st-k">${t('lvDecidedBy')}</span><span>${nameBdi(by)} · <span class="num">${lvAt(lv.decidedAt)}</span></span></div>`:''}
-      ${lv.decisionNote?`<div class="st-kv"><span class="st-k">${t('lvDecisionNote')}</span><span>${esc(lv.decisionNote)}</span></div>`:''}
+      ${lv.note?`<div class="st-kv"><span class="st-k">${t('lvNoteLbl')}</span><span class="tw-own"${ownAt(lv.note)}>${esc(lv.note)}</span></div>`:''}
+      ${by?`<div class="st-kv"><span class="st-k">${t('lvDecidedBy')}</span><span>${nameBdi(by)}${DB.lang==='ar'?'، ':' · '}<span class="num">${lvAt(lv.decidedAt)}</span></span></div>`:''}
+      ${lv.decisionNote?`<div class="st-kv"><span class="st-k">${t('lvDecisionNote')}</span><span class="tw-own"${ownAt(lv.decisionNote)}>${esc(lv.decisionNote)}</span></div>`:''}
       ${covLine}
       <div class="acx-note"><span>${t('lvNotifyStub',genderOf(lv.personRef.id))}</span></div>
     </div></div>`;
@@ -9638,7 +9719,7 @@ function mrvSetRepFilter(v){ DB.ui.mrvRepFilter=v; render(); }
    not the box, so the box keeps the page's alignment and the Arabic page renders as before. .mrv-ctx-meta is a flex row:
    the run «· <name> · <role> ·» stays ONE flex item (a plain span) — a bare <bdi> would split it and add the row's gap. */
 function mrvCtxRow(x,hit,g){
-  return `<div class="mrv-ctx-row${hit?' mrv-hit':''}"><div class="mrv-ctx-meta">${hit?`<b>${t('mrvReportedMsg')}</b>`:''}<span>${hit?' · ':''}<bdi>${esc(lineSender(x))}</bdi> · ${esc(mrvRoleWord(x.role,g))} · </span><span class="num" dir="ltr">${clockOf(x.time)}</span> ${D((x.time||'').slice(0,10))}</div><div class="mrv-ctx-text"><span dir="auto">${esc(x.text)}</span></div></div>`; // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): a saved copy row's time in the one clock form. Was: N((x.time||'').slice(11,16))
+  return `<div class="mrv-ctx-row${hit?' mrv-hit':''}"><div class="mrv-ctx-meta">${hit?`<b>${t('mrvReportedMsg')}</b>`:''}<span>${hit?' · ':''}<bdi>${esc(lineSender(x))}</bdi> · ${esc(mrvRoleWord(x.role,g))}${DB.lang==='ar'?'، ':' · '}</span><span class="num" dir="ltr">${clockOf(x.time)}</span> ${D((x.time||'').slice(0,10))}</div><div class="mrv-ctx-text"><span dir="auto">${esc(x.text)}</span></div></div>`; // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): a saved copy row's time in the one clock form. Was: N((x.time||'').slice(11,16))
 }
 /* 2026-11-20 P11c (DECISIONS-P11c §1; plan §8 school, Message review 7774): the sender of a saved line — in Arabic the copied name as
    before; in English the record behind senderId as shown (personById → personName), the copied name when no record is found.
@@ -9650,7 +9731,7 @@ function lineSender(x){ return DB.lang==='ar'?x.sender:(personName(personById(x.
    report's reporter, the blocked attempt's sender) and the date and time as the row draws them («‹person› · ١٤ يونيو ٢٠٢٦ · ٠٩:٣٥»; «—» for a
    person not found). mrvReportRow(r, noM, noR) takes the numbers (actNo) its «تمت المراجعة» and «إحالة إلى المنطقة التعليمية» end with where
    two rows still read the same. Was: the person alone (one reporter or sender can have several rows). Backend: none — per-device view. */
-function mrvActKey(p,at){ return (p?p.name:'—')+' · '+D(at.slice(0,10))+' · '+clockOf(at); } // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): the review buttons' names and row keys read the time in the one clock form, «… · ١١:١٠ ص» (the district's drvActKey alike). Was: N(at.slice(11,16))
+function mrvActKey(p,at){ const s=DB.lang==='ar'?'، ':' · '; return (p?p.name:'—')+s+D(at.slice(0,10))+s+clockOf(at); } // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» in Arabic before the date and before the time (a name only, no image). Was: ' · ' twice // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): the review buttons' names and row keys read the time in the one clock form, «… · ١١:١٠ ص» (the district's drvActKey alike). Was: N(at.slice(11,16))
 function mrvReportRow(r,noM,noR){
   const rep=mrvPerson(r.reporter,true), wr=mrvPerson(r.writer,true); // 2026-11-20 P11c (DECISIONS-P11c §1): as shown. Was: mrvPerson(r.reporter), mrvPerson(r.writer)
   /* 2026-10-22 session D part D3 (DECISIONS-D3 §0/§7, English bidi): every person's name on this row is isolated in <bdi>
@@ -9662,7 +9743,7 @@ function mrvReportRow(r,noM,noR){
   const ctxG=x=>x.role==='teacher'&&x.senderId?genderOf(x.senderId):null;
   /* 2026-10-22 session D part D3 (DECISIONS-D3 §7, owner D3 #2): «راجعها» / «أحالها» agree with the reviewer / referrer —
      t(k, genderOf(id)): «راجعتها» / «أحالتها» beside a woman (ad1); English unchanged */
-  const reviewed=r.reviewedBy?`<span class="muted tiny">${t('mrvDoneBy',genderOf(r.reviewedBy))} <bdi>${esc(mrvReviewer(r))}</bdi> · <span class="num">${D((r.reviewedAt||'').slice(0,10))}</span></span>`:'';
+  const reviewed=r.reviewedBy?`<span class="muted tiny">${t('mrvDoneBy',genderOf(r.reviewedBy))} <bdi>${esc(mrvReviewer(r))}</bdi>${DB.lang==='ar'?'، ':' · '}<span class="num">${D((r.reviewedAt||'').slice(0,10))}</span></span>`:'';
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): «تمت المراجعة» and «إحالة إلى المنطقة التعليمية» are named by
      the row's reporter, the row's title («تمت المراجعة — ‹reporter›», actName); the blocked attempts' «تمت المراجعة» by the sender, theirs.
      Was: the same words in every row */
@@ -9671,7 +9752,7 @@ function mrvReportRow(r,noM,noR){
     ? `<button class="btn btn-primary btn-sm" aria-label="${esc(actName('mrvMark',rn+(noM||'')))}" data-fk="mrv:rmark:${r.id}" onclick="A.markReportReviewed('${r.id}')">${t('mrvMark')}</button><button class="btn btn-ghost btn-sm" aria-label="${esc(actName('mrvRefer',rn+(noR||'')))}" onclick="modalReferReport('${r.id}')">${t('mrvRefer')}</button>`
     : r.status==='reviewed'
     ? `${reviewed}<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('mrvRefer',rn+(noR||'')))}" onclick="modalReferReport('${r.id}')">${t('mrvRefer')}</button>`
-    : `${reviewed}<span class="muted tiny">${t('mrvReferredBy',genderOf(r.referredBy))} <bdi>${esc(rpReferrer(r))}</bdi> · <span class="num">${D((r.referredAt||'').slice(0,10))}</span></span>`;
+    : `${reviewed}<span class="muted tiny">${t('mrvReferredBy',genderOf(r.referredBy))} <bdi>${esc(rpReferrer(r))}</bdi>${DB.lang==='ar'?'، ':' · '}<span class="num">${D((r.referredAt||'').slice(0,10))}</span></span>`;
   const state=r.status==='referred'?acxPending(t('mrvStReferred')):`<span class="dir-tag">${rpStateLabel(r.status)}</span>`;
   /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): «التاريخ» / "When" below reads the report's time in the one clock form. Was: N(r.reportedAt.slice(11,16)) */
   return `<div class="acct-q-row mrv-row">
@@ -9680,7 +9761,7 @@ function mrvReportRow(r,noM,noR){
       <div class="acct-q-ctx">
         <span class="acct-f"><span class="acct-f-l">${t('mrvRole')}</span><span class="acct-f-v">${mrvRoleHTML(rep)}</span></span>
         <span class="acct-f"><span class="acct-f-l">${t('mrvWriter')}</span><span class="acct-f-v"><bdi>${esc(wr?wr.name:'—')}</bdi> · ${mrvRoleHTML(wr)}</span></span>
-        <span class="acct-f"><span class="acct-f-l">${t('mrvWhen')}</span><span class="acct-f-v num">${D(r.reportedAt.slice(0,10))} · ${clockOf(r.reportedAt)}</span></span>
+        <span class="acct-f"><span class="acct-f-l">${t('mrvWhen')}</span><span class="acct-f-v num">${D(r.reportedAt.slice(0,10))}${DB.lang==='ar'?'، ':' · '}${clockOf(r.reportedAt)}</span></span>
         <span class="acct-f"><span class="acct-f-l">${t('mrvReason')}</span><span class="acct-f-v">${rpReasonLabel(r.reason)}</span></span>
       </div>
       ${r.note?`<div class="mrv-note"><span class="acct-f-l">${t('mrvNote')}</span> <span dir="auto">${esc(r.note)}</span></div>`:''}
@@ -9706,7 +9787,10 @@ function admMsgReview(){
      both on the sample), so each chip of both groups is named by its list, always, in a name that draws nothing: «‹the chip's words as
      drawn› — ‹the list's heading›» (aria-label; mrvBlockedTitle, mrvReportsTitle) — «تمت المراجعة: ١ — محاولات محجوبة» / "Reviewed: 1 —
      Blocked attempts", «تمت المراجعة: ١ — البلاغات» / "Reviewed: 1 — Reports". Was: the chip's words alone, alike in the two groups */
-  const mrvChipNm=(k,n,h)=>`${t(k)}${n==null?'':': '+N(n)} — ${t(h)}`;
+  /* 2026-12-13 PO2 (DECISIONS-PO2 §7; owner Q300 (a), R3 and R2): the chip's words and its list join with «،» in Arabic after a count
+     («بانتظار المراجعة: ٢، محاولات محجوبة») and with « · » in English and after «الكل» ("Awaiting review: 2 · Blocked attempts", «الكل ·
+     البلاغات» / "All · Reports"). Was: the em dash */
+  const mrvChipNm=(k,n,h)=>`${t(k)}${n==null?'':': '+N(n)}${n!=null&&DB.lang==='ar'?'، ':' · '}${t(h)}`;
   const chips=[['new','mrvStNew'],['reviewed','mrvStReviewed'],['all','mrvStAll']]
     .map(([v,k])=>`<button class="cls-chip ${f===v?'on':''}" aria-pressed="${f===v}" aria-label="${esc(mrvChipNm(k,v!=='all'?Q.msgReviewCount(v):null,'mrvBlockedTitle'))}" data-fk="mrv:flt:${v}" onclick="mrvSetFilter('${v}')">${t(k)}${v!=='all'?`: <span class="num">${N(Q.msgReviewCount(v))}</span>`:''}</button>`).join(''); // 2026-11-28 SC1 (DECISIONS-SC1 §13, Q141 (a)'s principle; the capB agent's flag): the count after a colon, as the leave chips («بانتظار المراجعة: ٢»). Was: ${t(k)}${v!=='all'?` <span class="num">…
   // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): each blocked attempt's «تمت المراجعة» names the sender and the attempt's date and time («تمت المراجعة — ‹sender› · ‹date› · ‹time›», mrvActKey), then its number where two buttons still read the same (actNo). Was: the sender alone
@@ -9730,7 +9814,7 @@ function admMsgReview(){
        (mrvRoleHTML), the recipient, the reviewer — and the blocked text in a dir="auto" span; the words are unchanged */
     const acts=m.status==='new'
       ? `<button class="btn btn-primary btn-sm" aria-label="${esc(actName('mrvMark',blkKeys[mi]+blkNo[mi]))}" data-fk="mrv:mark:${m.id}" onclick="A.markMsgReviewed('${m.id}')">${t('mrvMark')}</button>`
-      : `<span class="muted tiny">${t('mrvDoneBy',genderOf(m.reviewedBy))} <bdi>${esc(mrvReviewer(m))}</bdi> · <span class="num">${D((m.reviewedAt||'').slice(0,10))}</span></span>`;
+      : `<span class="muted tiny">${t('mrvDoneBy',genderOf(m.reviewedBy))} <bdi>${esc(mrvReviewer(m))}</bdi>${DB.lang==='ar'?'، ':' · '}<span class="num">${D((m.reviewedAt||'').slice(0,10))}</span></span>`;
     /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): «التاريخ» / "When" below reads the attempt's time in the one clock form. Was: N(m.at.slice(11,16)) */
     return `<div class="acct-q-row mrv-row">
       <div class="acct-q-main">
@@ -9738,7 +9822,7 @@ function admMsgReview(){
         <div class="acct-q-ctx">
           <span class="acct-f"><span class="acct-f-l">${t('mrvRole')}</span><span class="acct-f-v">${mrvRoleHTML(from)}</span></span>
           <span class="acct-f"><span class="acct-f-l">${t('mrvTo')}</span><span class="acct-f-v"><bdi>${esc(to?to.name:'—')}</bdi></span></span>
-          <span class="acct-f"><span class="acct-f-l">${t('mrvWhen')}</span><span class="acct-f-v num">${D(m.at.slice(0,10))} · ${clockOf(m.at)}</span></span>
+          <span class="acct-f"><span class="acct-f-l">${t('mrvWhen')}</span><span class="acct-f-v num">${D(m.at.slice(0,10))}${DB.lang==='ar'?'، ':' · '}${clockOf(m.at)}</span></span>
         </div>
         <div class="mrv-text"><span dir="auto">${esc(m.text)}</span></div>
       </div>
@@ -9784,7 +9868,7 @@ function admLeave(){
      (Q173: kindLabel, the teacher as shown, the date or the range with its arrow) — «اعتماد — ‹teacher› · ‹type› · ‹date›» / "Approve —
      ‹teacher› · ‹type› · ‹date›" — and two rows whose buttons still read the same end with their number among them (actNo; «اعتماد» and «رفض»
      over the pending rows, «إلغاء الاعتماد» over the approved). Was: «اعتماد — ‹teacher›»; plain «اعتماد» for a teacher not found */
-  const lvKeys=rows.map(l=>{ const tt=Q.tch(l.personRef.id); return (tt?personName(tt):'—')+' · '+kindLabel(l.type)+' · '+(l.from===l.to?D(l.from):rangeBi(D(l.from),D(l.to),arrowSep())); });
+  const lvKeys=rows.map(l=>{ const tt=Q.tch(l.personRef.id); return (tt?personName(tt):'—')+' · '+kindLabel(l.type)+(DB.lang==='ar'?'، ':' · ')+(l.from===l.to?D(l.from):rangeBi(D(l.from),D(l.to),arrowSep())); }); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» in Arabic before the date (names only, no image). Was: ' · '
   const lvRk=rows.map(l=>recIx(DB.leave,l)); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): numbered by the request's place in the stored list
   const lvNoD=actNo(rows.map((l,i)=>l.status==='pending'&&ap.can?lvKeys[i]:null),lvRk), lvNoC=actNo(rows.map((l,i)=>l.status==='approved'&&ap.can?lvKeys[i]:null),lvRk);
   // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D3): two requests of one teacher (or two teachers of one name) — each row's name button is named by its text and ends with its number among them (aria-label «‹teacher› (٢)», actNo; the line still describes it); a name no other row shares keeps its text alone, with no aria-label. Was: the teacher's name on both
@@ -9923,7 +10007,11 @@ function stEntryText(rec,kind,cols,e){
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (c); R-16, Q136 (b)): a transfer's school is read from its record (schoolNameOf), not TAXO. Was:
      const cell=v=>…esc(tx(s,g)) for every column */
   const cell=(v,c)=>{ const s=String(v||'—'); return /^\d+$/.test(s)?`<span class="num">${N(s)}</span>`:esc(kind==='transfers'&&c==='school'?schoolNameOf(s):tx(s,g)); };
-  return cols.map(c=>cell(e[c],c)).join(' · ');
+  /* 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): between two cells «،» in Arabic where a figure stands beside the separator (a year
+     or a date: the cell after it begins with a digit, or the cell before it ends with one), « · » between two words; English unchanged.
+     «بكالوريوس · الرياضيات، ٢٠٠٨», «معلّمة، ٢٠٠٣». The row's key (stKeys) and the delete prompt read this text. Was: .join(' · ') */
+  const dg=/[0-9٠-٩]/, sv=c=>String(e[c]||'');
+  return cols.map((c,i)=>(i?(DB.lang==='ar'&&(dg.test(sv(c).charAt(0))||dg.test(sv(cols[i-1]).slice(-1)))?'، ':' · '):'')+cell(e[c],c)).join('');
 }
 // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-39, B-29; Q159 (a)): each ✕ is named by its entry as its row reads («حذف — ‹entry›», the teacher's delName; stEntryText's text, already escaped, its tags taken out). Was: «حذف» in every row
 function stEntryList(rec,kind,cols){
@@ -9949,6 +10037,7 @@ function stDetail(id){
      in Arabic); the employee number an identifier, Latin, isolated in <bdi> (was esc(rec.empNo) bare in the span). */
   const hist=Q.accountAudit().filter(a=>a.ref==='staff:'+rec.id); // 2026-11-20 P11c (DECISIONS-P11c §1.3): each line's actor in the reader's language (auditActor: by actorId in English), the name in <bdi> in English. Was: esc(auditActor(a)), the stored name
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, stDetail's history entries below; Q264): « · » between the action and its actor. Was: « — » */
+  /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-e): a title written into the file (no titleK) keeps its own direction in both languages, in its own span after the dot (ownSp); a title from a key is the screen's own words, as before. Was: esc(rec.titleK?t(rec.titleK):rec.title) */
   return `<div class="st-detail">
     <div class="st-head">
       <div class="st-head-ph">${stPhoto(rec,64,true)}</div>
@@ -9956,7 +10045,7 @@ function stDetail(id){
         <h3>${esc(personName(p))}</h3>
         <div class="st-head-sub"><span class="dir-tag">${esc(desigName(d,staffGender(rec.id)))}</span>
           <span class="muted">${esc(deptName(rec.dept))}</span>
-          ${rec.title?`<span class="muted">· ${esc(rec.titleK?t(rec.titleK):rec.title)}</span>`:''}</div>
+          ${rec.title?`<span class="muted">· ${rec.titleK?esc(t(rec.titleK)):ownSp(rec.title)}</span>`:''}</div>
       </div>
       <button class="btn btn-primary" onclick="modalStaffFile('${rec.id}')">${t('stEditFile')}</button>
     </div>
@@ -10005,7 +10094,7 @@ function modalStaffFile(id){
   // 2026-11-20 P11c (DECISIONS-P11c §1; plan §8 school, Staff 8048): the title names the person as shown, isolated in English (a title is plain text). The name inputs keep the record's Arabic (Q-forms). Was: p.name
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, modalStaffFile's title; Q264): «تعديل الملف: ‹الاسم›» / "Edit file: ‹name›". Was: ' — ' */
   openModal(t('stEditFile')+': '+nameIso(personName(p)),`
-    ${!rec.link?`<div class="field"><label for="sf_name">${t('stFName')}</label><input id="sf_name" value="${esc(rec.name||'')}"></div>`:''}
+    ${!rec.link?`<div class="field"><label for="sf_name">${t('stFName')}</label><input id="sf_name" dir="auto" value="${esc(rec.name||'')}"></div>`:''}
     <div class="field"><label for="sf_civil">${t('stFCivil')}</label><input id="sf_civil" dir="ltr" style="text-align:start" placeholder="2XXXXXXXXX4"></div>
     <div class="acx-note"><span>${t('stCivilNote')}</span></div>
     <div class="field"><label for="sf_phone">${t('stFPhone')}</label><input id="sf_phone" dir="ltr" style="text-align:start" value="${esc(rec.phone||'')}"></div>
@@ -10014,8 +10103,8 @@ function modalStaffFile(id){
     <div class="field"><label for="sf_dept">${t('stFDept')}</label><select id="sf_dept">${deptSel}</select></div>
     <div class="field"><label for="sf_join">${t('stFJoin')}</label><input id="sf_join" type="date" value="${esc(rec.joinDate||'')}"></div>
     <div class="st-modal-h">${t('stSecEmergency')}</div>
-    <div class="field"><label for="sf_em_name">${t('stFName')}</label><input id="sf_em_name" value="${esc(em.name||'')}"></div>
-    <div class="field"><label for="sf_em_rel">${t('stFRelation')}</label><input id="sf_em_rel" value="${esc(em.relation||'')}"></div>
+    <div class="field"><label for="sf_em_name">${t('stFName')}</label><input id="sf_em_name" dir="auto" value="${esc(em.name||'')}"></div>
+    <div class="field"><label for="sf_em_rel">${t('stFRelation')}</label><input id="sf_em_rel" dir="auto" value="${esc(em.relation||'')}"></div>
     <div class="field"><label for="sf_em_phone">${t('stFPhone')}</label><input id="sf_em_phone" dir="ltr" style="text-align:start" value="${esc(em.phone||'')}"></div>
     <div class="modal-acts"><button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button class="btn btn-primary" onclick="submitStaffFile('${rec.id}')">${t('save')}</button></div>`,null,['modalStaffFile',id]); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q128 (a), Q129 (a)): opened with its opener and arguments (from), so render() draws it again (dlgRedraw) and its draft comes back. Was: openModal(title, body)
@@ -10039,11 +10128,14 @@ function submitStaffFile(id){
 }
 function modalStaffEntry(id,kind){
   const rec=Q.staffById(id); if(!rec)return;
-  const F={quals:[['se_a',t('stFDegree')],['se_b',t('stFSpec')],['se_c',t('stFYear')]],
-           ranks:[['se_a',t('stFRank')],['se_c',t('stFYear')]],
-           transfers:[['se_a',t('stFSchool')],['se_b',t('stFFrom')],['se_c',t('stFTo')]]}[kind]||[];
+  /* 2026-12-13 PO2 (DECISIONS-PO2 §4, PO2-D9; the owner's addition): the dialog tells its fields apart. A field where people type
+     words (the degree, the specialization, the rank, the school: the third item of its entry) takes dir="auto"; the year and the
+     transfer's two date fields stay as they are (number fields). Was: one plain <input> for every field */
+  const F={quals:[['se_a',t('stFDegree'),1],['se_b',t('stFSpec'),1],['se_c',t('stFYear')]],
+           ranks:[['se_a',t('stFRank'),1],['se_c',t('stFYear')]],
+           transfers:[['se_a',t('stFSchool'),1],['se_b',t('stFFrom')],['se_c',t('stFTo')]]}[kind]||[];
   const title={quals:t('stAddQual'),ranks:t('stAddRank'),transfers:t('stAddTransfer')}[kind];
-  openModal(title,`${F.map(([fid,lbl])=>`<div class="field"><label for="${fid}">${lbl}</label><input id="${fid}"></div>`).join('')}
+  openModal(title,`${F.map(([fid,lbl,words])=>`<div class="field"><label for="${fid}">${lbl}</label><input id="${fid}"${words?' dir="auto"':''}></div>`).join('')}
     <div class="modal-acts"><button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button class="btn btn-primary" onclick="submitStaffEntry('${id}','${kind}')">${t('add')}</button></div>`,null,['modalStaffEntry',id,kind]); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q128 (a), Q129 (a)): opened with its opener and arguments (from), so render() draws it again (dlgRedraw) and its draft comes back. Was: openModal(title, body)
 }
@@ -10104,7 +10196,7 @@ function admStaff(){
       <span class="dash-demo">${t('demoData')}</span></div>
     ${stTierBand()}
     <div class="st-filters">
-      <input class="inp st-search" id="st_q" value="${esc(DB.ui.stQ||'')}" placeholder="${t('stSearch')}" aria-label="${esc(t('stSearch'))}" data-fk="st:search" oninput="stSearch(this.value)">
+      <input class="inp st-search" id="st_q" dir="auto" value="${esc(DB.ui.stQ||'')}" placeholder="${t('stSearch')}" aria-label="${esc(phName('stSearch'))}" data-fk="st:search" oninput="stSearch(this.value)">
       <select class="inp st-dept" data-fk="st:dept" aria-label="${esc(t('stFDept'))}" onchange="stSetDept(this.value)">${deptOpts}</select>
       <span class="st-count muted num">${t('stCount')}: ${N(rows.length)}</span>
     </div>
@@ -10338,7 +10430,7 @@ function modalRecordAbsence(preselectId){
       <fieldset class="field"><legend>${t('absPeriodsLbl')}</legend><div class="abs-periods">${pBoxes}</div></fieldset>
       <div class="acx-note"><span>${t('absPartialSingleOnly')}</span></div></div>
     <div class="field"><label for="abs_reason">${t('absReasonLbl')}</label><select id="abs_reason">${rOpts}</select></div>
-    <div class="field"><label for="abs_note">${t('absNoteLbl')}</label><input id="abs_note" placeholder="${t('absNotePh')}"></div>
+    <div class="field"><label for="abs_note">${t('absNoteLbl')}</label><input id="abs_note" dir="auto" placeholder="${t('absNotePh')}"></div>
     <div class="modal-acts"><button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button class="btn btn-primary" onclick="submitRecordAbsence()">${t('save')}</button></div>`,null,['modalRecordAbsence',preselectId]); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q128 (a), Q129 (a)): opened with its opener and arguments (from), so render() draws it again (dlgRedraw) and its draft comes back. Was: openModal(title, body)
 }
@@ -10354,20 +10446,23 @@ function submitRecordAbsence(){
 function absHistoryCard(){
   const list=Q.absences();
   // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D3): two teachers of one name absent on the same date or range — each record's «إلغاء الغياب» ends with its number among them («إلغاء الغياب — ‹teacher› · ‹date› (٢)», actNo; the groups' buttons above name the teacher alone, so the two lists never read alike). Was: «إلغاء الغياب — ‹teacher› · ‹date›» on both
-  const ahNo=actNo(list.map(a=>{ const tt=Q.tch(a.personRef.id); return (tt?personName(tt):'—')+' · '+(a.from===a.to?D(a.from):rangeBi(D(a.from),D(a.to),arrowSep())); }),list.map(a=>recIx(DB.staffAbsence,a))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): by the record's place in the stored list (the history is sorted by date)
+  const ahNo=actNo(list.map(a=>{ const tt=Q.tch(a.personRef.id); return (tt?personName(tt):'—')+(DB.lang==='ar'?'، ':' · ')+(a.from===a.to?D(a.from):rangeBi(D(a.from),D(a.to),arrowSep())); }),list.map(a=>recIx(DB.staffAbsence,a))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): by the record's place in the stored list (the history is sorted by date)
   const rows=list.map((a,ai)=>{
     const tt=Q.tch(a.personRef.id), n=Q.absenceCoverage(a.id).length;
     const span=a.from===a.to?D(a.from):rangeBi(D(a.from),D(a.to),arrowSep());
     const scope=a.scope==='periods'?`${t('absScopePeriods')} (${joinBi((a.periods||[]).map(p=>N(p+1)))})`:t('absScopeFull'); // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (d); A-31): joinBi. Was: .join('، ')
     const by=a.recordedBy?(adminNameOf(a.recordedBy,a.recordedBy)||a.recordedBy):'—';
+    /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-c4): an absence's note keeps its own direction in both languages, in its own
+       span (ownSp); the line after the date and the note sit in one span, so they stay one item of .acct-q-ctx's flex row and draw as
+       before. An absence with no note is unchanged (tail is the same text). Was: ' · '+esc(a.note) as bare text of the row */
+    const tail=`· ${esc(scope)} · ${t('absCovRows')}: ${N(n)}`;
     // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q181 (a), as C14): «سجّله» agrees with the recorder — t('absRecordedBy', genderOf(recordedBy)): «سجّلته» beside a woman (ad1), the masculine for a person not found; English unchanged. Was: t('absRecordedBy') («سجّله» beside every recorder)
     return `<div class="acct-q-row">
       <div class="acct-q-main"><div class="acct-q-title">${esc(tt?personName(tt):'—')} ${a.sample?acxSample():''}</div>
-        <div class="acct-q-ctx"><span class="num">${span}</span> · ${esc(scope)} · ${t('absCovRows')}: ${N(n)}
-          ${a.note?' · '+esc(a.note):''}</div></div>
+        <div class="acct-q-ctx"><span class="num">${span}</span> ${a.note?`<span>${tail}${DB.lang==='ar'?'، ':' · '}${ownSp(a.note)}</span>`:tail}</div></div>
       <span class="dir-tag">${esc(absReasonLabel(a.reason))}</span>
       <div class="acct-q-act"><span class="muted tiny">${t('absRecordedBy',genderOf(a.recordedBy))} ${nameBdi(by)}</span>
-        <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covClearAbs',(tt?personName(tt):'—')+' · '+span+ahNo[ai]))}" onclick="modalConfirm('absClear','${a.id}')">${t('covClearAbs')}</button></div>
+        <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covClearAbs',(tt?personName(tt):'—')+(DB.lang==='ar'?'، ':' · ')+span+ahNo[ai]))}" onclick="modalConfirm('absClear','${a.id}')">${t('covClearAbs')}</button></div>
     </div>`; // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; A-32, Q155 (a)): «إلغاء الغياب» asks first (modalConfirm 'absClear' → A.clearAbsenceRecord). Was: onclick="A.clearAbsenceRecord('${a.id}')"
     // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S1; Q159 (a)'s principle): each record's «إلغاء الغياب» is named by the teacher and the date or range («إلغاء الغياب — ‹teacher› · ‹date›», actName). Was: the same words in every record
   }).join('');
@@ -10456,7 +10551,7 @@ function admCoverage(){
   const opts=covOpt.map((tt,i)=>`<option value="${tt.id}">${esc(nameIso(personName(tt)))} · ${esc(subjectName(Q.sub(tt.subjectId)))}${covOptNo[i]}</option>`).join(''); // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the coverage form's teacher options; Q264): « · ». Was: « — »
   const markCard=`<div class="card cov-mark"><div class="card-h"><h3>${t('covMarkTitle')}</h3></div>
     <div class="card-pad cov-mark-row">
-      <select id="cov_teacher" aria-label="${esc(t('teachers'))}">${opts}</select>
+      <select id="cov_teacher" aria-label="${esc(t('covAbsentTeacher'))}">${opts}</select>
       <button class="btn btn-primary" onclick="covOpenDetailed()">${icon('calendar',{size:15})} ${t('covDetailLink')}</button>
     </div>
     <div class="cov-primary-cap"><span class="cov-detail-cap">${t('covDetailCap')}</span></div>
@@ -10518,12 +10613,13 @@ function admCoverage(){
     const body=rows.length?`<div class="acct-q-list">${rowHtml}</div>`
       :`<div class="card-pad muted">${t('absNoCoverage')}</div>`;
     /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the count of slots needing cover after a colon. Was: ${N(pending)} ${t('covNeedsN')} */
+    /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-c2): the absence's note keeps its own direction in both languages (ownAt) and stays on the page's side (.tw-own: a flex item of .cov-meta). Was: no dir */
     return `<div class="card cov-group"><div class="card-h" style="flex-wrap:wrap;gap:.4rem">
       <div><h3>${esc(tt?personName(tt):'—')} <span class="acx-tag acx-tag-none">${t('covAbsentTag',genderOf(tid))}</span></h3>
         <div class="tiny muted">${t('covNeedsN')}: ${N(pending)}</div>
         <div class="cov-meta"><span class="dir-tag">${esc(kindLabel(abs.reason))}</span>${kindConsumesTag(abs.reason)}${scopeTag}${span}
           ${abs.reason==='official'?`<span class="muted tiny">${t('lvOfficialNote')}</span>`:''}
-          ${abs.note?`<span class="muted tiny">${esc(abs.note)}</span>`:''}${abs.sample?acxSample():''}</div></div>
+          ${abs.note?`<span class="muted tiny tw-own"${ownAt(abs.note)}>${esc(abs.note)}</span>`:''}${abs.sample?acxSample():''}</div></div>
       <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covClearAbs',(tt?personName(tt):'—')+grpNo[gi]))}" onclick="modalConfirm('absClear','${abs.id}')">${t('covClearAbs')}</button></div>
       ${body}</div>`; // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; A-32, Q155 (a)): «إلغاء الغياب» asks first (modalConfirm 'absClear' → A.clearAbsenceRecord). Was: onclick="A.clearAbsenceRecord('${abs.id}')"
       // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S1; Q159 (a)'s principle): the group's «إلغاء الغياب» is named by the absent teacher («إلغاء الغياب — ‹teacher›», actName; the view shows one date). Was: the same words in every group
@@ -10576,8 +10672,8 @@ function admAnnouncements(){
   const compose=`<div class="card ann-compose">
     <div class="card-h"><h3>${t('annCompose')}</h3></div>
     <div class="card-pad">
-      <div class="field"><label for="ann_title">${t('annTitle')}</label><input id="ann_title" placeholder="${t('annTitlePh')}"></div>
-      <div class="field"><label for="ann_body">${t('annBody')}</label><textarea id="ann_body" rows="4" placeholder="${t('annBodyPh')}"></textarea></div>
+      <div class="field"><label for="ann_title">${t('annTitle')}</label><input id="ann_title" dir="auto" placeholder="${t('annTitlePh')}"></div>
+      <div class="field"><label for="ann_body">${t('annBody')}</label><textarea id="ann_body" dir="auto" rows="4" placeholder="${t('annBodyPh')}"></textarea></div>
       <div class="field"><label for="ann_title_en">${t('annTitleEn')}</label><input id="ann_title_en" lang="en" dir="ltr" style="text-align:start"></div>
       <div class="field"><label for="ann_body_en">${t('annBodyEn')}</label><textarea id="ann_body_en" lang="en" rows="3" dir="ltr" style="text-align:start"></textarea></div>
       <div class="grid g2">
@@ -10588,9 +10684,10 @@ function admAnnouncements(){
       <div class="modal-acts"><button class="btn btn-primary" data-fk="ann:publish" onclick="submitSchoolAnnouncement()">${t('annPublish')}</button></div>
     </div></div>`;
   const typeTag=an=>`<span class="ann-type">${icon(an.type==='event'?'calendar':'megaphone',{size:13})} ${an.type==='event'?t('annTypeEvent'):t('annTypeAnn')}</span>`;
+  /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-a1, A-a2): an announcement's title and text keep their own direction in both languages (ownAt) and stay on the page's side (.tw-own: the title is a flex item, the text a block). Was: no dir */
   const rows=list.length?list.map(an=>`<div class="ann-item">
-    <div class="ann-item-h">${typeTag(an)}<b>${esc(en&&an.titleEn?an.titleEn:an.title)}</b>${an.sample?' '+acxSample():''}</div>
-    <div class="ann-item-b small muted">${esc(en&&an.bodyEn?an.bodyEn:an.body)}</div>
+    <div class="ann-item-h">${typeTag(an)}<b class="tw-own"${ownAt(en&&an.titleEn?an.titleEn:an.title)}>${esc(en&&an.titleEn?an.titleEn:an.title)}</b>${an.sample?' '+acxSample():''}</div>
+    <div class="ann-item-b small muted tw-own"${ownAt(en&&an.bodyEn?an.bodyEn:an.body)}>${esc(en&&an.bodyEn?an.bodyEn:an.body)}</div>
     <div class="ann-item-f tiny muted"><span class="ann-aud">${icon('users',{size:12})} ${t('annForFamilies')} · ${annAudienceLabel(an.audience)}</span><span class="num" dir="ltr">${D(an.date)}</span></div>
   </div>`).join(''):`<div class="card-pad muted">${t('annEmpty')}</div>`;
   const listCard=`<div class="card"><div class="card-h"><h3>${t('annRecent')}</h3><span class="acct-count num">${t('itemsN')}: ${N(list.length)}</span></div><div class="ann-list">${rows}</div></div>`;
