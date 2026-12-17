@@ -28,6 +28,9 @@
      read var(--field-edge,#858FA1). Light keeps the same #858FA1 (3.26:1 on --surface), so nothing changes in light. Was: no token (the
      fallback #858FA1 in both themes). */
   --field-edge:#858FA1;
+  /* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-T2; owner Q324 (a)): --on-brand = the ink ON a brand or red fill, the teacher's,
+     the school's and the district's token with their values (white here, near-black in dark). No existing token changes. Was: none */
+  --on-brand:#FFFFFF;
   --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:26px;
   --sh-1:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);
   --sh-2:0 2px 8px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
@@ -54,6 +57,9 @@
      (3.26:1 on --surface, 3.36 on --surface-2, 3.52 on --bg). The system theme in a dark OS takes this block too: applyTheme() writes
      data-theme="dark" for it. Was: no token (the fallback #858FA1, 5.44:1 on --surface). */
   --field-edge:#5E6A82;
+  /* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-T2; owner Q324 (a)): dark, #0B0F1A on the dark brand 8.18:1, on the dark red 6.92
+     (white was 2.34 / 2.77) */
+  --on-brand:#0B0F1A;
   --sh-1:0 1px 2px rgba(0,0,0,.4);
   --sh-2:0 2px 10px rgba(0,0,0,.5);
   --sh-3:0 16px 50px rgba(0,0,0,.6);
@@ -70,7 +76,7 @@ h4{font-size:.95rem;font-weight:700}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;font-size:1rem}
 input,select,textarea{font-family:inherit;font-size:.95rem;color:var(--ink)}
 a{color:var(--brand);text-decoration:none}
-.muted{color:var(--muted)} .faint{color:var(--faint)} .small{font-size:.82rem} .tiny{font-size:.72rem}
+.muted{color:var(--muted)} .faint{color:var(--muted)} .small{font-size:.82rem} .tiny{font-size:.72rem}
 .num{font-feature-settings:"tnum"}
 :focus-visible{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:8px}
 html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,transparent) transparent}
@@ -110,12 +116,15 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .auth-logo .mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,var(--brand),#0EA5A4);
    color:#fff;display:grid;place-items:center;font-family:var(--dis);font-weight:900;font-size:1.4rem;box-shadow:var(--sh-brand)}
 .auth-logo b{font-family:var(--dis);font-size:1.25rem;font-weight:800}
-.auth-card h2{margin-bottom:.3rem} .auth-card .lead{color:var(--muted);margin-bottom:1.7rem}
+.auth-card h2{margin-bottom:.3rem} .auth-card .lead{color:var(--ink-2);margin-bottom:1.7rem}
+.auth-card .faint,.auth-card .muted{color:var(--ink-2)}
 .field{margin-bottom:1.05rem}
 .field label{display:block;font-weight:600;font-size:.86rem;margin-bottom:.4rem;color:var(--ink-2)}
 .inp{width:100%;padding:.72rem .9rem;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--surface);
    transition:border-color var(--t),box-shadow var(--t)}
-.inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 2px var(--brand),0 0 0 6px var(--brand-soft)}
+.inp:not(:focus){border-color:var(--field-edge)}
+.inp::placeholder{color:var(--muted);opacity:1}
 .inp-ic{position:relative}.inp-ic .ic{position:absolute;inset-inline-start:.8rem;top:50%;transform:translateY(-50%);color:var(--faint);font-size:1.05rem}
 .inp-ic .inp{padding-inline-start:2.5rem}
 /* 2026-11-23 PA (DECISIONS-PA §1 stage 1 (a); Q10) — «تذكّرني» is gone (it was ticked and connected to nothing), and with it its .check
@@ -137,14 +146,14 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .auth-logo .app-tag{margin-inline-start:auto;font-size:.7rem;font-weight:800;color:#fff;background:var(--c);padding:.2rem .6rem;border-radius:999px}
 .app-badge{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;font-size:.8rem;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));padding:.3rem .7rem;border-radius:999px;margin-bottom:1rem}
 .demo-tray{margin-top:1.6rem;border-top:1px dashed var(--line);padding-top:1.2rem}
-.demo-tray .dt-h{font-size:.78rem;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem}
+.demo-tray .dt-h{font-size:.78rem;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem}
 .demo-chips{display:flex;gap:.5rem;flex-wrap:wrap}
 /* ===== §8 account activation stepper (auth) — teal identity, no step colour-coding ===== */
 .act-steps{display:flex;gap:.4rem;margin:0 0 1.35rem}
-.act-step{flex:1;display:flex;flex-direction:column;gap:.4rem;color:var(--faint);font-size:.68rem;font-weight:700}
+.act-step{flex:1;display:flex;flex-direction:column;gap:.4rem;color:var(--ink-2);font-size:.68rem;font-weight:700}
 .act-step .lb{display:flex;align-items:center;gap:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.act-step .bar{height:4px;border-radius:99px;background:var(--line)}
-.act-step.done{color:var(--muted)} .act-step.done .bar{background:color-mix(in srgb,var(--brand) 45%,var(--line))}
+.act-step .bar{height:4px;border-radius:99px;background:var(--field-edge)}
+.act-step.done{color:var(--ink-2)} .act-step.done .bar{background:var(--brand-d)}
 .act-step.cur{color:var(--brand)} .act-step.cur .bar{background:var(--brand)}
 /* 2026-11-23 PA (DECISIONS-PA §1 stage 1 (b), §13; Q11, PA-13; the owner's "Labels wrap (Rec.)") — on a narrow screen (480 px and below)
    the step labels may wrap onto a second or third line (`.act-step .lb`'s own nowrap is lifted), so the five labels no longer push the
@@ -161,7 +170,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
    color:var(--muted). Backend: none — presentational. */
 .act-note{background:var(--gray-soft);border:1px dashed var(--line);border-radius:var(--r-sm);padding:.7rem .85rem;font-size:.82rem;color:var(--ink-2);line-height:1.7;margin:0 0 1rem}
 .act-demo{margin-top:1.35rem;border-top:1px dashed var(--line);padding-top:.95rem}
-.act-demo .dt-h{font-size:.72rem;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem;display:flex;align-items:center;gap:.45rem}
+.act-demo .dt-h{font-size:.72rem;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem;display:flex;align-items:center;gap:.45rem}
 .act-demo .row{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.2rem 0;font-size:.85rem}
 .act-demo code{background:var(--gray-soft);padding:.18rem .55rem;border-radius:8px;font-weight:800;letter-spacing:.04em}
 /* 2026-10-22 session D part D3 (DECISIONS-D3 §5, the §2 recipe): «بيانات تجريبية» quieter — surface fill, muted ink, no
@@ -172,14 +181,14 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .act-done-ic{width:64px;height:64px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 1rem}
 /* set-password step: identifier display + requirements CHECKLIST (check+weight — NO strength meter, no hue) */
 .st-mail{display:flex;flex-direction:column;gap:.15rem;background:var(--gray-soft);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.7rem .9rem;margin-bottom:.9rem}
-.st-mail .lbl{font-size:.7rem;font-weight:800;color:var(--faint)}
+.st-mail .lbl{font-size:.7rem;font-weight:800;color:var(--ink-2)}
 .st-mail .adr{font-weight:800;direction:ltr;text-align:start}
 .st-rules{display:grid;grid-template-columns:1fr 1fr;gap:.3rem .8rem;margin:.2rem 0 .9rem}
-.st-rule{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--muted)}
-.st-rule .lic{opacity:.25;flex-shrink:0}
+.st-rule{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--ink-2)}
+.st-rule .lic{color:var(--field-edge);flex-shrink:0}
 .st-rule.ok{color:var(--ink);font-weight:800}
-.st-rule.ok .lic{opacity:1}
-.st-mismatch{font-size:.8rem;color:var(--muted);min-height:1.2em;margin:-.3rem 0 .6rem}
+.st-rule.ok .lic{color:inherit}
+.st-mismatch{font-size:.8rem;color:var(--ink-2);min-height:1.2em;margin:-.3rem 0 .6rem}
 .demo-chip{display:flex;align-items:center;gap:.5rem;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:999px;
    font-size:.84rem;font-weight:600;transition:all var(--t);background:var(--surface)}
 .demo-chip:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px);box-shadow:var(--sh-1)}
@@ -190,7 +199,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
    font-weight:700;font-size:.9rem;transition:transform var(--t),box-shadow var(--t),background var(--t),border-color var(--t);white-space:nowrap}
 .btn:active{transform:translateY(1px) scale(.99)}
 .btn-block{width:100%}
-.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--sh-brand)}
+.btn-primary{background:var(--brand);color:var(--on-brand);box-shadow:var(--sh-brand)}
 .btn-primary:hover{background:var(--brand-d)}
 .btn-teal{background:var(--accent);color:#fff}
 .btn-teal:hover{filter:brightness(.95)}
@@ -199,8 +208,9 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .btn-ghost:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
 .btn-subtle{background:var(--gray-soft);color:var(--ink-2)}
 .btn-subtle:hover{background:var(--line)}
-.btn-danger{background:var(--red-soft);color:var(--red)}
-.btn-danger:hover{background:var(--red);color:#fff}
+.btn-danger{background:var(--red-soft);color:#B91C1C}
+[data-theme="dark"] .btn-danger{color:var(--red)}
+.btn-danger:hover{background:var(--red);color:var(--on-brand)}
 .btn-sm{padding:.42rem .7rem;font-size:.82rem;border-radius:9px}
 .btn-icon{width:40px;height:40px;padding:0;border-radius:11px;position:relative}
 
@@ -234,7 +244,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .sb-link.on{background:var(--brand-soft);color:var(--brand);font-weight:700}
 .sb-link.on:hover{background:var(--brand-soft);color:var(--brand)}
 .sb-link.on .ic{color:var(--brand)}
-.sb-link .pill{margin-inline-start:auto;background:var(--red);color:#fff;font-size:.68rem;font-weight:800;
+.sb-link .pill{margin-inline-start:auto;background:var(--red);color:var(--on-brand);font-size:.68rem;font-weight:800;
    min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 2px var(--surface)}
 /* §hierarchy: the .sb-link.on .pill inversion (white pill / teal text) was REMOVED — the active row
    is no longer a teal fill, and an unread badge must read as red on every page including الإشعارات. */
@@ -271,7 +281,8 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .content:has(.mpick-bg){animation:none}
 .page-head{margin-bottom:1.5rem}
 .page-head .eyebrow{color:var(--brand);font-weight:700;font-size:.82rem;margin-bottom:.2rem}
-.page-head p{color:var(--muted)}
+.page-head p{color:var(--ink-2)}
+.content>p.muted{color:var(--ink-2)}
 
 /* ============ CARDS ============ */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1);overflow:hidden}
@@ -284,7 +295,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .chip-brand{background:var(--brand-soft);color:var(--brand)}
 .chip-green{background:var(--green-soft);color:var(--green)} .chip-red{background:var(--red-soft);color:var(--red)}
 .chip-amber{background:var(--amber-soft);color:var(--amber)} .chip-blue{background:var(--blue-soft);color:var(--blue)}
-.chip-gray{background:var(--gray-soft);color:var(--muted)} .chip-navy{background:var(--gray-soft);color:var(--ink-2)}
+.chip-gray{background:var(--gray-soft);color:var(--ink-2)} .chip-navy{background:var(--gray-soft);color:var(--ink-2)}
 .chip-teal{background:var(--green-soft);color:var(--accent)}
 /* 2026-10-22 session D part D3 (DECISIONS-D3 §5, the §2 recipe): .chip-sample — the quiet «بيانات تجريبية» tag in a .chip
    shape (parentExams' two card heads, which wore chip-gray at 4.20:1). It sits after .chip, so it wins at equal specificity. */
@@ -298,6 +309,11 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
    AA on its tint; in dark the first rule wins on specificity. !important beats the inline light colour. */
 [data-theme="dark"] .subj-ink{color:color-mix(in srgb,var(--c) 55%,#fff)!important}
 .subj-ink-t{color:color-mix(in srgb,var(--c) 80%,#000)!important}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-S3; owner Q278 (a), Q325 (a)): §subject marks in dark, the student's form: a dot or a
+   bar in a subject's colour (.subj-mark, read from --c) takes in dark the colour mixed 55% with white, the §subject ink value above
+   (worst 5.59:1 on a bar's --gray-soft track, was 2.01); a dot with no subject keeps its grey. Light renders as before. No colour in
+   the data and no token changes. Was: the raw colour in both themes */
+[data-theme="dark"] .subj-mark{background-color:color-mix(in srgb,var(--c) 55%,#fff)!important}
 .pexr{display:flex;align-items:center;gap:.8rem;padding:.85rem 1.3rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .pexr:last-child{border-bottom:0}
 .wg-t{width:100%;font-size:.78rem;border-collapse:collapse}
@@ -337,7 +353,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 /* ============ CALENDAR ============ */
 .cal-toolbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .seg{display:inline-flex;background:var(--gray-soft);border-radius:11px;padding:3px}
-.seg button{padding:.4rem .8rem;border-radius:8px;font-size:.83rem;font-weight:700;color:var(--muted);transition:all var(--t)}
+.seg button{padding:.4rem .8rem;border-radius:8px;font-size:.83rem;font-weight:700;color:var(--ink-2);transition:all var(--t)}
 .seg button.on{background:var(--surface);color:var(--brand);box-shadow:var(--sh-1)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:0 1.2rem 1.2rem}
 .cal-head{padding-top:.9rem}
@@ -414,7 +430,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 /* ============ TABLES ============ */
 .t-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
-thead th{text-align:start;padding:.7rem 1rem;font-size:.78rem;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+thead th{text-align:start;padding:.7rem 1rem;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--line)}
 tbody td{padding:.8rem 1rem;border-bottom:1px solid var(--line-2)}
 tbody tr{transition:background var(--t)}
 tbody tr:hover{background:var(--surface-2)}
@@ -433,8 +449,9 @@ tbody tr:hover{background:var(--surface-2)}
 .bubble-msg.me .ts{opacity:.85}
 .bubble-msg .ts{font-size:.66rem;opacity:.7;margin-top:.2rem}
 .chat-input{padding:.8rem 1rem;border-top:1px solid var(--line);display:flex;gap:.6rem}
-.chat-input input{flex:1;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink);font-family:inherit}
-.chat-input input:focus{outline:none;border-color:var(--brand)}
+.chat-input input{flex:1;padding:.6rem .9rem;border:1.5px solid var(--field-edge);border-radius:999px;background:var(--surface-2);color:var(--ink);font-family:inherit}
+.chat-input input:focus{border-color:var(--brand)}
+.chat-input input::placeholder{color:var(--muted);opacity:1}
 /* ===== chat layout — the messages page owns the viewport height =====
    Replaces height:calc(100vh - Nrem). Those numbers were applied at EVERY width, and
    100vh is the LARGE viewport on a phone, so the composer fell below the fold. Now the
@@ -453,9 +470,17 @@ tbody tr:hover{background:var(--surface-2)}
 /* ============ NOTIFICATIONS ============ */
 .notif{display:flex;gap:.8rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line-2);transition:background var(--t);position:relative}
 .notif:hover{background:var(--surface-2)}
-.notif.unread{background:var(--brand-soft)}
-.notif .ni{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
-.notif .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--brand);align-self:center}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-12 to A-16; owner Q281 (b), Q318 (a)): the calm row. An unread row keeps no tint
+   (A-12: its rule is deleted) and shows itself by its dot and its darker body and date (A-13, the teacher's T-26 rule byte for
+   byte: --ink-2, 10.35 / 11.94 on --surface; a read row keeps --muted). The tile is neutral in every row, --ink-2 on --gray-soft
+   (A-14, 9.14 / 10.71; the render drops its inline subject, brand or muted colour, A-15), and the dot takes --ink-2 (A-16,
+   10.35 / 11.94). No box moves. Was:
+   .notif.unread{background:var(--brand-soft)}
+   .notif .ni{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
+   .notif .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--brand);align-self:center} */
+.notif.unread .muted,.notif.unread .faint{color:var(--ink-2)}
+.notif .ni{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0;background:var(--gray-soft);color:var(--ink-2)}
+.notif .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--ink-2);align-self:center}
 /* 2026-11-23 PA (DECISIONS-PA §1 stage 2 (f); Q32) — the teacher's (P8) and the student's (ST) ring rule, byte for byte: an unread row that is a
    keyboard button (role=button) draws its focus ring inside the card. No chevron: the row opens nothing, it only marks itself read. Was: none
    (no row was a Tab stop). */
@@ -560,7 +585,7 @@ tbody tr:hover{background:var(--surface-2)}
 .att-split{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.9rem}
 .att-seg{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2)}
 .att-seg-l{font-size:.86rem;color:var(--muted);font-weight:600}
-.att-note{display:flex;align-items:center;gap:.4rem;margin-top:.8rem;font-size:.82rem;font-weight:600;color:var(--muted);background:var(--gray-soft);border:1px dashed var(--line);border-radius:var(--r-sm);padding:.5rem .7rem}
+.att-note{display:flex;align-items:center;gap:.4rem;margin-top:.8rem;font-size:.82rem;font-weight:600;color:var(--ink-2);background:var(--gray-soft);border:1px dashed var(--line);border-radius:var(--r-sm);padding:.5rem .7rem}
 .att-note svg{flex:none;opacity:.8}
 @media(max-width:560px){.att-split{grid-template-columns:1fr}}
 .split-2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start}
@@ -594,9 +619,9 @@ tbody tr:hover{background:var(--surface-2)}
 @media(max-width:560px){.kpi-row{grid-template-columns:1fr 1fr}}
 /* ===== feedback round 3: breadcrumbs, subject cards, attendance cal, timetable, notif priority, mobile ===== */
 .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem;font-size:.84rem;margin-bottom:.5rem}
-.crumb{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-weight:600;padding:.1rem .2rem;border-radius:6px}
+.crumb{background:none;border:0;color:var(--ink-2);cursor:pointer;font:inherit;font-weight:600;padding:.1rem .2rem;border-radius:6px}
 .crumb:hover{color:var(--brand)}
-.crumb-sep{color:var(--gray);opacity:.6}
+.crumb-sep{color:var(--muted);opacity:1}
 .crumb-cur{color:var(--ink);font-weight:800}
 .subj-back{margin-bottom:.7rem}
 .hero{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
@@ -808,12 +833,21 @@ tbody tr:hover{background:var(--surface-2)}
    the word anyway. The dot is no longer emitted by the live view (its .ng-dot rule went with the unreachable
    notificationsView() copy in F2). */
 .ng-h{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:.95rem;margin-bottom:.6rem;color:var(--ink)}
-.ng-h .cnt{background:var(--gray-soft);color:var(--muted);border-radius:999px;padding:.05rem .5rem;font-size:.78rem}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-17, the same line as Appendix B, B-59; owner Q318 (a)): a group's count takes --ink-2
+   on its grey pill, as the teacher's (9.14 / 10.71; it was 4.20 / 6.20). Was:
+   .ng-h .cnt{background:var(--gray-soft);color:var(--muted);border-radius:999px;padding:.05rem .5rem;font-size:.78rem} */
+.ng-h .cnt{background:var(--gray-soft);color:var(--ink-2);border-radius:999px;padding:.05rem .5rem;font-size:.78rem}
 /* notification center: exam red spine (start edge, RTL-correct) + child chip + wrapping filter row */
 .notif-exam::before{content:'';position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--muted)} /* §sweep: exam category marker neutralized (was red) — the «اختبار» label/icon identifies it */
 .notif .pn-top{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
 .notif .pn-act{margin-top:.45rem}
-.pn-child{display:inline-flex;align-items:center;gap:.3rem;background:var(--gray-soft);color:var(--muted);border-radius:999px;padding:.08rem .55rem .08rem .15rem;font-size:.7rem;font-weight:700}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-18, A-19; owner Q318 (a)): one filled pill per row, the subject's. The child's chip
+   (A-19: its one caller is the notification row, so the rule is edited) and a row's «اختبار» chip (A-18, the line after: .chip-gray
+   is drawn elsewhere and is not edited) lose their grey fill; padding and radius are kept, so no word moves. Their inks are their
+   own: the child's name --muted (4.75 / 6.91 on --surface), «اختبار» .chip-gray's (Appendix B, B-52). Was:
+   .pn-child{display:inline-flex;align-items:center;gap:.3rem;background:var(--gray-soft);color:var(--muted);border-radius:999px;padding:.08rem .55rem .08rem .15rem;font-size:.7rem;font-weight:700} */
+.pn-child{display:inline-flex;align-items:center;gap:.3rem;color:var(--muted);border-radius:999px;padding:.08rem .55rem .08rem .15rem;font-size:.7rem;font-weight:700}
+.notif .pn-top .chip-gray{background:none}
 /* §r2: arrival chip — names the child the page is filtered to, and clears the filter when tapped.
    Neutral surface + the child's own avatar; no new colour. 36px tall (it is a dismiss control inside
    a filter row, not a primary target), full focus ring from the global :focus-visible. */
@@ -835,7 +869,7 @@ tbody tr:hover{background:var(--surface-2)}
 .psnap-h{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.85rem}
 .psnap-row{display:flex;flex-wrap:wrap;gap:.6rem}
 .psnap-item{flex:1 1 150px;display:flex;flex-direction:column;gap:.3rem;background:var(--gray-soft);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.7rem .85rem}
-.psnap-l{font-size:.74rem;color:var(--muted);font-weight:600}
+.psnap-l{font-size:.74rem;color:var(--ink-2);font-weight:600}
 .psnap-v{font-size:1.05rem;font-weight:800;color:var(--ink)}
 .pdelta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.7rem}
 .pdelta-card{border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.8rem .9rem;display:flex;flex-direction:column;gap:.65rem}
@@ -854,11 +888,20 @@ tbody tr:hover{background:var(--surface-2)}
 .ps-areas{margin:0;padding-inline-start:1.15rem;display:flex;flex-direction:column;gap:.4rem}
 .ps-areas li{font-size:.92rem;color:var(--ink-2);line-height:1.5}
 .pcomm-ic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--gray-soft);color:var(--muted);flex:none}
-.pcomm.unread{background:var(--brand-soft)}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-24 to A-27; owner Q319 (a)): «آخر المستجدّات», the calm row. An unread row keeps no
+   tint (A-24: this rule is deleted; the class stays on the row). Its icon takes --ink-2 on the read icon's --gray-soft (A-25, 9.14 /
+   10.71), its line --ink-2 (A-26, 10.35 / 11.94 on --surface), and the lists' 8 px --ink-2 dot is drawn by the icon itself, a
+   box-shadow at its top inline-end corner, mirrored in Arabic (A-27; DECISIONS-PO3 §18, PO3-D2 P3: no new element, no
+   pseudo-element, no image layer; a shadow moves no box). The 800 weight rule below draws as 700 and is left (Appendix A §A.2). Was:
+   .pcomm.unread{background:var(--brand-soft)}
+   .pcomm.unread .pcomm-ic{background:color-mix(in srgb,var(--brand) 18%,transparent);color:var(--brand)} */
 /* 2026-12-14 PO2 (DECISIONS-PO2 §6; owner Q262 (b)): the posts' line under «آخر المستجدّات»'s head, at the rows' inset. Was: none */
 .pcomm-lang{margin:0;padding:.8rem 1.1rem 0}
-.pcomm.unread .pcomm-ic{background:color-mix(in srgb,var(--brand) 18%,transparent);color:var(--brand)}
+.pcomm.unread .pcomm-ic{color:var(--ink-2)}
 .pcomm.unread b{font-weight:800}
+.pcomm.unread .grow small{color:var(--ink-2)}
+.pcomm.unread .pcomm-ic{box-shadow:14.5px -14.5px 0 -11px var(--ink-2)}
+html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(--ink-2)}
 .pai{padding:1.3rem 1.4rem;border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);background:linear-gradient(135deg,var(--brand-soft),transparent 72%)}
 .pai-h{display:flex;align-items:center;gap:.8rem;margin-bottom:0} /* 2026-11-15 font part (DECISIONS-FONT §1; owner answer 2026-11-15: keep the chip, drop the line) — the head is the card's last part (was margin-bottom .85rem) */
 .pai-ic{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand);flex:none}
@@ -935,7 +978,7 @@ tbody tr:hover{background:var(--surface-2)}
 .psubj-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .psubj-name{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem;font-weight:700}
 .psubj-fig{display:inline-flex;align-items:center;gap:.5rem;margin-inline-start:auto}
-.psubj-weak{font-size:.68rem;font-weight:700;color:var(--muted);background:var(--gray-soft);border:1px dashed var(--line);border-radius:999px;padding:.1rem .5rem;white-space:nowrap}
+.psubj-weak{font-size:.68rem;font-weight:700;color:var(--ink-2);background:var(--gray-soft);border:1px dashed var(--line);border-radius:999px;padding:.1rem .5rem;white-space:nowrap}
 .psubj-score{font-weight:800;font-family:var(--dis);font-size:1rem;color:var(--ink)}
 /* §grades: a subject with nothing marked yet says so — never a dash and never ٠. */
 .psubj-none{font-family:var(--ar);font-weight:600;font-size:.82rem;color:var(--muted);white-space:nowrap}
@@ -972,10 +1015,12 @@ tbody tr:hover{background:var(--surface-2)}
 .pact-group-h{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin:1.4rem 0 .8rem}
 .pact-group-h h2{margin:0;font-size:1.14rem;font-weight:800}
 .pact-group-sec{margin-top:2.2rem}
-.pact-group-sec h3{margin:0;font-size:.98rem;font-weight:800;color:var(--muted)}
+.pact-group-sec h3{margin:0;font-size:.98rem;font-weight:800;color:var(--ink-2)}
+.pact-group-sec .muted{color:var(--ink-2)}
 /* detail: child chip(s) + schedule HERO + info blocks + events */
 .pact-detail-kids{margin-bottom:1.1rem;display:flex;flex-wrap:wrap;gap:.5rem}
 .pact-hero{display:flex;align-items:center;gap:.85rem;background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);box-shadow:none}
+.pact-hero .muted{color:var(--ink-2)}
 .pact-hero-ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:var(--surface);color:var(--brand);flex:none}
 .pact-hero-v{font-size:1.06rem;font-weight:800;color:var(--ink)}
 .pact-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin-top:.9rem}
@@ -990,14 +1035,14 @@ tbody tr:hover{background:var(--surface-2)}
 .pcl-group-h h2{font-size:1.14rem;font-weight:800;margin:0;display:flex;align-items:center;gap:.45rem}
 .pcl-group-h h2 .lic{color:var(--brand)}
 .pcl-group-sec{margin-top:2.2rem}
-.pcl-group-sec h3{font-size:.98rem;font-weight:800;margin:0;color:var(--muted)}
+.pcl-group-sec h3{font-size:.98rem;font-weight:800;margin:0;color:var(--ink-2)}
 /* PRIMARY upcoming card: category-tinted inline-start rule + depth */
 .pcl-card{display:flex;flex-direction:column;gap:.6rem;cursor:pointer;border-inline-start:3px solid var(--catc,var(--brand));box-shadow:var(--sh-1);transition:box-shadow .15s,transform .05s}
 .pcl-card:hover{box-shadow:var(--sh-2)}
 .pcl-card:active{transform:translateY(1px)}
 .pcl-card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 /* SECONDARY past card: lighter/muted, recency by weight+depth (no color) */
-.pcl-past{background:var(--surface-2);box-shadow:none;border-inline-start-color:var(--line-2);opacity:.94}
+.pcl-past{background:var(--surface-2);box-shadow:none;border-inline-start-color:var(--line-2)}
 .pcl-past:hover{box-shadow:var(--sh-1)}
 .pcl-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
 /* category chip: icon does the heavy lifting + SUBTLE muted per-category tint */
@@ -1008,7 +1053,7 @@ tbody tr:hover{background:var(--surface-2)}
 .pcl-when{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;background:var(--brand-soft);border-radius:var(--r-sm);padding:.42rem .65rem;font-size:.9rem;color:var(--ink)}
 .pcl-when .lic{color:var(--brand);flex:none}
 .pcl-when b{font-weight:700}
-.pcl-when .pcl-cd{color:var(--muted);font-weight:600}
+.pcl-when .pcl-cd{color:var(--ink-2);font-weight:600}
 .pcl-past .pcl-when{background:var(--gray-soft)}
 .pcl-past .pcl-when .lic{color:var(--muted)}
 .pcl-meta{display:flex;flex-wrap:wrap;gap:.3rem .9rem}
@@ -1025,7 +1070,7 @@ tbody tr:hover{background:var(--surface-2)}
    close enough to read as "this card is about that child". One neutral token, flips with the theme. */
 .pcat-meeting,.pcat-workshop,.pcat-service{--catc:var(--ink-2)}
 /* --- الرسائل chat shell: conversation list + thread (reuses .chat-* / .bubble-msg) --- */
-.cv-notice{display:flex;align-items:center;gap:.5rem;background:var(--gray-soft);color:var(--muted);border:1px dashed var(--line);border-radius:var(--r-sm);padding:.6rem .85rem;margin-bottom:1.1rem;font-weight:600;font-size:.84rem}
+.cv-notice{display:flex;align-items:center;gap:.5rem;background:var(--gray-soft);color:var(--ink-2);border:1px dashed var(--line);border-radius:var(--r-sm);padding:.6rem .85rem;margin-bottom:1.1rem;font-weight:600;font-size:.84rem}
 .conv-admin{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--gray-soft);color:var(--muted);border:1px solid var(--line)}
 /* grouped-by-child conversation list: each child = a distinct section (card + colored left-rule +
    tinted header + colored avatar); --cc = that child's single-sourced color (avColor). Meaningful
@@ -1036,7 +1081,7 @@ tbody tr:hover{background:var(--surface-2)}
 .cvx-ghead .cav{box-shadow:0 0 0 2px var(--surface),0 0 0 4px color-mix(in srgb,var(--cc) 50%,transparent)}
 .cvx-gmeta{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12rem}
 .cvx-gname{font-size:1rem;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cvx-gclass{font-size:.78rem;color:var(--muted)}
+.cvx-gclass{font-size:.78rem;color:var(--ink-2)}
 .cvx-gcount{flex-shrink:0;display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:700;color:var(--cc);background:color-mix(in srgb,var(--cc) 13%,var(--surface));border-radius:999px;padding:.18rem .55rem}
 .cvx-gcount .lic{width:13px;height:13px}
 .cvx-rows{display:flex;flex-direction:column}
@@ -1059,10 +1104,13 @@ tbody tr:hover{background:var(--surface-2)}
 .cvx-rail .cvx-role{white-space:normal}
 .cvx-role .cvx-rchild{color:var(--ink);white-space:nowrap}
 .cvx-prev{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cvx-row.is-unread{background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-28; owner Q320 (a)): an unread conversation row keeps no tint; its bolder name, its
+   --ink-2 preview and its count stay. The row draws .cvx-row's --surface and takes its hover (its time 4.75 / 6.91, was 4.47 on
+   the tint). Was:
+   .cvx-row.is-unread{background:color-mix(in srgb,var(--brand) 5%,var(--surface))} */
 .cvx-row.is-unread .cvx-name{font-weight:800}
 .cvx-row.is-unread .cvx-prev{color:var(--ink-2);font-weight:600}
-.cvx-dot{flex-shrink:0;min-width:1.3rem;height:1.3rem;padding:0 .35rem;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:#fff;border-radius:999px;font-size:.72rem;font-weight:700}
+.cvx-dot{flex-shrink:0;min-width:1.3rem;height:1.3rem;padding:0 .35rem;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:var(--on-brand);border-radius:999px;font-size:.72rem;font-weight:700}
 .cvx-emptyrow{padding:.9rem 1.05rem;font-size:.82rem}
 .cvx-admin{border-inline-start-color:var(--gray)}
 .cvx-admin .cvx-ghead{background:var(--surface-2)}
@@ -1087,28 +1135,33 @@ tbody tr:hover{background:var(--surface-2)}
 .cvx-rail .cvx-row{font-family:inherit}
 .cvx-rail .cvx-row.is-active{background:var(--brand-soft)}
 .cvx-rail .cvx-row.is-active .cvx-name{font-weight:800}
+.cvx-rail .cvx-row.is-active .cvx-ts,.cvx-rail .cvx-row.is-active .cvx-prev{color:var(--ink-2)}
 /* pending·undelivered = NEUTRAL dashed bubble (NOT the delivered brand bubble, NOT red) */
 .bubble-msg.me.pending{background:var(--surface);color:var(--ink);border:1px dashed var(--line)}
 .bubble-msg.me.pending .ts{opacity:1;color:var(--muted)}
 /* الرسائل HUB: dark-teal read-only announcements board (school broadcasts) + per-child teacher directory.
    Board = brand-teal panel with white-on-teal cards (READ-ONLY, no thread). Directory reuses the child
    section identity (--cc = avColor) with a card grid of teachers → each opens its existing thread. */
+/* 2026-12-16 PO3 (DECISIONS-PO3 §18 PO3-D7; review 1 item 6): the cards above are no longer white on teal. Since PO3 the board's
+   inner fills are translucent black over the teal (the card rgba(0,0,0,.12), its chip .18, the button .18 and .28 on hover;
+   Appendix B, B-120 to B-123) and the date's and the empty line's opacities are gone (B-124, B-125); the ink stays white, and the
+   gradient and the heading are unchanged (owner Q333 (a)). */
 .phub-board{background:linear-gradient(135deg,#0F8B8D,#0B6E70);color:#fff;border-radius:var(--r-lg);padding:1.05rem 1.2rem 1.15rem;margin-bottom:1.5rem;box-shadow:var(--sh-1)}
 [data-theme=dark] .phub-board{background:linear-gradient(135deg,#0C6E70,#08494B)}
 .phub-board-h{display:flex;align-items:center;gap:.55rem;margin-bottom:.85rem}
 .phub-board-t{font-size:1.02rem;font-weight:800;display:inline-flex;align-items:center;gap:.5rem}
 .phub-board-t .lic{width:20px;height:20px}
-.phub-board-all{margin-inline-start:auto;display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.28rem .7rem;cursor:pointer}
-.phub-board-all:hover{background:rgba(255,255,255,.26)}
+.phub-board-all{margin-inline-start:auto;display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;color:#fff;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.28rem .7rem;cursor:pointer}
+.phub-board-all:hover{background:rgba(0,0,0,.28)}
 .phub-board-all:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .phub-anns{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
-.phub-ann{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:var(--r-sm);padding:.7rem .8rem}
+.phub-ann{background:rgba(0,0,0,.12);border:1px solid rgba(255,255,255,.16);border-radius:var(--r-sm);padding:.7rem .8rem}
 .phub-ann-top{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem}
-.phub-ann-chip{display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:700;background:rgba(255,255,255,.2);border-radius:999px;padding:.16rem .5rem}
+.phub-ann-chip{display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:700;background:rgba(0,0,0,.18);border-radius:999px;padding:.16rem .5rem}
 .phub-ann-chip .lic{width:13px;height:13px}
-.phub-ann-date{margin-inline-start:auto;font-size:.72rem;opacity:.82;white-space:nowrap}
+.phub-ann-date{margin-inline-start:auto;font-size:.72rem;white-space:nowrap}
 .phub-ann-title{font-size:.88rem;font-weight:600;line-height:1.45}
-.phub-ann-empty{font-size:.85rem;opacity:.85;padding:.4rem 0}
+.phub-ann-empty{font-size:.85rem;padding:.4rem 0}
 .phub-dir-h{display:inline-flex;align-items:center;gap:.5rem;font-size:1.14rem;font-weight:800;color:var(--ink);margin:0 0 1rem}
 .phub-dir-h .lic{width:20px;height:20px;color:var(--brand)}
 .phub-tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:.7rem;padding:.9rem 1.05rem 1.05rem}
@@ -1129,7 +1182,10 @@ tbody tr:hover{background:var(--surface-2)}
 .pv-two{display:flex;align-items:baseline}
 .pv-two>.pv-you{flex:none;white-space:pre}
 .pv-two>.pv-pb{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.phub-tcard.is-unread{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-29; owner Q320 (a)): an unread hub card keeps no tint and no brand edge (the edge is
+   the same accent, DECISIONS-PO3 §18, PO3-D2 P4); its bolder name and its count stay. The card draws a read card's --surface-2 fill
+   and --line edge (the border stays 1 px) and takes its hover. Was:
+   .phub-tcard.is-unread{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));background:color-mix(in srgb,var(--brand) 5%,var(--surface))} */
 .phub-tcard.is-unread .phub-tname{font-weight:800}
 /* --- settings (الإعدادات): spacing fix + premium polish. Scoped to .pset so the shared
    .pcl-group-h / .card styling used by council & activities is NOT affected. Accent = the
@@ -1143,7 +1199,7 @@ tbody tr:hover{background:var(--surface-2)}
 /* type hierarchy: section title > row label > muted helper */
 .pset .pcl-group-h h2{font-size:1.12rem;font-weight:800;color:var(--ink)}
 .pset .pcl-group-h h2 .lic{color:var(--brand)}
-.pset .pcl-group-sec h3{font-size:.82rem;font-weight:800;letter-spacing:.02em;color:var(--muted)}
+.pset .pcl-group-sec h3{font-size:.82rem;font-weight:800;letter-spacing:.02em;color:var(--ink-2)}
 .pset .set-row b{font-size:.98rem;font-weight:700;color:var(--ink)}
 .pset .set-logout small{color:var(--muted);font-size:.8rem} /* 2026-11-15 font part (DECISIONS-FONT §1; owner answer 2026-11-15: keep each chip, drop the row note) — was .pset .set-row small,.pset .set-logout small */
 /* clearer teal active state on the selected toggle option (subtle teal fill + faint teal ring) */
@@ -1188,7 +1244,7 @@ tbody tr:hover{background:var(--surface-2)}
 /* agenda + day-detail family chips */
 .fcal-filter-row{margin-bottom:1.2rem}
 .fcal-cd{flex:none}
-.fcal-school{display:inline-flex;align-items:center;gap:.25rem;flex:none;font-size:.7rem;font-weight:700;color:var(--muted);background:var(--gray-soft);border-radius:999px;padding:.12rem .5rem}
+.fcal-school{display:inline-flex;align-items:center;gap:.25rem;flex:none;font-size:.7rem;font-weight:700;color:var(--ink-2);background:var(--gray-soft);border-radius:999px;padding:.12rem .5rem}
 .fcal-next{border-top:1px dashed var(--line);background:var(--surface-2)}
 .fcal-next-l{flex:none;font-size:.74rem;font-weight:800;color:var(--muted)}
 /* §sweep-r2: .fcal-legend/.fcal-leg were defined here but emitted NOWHERE. The mini-month legend
@@ -1210,7 +1266,7 @@ tbody tr:hover{background:var(--surface-2)}
 .pcal-daymark{flex:0 0 62px;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding-top:.3rem;text-align:center}
 .pcal-dnum{font-family:var(--dis);font-size:1.7rem;font-weight:800;line-height:1;color:var(--ink)}
 .pcal-dwk{font-size:.74rem;font-weight:700;color:var(--muted)}
-.pcal-dmon{font-size:.66rem;color:var(--faint)}
+.pcal-dmon{font-size:.66rem;color:var(--muted)}
 .pcal-dbadge{margin-top:.15rem;font-size:.64rem;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:.08rem .4rem}
 .pcal-dayevs{flex:1 1 auto;display:flex;flex-direction:column;gap:.5rem;min-width:0;border-inline-start:2px solid var(--line-2);padding-inline-start:1rem}
 .pcal-row{display:flex;align-items:center;gap:.6rem;width:100%;text-align:start;padding:.6rem .7rem;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);cursor:pointer;font:inherit;color:var(--ink);transition:border-color .12s,background .12s}
@@ -1220,6 +1276,7 @@ tbody tr:hover{background:var(--surface-2)}
 .pcal-row .grow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pcal-row .grow small{color:var(--muted);font-size:.78rem}
 .pcal-row-exam{border-color:color-mix(in srgb,var(--muted) 30%,var(--line));background:color-mix(in srgb,var(--muted) 5%,var(--surface))} /* §sweep: exam row emphasis neutralized (was red category-colour) */
+.pcal-row-exam .grow small{color:var(--ink-2)}
 .pcal-row-exam:hover{border-color:var(--muted)}
 .pcal-expander{margin-top:1rem}
 /* aside: child pills + type chips */
@@ -1233,6 +1290,7 @@ tbody tr:hover{background:var(--surface-2)}
 .pcal-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.32rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;font:inherit;font-size:.78rem;font-weight:700;color:var(--ink-2);transition:.12s}
 .pcal-chip:hover{border-color:var(--brand)}
 .pcal-chip.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.pcal-chip.on .pcal-pill-n{color:var(--ink-2)}
 .pcal-chip-ic{display:inline-flex;flex:none}
 /* mini month */
 .pcal-mini-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
@@ -1240,8 +1298,8 @@ tbody tr:hover{background:var(--surface-2)}
 .pcal-mini-cell{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:700;border:0;background:transparent;border-radius:8px;cursor:pointer;font:inherit;color:var(--ink);transition:.1s}
 .pcal-mini-cell:hover{background:var(--gray-soft)}
 .pcal-mini-empty{cursor:default}
-.pcal-mini-we{color:var(--faint)}
-.pcal-mini-today{background:var(--brand);color:#fff}
+.pcal-mini-we{color:var(--muted)}
+.pcal-mini-today{background:var(--brand);color:var(--on-brand)}
 .pcal-mini-today:hover{background:var(--brand)}
 /* §sweep-r2: the mini-month marker distinguishes an exam day by SHAPE, not colour — filled = a day
    that includes an exam, hollow = other events, no dot = no events. 4px -> 6px so the 1.5px ring has
@@ -1251,10 +1309,13 @@ tbody tr:hover{background:var(--surface-2)}
    ORDER IS LOAD-BEARING: .pcal-mini-today .pcal-mini-dot is (0,2,0) and would beat
    .pcal-mini-dot-exam (0,1,0) — so the today rule sets ONLY border-color, never background, and the
    today+exam rule that DOES set background is declared after it at equal specificity. */
+/* 2026-12-16 PO3 (DECISIONS-PO3 §18 PO3-D7; review 1 item 6): the colour names above are 2d04022's. Since PO3 a weekend's number
+   draws --muted (Appendix B, B-42) and today's --on-brand (B-14), and today's ring and exam dot take --on-brand (B-15, B-16), still
+   border-color only and background only, at the same specificity and in the same order, so the reasoning and the order hold. */
 .pcal-mini-dot{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:transparent;border:1.5px solid var(--ink-2)}
 .pcal-mini-dot-exam{background:var(--ink-2)}
-.pcal-mini-today .pcal-mini-dot{border-color:#fff}
-.pcal-mini-today .pcal-mini-dot-exam{background:#fff}
+.pcal-mini-today .pcal-mini-dot{border-color:var(--on-brand)}
+.pcal-mini-today .pcal-mini-dot-exam{background:var(--on-brand)}
 .pcal-mini-nav{display:flex;align-items:center;justify-content:space-between;gap:.3rem;margin-bottom:.6rem}
 .pcal-mini-month{font-size:.9rem;font-weight:800}
 /* 2026-11-26 PV (DECISIONS-PV §1 stage 4 (e); Q18, Q74): the tapped day's ring (an inset ring in the brand colour; on today's filled
@@ -1477,8 +1538,11 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
    never "important". ONE component for the sidebar/drawer twin, the «غير المقروء» filter and the
    phone tab bar, so no two badges can drift apart visually. Geometry copied from the existing
    .sb-link .pill (which is left byte-unchanged — its look must not move). ===== */
+/* 2026-12-16 PO3 (DECISIONS-PO3 §18 PO3-D7; review 1 item 6): the pill's look moved in PO3 in its ink only: .sb-link .pill draws
+   --on-brand (Appendix B, B-7; white in light, #0B0F1A in dark), and so does this badge (B-10), so the two still match; the
+   geometry is unchanged. */
 .ubadge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;
-  border-radius:999px;background:var(--red);color:#fff;font-size:.68rem;font-weight:800;line-height:1}
+  border-radius:999px;background:var(--red);color:var(--on-brand);font-size:.68rem;font-weight:800;line-height:1}
 .seg .ubadge{margin-inline-start:.3rem;vertical-align:-.15em}
 /* tab bar: the badge hangs off the ICON, not the button — a relative inline-flex wrapper adds no
    layout, so the icon and its label do not move. inset-inline-end resolves to the LEFT in RTL
@@ -1553,8 +1617,11 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
    in light and in dark, without introducing a single new colour. */
 .msg-menu-btn{margin-inline-start:.45rem;background:none;border:0;padding:0 .3rem;font:inherit;font-size:1rem;line-height:1;color:inherit;opacity:.7;cursor:pointer;border-radius:6px;vertical-align:middle}
 .msg-menu-btn:hover{opacity:1}
-.bubble-msg.gone{background:var(--gray-soft);color:var(--muted);border:1px dashed var(--line);font-style:italic}
-.bubble-msg.gone .ts{color:var(--muted)}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-G2; owner Q327 (a)): a deleted message's words and its time take --ink-2 on the grey
+   bubble, the time at full strength as the unsent bubble's (light 9.15:1, dark 10.72). Was: --muted (4.20 / 6.21), the time at the
+   bubbles' .7 (2.53 / 3.76) */
+.bubble-msg.gone{background:var(--gray-soft);color:var(--ink-2);border:1px dashed var(--line);font-style:italic}
+.bubble-msg.gone .ts{color:var(--ink-2);opacity:1}
 .bubble-msg.editing{background:var(--surface);color:var(--ink);border:1px solid var(--brand)}
 .msg-edit-in{display:block;width:100%;min-width:12rem;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;resize:vertical;min-height:3.4rem}
 .msg-edit-act{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.55rem}
@@ -1583,7 +1650,9 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .mpick{background:var(--surface);border-radius:16px 16px 0 0;width:min(560px,100%);max-height:86dvh;display:flex;flex-direction:column;min-height:0;box-shadow:var(--sh-3);animation:fadeUp .22s ease}
 .mpick-h{display:flex;align-items:center;gap:.6rem;padding:1rem 1.1rem .8rem;border-bottom:1px solid var(--line);flex:0 0 auto}
 .mpick-h b{flex:1;min-width:0;font-size:1rem;font-weight:800}
-.mpick-x{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border:0;border-radius:10px;background:var(--gray-soft);color:var(--muted);cursor:pointer;font-size:.9rem;font-family:inherit}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-G1; owner Q276 (a)): the close mark takes --ink-2 on its grey fill (light 9.15:1, dark
+   10.72), the pair of the attachments' .msg-chip-x. Was: --muted (4.20 / 6.21) */
+.mpick-x{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border:0;border-radius:10px;background:var(--gray-soft);color:var(--ink-2);cursor:pointer;font-size:.9rem;font-family:inherit}
 .mpick-x:hover{color:var(--ink)}
 .mpick-s{padding:.75rem 1.1rem;border-bottom:1px solid var(--line);flex:0 0 auto}
 .mpick-s input{width:100%;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:.9rem}
@@ -8562,9 +8631,9 @@ function miniTrendSVG(points,labels){
      stays. A lone label sits at its slot as before, and a null point keeps its slot and its label. */
   for(let i=0,j;i<n;i=j+1){
     for(j=i;j+1<n&&labels[i]&&labels[j+1]===labels[i];j++);
-    lab+=`<text x="${(xs(i)+xs(j))/2}" y="${H-5}" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.6">${esc(labels[i]||'')}</text>`;
+    lab+=`<text x="${(xs(i)+xs(j))/2}" y="${H-5}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${esc(labels[i]||'')}</text>`;
   }
-  const grid=[lo,hi].map(g=>`<line x1="${px}" x2="${W-px}" y1="${ys(g)}" y2="${ys(g)}" stroke="currentColor" opacity="0.12"/><text x="${axisLabelX(W,px,6)}" y="${ys(g)+3}" text-anchor="end" font-size="9" fill="currentColor" opacity="0.55">${N(Math.round(g))}</text>`).join('');
+  const grid=[lo,hi].map(g=>`<line x1="${px}" x2="${W-px}" y1="${ys(g)}" y2="${ys(g)}" stroke="currentColor" opacity="0.12"/><text x="${axisLabelX(W,px,6)}" y="${ys(g)+3}" text-anchor="end" font-size="9" fill="var(--muted)">${N(Math.round(g))}</text>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" role="img" style="width:100%;height:auto;direction:${DB.lang==='ar'?'rtl':'ltr'}">${grid}
     <path d="${path}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}${lab}</svg>`;
 }
@@ -8593,7 +8662,7 @@ function perfBlock(c){
   // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S P-3): «،» before the date in Arabic. Was: ' · '
   const upRows=perf.upcoming.length?perf.upcoming.map(u=>{ const sub=Q.sub(u.subject);
     return `<div class="row-item">
-      <span class="subj-dot" style="background:${sub.color}"></span>
+      <span class="subj-dot subj-mark" style="--c:${sub.color};background:${sub.color}"></span>
       <div class="grow"><b class="subj-ink" style="--c:${sub.color};color:${sub.color}">${esc(subjectName(sub))}</b><small class="pup-line"><bdi>${esc(u.title)}</bdi> · ${esc(u.type)}${DB.lang==='ar'?'، ':' · '}${D(u.date)}</small></div>
       <span class="chip chip-gray num">${pRel(u.date)}</span>
     </div>`; }).join(''):emptyState(t('pNoUpcoming'),icon('calendar',{size:24}));
@@ -8620,12 +8689,12 @@ function perfBlock(c){
   const barRows=perf.subjects.map(x=>{ const sub=Q.sub(x.colorKey); const isWeak=weak&&weak.colorKey===x.colorKey;
     return `<div class="psubj-row pdelta-tap" role="button" tabindex="0" onclick="psubOpen('${x.colorKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();psubOpen('${x.colorKey}')}">
       <div class="psubj-top">
-        <span class="subj-dot" style="background:${sub.color}"></span>
+        <span class="subj-dot subj-mark" style="--c:${sub.color};background:${sub.color}"></span>
         <b class="psubj-name subj-ink" style="--c:${sub.color};color:${sub.color}">${esc(x.name)}</b>
         ${isWeak?`<span class="psubj-weak">${t('pWeakSubject')}</span>`:''}
         <span class="psubj-fig"><span class="psubj-score num">${x.score!=null?pct2(x.score):`<span class="psubj-none">${t('pNotRecorded')}</span>`}</span>${x.score!=null?`<span class="chip chip-gray">${esc(Q.gradeWord(x.score))}</span>`:''}</span>
       </div>
-      <div class="psubj-bar"><span class="psubj-fill" style="width:${x.score!=null?x.score:0}%;background:${sub.color}"></span></div>
+      <div class="psubj-bar"><span class="psubj-fill subj-mark" style="width:${x.score!=null?x.score:0}%;--c:${sub.color};background:${sub.color}"></span></div>
     </div>`; }).join('');
   /* §grades: the child's ACTUAL marked items as percentages in date order (was a seeded 4-period
      array with no marks behind it). Hidden entirely below three points — two dots are not a trend. */
@@ -8642,7 +8711,7 @@ function perfBlock(c){
   const weakSub=weak?Q.sub(weak.colorKey):null;
   const weakAction=weak?`<div class="card card-pad" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem">
       <div style="display:flex;align-items:center;gap:.6rem">
-        <span class="subj-dot" style="background:${weakSub.color}"></span>
+        <span class="subj-dot subj-mark" style="--c:${weakSub.color};background:${weakSub.color}"></span>
         <div><div class="muted tiny">${t('pWeakSubject')}</div><b>${esc(weak.name)}${DB.lang==='ar'?'، ':' · '}<span class="num">${pct2(weak.score)}</span></b> <span class="chip chip-gray">${esc(Q.gradeWord(weak.score))}</span></div>
       </div>
       <button class="btn btn-ghost btn-sm" onclick="pMsgTeacher('${c.id}','${weak.colorKey}','performance')">${icon('message',{size:14})} ${t('pMsgSubjectTeacher',pSubjTeacherG(c,weak.colorKey))}</button>
@@ -8808,7 +8877,7 @@ function parentExams(){
      2026-12-14 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a), Q317 (a)): the title's attribute (ownAt) and the topic's <bdi> in both
      languages; the topic's lang is ownAt's (only when its language differs from the screen's). Was: English only; lang="ar" always. */
   const left=e=>{ const sub=Q.sub(e.subjectId), tp=e.topic&&e.topic.ar;
-    return `<span class="subj-dot" style="background:${sub?sub.color:'var(--muted)'}"></span>
+    return `<span class="subj-dot${sub?' subj-mark':''}" style="${sub?`--c:${sub.color};`:''}background:${sub?sub.color:'var(--muted)'}"></span>
       <div style="flex:1;min-width:0"><b${ownAt(bi(e.title))}>${esc(bi(e.title))}</b>
         <div class="small muted">${sub?esc(subjectName(sub)):''}${tp?` · <bdi${ownAt(tp)}>${esc(tp)}</bdi>`:''}</div></div>
       <span class="chip chip-gray">${examTypeLbl(e.type)}</span>`; };
@@ -8883,7 +8952,7 @@ function parentSubjectDetail(){
      «لا يوجد معلّم مرتبط…» notice there. */
   const header=`<div class="card card-pad" style="margin-bottom:1.2rem">
     <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-      <span class="subj-dot" style="background:${sub.color};width:14px;height:14px"></span>
+      <span class="subj-dot subj-mark" style="--c:${sub.color};background:${sub.color};width:14px;height:14px"></span>
       <h2 class="subj-ink" style="--c:${sub.color};margin:0;color:${sub.color}">${esc(d.name)}</h2>
       <span class="chip chip-gray num" style="margin-inline-start:auto">${d.score!=null?pct2(d.score):t('pNotRecorded')}</span>
       ${d.score!=null?`<span class="chip chip-gray">${esc(Q.gradeWord(d.score))}</span>`:''}
@@ -9474,7 +9543,7 @@ function parentCalendar(){
   const agendaRow=e=>{ const ty2=fcalType(e.type), col=fcalColor(e), isExam=e.type==='exam';
     return `<button type="button" class="pcal-row${isExam?' pcal-row-exam':''}" onclick="calJump('${e.date}')">
       ${calChildChip(e)}
-      <span class="fcal-ev-ic" style="color:${col}">${icon(ty2.ic,{size:16})}</span>
+      <span class="fcal-ev-ic${e.subjectKey?' subj-ink':''}" style="${e.subjectKey?`--c:${col};`:''}color:${col}">${icon(ty2.ic,{size:16})}</span>
       <div class="grow">${rowTitle(e)}<small>${rowLine(e)}</small></div>
       ${isExam?`<span class="chip chip-gray">${t('exam')}</span>`:''}
       <span class="chip chip-gray fcal-cd">${esc(calCountday(e.date))}</span>
@@ -9534,7 +9603,7 @@ function parentCalendar(){
      marker; the rows are not buttons and carry no countdown. Its heading «أحداث يوم ‹day›» / "Events on ‹day›" is read out by the
      polite region #toast-say (calDayPick); the panel draws no live region of its own. Was: no panel. */
   const dayPanel=pick?(()=>{ const evs=all.filter(e=>e.date===pick&&childOf(DB.ui.calChild)(e)).sort((a,b)=>calSortKey(a.type)<calSortKey(b.type)?-1:(calSortKey(a.type)>calSortKey(b.type)?1:0));
-    const row=e=>`<div class="pcal-drow">${calChildChip(e)}<span class="fcal-ev-ic" style="color:${fcalColor(e)}">${icon(fcalType(e.type).ic,{size:15})}</span><div class="grow">${rowTitle(e)}<small>${rowLine(e)}</small></div></div>`;
+    const row=e=>`<div class="pcal-drow">${calChildChip(e)}<span class="fcal-ev-ic${e.subjectKey?' subj-ink':''}" style="${e.subjectKey?`--c:${fcalColor(e)};`:''}color:${fcalColor(e)}">${icon(fcalType(e.type).ic,{size:15})}</span><div class="grow">${rowTitle(e)}<small>${rowLine(e)}</small></div></div>`;
     return `<div class="pcal-day"><h4 class="pcal-day-h" id="pcal-day-h">${esc(t('pcalDayHead').replace('{d}',()=>D(pick,true)))}</h4>
       ${evs.length?`<div class="pcal-dlist">${evs.map(row).join('')}</div>`:`<div class="pcal-sum-empty">${t('fcalNoEvents')}</div>`}</div>`; })():'';
   const DOW_MINI=DB.lang==='ar'?['ح','ن','ث','ر','خ','ج','س']:['Su','Mo','Tu','We','Th','Fr','Sa'];
@@ -9677,7 +9746,10 @@ function parentNotifications(){
   list.forEach(n=>groups[pnPriority(n)].push(n));
   const card=n=>{
     const sub=n.subjectKey?Q.sub(n.subjectKey):null;
-    const accent=sub?sub.color:(n.kind==='attendance'?'var(--muted)':'var(--brand)');
+    /* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-15; owner Q281 (b), Q318 (a)): the tile is neutral (.notif .ni draws --gray-soft and
+       --ink-2), so the tile's span carries no inline style and the accent local goes (the tile was its only reader). Was:
+       const accent=sub?sub.color:(n.kind==='attendance'?'var(--muted)':'var(--brand)');
+       <span class="ni" style="background:color-mix(in srgb,${accent} 15%,var(--surface));color:${accent}">${icon(ic,{size:16})}</span> */
     const ic=n.exam?'clipboard':PN_KIND_IC[n.kind];
     const child=Q.child(n.childId);
     let action='';
@@ -9695,7 +9767,7 @@ function parentNotifications(){
     // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S P-7): the date line «١٠ يونيو ٢٠٢٦، ٤:٣٠ م» in Arabic. Was: ' · '
     const kbd=clickable&&!action?` role="button" tabindex="0" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}"`:'';
     return `<div class="notif${!n.read?' unread':''}${n.exam?' notif-exam':''}"${kbd} ${clickable?`onclick="pnRead('${n.childId}','${n.id}')" style="cursor:pointer"`:''}>
-      <span class="ni" style="background:color-mix(in srgb,${accent} 15%,var(--surface));color:${accent}">${icon(ic,{size:16})}</span>
+      <span class="ni">${icon(ic,{size:16})}</span>
       <div style="flex:1;min-width:0">
         <div class="pn-top"><b style="font-size:.92rem"><bdi>${esc(nTitle(n))}</bdi></b>
           ${sub?`<span class="chip subj-ink subj-ink-t" style="--c:${sub.color};background:color-mix(in srgb,${sub.color} 13%,var(--surface));color:${sub.color};font-size:.66rem">${esc(subjectName(sub))}</span>`:''}

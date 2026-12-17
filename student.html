@@ -27,6 +27,11 @@
      picker search, report note and edit box read var(--field-edge,#858FA1). Light keeps the same #858FA1 (3.26:1 on --surface), so
      nothing changes in light. Was: no token (the fallback #858FA1 in both themes). */
   --field-edge:#858FA1;
+  /* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-T1; owner Q324 (a)): the teacher's ink tokens, with its values. --on-brand = the ink
+     ON a brand or red fill (white here, near-black in dark), the school's and the district's too; --green-ink / --amber-ink /
+     --red-ink = a state word's text ink on its soft fill (4.85 / 5.05 / 5.58:1). No existing token changes. Was: none */
+  --on-brand:#FFFFFF;
+  --green-ink:#157A3A; --amber-ink:#A84D08; --red-ink:#B91C1C;
   --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:26px;
   --sh-1:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);
   --sh-2:0 2px 8px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
@@ -52,6 +57,10 @@
   /* 2026-11-21 ST (DECISIONS-ST §1, stage 3; Q32) — dark: the teacher's field edge #5E6A82 (3.26:1 on --surface, 3.36 on --surface-2,
      3.52 on --bg). Was: no token (the fallback #858FA1, 5.44:1 on --surface). */
   --field-edge:#5E6A82;
+  /* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-T1; owner Q324 (a)): dark, the teacher's values: #0B0F1A on the dark brand 8.18:1,
+     on the dark red 6.92 (white was 2.34 / 2.77); the state words keep the dark hues (8.20 / 9.49 / 6.15 on their soft fills) */
+  --on-brand:#0B0F1A;
+  --green-ink:var(--green); --amber-ink:var(--amber); --red-ink:var(--red);
   --sh-1:0 1px 2px rgba(0,0,0,.4);
   --sh-2:0 2px 10px rgba(0,0,0,.5);
   --sh-3:0 16px 50px rgba(0,0,0,.6);
@@ -68,7 +77,7 @@ h4{font-size:.95rem;font-weight:700}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;font-size:1rem}
 input,select,textarea{font-family:inherit;font-size:.95rem;color:var(--ink)}
 a{color:var(--brand);text-decoration:none}
-.muted{color:var(--muted)} .faint{color:var(--faint)} .small{font-size:.82rem} .tiny{font-size:.72rem}
+.muted{color:var(--muted)} .faint{color:var(--muted)} .small{font-size:.82rem} .tiny{font-size:.72rem}
 .num{font-feature-settings:"tnum"}
 :focus-visible{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:8px}
 html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,transparent) transparent}
@@ -108,12 +117,15 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .auth-logo .mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,var(--brand),#0EA5A4);
    color:#fff;display:grid;place-items:center;font-family:var(--dis);font-weight:900;font-size:1.4rem;box-shadow:var(--sh-brand)}
 .auth-logo b{font-family:var(--dis);font-size:1.25rem;font-weight:800}
-.auth-card h2{margin-bottom:.3rem} .auth-card .lead{color:var(--muted);margin-bottom:1.7rem}
+.auth-card h2{margin-bottom:.3rem} .auth-card .lead{color:var(--ink-2);margin-bottom:1.7rem}
+.auth-card .faint,.auth-card .muted{color:var(--ink-2)}
 .field{margin-bottom:1.05rem}
 .field label{display:block;font-weight:600;font-size:.86rem;margin-bottom:.4rem;color:var(--ink-2)}
 .inp{width:100%;padding:.72rem .9rem;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--surface);
    transition:border-color var(--t),box-shadow var(--t)}
-.inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 2px var(--brand),0 0 0 6px var(--brand-soft)}
+.inp:not(:focus){border-color:var(--field-edge)}
+.inp::placeholder{color:var(--muted);opacity:1}
 .inp-ic{position:relative}.inp-ic .ic{position:absolute;inset-inline-start:.8rem;top:50%;transform:translateY(-50%);color:var(--faint);font-size:1.05rem}
 .inp-ic .inp{padding-inline-start:2.5rem}
 .row-between{display:flex;align-items:center;justify-content:space-between;gap:1rem}
@@ -136,20 +148,20 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .auth-logo .app-tag{margin-inline-start:auto;font-size:.7rem;font-weight:800;color:#fff;background:var(--c);padding:.2rem .6rem;border-radius:999px}
 .app-badge{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;font-size:.8rem;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));padding:.3rem .7rem;border-radius:999px;margin-bottom:1rem}
 .demo-tray{margin-top:1.6rem;border-top:1px dashed var(--line);padding-top:1.2rem}
-.demo-tray .dt-h{font-size:.78rem;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem}
+.demo-tray .dt-h{font-size:.78rem;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem}
 .demo-chips{display:flex;gap:.5rem;flex-wrap:wrap}
 /* ===== §8 student activation stepper (auth) — ported sibling pattern; tokens → teal here ===== */
 .act-steps{display:flex;gap:.4rem;margin:0 0 1.35rem}
-.act-step{flex:1;display:flex;flex-direction:column;gap:.4rem;color:var(--faint);font-size:.68rem;font-weight:700}
+.act-step{flex:1;display:flex;flex-direction:column;gap:.4rem;color:var(--ink-2);font-size:.68rem;font-weight:700}
 .act-step .lb{display:flex;align-items:center;gap:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.act-step .bar{height:4px;border-radius:99px;background:var(--line)}
-.act-step.done{color:var(--muted)} .act-step.done .bar{background:color-mix(in srgb,var(--brand) 45%,var(--line))}
+.act-step .bar{height:4px;border-radius:99px;background:var(--field-edge)}
+.act-step.done{color:var(--ink-2)} .act-step.done .bar{background:var(--brand-d)}
 .act-step.cur{color:var(--brand)} .act-step.cur .bar{background:var(--brand)}
 /* 2026-11-21 ST (DECISIONS-ST §1.1; Q6) — the note's ink is --ink-2, as the teacher's P6 (T-26): --muted on --gray-soft was 4.20:1. It carries the
    sign-in notice and the activation's pending line. Was: color:var(--muted). Backend: none — presentational. */
 .act-note{background:var(--gray-soft);border:1px dashed var(--line);border-radius:var(--r-sm);padding:.7rem .85rem;font-size:.82rem;color:var(--ink-2);line-height:1.7;margin:0 0 1rem}
 .act-demo{margin-top:1.35rem;border-top:1px dashed var(--line);padding-top:.95rem}
-.act-demo .dt-h{font-size:.72rem;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem;display:flex;align-items:center;gap:.45rem}
+.act-demo .dt-h{font-size:.72rem;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem;display:flex;align-items:center;gap:.45rem}
 .act-demo .row{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.2rem 0;font-size:.85rem}
 .act-demo code{background:var(--gray-soft);padding:.18rem .55rem;border-radius:8px;font-weight:800;letter-spacing:.04em}
 /* 2026-10-22 session D part D3 (DECISIONS-D3 §2, owner D3 #1 — «بيانات تجريبية» quieter everywhere): the quiet recipe —
@@ -159,14 +171,14 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .act-done-ic{width:64px;height:64px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 1rem}
 /* set-password: identifier display + requirements CHECKLIST (check+weight — NO meter, no hue) */
 .st-mail{display:flex;flex-direction:column;gap:.15rem;background:var(--gray-soft);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.7rem .9rem;margin-bottom:.9rem}
-.st-mail .lbl{font-size:.7rem;font-weight:800;color:var(--faint)}
+.st-mail .lbl{font-size:.7rem;font-weight:800;color:var(--ink-2)}
 .st-mail .adr{font-weight:800;direction:ltr;text-align:start}
 .st-rules{display:grid;grid-template-columns:1fr 1fr;gap:.3rem .8rem;margin:.2rem 0 .9rem}
-.st-rule{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--muted)}
-.st-rule .lic{opacity:.25;flex-shrink:0}
+.st-rule{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--ink-2)}
+.st-rule .lic{color:var(--field-edge);flex-shrink:0}
 .st-rule.ok{color:var(--ink);font-weight:800}
-.st-rule.ok .lic{opacity:1}
-.st-mismatch{font-size:.8rem;color:var(--muted);min-height:1.2em;margin:-.3rem 0 .6rem}
+.st-rule.ok .lic{color:inherit}
+.st-mismatch{font-size:.8rem;color:var(--ink-2);min-height:1.2em;margin:-.3rem 0 .6rem}
 .demo-chip{display:flex;align-items:center;gap:.5rem;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:999px;
    font-size:.84rem;font-weight:600;transition:all var(--t);background:var(--surface)}
 .demo-chip:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px);box-shadow:var(--sh-1)}
@@ -177,7 +189,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
    font-weight:700;font-size:.9rem;transition:transform var(--t),box-shadow var(--t),background var(--t),border-color var(--t);white-space:nowrap}
 .btn:active{transform:translateY(1px) scale(.99)}
 .btn-block{width:100%}
-.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--sh-brand)}
+.btn-primary{background:var(--brand);color:var(--on-brand);box-shadow:var(--sh-brand)}
 .btn-primary:hover{background:var(--brand-d)}
 .btn-teal{background:var(--accent);color:#fff}
 .btn-teal:hover{filter:brightness(.95)}
@@ -185,8 +197,8 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .btn-ghost:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
 .btn-subtle{background:var(--gray-soft);color:var(--ink-2)}
 .btn-subtle:hover{background:var(--line)}
-.btn-danger{background:var(--red-soft);color:var(--red)}
-.btn-danger:hover{background:var(--red);color:#fff}
+.btn-danger{background:var(--red-soft);color:var(--red-ink)}
+.btn-danger:hover{background:var(--red);color:var(--on-brand)}
 .btn-sm{padding:.42rem .7rem;font-size:.82rem;border-radius:9px}
 .btn-icon{width:40px;height:40px;padding:0;border-radius:11px;position:relative}
 
@@ -213,7 +225,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .sb-link.on{background:var(--brand-soft);color:var(--brand);font-weight:700}
 .sb-link.on:hover{background:var(--brand-soft);color:var(--brand)}
 .sb-link.on .ic{color:var(--brand)}
-.sb-link .pill{margin-inline-start:auto;background:var(--red);color:#fff;font-size:.68rem;font-weight:800;
+.sb-link .pill{margin-inline-start:auto;background:var(--red);color:var(--on-brand);font-size:.68rem;font-weight:800;
    min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 2px var(--surface)}
 .sb-foot{padding:.8rem;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:.35rem}
 .sb-user{display:flex;align-items:center;gap:.6rem;padding:.55rem;border-radius:12px;transition:background var(--t)}
@@ -230,21 +242,22 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .topbar h2{font-size:1.15rem}
 .searchbar{flex:1;max-width:440px;position:relative}
 .searchbar .ic{position:absolute;inset-inline-start:.85rem;top:50%;transform:translateY(-50%);color:var(--brand)} /* §visibility: brand-tinted search icon (was faint) */
-.searchbar input{width:100%;padding:.6rem .9rem;padding-inline-start:2.4rem;border:1.5px solid color-mix(in srgb,var(--brand) 40%,var(--line));
+.searchbar input{width:100%;padding:.6rem .9rem;padding-inline-start:2.4rem;border:1.5px solid var(--field-edge);
    border-radius:999px;background:var(--surface-2);transition:all var(--t)}
-.searchbar input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft);background:var(--surface)}
+.searchbar input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 2px var(--brand),0 0 0 6px var(--brand-soft);background:var(--surface)}
 .searchbar input::placeholder{color:var(--muted)} /* §visibility: less-faint placeholder */
 .topbar-actions{display:flex;align-items:center;gap:.5rem;margin-inline-start:auto}
 .icon-btn{width:40px;height:40px;border-radius:11px;background:var(--surface);border:1.5px solid var(--line);
    display:grid;place-items:center;font-size:1.1rem;position:relative;transition:all var(--t)}
 .icon-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
 .icon-btn .dot{position:absolute;top:7px;inset-inline-end:8px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--surface)}
-.icon-btn .cnt{position:absolute;top:-5px;inset-inline-end:-4px;background:var(--red);color:#fff;font-size:.62rem;font-weight:800;
+.icon-btn .cnt{position:absolute;top:-5px;inset-inline-end:-4px;background:var(--red);color:var(--on-brand);font-size:.62rem;font-weight:800;
    min-width:17px;height:17px;border-radius:999px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--surface)}
 .content{padding:1.8rem 1.6rem;max-width:1240px;width:100%;margin:0 auto;animation:fadeUp .3s ease}
 .page-head{margin-bottom:1.5rem}
 .page-head .eyebrow{color:var(--brand);font-weight:700;font-size:.82rem;margin-bottom:.2rem}
-.page-head p{color:var(--muted)}
+.page-head p{color:var(--ink-2)}
+.content>p.muted{color:var(--ink-2)}
 
 /* ============ CARDS ============ */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1);overflow:hidden}
@@ -257,9 +270,35 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .chip-brand{background:var(--brand-soft);color:var(--brand)}
 .chip-green{background:var(--green-soft);color:var(--green)} .chip-red{background:var(--red-soft);color:var(--red)}
 .chip-amber{background:var(--amber-soft);color:var(--amber)} .chip-blue{background:var(--blue-soft);color:var(--blue)}
-.chip-gray{background:var(--gray-soft);color:var(--muted)} .chip-navy{background:var(--gray-soft);color:var(--ink-2)}
+.chip-gray{background:var(--gray-soft);color:var(--ink-2)} .chip-navy{background:var(--gray-soft);color:var(--ink-2)}
 .chip-teal{background:var(--green-soft);color:var(--accent)}
 .subj-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+/* §subject ink (session B part B2, C7b + O1) — subject-coloured TEXT. The colour value comes only from the data (inline
+   --c and color = DB.subjects[].color = SAMPLE.config.subjectColors, the one palette); this CSS holds only the derivation,
+   the same in teacher, school and parent. .subj-ink: in dark the colour is mixed 55% with 45% white (the student's recipe),
+   so it reads at AA on the dark surface and on the subject's own tint. .subj-ink-t: text ON the subject's own tint (chips)
+   is, in light, the colour mixed 80% with 20% black (the student's calendar-chip recipe), so every palette colour reads at
+   AA on its tint; in dark the first rule wins on specificity. !important beats the inline light colour. */
+[data-theme="dark"] .subj-ink{color:color-mix(in srgb,var(--c) 55%,#fff)!important}
+.subj-ink-t{color:color-mix(in srgb,var(--c) 80%,#000)!important}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-S1; owner Q326 (a)): the student takes the §subject ink block above, byte for byte
+   the teacher's, the parent's and the school's (it was the one portal with subject text and no lift). Was: none */
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-S1; owner Q278 (a), Q325 (a)): §subject marks in dark. A solid mark in a subject's
+   colour (a dot, a bar, an edge, an icon, a filled button) takes in dark the colour mixed 55% with white, the §subject ink value,
+   so it reads at 3:1 or more on every ground it sits on (worst 4.94:1, the calendar's today cell; was 1.78). .subj-mark = a mark
+   whose fill is its subject colour, read from --c (inline, or from the element that writes it); .subj-edge = a subject edge on a
+   class that also draws the brand's. Light renders as before; a dark OS on the system theme takes these rules too (applyTheme
+   writes data-theme="dark"). No colour in the data and no token changes. Was: the raw colour in both themes (2.24:1 on --surface) */
+[data-theme="dark"] .subj-mark{background-color:color-mix(in srgb,var(--c) 55%,#fff)!important}
+[data-theme="dark"] .detail-head.subj-edge{border-top-color:color-mix(in srgb,var(--c) 55%,#fff)}
+[data-theme="dark"] .subj-card{border-top-color:color-mix(in srgb,var(--c) 55%,#fff)}
+[data-theme="dark"] .subj-card .bar>span{background-color:color-mix(in srgb,var(--c) 55%,#fff)!important}
+[data-theme="dark"] .tl-card,[data-theme="dark"] .tl-row.has-sub .tl-card{border-inline-start-color:color-mix(in srgb,var(--c) 55%,#fff)}
+[data-theme="dark"] .tl-node{border-color:color-mix(in srgb,var(--c) 55%,#fff)}
+[data-theme="dark"] .tl-row.now .tl-node{background:color-mix(in srgb,var(--c) 55%,#fff);border-color:color-mix(in srgb,var(--c) 55%,#fff)}
+[data-theme="dark"] .wk-block,[data-theme="dark"] .cdl-row,[data-theme="dark"] .day-sheet-row,[data-theme="dark"] .cal-2w .cal-chip{border-inline-start-color:color-mix(in srgb,var(--c) 55%,#fff)}
+[data-theme="dark"] .mat-intro .lic{color:color-mix(in srgb,var(--c) 55%,#fff)}
+[data-theme="dark"] .mfile-dl{background:color-mix(in srgb,var(--c) 55%,#fff);color:#0B0F1A}
 .av{display:grid;place-items:center;color:#fff;font-weight:700}
 .avatar{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;flex-shrink:0}
 
@@ -272,10 +311,10 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 /* ============ STATUS SYSTEM (5 states) ============ */
 .st{display:inline-flex;align-items:center;gap:.35rem;padding:.24rem .62rem;border-radius:999px;font-size:.76rem;font-weight:700}
 .st::before{content:"";width:7px;height:7px;border-radius:50%}
-.st-notstarted{background:var(--gray-soft);color:var(--muted)} .st-notstarted::before{background:var(--gray)}
-.st-submitted{background:var(--green-soft);color:var(--green)} .st-submitted::before{background:var(--green)}
-.st-overdue{background:var(--red-soft);color:var(--red)} .st-overdue::before{background:var(--red)}
-.st-duesoon{background:var(--amber-soft);color:var(--amber)} .st-duesoon::before{background:var(--amber)}
+.st-notstarted{background:var(--gray-soft);color:var(--ink-2)} .st-notstarted::before{background:var(--muted)}
+.st-submitted{background:var(--green-soft);color:var(--green-ink)} .st-submitted::before{background:var(--green-ink)}
+.st-overdue{background:var(--red-soft);color:var(--red-ink)} .st-overdue::before{background:var(--red)}
+.st-duesoon{background:var(--amber-soft);color:var(--amber-ink)} .st-duesoon::before{background:var(--amber-ink)}
 
 /* ============ PROGRESS BARS ============ */
 .bar{height:8px;border-radius:999px;background:var(--gray-soft);overflow:hidden}
@@ -286,6 +325,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
    padding:1.5rem 1.6rem;margin-bottom:1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;box-shadow:var(--sh-brand);position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none}
 .hero h2{color:#fff;font-size:1.5rem} .hero p{opacity:.9}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 62%,#000) 0%,#6D28D9 100%)}
 /* BUILD 6 (pass 2) — the home below the banner. .dash-top = the calendar | «حصص اليوم»; .dash-cards = المهام ·
    الإعلانات · النشاط الأخير. Wide: the two top cards share one height — the calendar's day rows take any extra height
    (never an empty band) and the schedule's rows spread; in month view the schedule keeps its natural height and
@@ -307,7 +347,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .td-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:.05rem}
 .td-sub{display:flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:800;color:var(--ink);line-height:1.35}
 .td-tch{font-size:.74rem;font-weight:600;color:var(--muted);line-height:1.5}
-.td-pn{flex:none;font-size:.7rem;font-weight:700;color:var(--faint)}
+.td-pn{flex:none;font-size:.7rem;font-weight:700;color:var(--muted)}
 /* «الآن» on the current period: the subject's own hue, darkened in light / lightened in dark — AA at pill size,
    the same recipe as the calendar chips */
 .dash-today .tl-pill{color:color-mix(in srgb,var(--c) 80%,#000)}
@@ -334,7 +374,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 /* ============ CALENDAR ============ */
 .cal-toolbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .seg{display:inline-flex;background:var(--gray-soft);border-radius:11px;padding:3px}
-.seg button{padding:.4rem .8rem;border-radius:8px;font-size:.83rem;font-weight:700;color:var(--muted);transition:all var(--t)}
+.seg button{padding:.4rem .8rem;border-radius:8px;font-size:.83rem;font-weight:700;color:var(--ink-2);transition:all var(--t)}
 .seg button.on{background:var(--surface);color:var(--brand);box-shadow:var(--sh-1)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:0 1.2rem 1.2rem}
 .cal-head{padding-top:.9rem}
@@ -345,8 +385,8 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .cal-day.wknd{background:var(--surface-2)}
 .cal-day.today{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 2px var(--brand) inset}
 .cal-num{font-size:.76rem;font-weight:700;color:var(--ink-2);width:23px;height:23px;border-radius:8px;display:grid;place-items:center}
-.cal-day.today .cal-num{background:var(--brand);color:#fff;font-weight:800;box-shadow:0 2px 7px color-mix(in srgb,var(--brand) 45%,transparent)}
-.cal-day.past{opacity:.5}
+.cal-day.today .cal-num{background:var(--brand);color:var(--on-brand);font-weight:800;box-shadow:0 2px 7px color-mix(in srgb,var(--brand) 45%,transparent)}
+.cal-day.past .cal-num{color:var(--muted)}
 /* two-week home agenda: taller cells, both week-rows equal height (size to busiest day) */
 .cal-2w .cal-grid:not(.cal-head){grid-auto-rows:1fr}
 .cal-2w .cal-day{min-height:92px;gap:5px;padding:.5rem .42rem}
@@ -355,7 +395,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .cal-2w .cc-title{font-size:.74rem;font-weight:700;color:var(--ink);white-space:normal;word-break:break-word;overflow-wrap:anywhere}
 .cal-more{margin-top:auto;align-self:flex-start;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.68rem;font-weight:700;cursor:pointer;padding:.12rem .3rem;border-radius:6px}
 .cal-more:hover{color:var(--brand);background:var(--brand-soft)}
-.cal-range{font-weight:600;font-size:.78rem;color:var(--faint)}
+.cal-range{font-weight:600;font-size:.78rem;color:var(--muted)}
 .cal-chip{display:flex;align-items:center;gap:.3rem;width:100%;text-align:start;border:0;cursor:pointer;font:inherit;font-size:.66rem;font-weight:700;
    padding:.2rem .38rem;border-radius:7px;background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--c);
    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:filter var(--t)}
@@ -377,7 +417,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .task-group{display:flex;flex-direction:column;gap:.5rem}
 .task-group+.task-group{margin-top:1.2rem}
 .tg-h{display:flex;align-items:center;gap:.5rem;font-weight:800;font-family:var(--dis);font-size:.92rem;margin-bottom:.2rem}
-.tg-h .cnt{background:var(--gray-soft);color:var(--muted);font-size:.74rem;border-radius:999px;padding:.05rem .5rem}
+.tg-h .cnt{background:var(--gray-soft);color:var(--ink-2);font-size:.74rem;border-radius:999px;padding:.05rem .5rem}
 
 /* ============ ASSIGNMENT DETAIL ============ */
 .detail-head{display:flex;align-items:flex-start;gap:1rem;padding:1.4rem;border-top:4px solid var(--c,var(--brand))}
@@ -399,6 +439,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .att-x:hover{opacity:.65}
 .attach-note{margin-top:.45rem}
 .subm-ok{border:1.5px solid var(--green);background:var(--green-soft);border-radius:var(--r);padding:1rem}
+.subm-ok .muted{color:var(--ink-2)}
 .rubric-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line-2)}
 .rubric-row:last-child{border:0}
 .comment{display:flex;gap:.7rem;padding:.8rem 0;border-bottom:1px solid var(--line-2)}
@@ -410,7 +451,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 /* ============ TABLES ============ */
 .t-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
-thead th{text-align:start;padding:.7rem 1rem;font-size:.78rem;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+thead th{text-align:start;padding:.7rem 1rem;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--line)}
 tbody td{padding:.8rem 1rem;border-bottom:1px solid var(--line-2)}
 tbody tr{transition:background var(--t)}
 tbody tr:hover{background:var(--surface-2)}
@@ -425,6 +466,7 @@ tbody tr:hover{background:var(--surface-2)}
 .thread{display:flex;align-items:center;gap:.7rem;padding:.85rem 1rem;cursor:pointer;border-bottom:1px solid var(--line-2);transition:background var(--t);width:100%;text-align:start}
 .thread:hover{background:var(--surface-2)} .thread.on{background:var(--brand-soft)}
 .thread b{font-size:.9rem;display:block} .thread small{color:var(--muted);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.thread.on small{color:var(--ink-2)}
 /* §badges: per-thread unread count in the list — brand (in-list accent); the nav-level badge is the red one.
    Same source as the badges (Q.threadUnread), so the list and the tab bar can never disagree. */
 .thread.unread b{font-weight:800}
@@ -434,7 +476,7 @@ tbody tr:hover{background:var(--surface-2)}
 .thread small.th-two{display:flex;align-items:baseline}
 .thread small.th-two>.th-you{flex:none;white-space:pre}
 .thread small.th-two>.th-pb{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.thread-cnt{flex:none;min-width:1.3rem;height:1.3rem;padding:0 .35rem;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:#fff;border-radius:999px;font-size:.7rem;font-weight:800}
+.thread-cnt{flex:none;min-width:1.3rem;height:1.3rem;padding:0 .35rem;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:var(--on-brand);border-radius:999px;font-size:.7rem;font-weight:800}
 .chat{display:flex;flex-direction:column;height:100%}
 .chat-head{padding:1rem 1.2rem;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.7rem}
 .chat-body{flex:1;overflow-y:auto;padding:1.2rem;display:flex;flex-direction:column;gap:.7rem;background:var(--surface-2)}
@@ -447,8 +489,9 @@ tbody tr:hover{background:var(--surface-2)}
 .bubble-msg.me.pending .ts{opacity:1;color:var(--muted)}
 .bubble-msg .ts{font-size:.66rem;opacity:.7;margin-top:.2rem}
 .chat-input{padding:.8rem 1rem;border-top:1px solid var(--line);display:flex;gap:.6rem}
-.chat-input input{flex:1;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:999px;background:var(--surface-2)}
-.chat-input input:focus{outline:none;border-color:var(--brand)}
+.chat-input input{flex:1;padding:.6rem .9rem;border:1.5px solid var(--field-edge);border-radius:999px;background:var(--surface-2)}
+.chat-input input:focus{border-color:var(--brand)}
+.chat-input input::placeholder{color:var(--muted);opacity:1}
 /* ===== chat layout — the messages page owns the viewport height =====
    Replaces height:calc(100vh - Nrem). Those numbers were applied at EVERY width, and
    100vh is the LARGE viewport on a phone, so the composer fell below the fold. Now the
@@ -472,9 +515,17 @@ tbody tr:hover{background:var(--surface-2)}
 /* ============ NOTIFICATIONS ============ */
 .notif{display:flex;gap:.8rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line-2);transition:background var(--t);position:relative}
 .notif:hover{background:var(--surface-2)}
-.notif.unread{background:var(--brand-soft)}
-.notif .ni{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
-.notif .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--brand);align-self:center}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-1 to A-5; owner Q281 (b), Q318 (a)): the calm row. An unread row keeps no tint
+   (A-1: its rule is deleted) and shows itself by its dot and its darker body and date (A-2, the teacher's T-26 rule byte for byte:
+   --ink-2, 10.35 / 11.94 on --surface; a read row keeps --muted). The tile is neutral in every row, --ink-2 on --gray-soft (A-3,
+   9.14 / 10.71; the render drops its inline subject or brand colour, A-4), and the dot takes --ink-2 (A-5, 10.35 / 11.94). No box
+   moves. Was:
+   .notif.unread{background:var(--brand-soft)}
+   .notif .ni{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
+   .notif .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--brand);align-self:center} */
+.notif.unread .muted,.notif.unread .faint{color:var(--ink-2)}
+.notif .ni{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0;background:var(--gray-soft);color:var(--ink-2)}
+.notif .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--ink-2);align-self:center}
 /* 2026-10-22 session D part D3 (DECISIONS-D3 §2): the notification's «بيانات تجريبية» chip — inline-styled grey fill
    until D3 — takes a class with the quiet recipe (--muted on --surface, no border, 600) at its own size (.66rem) */
 .notif .chip.notif-sample{background:var(--surface);color:var(--muted);border:0;font-weight:600;font-size:.66rem;margin-inline-start:.3rem}
@@ -487,6 +538,7 @@ tbody tr:hover{background:var(--surface-2)}
 
 /* ============ EMPTY / SKELETON ============ */
 .empty{text-align:center;padding:2.5rem 1rem;color:var(--muted)}
+.content>.empty{color:var(--ink-2)}
 .empty .ic{font-size:2.5rem;opacity:.5;display:block;margin-bottom:.5rem}
 .skel{background:linear-gradient(90deg,var(--gray-soft) 25%,var(--line) 37%,var(--gray-soft) 63%);background-size:800px 100%;
    animation:shimmer 1.4s infinite linear;border-radius:8px}
@@ -590,9 +642,9 @@ tbody tr:hover{background:var(--surface-2)}
 @media(max-width:560px){.kpi-row{grid-template-columns:1fr 1fr}}
 /* ===== feedback round 3: breadcrumbs, subject cards, attendance cal, timetable, notif priority, mobile ===== */
 .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem;font-size:.84rem;margin-bottom:.5rem}
-.crumb{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-weight:600;padding:.1rem .2rem;border-radius:6px}
+.crumb{background:none;border:0;color:var(--ink-2);cursor:pointer;font:inherit;font-weight:600;padding:.1rem .2rem;border-radius:6px}
 .crumb:hover{color:var(--brand)}
-.crumb-sep{color:var(--gray);opacity:.6}
+.crumb-sep{color:var(--muted);opacity:1}
 .crumb-cur{color:var(--ink);font-weight:800}
 .subj-back{margin-bottom:.7rem}
 .hero{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
@@ -665,8 +717,8 @@ tbody tr:hover{background:var(--surface-2)}
 .att-stat .att-ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-bottom:.1rem}
 .att-stat .dis{font-size:2rem;font-weight:800;line-height:1}
 .att-stat span:last-child{color:var(--muted);font-weight:600;font-size:.88rem}
-.att-stat.present .att-ic{background:var(--green-soft);color:var(--green)}.att-stat.present .dis{color:var(--green)}
-.att-stat.late .att-ic{background:var(--amber-soft);color:var(--amber)}.att-stat.late .dis{color:var(--amber)}
+.att-stat.present .att-ic{background:var(--green-soft);color:var(--green-ink)}.att-stat.present .dis{color:var(--green)}
+.att-stat.late .att-ic{background:var(--amber-soft);color:var(--amber-ink)}.att-stat.late .dis{color:var(--amber)}
 .att-stat.absent .att-ic{background:var(--red-soft);color:var(--red)}.att-stat.absent .dis{color:var(--red)}
 .att-legend{display:flex;gap:1rem;font-size:.8rem;color:var(--muted)}
 .att-legend span{display:flex;align-items:center;gap:.3rem}
@@ -677,11 +729,11 @@ tbody tr:hover{background:var(--surface-2)}
 .acal-head>div{text-align:center;font-size:.74rem;font-weight:800;color:var(--muted)}
 .acal-day{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;font-weight:700;border:1px solid var(--line);background:var(--surface-2);position:relative}
 .acal-day.blank{border:0;background:transparent}
-.acal-day.wknd{opacity:.5}
+.acal-day.wknd{color:var(--muted)}
 .acal-day.today{outline:2px solid var(--brand);outline-offset:1px}
-.acal-day.present{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 28%,transparent)}
-.acal-day.late{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 28%,transparent)}
-.acal-day.absent{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,var(--red) 28%,transparent)}
+.acal-day.present{background:var(--green-soft);color:var(--green-ink);border-color:color-mix(in srgb,var(--green) 28%,transparent)}
+.acal-day.late{background:var(--amber-soft);color:var(--amber-ink);border-color:color-mix(in srgb,var(--amber) 28%,transparent)}
+.acal-day.absent{background:var(--red-soft);color:var(--red-ink);border-color:color-mix(in srgb,var(--red) 28%,transparent)}
 .acal-mark{position:absolute;top:3px;inset-inline-end:4px;font-size:.62rem;line-height:1;font-weight:800;opacity:.9}
 .acal-mark .lic{width:11px;height:11px}
 .acal-day .num{font-size:.86rem}
@@ -690,9 +742,9 @@ tbody tr:hover{background:var(--surface-2)}
 .att-margin-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .att-margin-top h3{font-size:1.05rem;font-weight:800;display:flex;align-items:center;gap:.5rem;margin:0}
 .att-pill{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:700;padding:.35rem .85rem;border-radius:999px}
-.att-pill.safe{background:var(--green-soft);color:var(--green)}
-.att-pill.warn{background:var(--amber-soft);color:var(--amber)}
-.att-pill.danger{background:var(--red-soft);color:var(--red)}
+.att-pill.safe{background:var(--green-soft);color:var(--green-ink)}
+.att-pill.warn{background:var(--amber-soft);color:var(--amber-ink)}
+.att-pill.danger{background:var(--red-soft);color:var(--red-ink)}
 .att-meter{position:relative;height:14px;border-radius:999px;background:var(--gray-soft);margin:1.5rem 0 .4rem}
 .att-meter-fill{position:absolute;top:0;left:0;height:100%;border-radius:999px;transition:width .3s}
 .att-meter-mark{position:absolute;top:-5px;width:2px;height:24px;background:var(--ink);border-radius:2px}
@@ -721,7 +773,7 @@ tbody tr:hover{background:var(--surface-2)}
 /* --- timetable --- */
 /* view toggle (يومي / أسبوعي) */
 .tt-toggle{display:inline-flex;background:var(--gray-soft);border-radius:999px;padding:3px;gap:2px}
-.tt-toggle button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.85rem;padding:.4rem 1.1rem;border-radius:999px;cursor:pointer;font-family:inherit}
+.tt-toggle button{border:0;background:transparent;color:var(--ink-2);font-weight:700;font-size:.85rem;padding:.4rem 1.1rem;border-radius:999px;cursor:pointer;font-family:inherit}
 .tt-toggle button.on{background:var(--surface);color:var(--brand);box-shadow:var(--sh-1)}
 /* day header */
 .tt-dayhead{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
@@ -779,12 +831,13 @@ tbody tr:hover{background:var(--surface-2)}
 .tl-row:first-child .tl-rail::before{top:1.4rem}
 .tl-row:last-child .tl-rail::before{bottom:auto;height:1.4rem}
 .tl-rt{display:flex;align-items:center;gap:.45rem;position:relative;z-index:1}
-.tl-time{font-size:.78rem;font-weight:700;color:var(--muted)}
+.tl-time{font-size:.78rem;font-weight:700;color:var(--ink-2)}
 .tl-node{width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--c);flex:none}
 .tl-row.past .tl-node{border-color:var(--line-2)}
 .tl-row.now .tl-node{background:var(--c);border-color:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 20%,transparent)}
 .tl-card{flex:1;min-width:0;display:flex;align-items:center;gap:.9rem;margin-bottom:.7rem;padding:.85rem 1rem;border-radius:var(--r-lg);border:1px solid var(--line);border-inline-start:4px solid var(--c);background:var(--surface);box-shadow:var(--sh-1)}
-.tl-row.past .tl-card{opacity:.55;box-shadow:none;background:var(--surface-2)}
+.tl-row.past .tl-card{box-shadow:none;background:var(--surface-2)}
+.tl-row.past .tl-sub,.tl-row.past .tl-rng{color:var(--muted)}
 .tl-row.now .tl-card{border-color:color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 7%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 28%,transparent),var(--sh-1)}
 .tl-main{flex:1;min-width:0}
 .tl-h{display:flex;align-items:center;gap:.5rem}
@@ -793,10 +846,10 @@ tbody tr:hover{background:var(--surface-2)}
 .tl-emo{font-size:1.25rem;line-height:1}
 .tl-meta{font-size:.82rem;color:var(--muted);font-weight:600;margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl-when{flex:none;text-align:end;display:flex;flex-direction:column;gap:.1rem}
-.tl-pn{font-size:.72rem;font-weight:700;color:var(--faint)}
+.tl-pn{font-size:.72rem;font-weight:700;color:var(--muted)}
 .tl-rng{font-size:.78rem;font-weight:700;color:var(--ink-2)}
 .tl-gap{display:flex;align-items:center;gap:.6rem;margin:0 0 .7rem;padding-inline-end:90px}
-.tl-gap span{font-size:.78rem;font-weight:700;color:var(--muted);background:var(--gray-soft);border-radius:999px;padding:.3rem .8rem;margin-inline-start:auto}
+.tl-gap span{font-size:.78rem;font-weight:700;color:var(--ink-2);background:var(--gray-soft);border-radius:999px;padding:.3rem .8rem;margin-inline-start:auto}
 /* ===== §substitution — the covered lesson KEEPS its subject colour and reads by a DASHED border, the
    substitute's name and a small neutral «بديل» tag after it (day timeline, week block and the strip alike).
    Deliberately NO warning hue and no second accent: colour identifies, never judges. Session D part D1: a lesson
@@ -815,6 +868,7 @@ tbody tr:hover{background:var(--surface-2)}
 .tt-for{font-size:.76rem;font-weight:600;color:var(--muted)} .tt-for bdi{color:var(--ink-2)}
 /* D3 (review R-mark 3): on the current lesson's row (7% subject tint) --muted was 4.32:1 — the line takes the ink instead (9.4) */
 .tl-row.now .tt-for{color:var(--ink-2)}
+.tl-row.now .tl-meta,.tl-row.now .tl-pn{color:var(--ink-2)}
 /* D3 (same date): on the filled «الآن» card the line is white (.tts-now .tts-meta); the rule above would paint the absent
    teacher's name --ink-2 on the dark teal fill, so there the name inherits the card's white */
 .tts-now .tt-for bdi{color:inherit}
@@ -822,7 +876,7 @@ tbody tr:hover{background:var(--surface-2)}
    column, split «أ. عبدالله | المطيري») — the absent teacher's name moves to the next line whole, never split. The strip
    and day lines are single-line already (.tts-meta / .tl-meta nowrap). */
 .td-for bdi{white-space:nowrap}
-.tt-subnote{font-size:.74rem;color:var(--muted);line-height:1.7;margin:.6rem .2rem 0}
+.tt-subnote{font-size:.74rem;color:var(--ink-2);line-height:1.7;margin:.6rem .2rem 0}
 .tt-weekbtn{width:100%;margin-top:.4rem;padding:.9rem;border:1px dashed var(--line-2);background:var(--surface);border-radius:var(--r-lg);font-weight:700;color:var(--brand);cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:.5rem}
 .tt-weekbtn:hover{background:var(--surface-2)}
 /* week proportional grid */
@@ -856,12 +910,12 @@ tbody tr:hover{background:var(--surface-2)}
    cell's ellipsis used to swallow the chip below 1280 px (the same text: agree CV1 holds) */
 .wk-tch.wk-tch-sub{display:flex;align-items:center;gap:.25rem}
 .wk-tch.wk-tch-sub>bdi{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wk-room{font-size:.64rem;color:var(--muted)}
-.wk-tick{position:absolute;inset-inline-end:2px;transform:translateY(-50%);font-size:.66rem;font-weight:700;color:var(--faint)}
+.wk-room{font-size:.64rem;color:var(--ink-2)}
+.wk-tick{position:absolute;inset-inline-end:2px;transform:translateY(-50%);font-size:.66rem;font-weight:700;color:var(--muted)}
 .wk-tick.hide{visibility:hidden} /* a gutter time the «الآن» pill would cover */
 /* the seed's break as a labelled row across the day columns (top/height from DB.periodMin in JS) */
 .wk-break{position:absolute;inset-inline-start:calc(var(--wk-gutter) + 8px);inset-inline-end:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
-.wk-break span{font-size:.68rem;font-weight:700;color:var(--muted);background:var(--gray-soft);border-radius:999px;padding:.1rem .7rem;line-height:1.5}
+.wk-break span{font-size:.68rem;font-weight:700;color:var(--ink-2);background:var(--gray-soft);border-radius:999px;padding:.1rem .7rem;line-height:1.5}
 /* ===== the now-line (BUILD 9, session 2 — matched to the design). The same red as before, twice as thick (4px),
    centred on the time, with a thin outline in --now-ring so it stands out on every subject tint: white in light;
    in dark the page's own surface, so the red reads as cut out of the blocks rather than edged in bright white.
@@ -912,13 +966,16 @@ tbody tr:hover{background:var(--surface-2)}
 .act-about-sec h4{display:flex;align-items:center;gap:.45rem;margin:0 0 .4rem;font-size:.9rem;font-weight:800;color:var(--ink)}
 .act-about-sec h4 svg{color:var(--brand)}
 .act-about-sec p{margin:0;font-size:.9rem;line-height:1.7;color:var(--ink-2)}
-.act-conflict{display:flex;align-items:flex-start;gap:.5rem;margin:0 1.4rem 1rem;padding:.7rem .9rem;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:var(--amber-soft);border-radius:var(--r);font-size:.86rem;font-weight:600;color:var(--amber)}
+.act-conflict{display:flex;align-items:flex-start;gap:.5rem;margin:0 1.4rem 1rem;padding:.7rem .9rem;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r);font-size:.86rem;font-weight:600;color:var(--ink-2)}
 .act-conflict svg{flex:none;margin-top:.15rem}
 .act-conflict .num{font-weight:700}
 /* --- notifications priority --- */
 .notif-group{margin-bottom:1.4rem}
 .ng-h{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:.95rem;margin-bottom:.6rem;color:var(--ink)} /* §sweep: neutral heading — the red/amber/green priority tint and the coloured dot are gone (parent's treatment) */
-.ng-h .cnt{background:var(--gray-soft);color:var(--muted);border-radius:999px;padding:.05rem .5rem;font-size:.78rem}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-6, the same line as Appendix B, B-58; owner Q318 (a)): a group's count takes --ink-2
+   on its grey pill, as the teacher's (9.14 / 10.71; it was 4.20 / 6.20). Was:
+   .ng-h .cnt{background:var(--gray-soft);color:var(--muted);border-radius:999px;padding:.05rem .5rem;font-size:.78rem} */
+.ng-h .cnt{background:var(--gray-soft);color:var(--ink-2);border-radius:999px;padding:.05rem .5rem;font-size:.78rem}
 /* =========================================================
    MOBILE-FIRST RESPONSIVE LAYERS
    ========================================================= */
@@ -1075,7 +1132,7 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 /* ===== §badges: UNREAD BADGE — red means "unread", never "important" (parent's pattern). The tab-bar badge
    hangs off the ICON inside a relative inline-flex wrapper so the icon and label do not move; inset-inline-end
    resolves to the LEFT in RTL and to the right in English. The sidebar pill keeps its own geometry. ===== */
-.ubadge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:.68rem;font-weight:800;line-height:1}
+.ubadge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);color:var(--on-brand);font-size:.68rem;font-weight:800;line-height:1}
 .btab-ic{position:relative;display:inline-flex}
 .btab-badge{position:absolute;top:-4px;inset-inline-end:-8px;min-width:16px;height:16px;padding:0 4px;font-size:.71rem;box-shadow:0 0 0 2px var(--surface)}
 /* ===== bulk print ===== */
@@ -1123,8 +1180,11 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
    in light and in dark, without introducing a single new colour. */
 .msg-menu-btn{margin-inline-start:.45rem;background:none;border:0;padding:0 .3rem;font:inherit;font-size:1rem;line-height:1;color:inherit;opacity:.7;cursor:pointer;border-radius:6px;vertical-align:middle}
 .msg-menu-btn:hover{opacity:1}
-.bubble-msg.gone{background:var(--gray-soft);color:var(--muted);border:1px dashed var(--line);font-style:italic}
-.bubble-msg.gone .ts{color:var(--muted)}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-G2; owner Q327 (a)): a deleted message's words and its time take --ink-2 on the grey
+   bubble, the time at full strength as the unsent bubble's (light 9.15:1, dark 10.72). Was: --muted (4.20 / 6.21), the time at the
+   bubbles' .7 (2.53 / 3.76) */
+.bubble-msg.gone{background:var(--gray-soft);color:var(--ink-2);border:1px dashed var(--line);font-style:italic}
+.bubble-msg.gone .ts{color:var(--ink-2);opacity:1}
 .bubble-msg.editing{background:var(--surface);color:var(--ink);border:1px solid var(--brand)}
 .msg-edit-in{display:block;width:100%;min-width:12rem;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;resize:vertical;min-height:3.4rem}
 .msg-edit-act{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.55rem}
@@ -1153,7 +1213,9 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .mpick{background:var(--surface);border-radius:16px 16px 0 0;width:min(560px,100%);max-height:86dvh;display:flex;flex-direction:column;min-height:0;box-shadow:var(--sh-3);animation:fadeUp .22s ease}
 .mpick-h{display:flex;align-items:center;gap:.6rem;padding:1rem 1.1rem .8rem;border-bottom:1px solid var(--line);flex:0 0 auto}
 .mpick-h b{flex:1;min-width:0;font-size:1rem;font-weight:800}
-.mpick-x{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border:0;border-radius:10px;background:var(--gray-soft);color:var(--muted);cursor:pointer;font-size:.9rem;font-family:inherit}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-G1; owner Q276 (a)): the close mark takes --ink-2 on its grey fill (light 9.15:1, dark
+   10.72), the pair of the attachments' .msg-chip-x. Was: --muted (4.20 / 6.21) */
+.mpick-x{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border:0;border-radius:10px;background:var(--gray-soft);color:var(--ink-2);cursor:pointer;font-size:.9rem;font-family:inherit}
 .mpick-x:hover{color:var(--ink)}
 .mpick-s{padding:.75rem 1.1rem;border-bottom:1px solid var(--line);flex:0 0 auto}
 .mpick-s input{width:100%;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:.9rem}
@@ -1252,10 +1314,10 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .cal-today{margin-inline-start:.15rem}
 /* BUILD 2 — Friday and Saturday recede so Sunday–Thursday stand out (both views, light and dark): a recessed fill,
    a lighter border, a fainter day number and day name */
-.cal-head>div{color:var(--muted)}
-.cal-head>div.wknd{color:var(--faint);font-weight:600}
+.cal-head>div{color:var(--ink-2)}
+.cal-head>div.wknd{color:var(--muted);font-weight:600}
 .cal-day.wknd:not(.today){background:var(--bg);border-color:var(--line-2)}
-.cal-day.wknd:not(.today) .cal-num{color:var(--faint)}
+.cal-day.wknd:not(.today) .cal-num{color:color-mix(in srgb,var(--muted) 80%,var(--ink-2))}
 /* items on a laptop: subject + title. Month titles wrap to two lines and anything longer is shortened at its own
    end (dir="auto" on the title; it still aligns with the page — see .cdl-title below) */
 .cal-chip .cc-full{display:flex;align-items:flex-start;gap:.3rem;min-width:0;width:100%}
@@ -1266,7 +1328,8 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .cal-2w .cal-chip .cc-title{display:block;-webkit-line-clamp:none;overflow:visible}
 /* BUILD 4 — done (a submission or a recorded grade): struck text + the green tick before it; it still opens */
 .cal-chip.done{opacity:1;text-decoration:none}
-.cal-chip.done .cc-title,.cal-chip.done .cc-sub{text-decoration:line-through;opacity:.62}
+.cal-chip.done .cc-title,.cal-chip.done .cc-sub{text-decoration:line-through}
+.cal-chip.done .cc-title{opacity:.62}
 .cal-tick{display:inline-flex;flex:none;color:var(--green);margin-top:.15em}
 .cal-chip.xl{display:none}
 /* chip text = the subject's own hue, darkened in light / lightened in dark, so it meets AA at chip size (the plain
@@ -1301,7 +1364,7 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
 .ts-mark{font-size:.8rem;font-weight:800;color:var(--ink-2)}
 /* BUILD 4 — the assignment page: the late line carries the status (the submit button stays the normal one); a
    task with no upload area says so instead of showing a dropzone */
-.ts-late-line{display:flex;align-items:center;gap:.45rem;margin-bottom:.65rem;padding:.55rem .8rem;border-radius:10px;background:var(--red-soft);color:var(--red);font-weight:700;font-size:.86rem}
+.ts-late-line{display:flex;align-items:center;gap:.45rem;margin-bottom:.65rem;padding:.55rem .8rem;border-radius:10px;background:var(--red-soft);color:var(--red-ink);font-weight:700;font-size:.86rem}
 .ts-late-line::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
 .ts-noupload{display:flex;align-items:center;gap:.5rem;padding:.8rem 1rem;border:1px dashed var(--line);border-radius:var(--r);background:var(--surface-2);color:var(--ink-2);font-size:.88rem}
 .ts-noupload .lic{color:var(--muted)}
@@ -7402,7 +7465,7 @@ function personName(p){ return !p ? '' : DB.lang==='ar' ? (p.name||'') : kitPers
 /* the subject's SHORT name (the phone calendar's tag) — falls back to the full name for a subject without one */
 function subjectShort(s){ return s&&s.short?bi(s.short):subjectName(s); }
 
-function subDot(s){return `<span class="subj-dot" style="background:${s.color}"></span>`;}
+function subDot(s){return `<span class="subj-dot subj-mark" style="--c:${s.color};background:${s.color}"></span>`;}
 
 /* §tasks (pass 2) — the status vocabulary, in ONE place. Every task surface prints Q.taskStatus through these
    helpers, so a state reads the same everywhere (the old STATUS_T / statusPill pair is removed). Colours stay
@@ -7473,12 +7536,12 @@ function lineChartSVG(points,labels,opts){ // points: 0..100; opts.ref = {v,labe
      centred under the run's first and last point; every point above stays. A lone label sits at its point as before. */
   for(let i=0,j;i<n;i=j+1){
     for(j=i;j+1<n&&labels[i]&&labels[j+1]===labels[i];j++);
-    lab+=`<text x="${(xs(i)+xs(j))/2}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.6">${esc(labels[i]||'')}</text>`;
+    lab+=`<text x="${(xs(i)+xs(j))/2}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="var(--muted)" color="var(--muted)">${esc(labels[i]||'')}</text>`;
   }
-  const grid=[0,25,50,75,100].map(g=>`<line x1="${p}" x2="${W-p}" y1="${ys(g)}" y2="${ys(g)}" stroke="currentColor" opacity="0.12"/><text x="${axisLabelX(W,p)}" y="${ys(g)+4}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.55">${N(g)}</text>`).join('');
+  const grid=[0,25,50,75,100].map(g=>`<line x1="${p}" x2="${W-p}" y1="${ys(g)}" y2="${ys(g)}" stroke="currentColor" opacity="0.12"/><text x="${axisLabelX(W,p)}" y="${ys(g)+4}" text-anchor="end" font-size="10" fill="var(--muted)" color="var(--muted)">${N(g)}</text>`).join('');
   /* reference line (the pass mark): dashed, labelled just BELOW it at the reading-start edge (a floor reads under its line, and the label stays clear of points sitting on it). text-anchor is
      direction-RELATIVE, so `start` extends INTO the plot in both languages (same reasoning as axisLabelX). */
-  const ref=(opts&&opts.ref)?`<line x1="${p}" x2="${W-p}" y1="${ys(opts.ref.v)}" y2="${ys(opts.ref.v)}" stroke="currentColor" opacity="0.6" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${axisX(0,2,W,p)}" y="${ys(opts.ref.v)+13}" text-anchor="start" font-size="10" font-weight="700" fill="currentColor" opacity="0.85">${esc(opts.ref.label)} ${pct(opts.ref.v)}</text>`:'';
+  const ref=(opts&&opts.ref)?`<line x1="${p}" x2="${W-p}" y1="${ys(opts.ref.v)}" y2="${ys(opts.ref.v)}" stroke="currentColor" opacity="0.6" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${axisX(0,2,W,p)}" y="${ys(opts.ref.v)+13}" text-anchor="start" font-size="10" font-weight="700" fill="var(--muted)" color="var(--muted)">${esc(opts.ref.label)} ${pct(opts.ref.v)}</text>`:'';
   return `<svg viewBox="0 0 ${W} ${H}" role="img" style="width:100%;height:auto;direction:${DB.lang==='ar'?'rtl':'ltr'}">${grid}${ref}
     <path d="${path}" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round"/>${dots}${lab}</svg>`;
 }
@@ -7793,7 +7856,10 @@ function notificationsView(u){
   // («١٠ يونيو ٢٠٢٦، ٤:٣٠ م»), English unchanged. Was: « · » in both
   const card=n=>{
     const sub=n.subjectId?Q.sub(n.subjectId):null;
-    const accent=sub?sub.color:'var(--brand)';
+    /* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-4; owner Q281 (b), Q318 (a)): the tile is neutral (.notif .ni draws --gray-soft and
+       --ink-2), so the tile's span carries no inline style and the accent local goes (the tile was its only reader). Was:
+       const accent=sub?sub.color:'var(--brand)';
+       <span class="ni" style="background:color-mix(in srgb,${accent} 15%,var(--surface));color:${accent}">${nicon[n.type]}</span> */
     /* 2026-11-21 ST (DECISIONS-ST §1, stage 2 (f); T-08, Q29, Q61) — as the teacher's P8 and P9 (its notificationsView): a row that opens something is
        a keyboard button (role=button, tabindex 0; Enter and Space do what a tap does, its own click) with a chevron after its text
        (.notif-go, aria-hidden); a row that opens nothing stays plain text, not a Tab stop. An unread row (NTF.ids, Q61) carries a visually
@@ -7802,9 +7868,9 @@ function notificationsView(u){
        and the dot from n._wasUnread, the dot unspoken, no chevron. */
     const go=!!(n.link||n.route), btn=go?` role="button" tabindex="0" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}"`:'';
     return `<div class="notif ${isNew(n)?'unread':''}"${btn} ${n.link?`onclick="openAssignment('${n.link}')" style="cursor:pointer"`:n.route?`onclick="setView('${n.route}')" style="cursor:pointer"`:''}>
-      <span class="ni" style="background:color-mix(in srgb,${accent} 15%,var(--surface));color:${accent}">${nicon[n.type]}</span>
+      <span class="ni">${nicon[n.type]}</span>
       <div style="flex:1;min-width:0"><b style="font-size:.92rem">${esc(nTitle(n))}</b>
-        ${sub?`<span class="chip" style="background:color-mix(in srgb,${sub.color} 13%,var(--surface));color:${sub.color};font-size:.66rem;margin-inline-start:.3rem">${esc(subjectName(sub))}</span>`:''}
+        ${sub?`<span class="chip subj-ink subj-ink-t" style="--c:${sub.color};background:color-mix(in srgb,${sub.color} 13%,var(--surface));color:${sub.color};font-size:.66rem;margin-inline-start:.3rem">${esc(subjectName(sub))}</span>`:''}
         ${n.section?`<span class="tiny muted" style="margin-inline-start:.3rem">· ${esc(clsLabel(n.section))}</span>`:''}
         ${n.sample?`<span class="chip notif-sample">${t('sampleChip')}</span>`:''}
         ${nCardBody(n)}<div class="tiny faint num">${D(n.date)}${n.time?(DB.lang==='ar'?'، ':' · ')+clockOf(n.time):''}</div></div>
@@ -8466,7 +8532,7 @@ function stuDashboard(s){
      row (the slot can hold a date: one separator for the list), English unchanged. Was: « · » in both */
   const taskRow=({a,ts})=>{const sub=Q.sub(a.subjectId);
     return `<button class="task" style="--c:${sub.color}" data-id="${a.id}" onclick="openAssignment('${a.id}')">
-      <span class="lead-bar"></span>
+      <span class="lead-bar subj-mark"></span>
       <span style="flex:1;min-width:0"><b style="display:block" class="tw-own"${ownAt(a.title)}>${esc(a.title)}</b>
         <span class="small muted">${esc(subjectName(sub))}${DB.lang==='ar'?'، ':' · '}${dueWordHtml(a.due)}</span></span>
       ${taskPill(ts)}</button>`;};
@@ -8498,7 +8564,7 @@ function stuDashboard(s){
         ${annOther?`<p class="small muted dash-anns-lang">${t('annLangNote')}</p>`:''}${anns.length?`<div class="card-pad dash-anns-list">${anns.map(an=>`<div><b style="font-size:.9rem"${ownAt(an.title)}>${esc(an.title)}</b><div class="small muted ann-prev" dir="auto">${esc(an.body)}</div></div>`).join('')}</div>`:emptyState(t('noAnnouncements'),icon('megaphone',{size:24}))}
       </div>
       <div class="card dash-feed"><div class="card-h"><h3>🕐 ${t('timeline')}</h3></div>
-        ${tl.length?`<div class="card-pad" style="padding-block:.5rem">${tl.map(e=>`<button class="timeline-item" data-id="${e.id}" onclick="openAssignment('${e.id}')"><span class="ti-dot" style="background:color-mix(in srgb,${e.color} 16%,var(--surface));color:${e.color}">${e.ic}</span>
+        ${tl.length?`<div class="card-pad" style="padding-block:.5rem">${tl.map(e=>`<button class="timeline-item" data-id="${e.id}" onclick="openAssignment('${e.id}')"><span class="ti-dot subj-ink" style="--c:${e.color};background:color-mix(in srgb,${e.color} 16%,var(--surface));color:${e.color}">${e.ic}</span>
           <span class="ti-main"><b style="font-size:.88rem">${e.title}</b><span class="small muted${e.subOwn!=null?' tw-own':''}"${e.subOwn!=null?ownAt(e.subOwn):''}>${e.sub}</span></span></button>`).join('')}</div>`:emptyState(t('noRecentActivity'),icon('clock',{size:24}))}
       </div>
     </div>
@@ -8586,7 +8652,7 @@ function ttNowStrip(s,q){
   const thenCard=L=>{
     if(!L) return '';
     const sub=Q.sub(L.subjectId);
-    return `<div class="tts-card tts-then" style="--c:${sub.color}"><span class="tts-tag">${t('ttThen')}</span><b class="tts-sub"><i class="tts-dot"></i>${esc(subjectName(sub))}</b><span class="tts-meta">${ttRange(L)}</span></div>`;
+    return `<div class="tts-card tts-then" style="--c:${sub.color}"><span class="tts-tag">${t('ttThen')}</span><b class="tts-sub"><i class="tts-dot subj-mark"></i>${esc(subjectName(sub))}</b><span class="tts-meta">${ttRange(L)}</span></div>`;
   };
   let now='', next='', then='';
   /* 2026-10-22 session D part D3 (DECISIONS-D3 §2): the «الآن» card of a covered lesson adds the «بدلاً من» line (ttFor)
@@ -8667,7 +8733,7 @@ function ttWeekView(s){
       const sub=Q.sub(L.subjectId);
       const top=(L.start-T0)*PX, h=(L.end-L.start)*PX, isNow=isToday&&info.cur===p;
       blocks+=`<div class="wk-block ${isNow?'now':''} ${(L.substitute||L.pending)?'has-sub':''}" style="--c:${sub.color};top:${top}px;height:${h}px">
-        <b class="wk-sub">${esc(subjectName(sub))}</b><span class="wk-rng num" dir="ltr">${clockRange(L.start,L.end,'–')}</span><span class="wk-tch${L.substitute?' wk-tch-sub':''}">${ttWho(L)}</span><span class="wk-room">${esc(L.room)}</span></div>`;
+        <b class="wk-sub subj-ink subj-ink-t">${esc(subjectName(sub))}</b><span class="wk-rng num" dir="ltr">${clockRange(L.start,L.end,'–')}</span><span class="wk-tch${L.substitute?' wk-tch-sub':''}">${ttWho(L)}</span><span class="wk-room">${esc(L.room)}</span></div>`;
       // 2026-10-22 session D part D3 (DECISIONS-D3 §2): the block keeps the name + the marker; no «بدلاً من» line (an 85-px block is full)
     }
     /* now-line: across today's column only, above every block (z-index), centred on the time; its pill is in the
@@ -8853,7 +8919,7 @@ function stuAssignments(s){
   // 2026-12-14 PO2 (DECISIONS-PO2 §5, ST-5 and ST-6, PO2-D10; owner Q298 (a)): both joins beside the due word take «،» in Arabic on
   // every row (the slot can hold a date), «الرياضيات، ١٦ يونيو، الدرجة ١٠»; English unchanged. Was: « · » in both
   const row=({a,ts})=>{const sub=Q.sub(a.subjectId);return `<button class="task" style="--c:${sub.color}" data-id="${a.id}" onclick="openAssignment('${a.id}')">
-    <span class="lead-bar"></span><span style="flex:1;min-width:0"><b style="display:block" class="tw-own"${ownAt(a.title)}>${esc(a.title)}</b>
+    <span class="lead-bar subj-mark"></span><span style="flex:1;min-width:0"><b style="display:block" class="tw-own"${ownAt(a.title)}>${esc(a.title)}</b>
     <span class="small muted">${esc(subjectName(sub))}${DB.lang==='ar'?'، ':' · '}${dueWordHtml(a.due)}${DB.lang==='ar'?'، ':' · '}${t('score')} <span class="num">${N(Q.taskMark(a,s.id).max)}</span></span></span>
     ${taskPill(ts,{soon:true})}</button>`;};
   return `<div class="page-head"><h1>${t('assignments')}</h1><p>${esc(clsLabel(Q.cls(s.classId).name))}</p></div>
@@ -8901,7 +8967,7 @@ function stuGrades(s){
         <span class="small muted">${t('completedOf')}</span>
         <div class="sc-prog">${progressBar(allA.length?100*doneA/allA.length:0,sub.color)}<span class="num small">${N(doneA)}/${N(allA.length)}</span></div>
       </div>
-      <span class="sc-cta small">${t('viewDetails')} ${chevronInline()}</span>
+      <span class="sc-cta small subj-ink">${t('viewDetails')} ${chevronInline()}</span>
     </button>`;
   }).join('');
   /* the ring is one image named «المعدّل الحالي: ٦٣٫٨٠٪، جيد»; the caption, the figure and the band word beside it repeat
@@ -8975,15 +9041,15 @@ function stuGradeSubject(s){
   // <bdi> inside the sentence in English («—» guard kept); the Arabic line is unchanged (review F1). Was: the Arabic name, bare.
   return `${detNav('grades',[{label:t('grades'),view:'grades'},{label:subjectName(sub)}])}
     <div class="card detail" style="margin-top:.8rem;--c:${sub.color}">
-      <div class="detail-head" style="--c:${sub.color}">
+      <div class="detail-head subj-edge" style="--c:${sub.color}">
         <span class="avatar" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface));width:50px;height:50px;font-size:1.4rem">${sub.icon}</span>
         <div style="flex:1;min-width:0"><h2>${esc(subjectName(sub))}</h2>
           <div class="small muted">${esc(clsLabel(cls.name))} · ${t('assignTeacher',kitGenderOf(SAMPLE,tch))}: ${DB.lang==='ar'?esc(tch?personName(Q.tch(tch)):'—'):`<bdi>${esc(tch?personName(Q.tch(tch)):'—')}</bdi>`}</div></div>
-        ${p!=null?`<div style="text-align:center"><div class="dis num" style="font-size:1.6rem;font-weight:800;color:${sub.color}">${pct2(p)}</div><span class="chip chip-gray">${Q.gradeWord(kitGrade(p))}</span></div>`:`<div class="muted small">${t('pNotRecorded')}</div>`}
+        ${p!=null?`<div style="text-align:center"><div class="dis num subj-ink" style="font-size:1.6rem;font-weight:800;color:${sub.color}">${pct2(p)}</div><span class="chip chip-gray">${Q.gradeWord(kitGrade(p))}</span></div>`:`<div class="muted small">${t('pNotRecorded')}</div>`}
       </div>
       <div class="detail-meta"><span>${trendBadge(tr)}</span><span>📋 ${t('completedOf')}: <b class="num">${N(graded.length)}/${N(allA.length)}</b></span></div>
       ${stuWgBlock(s,subjectId)}
-      ${trendPts.length>1?`<div class="sec"><h4>📈 ${t('gradeTrend')}</h4><div style="color:${sub.color}">${lineChartSVG(trendPts,graded.map(a=>chartDay(a.due)),{ref:{v:passMark(),label:t('passMark')}})}</div></div>`:''}
+      ${trendPts.length>1?`<div class="sec"><h4>📈 ${t('gradeTrend')}</h4><div class="subj-ink" style="color:${sub.color}">${lineChartSVG(trendPts,graded.map(a=>chartDay(a.due)),{ref:{v:passMark(),label:t('passMark')}})}</div></div>`:''}
       <div class="sec"><h4>📋 ${t('assessmentHistory')}</h4><div class="assess-list">${rows||emptyState()}</div></div>
     </div>`;
 }
@@ -9058,7 +9124,7 @@ function stuSubjects(s){
       <div class="sc-foot">
         <div class="sc-prog"><span class="small muted">📚 ${t('unitsN')}: <span class="num">${N(units.length)}</span>${SEPN} 📄 ${t('lessonsN')}: <span class="num">${N(lessons)}</span>${SEPN} 📎 ${t('filesN')}: <span class="num">${N(mats)}</span></span></div>
       </div>
-      <span class="sc-cta small">${t('viewDetails')} ${chevronInline()}</span>
+      <span class="sc-cta small subj-ink">${t('viewDetails')} ${chevronInline()}</span>
     </button>`;
   }).join('');
   return `<div class="page-head"><div><h1>📚 ${t('subjects')}</h1><p class="muted">${esc(clsLabel(cls.name))} · ${esc(tx(DB.currentTerm))}</p></div></div>
@@ -9095,7 +9161,7 @@ function stuSubject(s){
           </div>`).join('')}</div>`
         : `<div class="mat-empty">${t('noMaterialsYet')}</div>`;
       return `<div class="mlesson">
-        <div class="mlesson-h"><span class="mlesson-no num">${t('lesson')} ${N(li+1)}</span><span class="mlesson-t tw-own"${ownAt(L.title)}>${esc(L.title)}</span></div>
+        <div class="mlesson-h"><span class="mlesson-no num subj-ink subj-ink-t">${t('lesson')} ${N(li+1)}</span><span class="mlesson-t tw-own"${ownAt(L.title)}>${esc(L.title)}</span></div>
         ${files}
       </div>`;
     }).join('');
@@ -9111,8 +9177,8 @@ function stuSubject(s){
   return `${breadcrumb([{label:t('subjects'),view:'subjects'},{label:subjectName(sub)}])}
     <button class="btn btn-ghost subj-back" onclick="setView('subjects')">${backInline()} ${t('backTo')} ${t('subjects')}</button>
     <div class="card detail" style="margin-top:.8rem;--c:${sub.color}">
-      <div class="detail-head" style="--c:${sub.color}">
-        <span class="avatar" style="background:color-mix(in srgb,${sub.color} 14%,var(--surface));color:${sub.color};width:50px;height:50px">${icon('book',{size:24})}</span>
+      <div class="detail-head subj-edge" style="--c:${sub.color}">
+        <span class="avatar subj-ink" style="background:color-mix(in srgb,${sub.color} 14%,var(--surface));color:${sub.color};width:50px;height:50px">${icon('book',{size:24})}</span>
         <div style="flex:1;min-width:0"><h2>${esc(subjectName(sub))}</h2>
           <div class="small muted">${esc(clsLabel(cls.name))} · ${t('assignTeacher',kitGenderOf(SAMPLE,tch))}: ${DB.lang==='ar'?esc(tch?personName(Q.tch(tch)):'—'):`<bdi>${esc(tch?personName(Q.tch(tch)):'—')}</bdi>`}</div></div>
       </div>
@@ -9340,7 +9406,7 @@ function stuAssignment(s){
   return `
   ${detNav('assignments',[{label:t('assignments'),view:'assignments'},{label:subjectName(sub),go:`openGradeSubject('${a.subjectId}')`},{label:a.title}])}
   <div class="card detail" style="margin-top:.8rem;--c:${sub.color}">
-    <div class="detail-head" style="--c:${sub.color}">
+    <div class="detail-head subj-edge" style="--c:${sub.color}">
       <span class="avatar" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface));width:50px;height:50px;font-size:1.3rem">${sub.icon}</span>
       <div style="flex:1;min-width:0"><h2 class="tw-own"${ownAt(a.title)}>${esc(a.title)}</h2>
         <div class="small muted">${subDot(sub)} ${esc(subjectName(sub))} · ${esc(clsLabel(cls.name))} · ${t('assignTeacher',kitGenderOf(SAMPLE,tid))}: ${DB.lang==='ar'?esc(tid?personName(Q.tch(tid)):'—'):`<bdi>${esc(tid?personName(Q.tch(tid)):'—')}</bdi>`}</div></div>
@@ -9374,8 +9440,8 @@ function stuSearch(s){
      .tw-own: a block) keep their own direction. Was: esc(DB.ui.q); <b> and <div class="small muted"> with no dir */
   return `<div class="page-head"><h1>${t('searchHead').replace('{q}',()=>ownSp(DB.ui.q))}</h1></div>
     ${none?emptyState(t('noResults'),icon('search',{size:24})):''}
-    ${asg.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('clipboard',{size:18})} ${t('assignments')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.5rem">${asg.map(a=>{const su=Q.sub(a.subjectId);return `<button class="task" style="--c:${su.color}" onclick="openAssignment('${a.id}')"><span class="lead-bar"></span><span style="flex:1"><b${ownAt(a.title)}>${esc(a.title)}</b><div class="small muted">${esc(subjectName(su))}</div></span>${taskPill(Q.taskStatus(a,s.id),{upcoming:true})}</button>`;}).join('')}</div></div>`:''}
-    ${subs.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('award',{size:18})} ${t('subjects')}</h3></div><div class="card-pad" style="display:flex;gap:.5rem;flex-wrap:wrap">${subs.map(su=>`<span class="chip" style="background:color-mix(in srgb,${su.color} 14%,var(--surface));color:${su.color}">${subDot(su)} ${esc(subjectName(su))}</span>`).join('')}</div></div>`:''}
+    ${asg.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('clipboard',{size:18})} ${t('assignments')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.5rem">${asg.map(a=>{const su=Q.sub(a.subjectId);return `<button class="task" style="--c:${su.color}" onclick="openAssignment('${a.id}')"><span class="lead-bar subj-mark"></span><span style="flex:1"><b${ownAt(a.title)}>${esc(a.title)}</b><div class="small muted">${esc(subjectName(su))}</div></span>${taskPill(Q.taskStatus(a,s.id),{upcoming:true})}</button>`;}).join('')}</div></div>`:''}
+    ${subs.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('award',{size:18})} ${t('subjects')}</h3></div><div class="card-pad" style="display:flex;gap:.5rem;flex-wrap:wrap">${subs.map(su=>`<span class="chip subj-ink subj-ink-t" style="--c:${su.color};background:color-mix(in srgb,${su.color} 14%,var(--surface));color:${su.color}">${subDot(su)} ${esc(subjectName(su))}</span>`).join('')}</div></div>`:''}
     ${anns.length?`<div class="card"><div class="card-h"><h3>${icon('megaphone',{size:18})} ${t('announcements')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.7rem">${anns.map(an=>`<div><b${ownAt(an.title)}>${esc(an.title)}</b><div class="small muted tw-own"${ownAt(an.body)}>${esc(an.body)}</div></div>`).join('')}</div></div>`:''}`;
 }
 

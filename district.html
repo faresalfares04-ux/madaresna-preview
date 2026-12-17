@@ -316,6 +316,12 @@ h2.dsec-h{letter-spacing:inherit}
    (main-start) and grows LEFTWARD, so a higher score extends further left toward the 100 mark. */
 .dsub-bar{flex:1;height:9px;border-radius:999px;background:var(--gray-soft);overflow:hidden;display:flex}
 .dsub-bar span{display:block;height:100%;border-radius:999px}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-S5; owner Q278 (a), Q325 (a)): §subject marks in dark, the other portals' form: a
+   square or a bar in a subject's colour (.subj-mark, read from --c) and the chosen subject's edge take in dark the colour mixed 55%
+   with white (worst 5.59:1 on a bar's --gray-soft track, was 2.01). The stage colours (typeColor, their own dark values) and the
+   brand rows are not subject marks and keep their colours. Light renders as before. Was: the raw colour in both themes */
+[data-theme="dark"] .subj-mark{background-color:color-mix(in srgb,var(--c) 55%,#fff)!important}
+[data-theme="dark"] .dan-pick.on{border-color:color-mix(in srgb,var(--pc) 55%,#fff)}
 /* 3.3rem holds a two-decimal grade up to «١٠٠٫٠٠٪» / '100.00%' (48.5px at .86rem Cairo 800 — session C part C3; 2.6rem
    held a whole «٧٦٪»). The axis tail and the analysis value column below carry the same width. */
 .dsub-val{font-family:var(--dis);font-weight:800;font-size:.86rem;width:3.3rem;text-align:end;flex-shrink:0}
@@ -623,7 +629,10 @@ button.dan-row:hover{background:var(--surface-2)}
 .cvx-ts{font-size:.72rem;color:var(--muted);white-space:nowrap;flex-shrink:0}
 .cvx-role{font-size:.82rem;font-weight:700;color:var(--brand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cvx-prev{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cvx-row.is-unread{background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-30; owner Q320 (a)): an unread conversation row keeps no tint. It shows itself by
+   its dot (.cvx-udot), its bolder name and its --ink-2 time and preview (the is-unread rules after this note stay: 10.35 / 11.94
+   on --surface); the row draws .cvx-row's --surface and takes the hover. No box moves. Was:
+   .cvx-row.is-unread{background:color-mix(in srgb,var(--brand) 5%,var(--surface))} */
 .cvx-row.is-unread .cvx-name{font-weight:800}
 .cvx-row.is-unread .cvx-prev{color:var(--ink-2);font-weight:600}
 /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form P, PO2-D6; owner Q269 (a), Q294 (a)): an own-message preview (.cvx-prev in dcRow and
@@ -641,6 +650,9 @@ button.dan-row:hover{background:var(--surface-2)}
 .cvx-row.is-unread{position:relative}
 /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), §13 DI1-D4; owner Q212 (a); the teacher's T-26 unread row): on the unread row's and the open
    row's brand tints (5% and 7%) the time and the preview draw --ink-2 (about 9.2:1 light; --muted was 4.36 / 4.21). Was: color:var(--muted) */
+/* 2026-12-16 PO3 (DECISIONS-PO3 §18 PO3-D7; review 1 item 6): the note above is history for the unread row. Since PO3 it keeps no
+   tint (Appendix A, A-30), so its time draws --ink-2 on the row's own --surface (10.35:1 light, 11.94 dark); the open row keeps
+   its 7% brand tint. The rule below is unchanged. */
 .cvx-row.is-unread .cvx-ts,.cvx-row.is-active .cvx-ts,.cvx-row.is-active .cvx-prev{color:var(--ink-2)}
 /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 4 (a); owner Q196 (a), PV Q66; B-5): a text people wrote, shown as written in English, keeps
    its own direction (dir="auto", drawn in English only) but aligns with the page, the parent's PV rule (parent.html): the inbox
@@ -859,8 +871,9 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 /* 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q22) — the leave notice's two buttons («إلغاء», «مغادرة») in one row at the end side, the
    student's and the teacher's .modal-actions rule byte for byte. Only the notice draws this class in the parent portal. Was: none. */
 .modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.4rem}
-.btn-danger{background:var(--red-soft);color:var(--red)}
-.btn-danger:hover{background:var(--red);color:#fff}
+.btn-danger{background:var(--red-soft);color:#B91C1C}
+[data-theme="dark"] .btn-danger{color:var(--red)}
+.btn-danger:hover{background:var(--red);color:var(--on-brand)}
 
 /* ============ TOASTS ============ */
 /* §toasts (messages round 4, session 2): above every sheet (.mpick-bg 210) and the message layer (190–196) —
@@ -988,8 +1001,11 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
    in light and in dark, without introducing a single new colour. */
 .msg-menu-btn{margin-inline-start:.45rem;background:none;border:0;padding:0 .3rem;font:inherit;font-size:1rem;line-height:1;color:inherit;opacity:.7;cursor:pointer;border-radius:6px;vertical-align:middle}
 .msg-menu-btn:hover{opacity:1}
-.bubble-msg.gone{background:var(--gray-soft);color:var(--muted);border:1px dashed var(--line);font-style:italic}
-.bubble-msg.gone .ts{color:var(--muted)}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-G2; owner Q327 (a)): a deleted message's words and its time take --ink-2 on the grey
+   bubble, the time at full strength as the unsent bubble's (light 9.15:1, dark 10.72). Was: --muted (4.20 / 6.21), the time at the
+   bubbles' .7 (2.53 / 3.76) */
+.bubble-msg.gone{background:var(--gray-soft);color:var(--ink-2);border:1px dashed var(--line);font-style:italic}
+.bubble-msg.gone .ts{color:var(--ink-2);opacity:1}
 .bubble-msg.editing{background:var(--surface);color:var(--ink);border:1px solid var(--brand)}
 .msg-edit-in{display:block;width:100%;min-width:12rem;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;resize:vertical;min-height:3.4rem}
 .msg-edit-act{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.55rem}
@@ -1012,7 +1028,9 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 .mpick{background:var(--surface);border-radius:16px 16px 0 0;width:min(560px,100%);max-height:86dvh;display:flex;flex-direction:column;min-height:0;box-shadow:var(--sh-3);animation:fadeUp .22s ease}
 .mpick-h{display:flex;align-items:center;gap:.6rem;padding:1rem 1.1rem .8rem;border-bottom:1px solid var(--line);flex:0 0 auto}
 .mpick-h b{flex:1;min-width:0;font-size:1rem;font-weight:800}
-.mpick-x{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border:0;border-radius:10px;background:var(--gray-soft);color:var(--muted);cursor:pointer;font-size:.9rem;font-family:inherit}
+/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-G1; owner Q276 (a)): the close mark takes --ink-2 on its grey fill (light 9.15:1, dark
+   10.72), the pair of the attachments' .msg-chip-x. Was: --muted (4.20 / 6.21) */
+.mpick-x{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border:0;border-radius:10px;background:var(--gray-soft);color:var(--ink-2);cursor:pointer;font-size:.9rem;font-family:inherit}
 .mpick-x:hover{color:var(--ink)}
 .mpick-s{padding:.75rem 1.1rem;border-bottom:1px solid var(--line);flex:0 0 auto}
 .mpick-s input{width:100%;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:.9rem}
@@ -7482,9 +7500,9 @@ function districtOverview(){
         <span class="dsub-axis-tail"></span>
       </div>
       ${sum.subjectBreakdown.map((b,i)=>`<div class="dsub-row" role="img" aria-label="${esc(dBarName(b.name,pct2(b.avg),i===0?[t('dWeakFlag')]:[]))}">
-        <span class="dsub-dot" style="background:${b.color}"></span>
+        <span class="dsub-dot subj-mark" style="--c:${b.color};background:${b.color}"></span>
         <span class="dsub-name">${esc(b.name)}</span>
-        <span class="dsub-bar"><span style="width:${b.avg}%;background:${b.color}"></span></span>
+        <span class="dsub-bar"><span class="subj-mark" style="width:${b.avg}%;--c:${b.color};background:${b.color}"></span></span>
         <span class="dsub-val">${pct2(b.avg)}</span>
         <span class="dsub-flag-slot">${i===0?`<span class="dsub-flag">${t('dWeakFlag')}</span>`:''}</span>
       </div>`).join('')}
@@ -7708,9 +7726,9 @@ function districtSchoolDetail(){
     <div class="pad">
       <p class="lead small" style="margin:-.3rem 0 .8rem">${t('dSchoolSubjectsSub')}</p>
       ${s.subjectBreakdown.map((b,i)=>`<div class="dsub-row" role="img" aria-label="${esc(dBarName(b.name,pct2(b.score),i===0?[t('dWeakFlag')]:[]))}">
-        <span class="dsub-dot" style="background:${b.color}"></span>
+        <span class="dsub-dot subj-mark" style="--c:${b.color};background:${b.color}"></span>
         <span class="dsub-name">${esc(b.name)}</span>
-        <span class="dsub-bar"><span style="width:${b.score}%;background:${b.color}"></span></span>
+        <span class="dsub-bar"><span class="subj-mark" style="width:${b.score}%;--c:${b.color};background:${b.color}"></span></span>
         <span class="dsub-val">${pct2(b.score)}</span>
         <span class="dsub-flag-slot">${i===0?`<span class="dsub-flag">${t('dWeakFlag')}</span>`:''}</span>
       </div>`).join('')}
@@ -7772,7 +7790,7 @@ function districtAnalysis(){
     /* subject picker (fixed subject colours) */
     const picker=`<div class="dan-picker" role="group" aria-label="${esc(t('dAnPickSubject'))}">
       ${DB.subjects.map(sub=>`<button class="dan-pick${sub.id===subId?' on':''}" style="--pc:${sub.color}" aria-pressed="${sub.id===subId}" data-fk="an:sub:${sub.id}" onclick="dAnSubject('${sub.id}')">
-        <span class="dan-pick-dot" style="background:${sub.color}"></span>${esc(DB.lang==='ar'?sub.name:sub.en)}</button>`).join('')}
+        <span class="dan-pick-dot subj-mark" style="--c:${sub.color};background:${sub.color}"></span>${esc(DB.lang==='ar'?sub.name:sub.en)}</button>`).join('')}
     </div>`;
     /* phenomenon — stated from computed counts, no prediction */
     /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), (e), §13 DI1-D2; owner Q200 (a), "with the drafts as written", Q203 (a); A-8, A-10):
@@ -7812,7 +7830,7 @@ function districtAnalysis(){
           <span class="dan-rank">${N(i+1)}</span>
           <span class="dan-rname"><b>${esc(DB.lang==='ar'?sc.name:sc.en)}${schoolGenderHtml(sc)}</b>
             <span class="dtype-chip" style="--tc:${sc.typeColor};--tk:${typeInk(sc.type)}">${icon(typeMeta(sc.type).ic,{size:11})} ${esc(sc.typeName)}</span></span>
-          <span class="dan-track"><span class="dan-fill" style="width:${sc.score}%;background:${d.color}"></span><span class="dan-avg" style="inset-inline-start:${d.districtAvg}%"></span></span>
+          <span class="dan-track"><span class="dan-fill subj-mark" style="width:${sc.score}%;--c:${d.color};background:${d.color}"></span><span class="dan-avg" style="inset-inline-start:${d.districtAvg}%"></span></span>
           <span class="dan-val">${pct2(sc.score)}</span>
           <span class="dsub-flag-slot">${i===0?`<span class="dsub-flag">${t('dWeakFlag')}</span>`:''}</span>
         </button>`).join('')}
@@ -7872,8 +7890,8 @@ function districtAnalysis(){
         <div class="dan-legend"><span class="dan-legend-mark"></span> ${t('dAnDistrictAvg')}</div>
         ${d.rows.map((r,i)=>`<div class="dan-row dan-row-static" role="img" aria-label="${esc(dBarName(r.name,pct2(r.score),[`${r.delta<0?t('dAnBelow'):t('dAnAbove')} ${pts2(Math.abs(r.delta))}`]))}">
           <span class="dan-rank">${N(i+1)}</span>
-          <span class="dan-rname"><span class="dsub-dot" style="background:${r.color}"></span><b>${esc(r.name)}</b></span>
-          <span class="dan-track"><span class="dan-fill" style="width:${r.score}%;background:${r.color}"></span><span class="dan-avg" style="inset-inline-start:${r.districtAvg}%"></span></span>
+          <span class="dan-rname"><span class="dsub-dot subj-mark" style="--c:${r.color};background:${r.color}"></span><b>${esc(r.name)}</b></span>
+          <span class="dan-track"><span class="dan-fill subj-mark" style="width:${r.score}%;--c:${r.color};background:${r.color}"></span><span class="dan-avg" style="inset-inline-start:${r.districtAvg}%"></span></span>
           <span class="dan-val">${pct2(r.score)}</span>
           <span class="chip chip-gray dan-delta">${r.delta<0?t('dAnBelow'):t('dAnAbove')} ${pts2(Math.abs(r.delta))}</span>
         </div>`).join('')}
@@ -7980,11 +7998,11 @@ function districtCompare(){
         const badge=(lead&&!noTop)?`<span class="dmx-lead">${icon('award',{size:11})}${tie?t('dCmpTie'):t('dCmpTop')}${(!tie&&gap!=null)?' +'+(grade?pts2(gap):N(gap)):''}</span>`:'';
         return `<div class="dmx-cell${lead?' is-lead':''}" role="cell">
           <div class="dmx-cval">${grade?pct2(e.value):isPct?pct(e.value):N(e.value)}${badge}</div>
-          <div class="dmx-track"><span class="dmx-fill" style="width:${w}%;background:${fill}"></span></div>
+          <div class="dmx-track"><span class="dmx-fill${dotColor?' subj-mark':''}" style="width:${w}%;${dotColor?`--c:${fill};`:''}background:${fill}"></span></div>
         </div>`;
       }).join('');
       return `<div class="dmx-row" role="row">
-        <div class="dmx-rlabel" role="rowheader">${dotColor?`<span class="dsub-dot" style="background:${dotColor}"></span>`:''}<span>${esc(label)}</span></div>
+        <div class="dmx-rlabel" role="rowheader">${dotColor?`<span class="dsub-dot subj-mark" style="--c:${dotColor};background:${dotColor}"></span>`:''}<span>${esc(label)}</span></div>
         ${cells}
       </div>`;
     };
