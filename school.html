@@ -885,7 +885,7 @@ fieldset.field{border:0;min-width:0}
   .content{padding:1.2rem 1rem}
 }
 /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (f); A-15, Q152 (a)) — the teacher's T-41 touch targets, at the school's phone width (760 px and below):
-   ☰ (.burger, 40 px), the top bar's icons (.icon-btn, 40 px), every ✕ / ⏻ (.x: the user row's sign-out, 34 px; the dialog's ✕, 30 px; the
+   the menu button (.burger, 40 px), the top bar's icons (.icon-btn, 40 px), every ✕ / ⏻ (.x: the user row's sign-out, 34 px; the dialog's ✕, 30 px; the
    agenda's and the staff entries' ✕), each .btn-sm (about 33 px tall) and the chip buttons (.cls-chip, .cur-chip, .acct-chip and the sign-in
    demo chip) are at least 44 px: min-height / min-width only, so no box shrinks and a wider control keeps its width. Was: none (no rule).
    Backend: none — per-device view. */
@@ -1391,6 +1391,12 @@ table.tt .time{text-align:center;font-weight:800}
    (measured 0x15px in .cv-notice on a narrow pane). This is the same rule student.html,
    teacher.html and parent.html already carry; it keeps an icon at the size it declares. */
 .lic{display:inline-block;vertical-align:-.18em;flex-shrink:0}
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q364 (a), Q365 (a), Q366 (a), Q368 (a)): the one direction rule's mirror.
+   icon() gives the class lic-flip to every name the gated block §directional icons marks 'flip' in ICON_DIR, and in Arabic
+   this line mirrors it, whatever control, handler or wrapper holds it. The scale property adds to a transform on the same icon
+   instead of replacing it. Was: in the student, the teacher, the parent and the district one rule keyed on the sign-out
+   handler's exact text, mirrored by transform (P10 §4d); in the school none. Backend: none (presentational). */
+html[dir="rtl"] svg.lic-flip{scale:-1 1}
 /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a)): a stored text keeps its own direction in both languages (dir="auto")
    and aligns with the page: the parent's PV rule with its Arabic twin (Chrome does not resolve text-align:match-parent there).
    Was: no rule (the class is new in this portal). */
@@ -7272,6 +7278,8 @@ function authScreen(){
   const demo=APP.demo;
   const ef=document.getElementById('au_email'), pf=document.getElementById('au_pwd'), rf=document.getElementById('rs_email');
   const rsv=rf?rf.value:AUTH_RESET;
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-21; owner Q280 (a)): the sign-in heading is the teacher's element, byte for byte,
+     the welcome words alone. Was: the words and the emoji U+1F44B */
   const form = AUTH_SCREEN==='reset' ? `
       <h2>${t('resetTitle')}</h2>
       <p class="lead">${t('resetLead')}</p>
@@ -7279,7 +7287,7 @@ function authScreen(){
       <button class="btn btn-primary btn-block" onclick="sendReset()">${t('sendReset')}</button>
       <div style="text-align:center;margin-top:1.1rem"><button class="link" onclick="showSignin()">${backInline()} ${t('backToLogin')}</button></div>
   ` : `
-      <h2>${t('welcomeBack')} 👋</h2>
+      <h2>${t('welcomeBack')}</h2>
       <p class="lead">${APP.loginLead}</p>
       <div class="field"><label for="au_email">${t('email')}</label>
         <input class="inp" id="au_email" type="email" value="${esc(ef?ef.value:AUTH_NOTE&&AUTH_NOTE.email!=null?AUTH_NOTE.email:demo.email)}" autocomplete="email" placeholder="name@${mailDomain()}" enterkeyhint="go" onkeydown="if(event.key==='Enter'&&!event.isComposing)loginByEmail()"></div>
@@ -7337,6 +7345,10 @@ const ICONS={
   alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
   swap:'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
   chevron:'<path d="m9 18 6-6-6-6"/>',
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): the chevron pair, drawn by name through ICON_DIR (Arabic draws the
+     other entry): the paths chevronInline() and backInline() drew before PO4. Was: chevron, and a left path written out in the helpers */
+  forward:'<path d="m9 18 6-6-6-6"/>',
+  back:'<path d="m15 18-6-6 6-6"/>',
   /* §nav icons — staff/leave/duty/minutes/workload were listed in APP.navGroups but never in
      APP.nav, so navLink found no icon name and icon() fell back to ICONS.alert: five sidebar
      items were rendering a warning triangle. Adding the five real Lucide glyphs (+ one for
@@ -7374,19 +7386,37 @@ const ICONS={
      centred (x + 3); no portal's ICONS holds a single person (the teacher's has users only). For the unlinked staff record's photo stub
      (stPhoto). Was: none */
   user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-4; owner Q279 (a), Q356 (a)): menu is the teacher's Lucide "menu" (teacher.html ICONS,
+     byte for byte), drawn by the menu button at size 20. Was: none (the button drew the text glyph U+2630) */
+  menu:'<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
 };
+/* ===== §directional icons: ICON_DIR and icon(name,opts), one block in the five portals (PO4; owner Q364 to Q368 (a)) =====
+   The one direction rule. ICON_DIR names every icon that has a start side and an end side, and says how Arabic draws it:
+     'flip'     the same path; the svg takes the class lic-flip, which the one CSS line beside .lic in each portal's sheet
+                mirrors in Arabic;
+     a name     Arabic draws that ICONS entry in its place: forward and back swap, so each language keeps the path the two
+                helpers chevronInline() and backInline() drew before PO4.
+   Every ICON_DIR name also carries data-dir="<its name>", which draws nothing: the direction checks read it. A name not in
+   ICON_DIR draws as before, and an unknown name still falls back to ICONS.alert (tools/icondir.mjs refuses a call of a name
+   the portal's ICONS does not hold). A name is added to ICON_DIR in all five copies at once (tools/blocks.mjs: identity x5 and
+   a value pin) and classed in tools/icon-dir.json. ICONS stays outside this block, one table per portal. Backend: none
+   (presentational). */
+const ICON_DIR={logout:'flip',send:'flip',trend:'flip',trendDown:'flip',forward:'back',back:'forward'};
 function icon(name,opts){
   const o=opts||{}; const sz=o.size||18; const sw=o.stroke||2;
-  const p=ICONS[name]||ICONS.alert;
-  return `<svg class="lic" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
+  const d=Object.prototype.hasOwnProperty.call(ICON_DIR,name)?ICON_DIR[name]:'';
+  const n=(d&&d!=='flip'&&DB.lang==='ar')?d:name;
+  const p=ICONS[n]||ICONS.alert;
+  return `<svg class="lic${d==='flip'?' lic-flip':''}"${d?` data-dir="${name}"`:''} width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
 }
+/* ===== §directional icons end ===== */
 /* directional chevron that mirrors with locale */
-function chevronInline(){ return DB.lang==='ar' ? `<svg class="lic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>` : icon('chevron'); }
-function backInline(){ return DB.lang==='ar' ? icon('chevron') : `<svg class="lic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`; }
+function chevronInline(){ return icon('forward'); } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): through ICON_DIR, the same path bytes in each language. Was: Arabic the left path written out, English icon('chevron')
+function backInline(){ return icon('back'); } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): through ICON_DIR, the same path bytes in each language. Was: Arabic icon('chevron'), English the left path written out
 /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (a); A-5, A-7, B-9, Q147 (a)) — the chrome draws the teacher's SVG icons: ⏻ → logout, the (hidden) search's 🔍 → search, the theme's ☀️ 🌙 🖥️ → sun /
    moon / monitor (the button, now icon-only, names itself with its title as aria-label), 🔔 → bell, the dialog's ✕ → x. The bell's name is a
    visually hidden «الإشعارات» / "Notifications" (.vh) before its count, so the button is spoken as the word and the count, as the emoji's
-   name and the count were. The ☰ stays (the polish pass, PA-39). Was: the emoji and glyphs as text. 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (d);
+   name and the count were. The menu button kept its text glyph then (the polish pass, PA-39); PO4 draws it as icon('menu') (DECISIONS-PO4 Appendix A, A-13). Was: the emoji and glyphs as text. 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (d);
    A-13, Q150 (a)): the user row's avatar takes avStyle (its ink) and its letters are hidden from screen readers. Was: background:${avColor(u.id)}.
    Backend: none — presentational. */
 /* 2026-12-13 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition: "the fields where people type words ... take dir="auto"
@@ -7417,7 +7447,7 @@ function appShell(body){
      has no field); the ✕ keeps SC1's name. Was: <div class="modal"> and <h3> with no role, name or id */
   /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-8; Q132 (a), Q153 (a)) — the teacher's P8 chrome (teacher pass P8, DECISIONS-P8 §1; T-44, T-89,
      T-90): the skip link is the shell's first Tab stop (skipToContent, skipToMain); the page is <main id="main" class="content"> (the landmark;
-     the class every reader uses is kept); the sidebar's nav is named (menuA11y, as ☰). The theme button names what a press does (light → dark →
+     the class every reader uses is kept); the sidebar's nav is named (menuA11y, as the menu button). The theme button names what a press does (light → dark →
      the device's setting → light: themeActionDark / themeActionSystem / themeActionLight, the teacher's themeAct) — this changes SC1's line
      (DECISIONS-SC1 §1 stage 4 (a)), whose title and aria-label named the theme on screen (lightMode / darkMode / systemTheme); its icon still
      shows that theme. The language button carries the language of its own words (lang, as the teacher's). The bell keeps SC1's name. The
@@ -7428,6 +7458,8 @@ function appShell(body){
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-24, B-5; Q133 (a)): the hidden #globalSearch reads and writes the current view's search text (viewQ / viewQPut, §search). Was: DB.ui.q
   // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S2; SC2-S2-4 revised): the language button is named by its title's words, the teacher's aria-label="${t('langBtn')}" copied byte for byte (the two langBtn keys are the same: «English» / "العربية"), so it is read as the language it switches to, not «EN» / «ع»; nothing on screen changes. Was: title and lang only
   const themeAct=DB.ui.theme==='light'?t('themeActionDark'):DB.ui.theme==='dark'?t('themeActionSystem'):t('themeActionLight');
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-13; owner Q279 (a), Q356 (a)): the menu button draws icon('menu') at size 20; its
+     box, name and handlers are unchanged. Was: the text glyph U+2630 */
   return `<div class="shell">
     <a class="skip-link" href="#main" onclick="return skipToMain(event)">${t('skipToContent')}</a>
     ${DB.ui.sbOpen?`<div class="scrim" onclick="drawerClose()"></div>`:''}
@@ -7442,7 +7474,7 @@ function appShell(body){
     </aside>
     <div class="main">
       <header class="topbar">
-        <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="trendClosePt();drawerToggle()">☰</button>
+        <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="trendClosePt();drawerToggle()">${icon('menu',{size:20})}</button>
         ${APP.showSearch?`<div class="searchbar"><span class="ic">${icon('search',{size:16})}</span>
           <input id="globalSearch" dir="auto" placeholder="${t('searchAll')}" value="${esc(viewQ(DB.view))}"
             oninput="viewQPut(DB.view,this.value)" onkeydown="if(event.key==='Enter'){runSearch()}"></div>`:'<div style="flex:1"></div>'}
@@ -8163,7 +8195,7 @@ function clsRegister(list){
       }).join('');
       asgCell=`<div class="cls-asg-wrap">${chips}</div>`;
     }else{
-      asgCell=`<span class="cls-done-tag">✓ ${t('clsComplete')}</span>`;
+      asgCell=`<span class="cls-done-tag">${icon('check',{size:12})} ${t('clsComplete')}</span>`; // 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-42; owner Q358 (a)): the tag draws icon('check') at size 12 before its words, the student's form for a check before words. Was: the text glyph U+2713
     }
     /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-18, B-18; Q159 (a)): the row's section name is a real button (.row-go, drawn as the text was): named by the section,
        keyed (cls:row:‹id›), saying whether the section's detail is open (aria-expanded); the row keeps its click for the pointer; each «إسناد»

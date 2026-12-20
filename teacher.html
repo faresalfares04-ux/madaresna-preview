@@ -261,9 +261,12 @@ a{color:var(--brand);text-decoration:none}
    font-weight:600;font-size:.92rem;transition:background var(--t),color var(--t);position:relative;width:100%;text-align:start}
 .sb-link .ic{font-size:1.12rem;width:22px;text-align:center;flex-shrink:0}
 .lic{flex-shrink:0;vertical-align:middle}
-/* 2026-11-14 teacher pass P10 (DECISIONS-P10 §4d; owner) — the log-out arrow leaves the door on the reading side: mirrored in Arabic. Every logout()
-   control carries its icon as a direct child. Backend: none — presentational. */
-html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q364 (a), Q365 (a), Q366 (a), Q368 (a)): the one direction rule's mirror.
+   icon() gives the class lic-flip to every name the gated block §directional icons marks 'flip' in ICON_DIR, and in Arabic
+   this line mirrors it, whatever control, handler or wrapper holds it. The scale property adds to a transform on the same icon
+   instead of replacing it. Was: in the student, the teacher, the parent and the district one rule keyed on the sign-out
+   handler's exact text, mirrored by transform (P10 §4d); in the school none. Backend: none (presentational). */
+html[dir="rtl"] svg.lic-flip{scale:-1 1}
 .sb-link:hover{background:var(--gray-soft);color:var(--ink)}
 .sb-link.on{background:var(--brand-soft);color:var(--brand)}
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-103) — the active link's bar rounds the side that faces the link (logical radii), in both directions;
@@ -1082,6 +1085,10 @@ tbody tr.cw-grp:hover{background:none}
 .wg-totline{display:flex;align-items:center;gap:.8rem;margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}
 .gb-wg{font-weight:800;font-size:.95rem;color:inherit;background:none;cursor:pointer;border-radius:8px;padding:.2rem .5rem}
 .gb-wg:hover{background:var(--gray-soft)}
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-33; owner Q358 (a)): the current-weight toggle's one chevron turns 180 degrees while its
+   breakdown is open (aria-expanded), keyed as the teacher's own turn rules are; no transition, since render() draws the button again
+   on every press. Was: none (the toggle drew the text glyphs U+25B4 and U+25BE) */
+.gb-wg[aria-expanded="true"] .lic{transform:rotate(180deg)}
 .gb-bk>td{background:var(--gray-soft);padding:.7rem .9rem;text-align:start}
 /* 2026-11-10 teacher pass P2 (DECISIONS-P2 §4; T-04, T-12, T-39, T-40, T-74, T-91): the attendance page and the shared page
    controls. .ctl = the attendance section select, the school-day stepper's buttons and the gradebook pair select: one themed
@@ -1483,7 +1490,7 @@ table.tt .time{text-align:center;font-weight:800}
    · the pill bars (.seg buttons, .seg-group .seg), the broadcast audience (.mseg), every chip button (button.mchip: the
      home's, coursework's, messages', the announcement filter and the dialog's section chips; the quiet sample tag is a
      span and keeps its size) and the gradebook's current-weight toggle (.gb-wg, «٥٩٫٠٠٪ ▾»);
-   · the chrome (T-41): ☰ (.burger), the topbar icons and the dialog ✕ (.icon-btn), .btn-icon, ✕ / ⏻ (.x: .sb-user .x, the
+   · the chrome (T-41): the menu button (.burger), the topbar icons and the dialog ✕ (.icon-btn), .btn-icon, ✕ / ⏻ (.x: .sb-user .x, the
      AI and broadcast heads), the chat's «رجوع» (.chat-back, 40 px), the sign-in links (.auth .link, 21 px), «تذكّرني»
      (.auth .check, 22 px) and the demo chips (42 px);
    · a material's name button (.mr-name: the subject page's download / study-aid rows, whose row is already 44 tall from
@@ -1702,6 +1709,11 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
    in light and in dark, without introducing a single new colour. */
 .msg-menu-btn{margin-inline-start:.45rem;background:none;border:0;padding:0 .3rem;font:inherit;font-size:1rem;line-height:1;color:inherit;opacity:.7;cursor:pointer;border-radius:6px;vertical-align:middle}
 .msg-menu-btn:hover{opacity:1}
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-70 to A-73; PO4-D3, with owner Q359 (a)): the phone's message-menu button draws
+   msgGlyph('dots',16), an svg, where it drew the text glyph U+22EF; as a block box the svg alone is the button's content, 16 px
+   tall, so the caption line and the bubble keep their height. PO4-D16 (review 2): sized 1em by 1em, the font's own 15.5 px, so
+   the box keeps the glyph's height exactly (16 px would grow it by .5 px and push the bubble below). Was: none */
+.msg-menu-btn>.msg-glyph{display:block;width:1em;height:1em}
 /* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-G2; owner Q327 (a)): a deleted message's words and its time take --ink-2 on the grey
    bubble, the time at full strength as the unsent bubble's (light 9.15:1, dark 10.72). Was: --muted (4.20 / 6.21), the time at the
    bubbles' .7 (2.53 / 3.76) */
@@ -1861,6 +1873,14 @@ button.ai-fc{display:block;padding:0;border:0;background:none;font:inherit;color
 .msg-plus:hover{background:color-mix(in srgb,var(--ink) 9%,var(--gray-soft))}
 .msg-plus .msg-glyph{transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
 .msg-plus[aria-expanded="true"] .msg-glyph{transform:rotate(45deg)}
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix C, C-G1; owner Q284 (a), Q377 (a)): at 860 px and below or on a coarse pointer the +
+   keeps its drawn 40 px circle and gets a 44 x 44 hit area as a ::before centred on it (DI1-D23's form), so nothing drawn moves:
+   it reaches 2 px past each edge, short of the typing box (.6rem away). Where the + is already drawn 44 (the teacher's own rule)
+   the area adds nothing. Was: none (40 x 40 in the student, the parent and the district). Backend: none, per-device view. */
+@media(max-width:860px),(pointer:coarse){
+  .msg-plus{position:relative}
+  .msg-plus::before{content:"";position:absolute;inset:min(0px,calc((100% - 44px) / 2))}
+}
 /* the card rolls up out of the + — a short spring; JS sets only its place and transform-origin */
 .msg-am{position:fixed;z-index:192;top:0;left:0;min-width:11.5rem;max-width:min(18rem,calc(100vw - 16px));display:flex;flex-direction:column;padding:.35rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-3);animation:msgAmIn .2s cubic-bezier(.34,1.56,.64,1) both}
 .msg-am.out{animation:msgAmOut .2s ease-in both;pointer-events:none}
@@ -1905,6 +1925,12 @@ button.ai-fc{display:block;padding:0;border:0;background:none;font:inherit;color
 .msg-att-m b{font-size:.86rem;font-weight:700;color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .msg-att-m small{font-size:.74rem;font-weight:600;color:var(--ink-2)}
 .msg-att-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:var(--c)}
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix C, C-G2; owner Q377 (a), with PO3's lift, Q325 (a)): in dark (and system dark) a dot in a
+   subject's colour takes that colour mixed 55% with white, PO3's subject marks value, so it reads at 3:1 or more on its grounds
+   (worst 6.23:1 on --surface and 5.59 on a hovered row's --gray-soft; was 2.24 and 2.01); a dot with no subject colour
+   (--c:var(--line)) keeps its grey. Light renders as before. The district draws no dot (its role attaches no assignment).
+   Was: the raw colour in both themes */
+[data-theme="dark"] .msg-att-dot:not([style*="var(--line)"]){background-color:color-mix(in srgb,var(--c) 55%,#fff)}
 .msg-att-go{display:grid;place-items:center;color:var(--ink-2)}
 /* the «بيانات تجريبية» tag rides on the meta line, under the name — so the name keeps the row's full width */
 /* D3 (owner: «بيانات تجريبية» quieter everywhere): no grey fill — muted text on its own surface, 4.76:1 light / 6.92 dark on any parent */
@@ -2831,8 +2857,8 @@ const T = {
   gbHint:{ar:'اكتب الدرجة في الخلية؛ تحفظها النسخة التجريبية في هذه الجلسة عند الخروج منها، ولا تصل إلى الطالب وولي الأمر؛ في المنصة المتصلة تصل إلى بوابتيهما.',en:'Type the mark in the cell; the demo keeps it for this session when you leave the cell, and it doesn’t reach the student or guardian; on the connected platform it reaches their portals.'},
   /* 2026-12-11 PO1 (DECISIONS-PO1 §4; later-yet §2.2; Q265 (a)): «بعد» / "yet" dropped, every other word kept; the parent's psNoAssessments form. Was: «لا توجد تقييمات لهذه الشعبة بعد» / "No assessments for this section yet". */
   gbEmpty:{ar:'لا توجد تقييمات لهذه الشعبة',en:'No assessments for this section'},
-  gbAddAsg:{ar:'＋ واجب',en:'＋ Assignment'},
-  gbAddExam:{ar:'＋ امتحان',en:'＋ Exam'},
+  gbAddAsg:{ar:'واجب',en:'Assignment'}, // 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-22; owner Q358 (a)): the word alone; its buttons draw icon('plus') before it (A-25, A-29), the school's SC1 form. Was: U+FF0B and a space before each word
+  gbAddExam:{ar:'امتحان',en:'Exam'}, // 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-23; owner Q358 (a)): the word alone; its button draws icon('plus') before it (A-29), the school's SC1 form. Was: U+FF0B and a space before each word
   wgNaN:{ar:'اكتب كل وزن رقمًا',en:'Type each weight as a number'},
   /* 2026-11-10 teacher pass P2 (DECISIONS-P2 §6; T-75): the honest line where a submitted piece of work will open — the
      «التصحيح» homework section and the assignment page (§4.2 marker, E-1). Backend: the submission file viewer, once linked. */
@@ -6326,8 +6352,11 @@ function msgPickOverlay(){
       ?`<div class="mpick-r mpick-off" aria-disabled="true">${msgPickAvatar(r)}<span class="mpick-m"><b>${esc(r.name)}</b>${(r.sub||r.why)?`<small>${[r.sub,r.why].filter(Boolean).map(esc).join(' · ')}</small>`:''}</span></div>`
       :`<button class="mpick-r" onclick="msgPickOpen('${esc(r.role)}','${esc(r.id)}')">${msgPickAvatar(r)}<span class="mpick-m"><b>${esc(r.name)}</b>${r.sub?`<small>${esc(r.sub)}</small>`:''}</span></button>`).join('');
   });
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-43 to A-46; owner Q359 (a)): the picker's close draws msgGlyph('x',16) from the menu
+     block's MSG_GLYPHS, as .mpick-x does in the attachments block; its box, name and handler are unchanged. Was: the text glyph
+     U+2715 */
   return `<div class="mpick-bg" onclick="if(event.target===this)msgPickToggle(false)"><div class="mpick" role="dialog" aria-modal="true" aria-label="${esc(t('newMessage'))}">
-    <div class="mpick-h"><b>${t('newMessage')}</b><button class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgPickToggle(false)">✕</button></div>
+    <div class="mpick-h"><b>${t('newMessage')}</b><button class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgPickToggle(false)">${msgGlyph('x',16)}</button></div>
     <div class="mpick-note">${icon('users',{size:14})}<span>${t('msgPickPolicy')}</span></div>
     <div class="mpick-s"><input id="msgPickQ" type="search" dir="auto" autocomplete="off" aria-label="${esc(t('msgPickSearch'))}" placeholder="${esc(t('msgPickSearch'))}" value="${esc(DB.ui.msgPickQ||'')}" oninput="msgPickSearch(this.value)"></div>
     <div class="mpick-b" onclick="msgPickAfter(event)">${body}${q?'':msgPickEmptyGroups(all)}</div>
@@ -6398,7 +6427,10 @@ function msgBubble(r,last,other,tab){
    nobody needs to know the long-press to report a message; the round ⋯ just outside the bubble is the
    LAPTOP's (hidden up to 760px), revealed by hover or keyboard focus and kept out of the tab order —
    from the keyboard, Enter or Space on the message itself opens the same menu. */
-function msgMenuBtn(k){ return `<button type="button" class="msg-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t('msgActions'))}" onclick="event.stopPropagation();msgMenuOpen('${k}','cap',this)">⋯</button>`; }
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-47 to A-54; owner Q359 (a)): the phone's message-menu button (msgMenuBtn) draws
+   msgGlyph('dots',16), the laptop's mark, and the report sheet's close (msgReportSheet, below) msgGlyph('x',16), both from this
+   block's MSG_GLYPHS; the phone button keeps its box by one editCSS rule (PO4-D3). Was: the text glyphs U+22EF and U+2715 */
+function msgMenuBtn(k){ return `<button type="button" class="msg-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t('msgActions'))}" onclick="event.stopPropagation();msgMenuOpen('${k}','cap',this)">${msgGlyph('dots',16)}</button>`; }
 function msgMoreBtn(k){ return `<button type="button" class="msg-more" tabindex="-1" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t('msgActions'))}" onclick="event.stopPropagation();msgMenuOpen('${k}','more',this)">${msgGlyph('dots',16)}</button>`; }
 /* the menu's rows, decided from the row's mode (set by Q.msgRows) — never from the markup:
    'edit'   yours and still unsent → «تعديل», «نسخ», «حذف»
@@ -6675,7 +6707,7 @@ function msgReportSheet(){
   const labels={abuse:'msgReportRAbuse',threat:'msgReportRThreat',personal:'msgReportRPersonal',other:'msgReportROther'};
   const opts=MSG_REPORT_REASONS.map((v,i)=>`<label class="mrep-opt"><input type="radio" name="mrep_reason" id="mrep_r${i}" value="${v}"${DB.ui.msgReportReason===v?' checked':''} onchange="DB.ui.msgReportReason=this.value"><span>${t(labels[v])}</span></label>`).join('');
   return `<div class="mpick-bg" onclick="if(event.target===this)msgReportClose()"><div class="mpick mrep" role="dialog" aria-modal="true" aria-labelledby="mrepTitle" tabindex="-1" onkeydown="if(event.key==='Escape'){event.stopPropagation();msgReportClose();}">
-    <div class="mpick-h"><b id="mrepTitle">${t('msgReport')}</b><button type="button" class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgReportClose()">✕</button></div>
+    <div class="mpick-h"><b id="mrepTitle">${t('msgReport')}</b><button type="button" class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgReportClose()">${msgGlyph('x',16)}</button></div>
     <div class="mpick-b mrep-b">
       <div class="mrep-quote"><span class="mrep-who">${esc(snap.writer.name)}</span><span dir="auto">${esc(snap.msg.text)}</span></div>
       <fieldset class="mrep-f" role="radiogroup" aria-required="true"><legend class="mrep-l">${t('msgReportReason')}</legend>${opts}</fieldset>
@@ -8478,17 +8510,41 @@ const ICONS={
   camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
   layers:'<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
   chevron:'<path d="m9 18 6-6-6-6"/>',
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): the chevron pair, drawn by name through ICON_DIR (Arabic draws the
+     other entry): the paths chevronInline() and backInline() drew before PO4. Was: chevron, and a left path written out in the helpers */
+  forward:'<path d="m9 18 6-6-6-6"/>',
+  back:'<path d="m15 18-6-6 6-6"/>',
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>', // 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-104): Lucide "log-out" — ⏻ in the sidebar's user row (student.html's and district.html's own path; not mirrored, as theirs). Backend: none — presentational.
-  menu:'<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>', // 2026-11-13 teacher pass P7 (DECISIONS-P7 §1; T-55): Lucide "menu" — the tab bar's «المزيد» (it opens the drawer, as ☰ does). Backend: none — presentational.
+  menu:'<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>', // 2026-11-13 teacher pass P7 (DECISIONS-P7 §1; T-55): Lucide "menu" — the tab bar's «المزيد» (it opens the drawer, as the menu button does; since PO4 the menu button draws this path too, DECISIONS-PO4 Appendix A, A-10). Backend: none — presentational.
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-7, A-8; owner Q358 (a)): plus and chevronDown, the school's paths (school.html ICONS,
+     byte for byte; SC1 took them from the student's Lucide paths), for the nine buttons whose words began with U+FF0B and for the
+     gradebook's current-weight toggle, which drew U+25B4 and U+25BE. Was: none */
+  plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  chevronDown:'<path d="m6 9 6 6 6-6"/>',
 };
+/* ===== §directional icons: ICON_DIR and icon(name,opts), one block in the five portals (PO4; owner Q364 to Q368 (a)) =====
+   The one direction rule. ICON_DIR names every icon that has a start side and an end side, and says how Arabic draws it:
+     'flip'     the same path; the svg takes the class lic-flip, which the one CSS line beside .lic in each portal's sheet
+                mirrors in Arabic;
+     a name     Arabic draws that ICONS entry in its place: forward and back swap, so each language keeps the path the two
+                helpers chevronInline() and backInline() drew before PO4.
+   Every ICON_DIR name also carries data-dir="<its name>", which draws nothing: the direction checks read it. A name not in
+   ICON_DIR draws as before, and an unknown name still falls back to ICONS.alert (tools/icondir.mjs refuses a call of a name
+   the portal's ICONS does not hold). A name is added to ICON_DIR in all five copies at once (tools/blocks.mjs: identity x5 and
+   a value pin) and classed in tools/icon-dir.json. ICONS stays outside this block, one table per portal. Backend: none
+   (presentational). */
+const ICON_DIR={logout:'flip',send:'flip',trend:'flip',trendDown:'flip',forward:'back',back:'forward'};
 function icon(name,opts){
   const o=opts||{}; const sz=o.size||18; const sw=o.stroke||2;
-  const p=ICONS[name]||ICONS.alert;
-  return `<svg class="lic" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
+  const d=Object.prototype.hasOwnProperty.call(ICON_DIR,name)?ICON_DIR[name]:'';
+  const n=(d&&d!=='flip'&&DB.lang==='ar')?d:name;
+  const p=ICONS[n]||ICONS.alert;
+  return `<svg class="lic${d==='flip'?' lic-flip':''}"${d?` data-dir="${name}"`:''} width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
 }
+/* ===== §directional icons end ===== */
 /* directional chevron that mirrors with locale */
-function chevronInline(){ return DB.lang==='ar' ? `<svg class="lic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>` : icon('chevron'); }
-function backInline(){ return DB.lang==='ar' ? icon('chevron') : `<svg class="lic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`; }
+function chevronInline(){ return icon('forward'); } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): through ICON_DIR, the same path bytes in each language. Was: Arabic the left path written out, English icon('chevron')
+function backInline(){ return icon('back'); } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): through ICON_DIR, the same path bytes in each language. Was: Arabic icon('chevron'), English the left path written out
 function emptyState(msg,ic){return `<div class="empty"><span class="ic">${ic||icon('inbox',{size:34})}</span>${esc(msg||t('noData'))}</div>`;}
 
 function attChip(v){
@@ -8743,7 +8799,7 @@ function aiScanOverlay(){
   const L=Q.lesson(AISCAN.unitId,AISCAN.li);
   if(!L||L.cover) return '';
   const onAnchor=aiOnAnchor(AISCAN.unitId,AISCAN.li);
-  const head=`<div class="ai-h"><b id="aiScanT">${icon('scan',{size:18})} ${t('aiScanTitle')}</b><span class="small muted ai-h-sub tw-own" id="aiScanSub"${ownAt(L.title)}>${esc(L.title)}</span><button class="x" aria-label="${esc(t('close'))}" onclick="aiScanClose()">✕</button></div>`;
+  const head=`<div class="ai-h"><b id="aiScanT">${icon('scan',{size:18})} ${t('aiScanTitle')}</b><span class="small muted ai-h-sub tw-own" id="aiScanSub"${ownAt(L.title)}>${esc(L.title)}</span><button class="x" aria-label="${esc(t('close'))}" onclick="aiScanClose()">${icon('x',{size:16})}</button></div>`; // 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-36; owner Q358 (a)): the AI scan window's close draws icon('x') at size 16, as the school draws its close marks. Was: the text glyph U+2715
   let body='';
   if(AISCAN.step===1){
     const cam=AISCAN.stream
@@ -8812,8 +8868,10 @@ function aiScanOverlay(){
 function aiCardsOverlay(){
   if(!AIVIEW) return '';
   const c=AI_DEMO.cards[AIVIEW.idx]; if(!c){ AIVIEW=null; return ''; }
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-37; owner Q358 (a)): the AI cards window's close draws icon('x') at size 16, as the
+     school draws its close marks. Was: the text glyph U+2715 */
   return `<div class="ai-ov" onclick="if(event.target===this){AIVIEW=null;render()}"><div class="ai-card" role="dialog" aria-modal="true" aria-labelledby="aiCardsT">
-    <div class="ai-h"><b id="aiCardsT">${icon('layers',{size:18})} ${t('aiCards')}: ${esc(AI_DEMO.short)}</b><button class="x" aria-label="${esc(t('close'))}" onclick="AIVIEW=null;render()">✕</button></div>
+    <div class="ai-h"><b id="aiCardsT">${icon('layers',{size:18})} ${t('aiCards')}: ${esc(AI_DEMO.short)}</b><button class="x" aria-label="${esc(t('close'))}" onclick="AIVIEW=null;render()">${icon('x',{size:16})}</button></div>
     <div class="small muted" style="margin-bottom:.6rem">${DB.lang==='ar'?'بيانات تجريبية':'Sample'} · ${t('aiFlip')}</div>
     <div class="ai-fc-wrap">
       <button type="button" class="ai-fc ${AIVIEW.flip?'flip':''}" aria-pressed="${AIVIEW.flip?'true':'false'}" data-fk="ai:fc:card" onclick="AIVIEW.flip=!AIVIEW.flip;render()">
@@ -8866,7 +8924,7 @@ function msgThreadArrive(){
   if(go===head){ head.setAttribute('tabindex','-1'); head.addEventListener('blur',()=>head.removeAttribute('tabindex'),{once:true}); }
   go.focus({preventScroll:true}); }
 /* 2026-11-13 teacher pass P9 (DECISIONS-P9 §7.4; REPORT-P8 §10) — Messages reached (a tab, the drawer, a back or forward)
-   while a conversation still fills a phone's screen: both «الرسائل» headings and ☰ are hidden, so drawerArrive (the gated
+   while a conversation still fills a phone's screen: both «الرسائل» headings and the menu button are hidden, so drawerArrive (the gated
    §drawer block, only called) fell back to the conversation's «رجوع». The arrival goes on into the conversation as when
    it is opened (msgThreadArrive: the newest message). It acts only when «رجوع» is shown and holds focus (or nothing does),
    so a wide screen keeps the H1 «الرسائل» and a caller's own focus is never taken. Backend: none — per-device view. */
@@ -9274,8 +9332,10 @@ function msgRosterComposer(tt,sections,inWin){
    2026-11-12 teacher pass P5 review fix (§0 R10) — the window is a dialog named by its title (role=dialog, aria-modal,
    aria-labelledby="bcWinT"); its ✕ is labelled «إغلاق» / "Close" (msgAttClose). Backend: none — per-device view. */
 function msgNewOverlay(tt,sections){
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-38; owner Q358 (a)): the broadcast window's close draws icon('x') at size 16, as the
+     school draws its close marks. Was: the text glyph U+2715 */
   return `<div class="msg-overlay" onclick="if(event.target===this)msgNewToggle(false)"><div class="msg-overlay-card" role="dialog" aria-modal="true" aria-labelledby="bcWinT">
-    <div class="msg-ov-h"><b id="bcWinT">${esc(t('bcTitle'))}</b><button type="button" class="x" aria-label="${esc(t('msgAttClose'))}" onclick="msgNewToggle(false)">✕</button></div>
+    <div class="msg-ov-h"><b id="bcWinT">${esc(t('bcTitle'))}</b><button type="button" class="x" aria-label="${esc(t('msgAttClose'))}" onclick="msgNewToggle(false)">${icon('x',{size:16})}</button></div>
     <div class="msg-ov-b">${msgRosterComposer(tt,sections,true)}</div></div></div>`;
 }
 function messagesView(role,u){
@@ -9679,7 +9739,7 @@ function appShell(body){
   /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §1; T-55, Q13 A) — the phone tab bar (student.html's .btab; CSS shows it at
      ≤860 px only). APP.bottomTabs rows [key, icon, label key, badge kind]. A tab is on as its sidebar link is (activeMap);
      «التصحيح» is on while «الواجبات والامتحانات» shows its «التصحيح» pill. Taps: navTo (a fresh arrival); «التصحيح» first sets
-     the pill and every section (DB.ui.cwTab / cwSec, as the home's «للتصحيح»); «المزيد» opens the drawer (drawerToggle, as ☰).
+     the pill and every section (DB.ui.cwTab / cwSec, as the home's «للتصحيح»); «المزيد» opens the drawer (drawerToggle, as the menu button).
      Badges through badgeFor / badgeCap, so no two badges disagree: «الرسائل» = the sidebar's unread pill (Q.teacherUnreadTotal,
      red: .btab-unread); «التصحيح» = the to-mark count (APP.navBadge.grading — the «التصحيح» pill's count), a to-do count,
      NEVER red (.btab-todo, owner). Ids only in the onclicks. Backend: none — per-device view over the listed reads. */
@@ -9703,6 +9763,9 @@ function appShell(body){
      the bell says how many are unread («الإشعارات — غير مقروءة: ١»); the language button carries the language of its own
      words (lang); the sidebar's nav is named; ⏻ is the Lucide log-out icon (class .x kept). Backend: none — per-device view. */
   const themeAct=DB.ui.theme==='light'?t('themeActionDark'):DB.ui.theme==='dark'?t('themeActionSystem'):t('themeActionLight');
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-10, A-39; owner Q279 (a), Q356 (a), Q358 (a)): the menu button draws icon('menu') at
+     size 20 and the dialog's close icon('x') at size 16, as the school draws its close marks; each button's box, name and handler
+     are unchanged. Was: the text glyphs U+2630 and U+2715 */
   return `<div class="shell${APP.bottomTabs?' has-btab':''}${SHELL_STILL?' still':''}">
     <a class="skip-link" href="#main" onclick="return skipToMain(event)">${t('skipToContent')}</a>
     ${DB.ui.sbOpen?`<div class="scrim" onclick="drawerClose()"></div>`:''}
@@ -9717,7 +9780,7 @@ function appShell(body){
     </aside>
     <div class="main">
       <header class="topbar">
-        <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="drawerToggle()">☰</button>
+        <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="drawerToggle()">${icon('menu',{size:20})}</button>
         ${APP.showSearch?`<div class="searchbar"><span class="ic">${icon('search',{size:16})}</span>
           <input id="globalSearch" dir="auto" aria-label="${esc(t('searchAll'))}" placeholder="${t('searchAll')}" value="${esc(DB.ui.q)}"
             oninput="DB.ui.q=this.value" onkeydown="if(event.key==='Enter'){runSearch()}"></div>`:'<div style="flex:1"></div>'}
@@ -9731,15 +9794,15 @@ function appShell(body){
       ${bottomTabs}
     </div>
   </div>${AISCAN.open?aiScanOverlay():''}${AIVIEW?aiCardsOverlay():''}${MODAL?`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalT"${MODAL.desc?` aria-describedby="${MODAL.desc}"`:''}>
-    <div class="modal-h"><h3 id="modalT">${esc(MODAL.title)}</h3><button class="icon-btn" aria-label="${esc(t('close'))}" onclick="closeModal()">✕</button></div>
+    <div class="modal-h"><h3 id="modalT">${esc(MODAL.title)}</h3><button class="icon-btn" aria-label="${esc(t('close'))}" onclick="closeModal()">${icon('x',{size:16})}</button></div>
     <div class="modal-b">${MODAL.bodyHtml}</div>
   </div></div>`:''}`;
 }
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; REPORT-P7 §9) — focus back on «المزيد» when the drawer it opened closes. The
    §drawer block is only called, never edited: a click on «المزيد» (a tap, Enter or Space — capture phase, before its
    drawerToggle) notes MORE.open. After every click and key press has been handled (moreAfter, a 0 ms timer — so it does not
-   depend on focus events, and runs after the drawer's own Escape, dim-layer and ☰ handlers), «المزيد»'s aria-expanded is
-   made true to the drawer (moreSync, as drawerSet keeps ☰'s); and when the drawer it opened has closed with focus put on ☰
+   depend on focus events, and runs after the drawer's own Escape, dim-layer and menu button handlers), «المزيد»'s aria-expanded is
+   made true to the drawer (moreSync, as drawerSet keeps the menu button's); and when the drawer it opened has closed with focus put on the menu button
    (drawerSet's close), focus moves on to «المزيد». A render draws aria-expanded from DB.ui.sbOpen and clears the note when
    the drawer is closed (a page chosen from it); crossing 860 px clears it too. Backend: none — per-device view. */
 const MORE={open:false};
@@ -10267,12 +10330,15 @@ function tchDashboard(tt){
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): the page head's date and subject, and the line on a day without classes, join with « · » in Arabic too, as the
      English. Was: « — ». */
   /* 2026-12-11 PO1 (DECISIONS-PO1 §17 PO1-D14 widened; T-71 with Q264): «،» in Arabic, where a digit touches the separator; « · » in English. The page head's date and subject (the year touches it). */
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-24; owner Q358 (a), PO4-D3 point 2): the head's full-size newAssignment button draws
+     icon('plus') at size 15 before its words, the school's full-size form and the size of the icon on the button beside it. Was:
+     the text glyph U+FF0B */
   return `
   <div class="page-head">
     <div><h1>${greeting()}${DB.lang==='ar'?'، ':', '}${esc(firstName(personName(tt)))}</h1>
       <p class="muted">${D(TODAY,true)}${DB.lang==='ar'?'، ':' · '}${esc(subjectName(Q.sub(tt.subjectId)))} · ${esc(tx(DB.currentTerm))}</p></div>
     <div class="head-actions">
-      <button class="btn btn-primary" onclick="modalNewAssignment()">＋ ${t('newAssignment')}</button>
+      <button class="btn btn-primary" onclick="modalNewAssignment()">${icon('plus',{size:15})} ${t('newAssignment')}</button>
       <button class="btn btn-ghost" onclick="modalNewAnnouncement()">${icon('megaphone',{size:15})} ${t('newAnnouncement')}</button>
     </div>
   </div>
@@ -10607,6 +10673,8 @@ function tchClasses(tt){
     const stus=Q.classStudents(p.cls.id);
     const avg=Q.subjectAvg([p.cls.id],p.sub.id);
     const att=Q.attStats(p.cls.id);
+    /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-25; owner Q358 (a)): a class card's gbAddAsg button draws icon('plus') at size 14
+       before its word, the school's SC1 form (the key holds the word alone, A-22). Was: the key's text glyph U+FF0B */
     return `<div class="card">
       <div class="card-h"><h3><span style="margin-inline-end:.3rem">${p.sub.icon}</span>${esc(clsLabel(p.cls.name))}</h3>
         <span class="chip subj-ink subj-ink-t" style="--c:${p.sub.color};background:${kitSubjectTint(p.sub.color,10)};color:${p.sub.color}">${esc(subjectName(p.sub))}</span></div>
@@ -10620,7 +10688,7 @@ function tchClasses(tt){
           <button class="btn btn-primary btn-sm" onclick="DB.ui.gbClass='${p.cls.id}';DB.ui.gbSubject='${p.sub.id}';goDeep('gradebook')">${icon('percent',{size:14})} ${t('gradebook')}</button>
           <button class="btn btn-teal btn-sm" onclick="attOpen('${p.cls.id}')">${icon('calendar',{size:14})} ${attLinkLbl(p.cls.id)}</button>
           <button class="btn btn-ghost btn-sm" onclick="DB.ui.annClass='${p.cls.id}';goDeep('announcements')">${icon('megaphone',{size:14})} ${t('announcements')}</button>
-          <button class="btn btn-ghost btn-sm" onclick="modalNewAssignment({classId:'${p.cls.id}',subjectId:'${p.sub.id}'})">${t('gbAddAsg')}</button>
+          <button class="btn btn-ghost btn-sm" onclick="modalNewAssignment({classId:'${p.cls.id}',subjectId:'${p.sub.id}'})">${icon('plus',{size:14})} ${t('gbAddAsg')}</button>
         </div>
         <div class="small muted" style="margin-top:.8rem;font-weight:700">${t('students')}:</div>
         <div class="sheet-names small">${stus.map(s=>sheetNameBtn(s,p.cls.id,true)).join('')}</div>
@@ -10807,8 +10875,10 @@ function tchCoursework(tt){
       <td class="cw-act" style="white-space:nowrap"><button class="btn btn-ghost btn-sm" onclick="openAssignment('${a.id}')">${t('open')} ${chevronInline()}</button> <button class="btn btn-danger btn-sm" title="${t('delete')}" aria-label="${esc(delName(a.title))}" onclick="confirmDeleteAsg('${a.id}')">${icon('trash',{size:14})}</button></td>
     </tr>`;};
   const rows=up.map(row).join('')+past.map(row).join(''), both=up.length&&past.length;
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-26; owner Q358 (a)): the coursework list's newAssignment button draws icon('plus') at
+     size 14 before its words, the school's SC1 form. Was: the text glyph U+FF0B */
   return `<div class="card">
-    <div class="card-h"><h3>${t('assignments')}</h3><button class="btn btn-teal btn-sm" onclick="modalNewAssignment()">＋ ${t('newAssignment')}</button></div>
+    <div class="card-h"><h3>${t('assignments')}</h3><button class="btn btn-teal btn-sm" onclick="modalNewAssignment()">${icon('plus',{size:14})} ${t('newAssignment')}</button></div>
     <div class="t-wrap"><table class="cw-t"><thead><tr><th>${t('homework')}</th><th>${t('cls')}</th><th>${t('subject')}</th><th>${t('due')}</th><th>${t('maxScore')}</th><th>${t('submissions')}</th><th></th></tr></thead>
     ${both?`<tbody>${grp(t('upcomingTasks'))}${up.map(row).join('')}</tbody><tbody>${grp(t('pastTasks'))}${past.map(row).join('')}</tbody>`
       :`<tbody>${rows||`<tr><td colspan="7">${(DB.ui.cwSec||DB.ui.cwStatus)?emptyState(t('cwNoMatch')):emptyState()}</td></tr>`}</tbody>`}</table></div></div>`;
@@ -10937,9 +11007,11 @@ function tchExamsBody(tt){
   };
   const table=rows=>`<div class="t-wrap"><table class="cw-t"><thead><tr><th>${t('exam')}</th><th>${t('cls')}</th><th>${t('subject')}</th><th>${t('examType')}</th><th>${t('date')}</th><th>${t('examDuration')}</th><th>${t('maxScore')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): the two card heads take «label: n». Was: « — ». */
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-27; owner Q358 (a)): the exams list's newExam button draws icon('plus') at size 14
+     before its words, the school's SC1 form. Was: the text glyph U+FF0B */
   return `<div class="card" style="margin-bottom:1.1rem">
       <div class="card-h"><h3>${t('examsUpcoming')}: <span class="num">${N(upcoming.length)}</span></h3>
-        <button class="btn btn-primary btn-sm" onclick="modalNewExam()">＋ ${t('newExam')}</button></div>
+        <button class="btn btn-primary btn-sm" onclick="modalNewExam()">${icon('plus',{size:14})} ${t('newExam')}</button></div>
       ${upcoming.length?table(upcoming.map(row).join('')):`<div class="card-pad">${emptyState(t('noExamsUpcoming'),icon('calendar',{size:34}))}</div>`}
     </div>
     <div class="card">
@@ -11124,12 +11196,14 @@ function modalGradeCategories(classId,subjectId){
   const cls=Q.cls(classId), sub=Q.sub(subjectId);
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): the lead joins the section and the subject with « · », and its last clause becomes «، وهو قابل للتعديل …» /
      ". It is freely editable …". Was: « — » twice. */
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-28; owner Q358 (a)): the weights dialog's addCategory button (#wg_add) draws
+     icon('plus') at size 14 before its words, the school's SC1 form. Was: the text glyph U+FF0B */
   openModal(t('gradeCatsTitle'),`
     <p class="small muted" style="margin:0 0 .9rem">${esc(clsLabel(cls.name))} · ${esc(subjectName(sub))} · ${DB.lang==='ar'
       ?'الافتراضي هو ترجيح النسخة التجريبية (٦٠٪ الاختبار النهائي / ٤٠٪ أعمال السنة)، والأوزان الرسمية تحدّدها الوزارة، وهو قابل للتعديل بحرّية بشرط أن يساوي المجموع ١٠٠٪.'
       :'The default is the demo’s weighting (60% final exam / 40% coursework); the official weights are the Ministry’s. It is freely editable as long as the total equals 100%.'}</p>
     <div id="wg_rows">${cats.map(c=>wgRowHtml(c,wgCatCount(classId,subjectId,c.id,cats))).join('')}</div>
-    <button class="btn btn-ghost btn-sm" id="wg_add" style="margin-top:.2rem" onclick="document.getElementById('wg_rows').insertAdjacentHTML('beforeend',wgRowHtml({id:uid('gc'),name:'',weight:0},0));wgRecalc()">＋ ${t('addCategory')}</button>
+    <button class="btn btn-ghost btn-sm" id="wg_add" style="margin-top:.2rem" onclick="document.getElementById('wg_rows').insertAdjacentHTML('beforeend',wgRowHtml({id:uid('gc'),name:'',weight:0},0));wgRecalc()">${icon('plus',{size:14})} ${t('addCategory')}</button>
     <div class="wg-totline"><b id="wg_total" class="num"></b><span id="wg_hint" class="muted small num"></span></div>
     <div class="modal-actions">
       <p class="modal-hint ma-hint">${DB.lang==='ar'
@@ -11316,13 +11390,19 @@ function tchGradebook(tt){
     if(none) return `<tr>${nameTd}</tr>`;
     const wg=Q.weightedGrade(p.cls.id,p.sub.id,s.id);
     const open=DB.ui.gbBreak===s.id;
+    /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-32; owner Q358 (a)): the current-weight toggle draws one icon('chevronDown') at size
+       14 after the figure, turned while its breakdown is open by the rule keyed on aria-expanded (A-33). Was: the text glyphs U+25B4
+       (open) and U+25BE (closed) */
     return `<tr>${nameTd}
       ${cells}<td class="gb-avg"><div style="display:flex;align-items:center;justify-content:center;gap:.3rem;white-space:nowrap"><button class="gb-wg num" data-fk="gbw:${s.id}" title="${DB.lang==='ar'?'عرض تكوين الدرجة':'Show grade composition'}" aria-expanded="${open}"
-        onclick="DB.ui.gbBreak=${open?'null':`'${s.id}'`};render()">${wg.current!=null?pct2(wg.current):'—'} ${open?'▴':'▾'}</button>${wg.current!=null?`<span class="chip chip-gray">${Q.gradeWord(wg.current)}</span>`:''}</div></td></tr>`
+        onclick="DB.ui.gbBreak=${open?'null':`'${s.id}'`};render()">${wg.current!=null?pct2(wg.current):'—'} ${icon('chevronDown',{size:14})}</button>${wg.current!=null?`<span class="chip chip-gray">${Q.gradeWord(wg.current)}</span>`:''}</div></td></tr>`
       +(open?gbBreakRow(wg,asg.length+2,s):'');
   }).join('');
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): the section and subject options join with « · ». Was: « — ». */
   /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §13; Q270 (a)): the roster line under the table, in both branches (the gradebook's under-table note). Was: none. */
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-29; owner Q358 (a)): the gradebook's empty pair (gbAddAsg, gbAddExam) draws
+     icon('plus') at size 14 before each word, the school's SC1 form (the keys hold the words alone, A-22, A-23). Was: the keys' text
+     glyph U+FF0B */
   return `${breadcrumb([crumbOrigin('myClasses'),{label:t('gradebook')}])}
   ${backBtnAuto('myClasses')}${pageHead(t('gradebook'),[[t('students'),stus.length],[t('assignments'),asg.length]])}<div class="card">
     <div class="card-h" style="flex-wrap:wrap">
@@ -11333,7 +11413,7 @@ function tchGradebook(tt){
         </select>
       </div></div>
     ${none?`<div class="card-pad gb-none">${emptyState(t('gbEmpty'),icon('clipboard',{size:34}))}
-      <div class="gb-none-act"><button class="btn btn-primary btn-sm" onclick="gbAddFor('asg',${pi})">${t('gbAddAsg')}</button><button class="btn btn-ghost btn-sm" onclick="gbAddFor('exam',${pi})">${t('gbAddExam')}</button></div></div>`
+      <div class="gb-none-act"><button class="btn btn-primary btn-sm" onclick="gbAddFor('asg',${pi})">${icon('plus',{size:14})} ${t('gbAddAsg')}</button><button class="btn btn-ghost btn-sm" onclick="gbAddFor('exam',${pi})">${icon('plus',{size:14})} ${t('gbAddExam')}</button></div></div>`
       :`<div class="card-pad small muted" style="padding-bottom:0">${t('gbHint')}${markLive()}</div>`}
     <div class="gb-frame"><div class="t-wrap gb-wrap" id="gbWrap" role="region" tabindex="0" aria-label="${esc(t('gradebook'))}: ${esc(clsLabel(p.cls.name))} · ${esc(subjectName(p.sub))}" data-gbk="${p.cls.id}:${p.sub.id}" onscroll="gbFade(this)"><table class="gb"><thead><tr><th>${t('name')}</th>${head}${none?'':`<th class="gb-avg">${t('gradeCurrent')}</th>`}</tr></thead><tbody>
       ${rows||`<tr><td>${emptyState()}</td></tr>`}</tbody></table></div></div>
@@ -11602,7 +11682,9 @@ function tchAnnouncements(tt){
   const by=an=>{ const w=Q.tch(an.teacherId); return `${t('postedBy')} <bdi>${esc(w?personName(w):'—')}</bdi>${DB.lang==='ar'?'، ':' · '}<span class="num">${D(an.date)}</span>`; }; // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): no em dash; 2026-12-11 PO1 (DECISIONS-PO1 §17 PO1-D14 widened; T-71 with Q264): «،» in Arabic, where a digit touches the separator; « · » in English. Was: DB.lang==='ar'?' — ':' · '
   /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-92) — the page head: the h1 «الإعلانات», «إعلانات صفوفك: ‹n›» (every announcement in the teacher's
      sections) and «＋ إعلان جديد» at its end side; the card holds the section chips and the list. Backend: none — per-device view. */
-  return `${backBtnAuto('myClasses')}${pageHead(t('announcements'),[[t('annHeadN'),all.length]],`<button class="btn btn-teal btn-sm" onclick="modalNewAnnouncement()">＋ ${t('newAnnouncement')}</button>`)}<div class="card">
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-30; owner Q358 (a)): the announcements page's newAnnouncement button draws
+     icon('plus') at size 14 before its words, the school's SC1 form. Was: the text glyph U+FF0B */
+  return `${backBtnAuto('myClasses')}${pageHead(t('announcements'),[[t('annHeadN'),all.length]],`<button class="btn btn-teal btn-sm" onclick="modalNewAnnouncement()">${icon('plus',{size:14})} ${t('newAnnouncement')}</button>`)}<div class="card">
     <div class="card-pad">${chips}
       ${list.length?list.map(an=>`<div class="ann"><div style="display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap">
         <b class="tw-own"${ownAt(an.title)}>${esc(an.title)}</b><span class="ann-tags">${an.sample?`<span class="chip mchip-sample">${DB.lang==='ar'?'بيانات تجريبية':'Sample'}</span>`:`<span class="chip mchip-sample">${esc(t('annNotSent'))}</span>`}<span class="chip chip-navy">${esc(clsLabel(Q.cls(an.classId).name))}</span></span></div>
@@ -11846,9 +11928,11 @@ function tchSubject(tt){
         : `<div class="mat-empty">${t('noMaterialsYet')}</div>`;
       const foc=DB.ui.subjectFocus&&DB.ui.subjectFocus.unitId===u.id&&DB.ui.subjectFocus.li===li;
       const tags=li===curLi?`<span class="lesson-tags"><span class="chip chip-navy">${t('tdThisWeek')}</span>${sampleChip}</span>`:'';
+      /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-31; owner Q358 (a)): a lesson's addMaterial button draws icon('plus') at size 14
+         before its words, the school's SC1 form. Was: the text glyph U+FF0B */
       return `<div class="lesson${foc?' lesson-focus':''}" id="les_${u.id}_${li}"${li===curLi?' aria-current="true"':''}>
         <div class="lesson-h"><span class="lesson-no num subj-ink subj-ink-t">${t('lesson')} ${N(li+1)}</span><span class="lesson-title tw-own"${ownAt(L.title)}>${esc(L.title)}</span>${tags}</div>
-        <div class="lesson-mats">${mats}<div style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="btn btn-ghost btn-sm add-mat" onclick="modalAddMaterial('${u.id}',${li})">＋ ${t('addMaterial')}</button><button class="btn btn-ghost btn-sm add-mat" onclick="aiScanOpen('${u.id}',${li})">${icon('scan',{size:13})} ${t('aiScanBtn')}</button></div></div>
+        <div class="lesson-mats">${mats}<div style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="btn btn-ghost btn-sm add-mat" onclick="modalAddMaterial('${u.id}',${li})">${icon('plus',{size:14})} ${t('addMaterial')}</button><button class="btn btn-ghost btn-sm add-mat" onclick="aiScanOpen('${u.id}',${li})">${icon('scan',{size:13})} ${t('aiScanBtn')}</button></div></div>
       </div>`;
     }).join('');
     const open=u.id in openM?!!openM[u.id]:curLi>-1;

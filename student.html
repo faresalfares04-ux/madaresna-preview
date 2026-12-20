@@ -608,6 +608,14 @@ tbody tr:hover{background:var(--surface-2)}
   .msg-layout{grid-template-columns:1fr} .thread-list.hide-m{display:none}
   .content{padding:1.2rem 1rem}
 }
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix C, C-3; owner Q362 (a)): wherever the menu button shows (860 px and below) it keeps its
+   drawn 40 px box and gets a 44 x 44 hit area as a ::before centred on it, the district's form (DI1-D23), so nothing drawn moves:
+   it reaches 2 px past each edge, inside the top bar's padding. Was: none (40 x 40, no hit area). Backend: none, per-device view. */
+@media(max-width:860px){
+  .burger{position:relative}
+  .burger::before{content:"";position:absolute;inset:min(0px,calc((100% - 44px) / 2))}
+  .burger:focus-visible{z-index:1} /* PO4-D11: its focus ring draws whole over a positioned neighbour, as before C-3 */
+}
 /* ---------- redesign v3: productivity dashboards & shared rows ---------- */
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
 .page-head h1{font-size:1.6rem}
@@ -1010,9 +1018,12 @@ tbody tr:hover{background:var(--surface-2)}
 }
 /* ===== ADMIN ENTERPRISE UPGRADE ===== */
 .lic{display:inline-block;vertical-align:-.18em;flex-shrink:0}
-/* 2026-11-14 teacher pass P10 (DECISIONS-P10 §4d; owner) — the log-out arrow leaves the door on the reading side: mirrored in Arabic. Every logout()
-   control carries its icon as a direct child. Backend: none — presentational. */
-html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q364 (a), Q365 (a), Q366 (a), Q368 (a)): the one direction rule's mirror.
+   icon() gives the class lic-flip to every name the gated block §directional icons marks 'flip' in ICON_DIR, and in Arabic
+   this line mirrors it, whatever control, handler or wrapper holds it. The scale property adds to a transform on the same icon
+   instead of replacing it. Was: in the student, the teacher, the parent and the district one rule keyed on the sign-out
+   handler's exact text, mirrored by transform (P10 §4d); in the school none. Backend: none (presentational). */
+html[dir="rtl"] svg.lic-flip{scale:-1 1}
 /* page head */
 .ahead{margin-bottom:1.4rem}
 .ahead-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
@@ -1180,6 +1191,11 @@ html[dir="rtl"] [onclick="logout()"]>svg.lic{transform:scaleX(-1)}
    in light and in dark, without introducing a single new colour. */
 .msg-menu-btn{margin-inline-start:.45rem;background:none;border:0;padding:0 .3rem;font:inherit;font-size:1rem;line-height:1;color:inherit;opacity:.7;cursor:pointer;border-radius:6px;vertical-align:middle}
 .msg-menu-btn:hover{opacity:1}
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-70 to A-73; PO4-D3, with owner Q359 (a)): the phone's message-menu button draws
+   msgGlyph('dots',16), an svg, where it drew the text glyph U+22EF; as a block box the svg alone is the button's content, 16 px
+   tall, so the caption line and the bubble keep their height. PO4-D16 (review 2): sized 1em by 1em, the font's own 15.5 px, so
+   the box keeps the glyph's height exactly (16 px would grow it by .5 px and push the bubble below). Was: none */
+.msg-menu-btn>.msg-glyph{display:block;width:1em;height:1em}
 /* 2026-12-16 PO3 (DECISIONS-PO3 Appendix C, C-G2; owner Q327 (a)): a deleted message's words and its time take --ink-2 on the grey
    bubble, the time at full strength as the unsent bubble's (light 9.15:1, dark 10.72). Was: --muted (4.20 / 6.21), the time at the
    bubbles' .7 (2.53 / 3.76) */
@@ -1461,6 +1477,14 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 .msg-plus:hover{background:color-mix(in srgb,var(--ink) 9%,var(--gray-soft))}
 .msg-plus .msg-glyph{transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
 .msg-plus[aria-expanded="true"] .msg-glyph{transform:rotate(45deg)}
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix C, C-G1; owner Q284 (a), Q377 (a)): at 860 px and below or on a coarse pointer the +
+   keeps its drawn 40 px circle and gets a 44 x 44 hit area as a ::before centred on it (DI1-D23's form), so nothing drawn moves:
+   it reaches 2 px past each edge, short of the typing box (.6rem away). Where the + is already drawn 44 (the teacher's own rule)
+   the area adds nothing. Was: none (40 x 40 in the student, the parent and the district). Backend: none, per-device view. */
+@media(max-width:860px),(pointer:coarse){
+  .msg-plus{position:relative}
+  .msg-plus::before{content:"";position:absolute;inset:min(0px,calc((100% - 44px) / 2))}
+}
 /* the card rolls up out of the + — a short spring; JS sets only its place and transform-origin */
 .msg-am{position:fixed;z-index:192;top:0;left:0;min-width:11.5rem;max-width:min(18rem,calc(100vw - 16px));display:flex;flex-direction:column;padding:.35rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-3);animation:msgAmIn .2s cubic-bezier(.34,1.56,.64,1) both}
 .msg-am.out{animation:msgAmOut .2s ease-in both;pointer-events:none}
@@ -1505,6 +1529,12 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 .msg-att-m b{font-size:.86rem;font-weight:700;color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .msg-att-m small{font-size:.74rem;font-weight:600;color:var(--ink-2)}
 .msg-att-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:var(--c)}
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix C, C-G2; owner Q377 (a), with PO3's lift, Q325 (a)): in dark (and system dark) a dot in a
+   subject's colour takes that colour mixed 55% with white, PO3's subject marks value, so it reads at 3:1 or more on its grounds
+   (worst 6.23:1 on --surface and 5.59 on a hovered row's --gray-soft; was 2.24 and 2.01); a dot with no subject colour
+   (--c:var(--line)) keeps its grey. Light renders as before. The district draws no dot (its role attaches no assignment).
+   Was: the raw colour in both themes */
+[data-theme="dark"] .msg-att-dot:not([style*="var(--line)"]){background-color:color-mix(in srgb,var(--c) 55%,#fff)}
 .msg-att-go{display:grid;place-items:center;color:var(--ink-2)}
 /* the «بيانات تجريبية» tag rides on the meta line, under the name — so the name keeps the row's full width */
 /* D3 (owner: «بيانات تجريبية» quieter everywhere): no grey fill — muted text on its own surface, 4.76:1 light / 6.92 dark on any parent */
@@ -5622,8 +5652,11 @@ function msgPickOverlay(){
       ?`<div class="mpick-r mpick-off" aria-disabled="true">${msgPickAvatar(r)}<span class="mpick-m"><b>${esc(r.name)}</b>${(r.sub||r.why)?`<small>${[r.sub,r.why].filter(Boolean).map(esc).join(' · ')}</small>`:''}</span></div>`
       :`<button class="mpick-r" onclick="msgPickOpen('${esc(r.role)}','${esc(r.id)}')">${msgPickAvatar(r)}<span class="mpick-m"><b>${esc(r.name)}</b>${r.sub?`<small>${esc(r.sub)}</small>`:''}</span></button>`).join('');
   });
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-43 to A-46; owner Q359 (a)): the picker's close draws msgGlyph('x',16) from the menu
+     block's MSG_GLYPHS, as .mpick-x does in the attachments block; its box, name and handler are unchanged. Was: the text glyph
+     U+2715 */
   return `<div class="mpick-bg" onclick="if(event.target===this)msgPickToggle(false)"><div class="mpick" role="dialog" aria-modal="true" aria-label="${esc(t('newMessage'))}">
-    <div class="mpick-h"><b>${t('newMessage')}</b><button class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgPickToggle(false)">✕</button></div>
+    <div class="mpick-h"><b>${t('newMessage')}</b><button class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgPickToggle(false)">${msgGlyph('x',16)}</button></div>
     <div class="mpick-note">${icon('users',{size:14})}<span>${t('msgPickPolicy')}</span></div>
     <div class="mpick-s"><input id="msgPickQ" type="search" dir="auto" autocomplete="off" aria-label="${esc(t('msgPickSearch'))}" placeholder="${esc(t('msgPickSearch'))}" value="${esc(DB.ui.msgPickQ||'')}" oninput="msgPickSearch(this.value)"></div>
     <div class="mpick-b" onclick="msgPickAfter(event)">${body}${q?'':msgPickEmptyGroups(all)}</div>
@@ -5694,7 +5727,10 @@ function msgBubble(r,last,other,tab){
    nobody needs to know the long-press to report a message; the round ⋯ just outside the bubble is the
    LAPTOP's (hidden up to 760px), revealed by hover or keyboard focus and kept out of the tab order —
    from the keyboard, Enter or Space on the message itself opens the same menu. */
-function msgMenuBtn(k){ return `<button type="button" class="msg-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t('msgActions'))}" onclick="event.stopPropagation();msgMenuOpen('${k}','cap',this)">⋯</button>`; }
+/* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-47 to A-54; owner Q359 (a)): the phone's message-menu button (msgMenuBtn) draws
+   msgGlyph('dots',16), the laptop's mark, and the report sheet's close (msgReportSheet, below) msgGlyph('x',16), both from this
+   block's MSG_GLYPHS; the phone button keeps its box by one editCSS rule (PO4-D3). Was: the text glyphs U+22EF and U+2715 */
+function msgMenuBtn(k){ return `<button type="button" class="msg-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t('msgActions'))}" onclick="event.stopPropagation();msgMenuOpen('${k}','cap',this)">${msgGlyph('dots',16)}</button>`; }
 function msgMoreBtn(k){ return `<button type="button" class="msg-more" tabindex="-1" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t('msgActions'))}" onclick="event.stopPropagation();msgMenuOpen('${k}','more',this)">${msgGlyph('dots',16)}</button>`; }
 /* the menu's rows, decided from the row's mode (set by Q.msgRows) — never from the markup:
    'edit'   yours and still unsent → «تعديل», «نسخ», «حذف»
@@ -5971,7 +6007,7 @@ function msgReportSheet(){
   const labels={abuse:'msgReportRAbuse',threat:'msgReportRThreat',personal:'msgReportRPersonal',other:'msgReportROther'};
   const opts=MSG_REPORT_REASONS.map((v,i)=>`<label class="mrep-opt"><input type="radio" name="mrep_reason" id="mrep_r${i}" value="${v}"${DB.ui.msgReportReason===v?' checked':''} onchange="DB.ui.msgReportReason=this.value"><span>${t(labels[v])}</span></label>`).join('');
   return `<div class="mpick-bg" onclick="if(event.target===this)msgReportClose()"><div class="mpick mrep" role="dialog" aria-modal="true" aria-labelledby="mrepTitle" tabindex="-1" onkeydown="if(event.key==='Escape'){event.stopPropagation();msgReportClose();}">
-    <div class="mpick-h"><b id="mrepTitle">${t('msgReport')}</b><button type="button" class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgReportClose()">✕</button></div>
+    <div class="mpick-h"><b id="mrepTitle">${t('msgReport')}</b><button type="button" class="mpick-x" aria-label="${esc(t('msgCancel'))}" onclick="msgReportClose()">${msgGlyph('x',16)}</button></div>
     <div class="mpick-b mrep-b">
       <div class="mrep-quote"><span class="mrep-who">${esc(snap.writer.name)}</span><span dir="auto">${esc(snap.msg.text)}</span></div>
       <fieldset class="mrep-f" role="radiogroup" aria-required="true"><legend class="mrep-l">${t('msgReportReason')}</legend>${opts}</fieldset>
@@ -7002,6 +7038,10 @@ const ICONS={
   plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
   printer:'<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
   chevron:'<path d="m9 18 6-6-6-6"/>',
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): the chevron pair, drawn by name through ICON_DIR (Arabic draws the
+     other entry): the paths chevronInline() and backInline() drew before PO4. Was: chevron, and a left path written out in the helpers */
+  forward:'<path d="m9 18 6-6-6-6"/>',
+  back:'<path d="m15 18-6-6 6-6"/>',
   chevronDown:'<path d="m6 9 6 6 6-6"/>',
   search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
@@ -7041,15 +7081,38 @@ const ICONS={
   /* 2026-10-22 session D part D3 (DECISIONS-D3 §2): Lucide arrow-left-right — the substitute marker's icon, drawn only
      when SUB_ICON is true; the same glyph as the teacher's and the school's 'swap' (symmetric: no RTL mirroring) */
   swap:'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-1, A-5, A-6; owner Q279 (a), Q356 (a), Q357 (a), Q363 (a)): menu is the teacher's
+     Lucide "menu" (teacher.html ICONS, byte for byte), drawn by the menu button at size 20; undo is Lucide's "rotate-ccw" (no portal
+     held it), drawn at size 14 before the words of the club page's withdraw and the task page's undo-submit; info is the parent's
+     outlined info (parent.html ICONS, byte for byte), so the grades page's coverage note draws it, not the ICONS.alert fallback.
+     Was: none (the menu button drew the text glyph U+2630, the two buttons U+21BA) */
+  menu:'<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
+  undo:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
 };
+/* ===== §directional icons: ICON_DIR and icon(name,opts), one block in the five portals (PO4; owner Q364 to Q368 (a)) =====
+   The one direction rule. ICON_DIR names every icon that has a start side and an end side, and says how Arabic draws it:
+     'flip'     the same path; the svg takes the class lic-flip, which the one CSS line beside .lic in each portal's sheet
+                mirrors in Arabic;
+     a name     Arabic draws that ICONS entry in its place: forward and back swap, so each language keeps the path the two
+                helpers chevronInline() and backInline() drew before PO4.
+   Every ICON_DIR name also carries data-dir="<its name>", which draws nothing: the direction checks read it. A name not in
+   ICON_DIR draws as before, and an unknown name still falls back to ICONS.alert (tools/icondir.mjs refuses a call of a name
+   the portal's ICONS does not hold). A name is added to ICON_DIR in all five copies at once (tools/blocks.mjs: identity x5 and
+   a value pin) and classed in tools/icon-dir.json. ICONS stays outside this block, one table per portal. Backend: none
+   (presentational). */
+const ICON_DIR={logout:'flip',send:'flip',trend:'flip',trendDown:'flip',forward:'back',back:'forward'};
 function icon(name,opts){
   const o=opts||{}; const sz=o.size||18; const sw=o.stroke||2;
-  const p=ICONS[name]||ICONS.alert;
-  return `<svg class="lic" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
+  const d=Object.prototype.hasOwnProperty.call(ICON_DIR,name)?ICON_DIR[name]:'';
+  const n=(d&&d!=='flip'&&DB.lang==='ar')?d:name;
+  const p=ICONS[n]||ICONS.alert;
+  return `<svg class="lic${d==='flip'?' lic-flip':''}"${d?` data-dir="${name}"`:''} width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
 }
+/* ===== §directional icons end ===== */
 /* directional chevron that mirrors with locale */
-function chevronInline(){ return DB.lang==='ar' ? `<svg class="lic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>` : icon('chevron'); }
-function backInline(){ return DB.lang==='ar' ? icon('chevron') : `<svg class="lic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`; }
+function chevronInline(){ return icon('forward'); } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): through ICON_DIR, the same path bytes in each language. Was: Arabic the left path written out, English icon('chevron')
+function backInline(){ return icon('back'); } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): through ICON_DIR, the same path bytes in each language. Was: Arabic icon('chevron'), English the left path written out
 
 
 function toast(msg,kind,ms){
@@ -8223,6 +8286,9 @@ function appShell(body){
      navAsk): role="dialog" aria-modal="true" aria-labelledby="modalT" (its title, id="modalT") aria-describedby="<desc>" (its text).
      Every other modal (the day sheet) is drawn byte for byte as before. Was: <div class="modal ${MODAL.cls||''}"> and <h3> for every
      modal. Backend: none — per-device view. */
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-9, A-34; owner Q279 (a), Q356 (a), Q358 (a)): the menu button draws icon('menu') at
+     size 20 and the dialog's close icon('x') at size 16, as the school draws its close marks; each button's box, name and handler
+     are unchanged. Was: the text glyphs U+2630 and U+2715 */
   return `<div class="shell ${APP.bottomTabs?'has-btab':''}">
     <a class="skip-link" href="#main" onclick="return skipToMain(event)">${t('skipToContent')}</a>
     ${DB.ui.acctMenu?`<div class="scrim transparent" onclick="DB.ui.acctMenu=false;render()"></div>`:''}
@@ -8238,7 +8304,7 @@ function appShell(body){
     </aside>
     <div class="main">
       <header class="topbar">
-        <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="drawerToggle()">☰</button>
+        <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="drawerToggle()">${icon('menu',{size:20})}</button>
         ${APP.showSearch?`<div class="searchbar"><span class="ic">${APP.iconMode==='svg'?icon('search',{size:16}):'🔍'}</span>
           <input id="globalSearch" dir="auto" placeholder="${t('searchAll')}" value="${esc(DB.ui.q)}"
             oninput="DB.ui.q=this.value;stuLiveSearch()" onkeydown="if(event.key==='Enter'){runSearch()}"></div>`:''}
@@ -8257,7 +8323,7 @@ function appShell(body){
       ${bottomTabs}
     </div>
   </div>${MODAL?`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal ${MODAL.cls||''}"${MODAL.desc?` role="dialog" aria-modal="true" aria-labelledby="modalT" aria-describedby="${MODAL.desc}"`:''}>
-    <div class="modal-h"><h3${MODAL.desc?' id="modalT"':''}>${esc(MODAL.title)}</h3><button class="icon-btn" aria-label="${t('close')}" onclick="closeModal()">✕</button></div>
+    <div class="modal-h"><h3${MODAL.desc?' id="modalT"':''}>${esc(MODAL.title)}</h3><button class="icon-btn" aria-label="${t('close')}" onclick="closeModal()">${icon('x',{size:16})}</button></div>
     <div class="modal-b">${MODAL.bodyHtml}</div>
   </div></div>`:''}`;
 }
@@ -8868,8 +8934,10 @@ function stuActivity(s){
   const clash=(!enrolled && !atCap && !closed)?Q.activityConflicts(s.id,a.id):null; // a closed club names its reason, not a clash (closed comes first)
   const desc=DB.lang==='ar'?a.desc.ar:(a.desc.en||a.desc.ar);
   const benefits=DB.lang==='ar'?a.benefits.ar:(a.benefits.en||a.benefits.ar);
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-14; owner Q279 (a), Q357 (a)): the withdraw button draws icon('undo') at size 14
+     before its word, the student's icon-and-word form (the .btn gap stands between them). Was: the text glyph U+21BA */
   const actionBtn = enrolled
-    ? `<button class="btn btn-subtle" onclick="actWithdraw('${a.id}')">↺ ${t('actWithdraw')}</button>`
+    ? `<button class="btn btn-subtle" onclick="actWithdraw('${a.id}')">${icon('undo',{size:14})} ${t('actWithdraw')}</button>`
     : closed
       ? `<button class="btn btn-subtle" disabled>${actClosedText(closed,a.id)}</button>`
     : atCap
@@ -9344,7 +9412,7 @@ function stuNotifications(s){ return notificationsView(s); }
 function swPickFile(picker){ const f=picker.files&&picker.files[0]; if(!f)return; const inp=document.getElementById('sw_file'); if(inp)inp.value=f.name; swRenderAttach(); }
 function swClearAttach(){ const inp=document.getElementById('sw_file'); if(inp)inp.value=''; const p=document.getElementById('sw_picker'); if(p)p.value=''; swRenderAttach(); }
 function swRenderAttach(){ const inp=document.getElementById('sw_file'), box=document.getElementById('sw_attached'); if(!inp||!box)return; const v=inp.value.trim();
-  box.innerHTML=v?`<span class="att-chip">${icon('paperclip',{size:13})}<span style="font-weight:600">${esc(v)}</span><button type="button" class="att-x" onclick="swClearAttach()" aria-label="${t('removeFile')}" title="${t('removeFile')}">✕</button></span>`:''; }
+  box.innerHTML=v?`<span class="att-chip">${icon('paperclip',{size:13})}<span style="font-weight:600">${esc(v)}</span><button type="button" class="att-x" onclick="swClearAttach()" aria-label="${t('removeFile')}" title="${t('removeFile')}">${icon('x',{size:14})}</button></span>`:''; } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-35; owner Q358 (a)): the chip's remove mark draws icon('x') at size 14, a chip's size. Was: the text glyph U+2715
 
 // 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the hand-in sheet's file name #sw_file and note #sw_note
 // take dir="auto". Was: no dir
@@ -9365,6 +9433,8 @@ function stuAssignment(s){
   /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E2, sites S-p and S-i5; PO2-D5; owner Q269 (a), Q294 (a)): a submission's file name after
      its icon and its note inside the guillemets, each in its own span (ownSp: the icon keeps its side). Was: ${esc(sm.file)};
      «${esc(sm.note)}» */
+  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-15; owner Q279 (a), Q357 (a)): the undo-submit button draws icon('undo') at size 14
+     before its words, as the withdraw button does. Was: the text glyph U+21BA */
   const subArea = !ts.upload ? `
     <div class="ts-noupload">${icon('clipboard',{size:16})}<span><b>${t(TASK_KINDS[ts.kind].k)}</b> · ${t('noUploadNote')}</span></div>` : sm ? `
     <div class="subm-ok">
@@ -9372,7 +9442,7 @@ function stuAssignment(s){
       <div class="small muted" style="margin-top:.4rem">${t('submittedAt')}: <span class="num">${D(sm.at,true)}</span></div>
       ${sm.file?`<div class="small" style="margin-top:.3rem">${icon('paperclip',{size:13})} ${ownSp(sm.file)}</div>`:''}
       ${sm.note?`<div class="small muted" style="margin-top:.2rem">«${ownSp(sm.note)}»</div>`:''}
-      <div style="margin-top:.7rem"><button class="btn btn-subtle btn-sm" onclick="A.unsubmit('${a.id}')">↺ ${t('unsubmit')}</button></div>
+      <div style="margin-top:.7rem"><button class="btn btn-subtle btn-sm" onclick="A.unsubmit('${a.id}')">${icon('undo',{size:14})} ${t('unsubmit')}</button></div>
     </div>` : `
     ${ts.state==='late'?`<div class="ts-late-line" data-state="late">${t('tsLateLine')}</div>`:''}
     <div class="dropzone">
