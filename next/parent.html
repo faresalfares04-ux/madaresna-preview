@@ -1063,6 +1063,10 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 /* 2026-12-23 FE stage 1, the image review (D8): the round choices follow the dark theme, the chosen one and the device's (applyTheme writes
    data-theme="dark" for both), as the teacher's fields do. Was: the browser's light control, white discs that read as chosen */
 [data-theme="dark"] .fe-opt input{color-scheme:dark}
+/* 2026-12-24 (the reading of every changed line): an unchosen one is an empty circle, as in the light theme and on the evaluation's form (stage 3's image
+   review, T1); one that cannot be chosen has the lighter line. Was: the browser's own dark button, a grey disc that reads as chosen */
+[data-theme="dark"] .fe-opt input:not(:checked){-webkit-appearance:none;appearance:none;box-sizing:border-box;border:1.5px solid var(--field-edge,var(--muted));border-radius:50%;background:none}
+[data-theme="dark"] .fe-off input:not(:checked){border-color:var(--line)}
 .fe-opt-t{flex:1 1 10rem;min-width:0;font-weight:600;overflow-wrap:anywhere}
 .fe-opt.fe-off{cursor:default;color:var(--ink-2);background:var(--surface-2)}
 .fe-opt:has(input:focus-visible){outline:2.5px solid var(--brand);outline-offset:2px}
@@ -4971,7 +4975,7 @@ function setSession(role,id){
   toast(DB.lang==='ar'?'مرحباً '+u.name:'Welcome \u2068'+personName(u)+'\u2069'); return true;
 }
 
-function logout(){ msgComposeReset(); feSignOut(); DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; noticesEnd(); navOut(); render(); } // 2026-12-23 FE stage 2 (FE-D22): noticesEnd, every notice ends with the sign-out. Was: a notice stayed for its time on the sign-in page. // the drawer and the account menu never survive a sign-out. 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q23): navOut — inside the sign-out tap (all three buttons: the sidebar's, the account menu's and the settings page's «تسجيل الخروج») the current entry becomes a signed-out guard and the sign-in screen goes above it, as the student's ST and the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step. Backend: none — per-device view. 2026-12-20 FE stage 1 (§fe; the owner's Q393 note): feSignOut drops FE's screen state (the update form's typed values, the document shown, the document picked, the form's error), so nothing restricted and nothing typed survives the sign-in boundary. Was: none.
+function logout(){ if(DOC_BACK) DOC_BACK()/* 2026-12-24 (the reading of every changed line): a document's paper, kept in the page while a phone prints, goes with the sign-out. Was: at the next press */; msgComposeReset(); feSignOut(); DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; noticesEnd(); navOut(); render(); } // 2026-12-23 FE stage 2 (FE-D22): noticesEnd, every notice ends with the sign-out. Was: a notice stayed for its time on the sign-in page. // the drawer and the account menu never survive a sign-out. 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q23): navOut — inside the sign-out tap (all three buttons: the sidebar's, the account menu's and the settings page's «تسجيل الخروج») the current entry becomes a signed-out guard and the sign-in screen goes above it, as the student's ST and the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step. Backend: none — per-device view. 2026-12-20 FE stage 1 (§fe; the owner's Q393 note): feSignOut drops FE's screen state (the update form's typed values, the document shown, the document picked, the form's error), so nothing restricted and nothing typed survives the sign-in boundary. Was: none.
 
 function me(){
   const cu=DB.currentUser; if(!cu)return null;
@@ -8868,8 +8872,8 @@ function docPrint(){ if(DOC_BACK) DOC_BACK();
      an address or contacts update. Each root carries data-fe-page="<view>"; a child outside the family, or a document outside the
      child's file, draws the refusal form (data-fe-refused="<view>") and nothing of the view. The forms are pages (Q432 (a)).
    • History (§nav): NAV_UI gains feDoc and feRenewPick (the document shown, the document picked) and navKey names each page by its child
-     and document. The update form's typed values (DB.ui.feUpd) are never in history (history entries never hold text people type);
-     they are kept across a redraw and an in-portal move for this sign-in only, and count as unsaved work for the leave notice
+     and document. The update form's typed values (DB.ui.feUpd, and DB.ui.feUpdKept for another child's) are never in history (history
+     entries never hold text people type); they are kept, one draft for each child, across a redraw and an in-portal move for this sign-in only, and count as unsaved work for the leave notice
      (feTyped, read by navChanged in §nav). The two writes join SES_WRITES (§session changed).
    • The review's fixes (2026-12-20, two fresh reviewers): an unknown part answers {ok:false, reason:'perm'}; a sign-out drops FE's
      screen state (feSignOut); the card's link only for a child this guardian may open; a spoken name never holds two colons
@@ -8914,7 +8918,7 @@ Object.assign(T,{
   feSubject:{ar:'المادة',en:'Subject'},
   feTerm1:{ar:'الفصل الأول',en:'Term 1'},
   feTerm2:{ar:'الفصل الثاني',en:'Term 2'},
-  feTeacherNote:{ar:'ملاحظة المعلّم',en:'Teacher’s comment'},
+  feTeacherNote:{ar:'ملاحظة المعلّم',arF:'ملاحظة المعلّمة',en:'Teacher’s comment'}, // 2026-12-24 (the reading of every changed line): arF, beside a woman's name, as psTeacherNote on the subject's page. Was: «المعلّم» for all
   feNoYears:{ar:'لا سجل لأعوام سابقة',en:'No earlier years on file'},
   feP3:{ar:'الصحة',en:'Health'},
   feP3Line:{ar:'ملخص تجريبي. يحفظ الملف الصحي الكامل قسمُ الصحة المدرسية في وزارة الصحة.',en:'A sample summary. The full health file is held by the Ministry of Health’s school health department.'},
@@ -8937,6 +8941,7 @@ Object.assign(T,{
   feUpdateBtn:{ar:'تحديث العنوان ووسائل التواصل',en:'Update address and contacts'},
   feRenewLine:{ar:'لا ترفع النسخة التجريبية أي ملف: تُضيف وثيقة تجريبية معلَّمة بانتظار تحقّق المدرسة.',en:'The demo uploads no file: it adds a labelled sample document, waiting for the school to verify.'},
   feDocPick:{ar:'الوثيقة المراد تجديدها',en:'Document to renew'},
+  feAllWaiting:{ar:'لكل وثيقة في الملف نسخة مجدّدة بانتظار تحقّق المدرسة.',en:'Every document on file has a renewed copy waiting for the school to verify.'}, // 2026-12-24: the renew page with nothing left to choose (feRenewView)
   feUpdateLine:{ar:'تُسجّل النسخة التجريبية الطلب في هذه الجلسة فقط، بانتظار اعتماد المدرسة؛ لا يتغيّر العنوان قبل الاعتماد.',en:'The demo records the request in this session only, waiting for the school to approve; the address does not change until it is approved.'},
   feToastRenew:{ar:'أُضيفت الوثيقة التجريبية إلى الملف في هذه الجلسة فقط، بانتظار تحقّق المدرسة؛ في المنصة المتصلة تصل النسخة إلى المدرسة للتحقّق.',en:'Sample document added to the file in this session only, waiting for the school to verify; on the connected platform the copy reaches the school to be verified.'},
   feToastUpdate:{ar:'سُجّل طلب التحديث في هذه الجلسة فقط، بانتظار اعتماد المدرسة؛ في المنصة المتصلة يصل الطلب إلى المدرسة للاعتماد.',en:'Update request recorded in this session only, waiting for the school to approve; on the connected platform it reaches the school for approval.'},
@@ -9150,7 +9155,7 @@ function feOpenFile(cid){ feOnePress(); DB.ui.childId=cid; DB.ui.feDoc=null; set
 function feOpenDoc(id){ feOnePress(); DB.ui.feDoc=id; setView('feChildFile'); window.scrollTo(0,0); drawerArrive(); }
 function feOpenIssued(id){ feOnePress(); DB.ui.feIssued=id; setView('feDocView'); window.scrollTo(0,0); drawerArrive(); } // 2026-12-23 FE stage 2 (G2-2)
 function feOpenRenew(){ feOnePress(); DB.ui.feDoc=null; DB.ui.feRenewPick=null; DB.ui.feRenewErr=false; setView('feRenew'); window.scrollTo(0,0); drawerArrive(); }
-function feOpenUpdate(){ feOnePress(); const cid=feChildOf(), d=DB.ui.feUpd; if(d&&d.cid===cid&&d.sess===NAV.sid) d.err=null; else DB.ui.feUpd=feUpdStart(cid);
+function feOpenUpdate(){ feOnePress(); const d=feUpdFor(feChildOf()); if(d) d.err=null;
   DB.ui.feDoc=null; setView('feUpdate'); window.scrollTo(0,0); drawerArrive(); }
 function feFocus(fk){ const b=fk&&document.querySelector(`[data-fe-fk="${fk}"]`); if(b&&drawerVis(b)) b.focus(); else drawerArrive(); }
 function feBack(to,fk){ feOnePress(); if(to==='feChildFile') DB.ui.feDoc=null; feClearErr(); navBack(to); feFocus(fk); }
@@ -9160,7 +9165,7 @@ function feClearErr(){ if(DB.ui.feRenewErr) DB.ui.feRenewErr=false; if(DB.ui.feU
 function feLeave(){ if(DB.view!=='feRenew'&&DB.ui.feRenewErr) DB.ui.feRenewErr=false; if(DB.view!=='feUpdate'&&DB.ui.feUpd&&DB.ui.feUpd.err) DB.ui.feUpd.err=null; }
 /* the sign-out (logout): FE's screen state goes (the owner's Q393 note): the update form's typed values, the document shown, the
    document picked, the form's error, the issued document shown (2026-12-23 FE stage 2, feIssued); each back to unset, as before any sign-in */
-function feSignOut(){ ['feUpd','feDoc','feRenewPick','feRenewErr','feIssued'].forEach(k=>{ delete DB.ui[k]; }); }
+function feSignOut(){ ['feUpd','feUpdKept','feDoc','feRenewPick','feRenewErr','feIssued'].forEach(k=>{ delete DB.ui[k]; }); }
 function feSwitch(k){ DB.ui.childId=k; DB.ui.feDoc=null; render(); feFocus('kid-'+k); }
 /* part 2's school year (the file, feChildFileView): every subject of the year's terms; a term's score as a percentage of the term's maximum, a
    term with no score for a subject the agreed missing symbol (feMiss: U+2014, heard as «غير مُسجّل»; the review. Was: «لم تُرصد»); a
@@ -9170,7 +9175,7 @@ function feYearHtml(y){ const subs=[...new Set(y.terms.flatMap(x=>x.results.map(
   const sc=(n,s)=>{ const tm=y.terms.find(x=>x.term===n), r=tm&&tm.results.find(x=>x.subjectId===s); return r&&r.score!=null?pct(r.score):feMiss(); };
   const body=subs.map(s=>{ const sb=Q.sub(s), cm=y.comments.find(x=>x.subjectId===s), au=cm?fePerson(cm.authorId):null;
     return `<tr${cm?' class="fe-has-cmt"':''}><td class="fe-subj">${sb?`<span class="subj-dot subj-mark" style="--c:${sb.color};background:${sb.color}" aria-hidden="true"></span>`:''}${esc(sb?subjectName(sb):s)}</td>${cols.map(n=>`<td class="num fe-sc">${sc(n,s)}</td>`).join('')}</tr>${cm?`
-      <tr class="fe-cmt"><td colspan="${cols.length+1}"><span class="fe-cmt-l">${t('feTeacherNote')}:</span> <span${ownAt(cm.comment)}>${esc(cm.comment)}</span>${au?` · ${feName(au)}`:''}</td></tr>`:''}`; }).join('');
+      <tr class="fe-cmt"><td colspan="${cols.length+1}"><span class="fe-cmt-l">${t('feTeacherNote',kitGenderOf(SAMPLE,cm.authorId))}:</span> <span${ownAt(cm.comment)}>${esc(cm.comment)}</span>${au?` · ${feName(au)}`:''}</td></tr>`:''}`; }).join('');
   return `<div class="fe-year"><h3>${feT('feYear',{y:`<span class="num">${N(y.year)}</span>`})}</h3>
     <p class="fe-year-sub">${esc(feSchool(y.schoolId))} · ${esc(feGrade(y.gradeLevelId))}${y.current?` · ${t('feClosedT1')}`:''}</p>
     <div class="t-wrap"><table class="fe-yt${y.current?' fe-yt1':''}"><thead><tr><th scope="col">${t('feSubject')}</th>${cols.map(n=>`<th scope="col">${t(n===1?'feTerm1':'feTerm2')}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div></div>`; }
@@ -9206,7 +9211,7 @@ function feChildFileView(){
   /* part 3: the health summary */
   const h=H.health;
   const vac=h&&h.vaccinations.length?`<ul class="fe-list">${h.vaccinations.map(v=>`<li>${esc(feBi(v.name,v.nameEn))}: ${t(v.state==='due'?'feVaccDue':'feVaccDone')}</li>`).join('')}</ul>`:feMiss();
-  const al=h&&h.alerts.length?`<ul class="fe-list">${h.alerts.map(a=>`<li><b>${esc(feBi(a.name,a.nameEn))}</b>: ${esc(feBi(a.care,a.careEn))}</li>`).join('')}</ul>`:esc(t('feNoAlert'));
+  const al=h&&h.alerts.length?`<ul class="fe-list">${h.alerts.map(a=>`<li><b>${esc(feBi(a.name,a.nameEn))}</b>: ${esc(feBi(a.care,a.careEn))}</li>`).join('')}</ul>`:h?esc(t('feNoAlert')):feMiss(); // 2026-12-24 (the reading of every changed line): with no health record on file the agreed sign, never «لا تنبيهات صحية». Was: that line
   const em=h&&h.emergencyGuardianId?feName(fePerson(h.emergencyGuardianId)):feMiss();
   const p3=`<section class="card fe-part" aria-labelledby="fe_h3"><div class="card-h"><h2 id="fe_h3">${t('feP3')}</h2></div>
     <div class="card-pad"><p class="fe-line">${t('feP3Line')}</p><dl class="fe-dl fe-wide">
@@ -9320,14 +9325,17 @@ function feRenewView(){
   const c=Q.child(cid), name=c?childName(c):'', P=Q.feFilePart(cid,'personal'), pick=DB.ui.feRenewPick, err=!!DB.ui.feRenewErr, g=feG(cid);
   const opts=P.docs.map((d,i)=>{ const off=d.state==='pending';
     return `<label class="fe-opt${off?' fe-off':''}" for="fe_rn_${i}"><input type="radio" name="fe_rn" id="fe_rn_${i}" value="${d.id}"${pick===d.id?' checked':''}${off?' disabled':''}${err?' aria-describedby="fe_rn_err"':''} onchange="feRenewPick(this.value)"><span class="fe-opt-t">${feDocHtml(d,g)}</span>${feChip(d)}</label>`; }).join('');
+  /* 2026-12-24 (the reading of every changed line): with nothing left to choose, one line and no form. Was: «إرسال» offered, and answered «هذا الحقل مطلوب.» */
+  const left=P.docs.some(d=>d.state!=='pending');
+  const form=left?`<p class="fe-log">${icon('info',{size:16})}<span>${t('feRenewLine')}</span></p>
+      <fieldset class="fe-pick"><legend>${t('feDocPick')}</legend>${opts}
+        ${err?`<p class="fe-err" id="fe_rn_err" role="alert">${icon('alert',{size:14})}<span>${t('feRequired')}</span></p>`:''}</fieldset>
+      <div class="fe-acts"><button type="button" class="btn btn-primary fe-send" onclick="feRenewSend()">${t('send')}</button>
+        <button type="button" class="btn btn-ghost" onclick="feBack('feChildFile','renew')">${t('cancel')}</button></div>`:`<p class="fe-line">${t(P.docs.length?'feAllWaiting':'feNoDocs')}</p>`;
   return `<div data-fe-page="feRenew">${feCrumbs(cid,name,t('feRenewBtn'))}
     <button class="cvx-back" onclick="feBack('feChildFile','renew')">${backInline()} ${t('cvBack')}</button>
     ${feHead(name,esc(t('feRenewBtn')),'',g)}
-    <section class="card card-pad fe-form"><p class="fe-log">${icon('info',{size:16})}<span>${t('feRenewLine')}</span></p>
-      <fieldset class="fe-pick"><legend>${t('feDocPick')}</legend>${opts||`<p class="fe-line">${t('feNoDocs')}</p>`}
-        ${err?`<p class="fe-err" id="fe_rn_err" role="alert">${icon('alert',{size:14})}<span>${t('feRequired')}</span></p>`:''}</fieldset>
-      <div class="fe-acts"><button type="button" class="btn btn-primary fe-send" onclick="feRenewSend()">${t('send')}</button>
-        <button type="button" class="btn btn-ghost" onclick="feBack('feChildFile','renew')">${t('cancel')}</button></div></section></div>`;
+    <section class="card card-pad fe-form">${form}</section></div>`;
 }
 function feRenewPick(v){ DB.ui.feRenewPick=v; if(DB.ui.feRenewErr){ feOnePress(); DB.ui.feRenewErr=false; render(); const r=[...document.querySelectorAll('input[name="fe_rn"]')].find(x=>x.checked); if(r) r.focus(); } }
 function feRenewSend(){ const v=DB.ui.feRenewPick;
@@ -9340,13 +9348,23 @@ function feUpdStart(cid){ const C=Q.feFilePart(cid,'contacts'); if(!C.ok) return
   const pa=C.pending.address&&C.pending.address.text==null?C.pending.address:null, a=pa||C.address||{area:'',areaEn:'',block:'',street:'',house:''};
   const g=C.contacts.slice(0,2).map(x=>x.guardianId), v={area:feBi(a.area,a.areaEn),block:a.block?N(a.block):'',street:a.street?N(a.street):'',house:a.house?N(a.house):''};
   g.forEach((id,i)=>{ const p=C.pending.contacts.find(x=>x.guardianId===id), x=C.contacts[i]; v['ph'+(i+1)]=p?N(p.phone):(x.full?N(x.full):''); });
-  return {cid,sess:NAV.sid,g,base:{area:a.area||'',areaEn:a.areaEn||''},start:Object.assign({},v),v,err:null}; }
-function feTyped(){ const d=DB.ui.feUpd; return !!(d&&DB.currentUser&&d.sess===NAV.sid&&Object.keys(d.v).some(k=>d.v[k]!==d.start[k])); }
+  return {cid,sess:NAV.sid,lang:DB.lang,g,base:{area:a.area||'',areaEn:a.areaEn||''},start:Object.assign({},v),v,err:null}; }
+/* 2026-12-24 (the reading of every changed line): one draft for each child. What was typed for one child waits (DB.ui.feUpdKept) while the form is
+   open for another, and is there again on the way back; in a change of language the fields nobody has changed are filled again in the page's language,
+   and typed text stays as typed. Neither is ever in history; both go with the sign-out (feSignOut). Was: one draft, begun again for the second
+   child, and an untouched form kept the language it was first opened in */
+function feUpdTyped(d){ return Object.keys(d.v).some(k=>d.v[k]!==d.start[k]); }
+function feUpdFor(cid){ const u=DB.ui; let d=u.feUpd;
+  if(d&&d.cid!==cid){ if(d.sess===NAV.sid&&feUpdTyped(d)){ d.err=null; (u.feUpdKept=u.feUpdKept||{})[d.cid]=d; } d=null; }
+  if(!d&&u.feUpdKept){ d=u.feUpdKept[cid]; delete u.feUpdKept[cid]; }
+  if(!d||d.sess!==NAV.sid) d=feUpdStart(cid);
+  else if(d.lang!==DB.lang){ const n=feUpdStart(cid); if(n){ Object.keys(d.v).forEach(k=>{ if(d.v[k]!==d.start[k]) n.v[k]=d.v[k]; }); n.err=d.err; d=n; } }
+  return u.feUpd=d; }
+function feTyped(){ const u=DB.ui; return !!DB.currentUser&&[u.feUpd,...Object.values(u.feUpdKept||{})].some(d=>!!d&&d.sess===NAV.sid&&feUpdTyped(d)); }
 function feUpdIn(k,val){ const d=DB.ui.feUpd; if(d) d.v[k]=val; }
 function feUpdateView(){
   const cid=feChildOf(); if(!cid||!feCan('feUpdate',cid)) return feRefused('feUpdate',t('feUpdateBtn'));
-  let d=DB.ui.feUpd; if(!(d&&d.cid===cid&&d.sess===NAV.sid)) d=DB.ui.feUpd=feUpdStart(cid);
-  const c=Q.child(cid), name=c?childName(c):'', E=d.err||{};
+  const d=feUpdFor(cid), c=Q.child(cid), name=c?childName(c):'', E=d.err||{};
   const f=(k,lab,attrs)=>`<div class="field"><label for="fe_u_${k}">${lab}</label><input class="inp fe-inp" id="fe_u_${k}" value="${esc(d.v[k])}" ${attrs} autocomplete="off" oninput="feUpdIn('${k}',this.value)"${E[k]?` aria-invalid="true" aria-describedby="fe_u_${k}_err"`:''}>
       ${E[k]?`<p class="fe-err" id="fe_u_${k}_err">${icon('alert',{size:14})}<span>${t(E[k])}</span></p>`:''}</div>`;
   const NUM=`inputmode="numeric" dir="ltr" style="text-align:${DB.lang==='ar'?'right':'start'}"`; // 2026-12-23 FE stage 1, the image review (D9): in Arabic the block, street and house numbers start at the right, under their labels, as the portals' other short numbers; the phone fields keep the left. Was: text-align:start, the left in both languages

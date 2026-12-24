@@ -7766,7 +7766,7 @@ Q.msgReportParty=ref=>{
 /* 2026-11-08 session F part F2 (DECISIONS-F2 §5, owner Q4 option B): a district contact's gender — for the role word
    «معلّم» / «معلّمة» — is read from this portal's own slice, DB.districtContacts[].gender, no longer from SAMPLE. An id that
    is not a contact falls back to the kit's lookup on SAMPLE, so every result stays what it was ('f' | 'm' | null). Readers:
-   Q.msgReportParty, dcRole, drvCtx. */
+   Q.msgReportParty, dcRole, drvCtx; since 2026-12-24 (the reading of every changed line) every reader of FE's pages too. */
 function dcGenderOf(id){ const c=id==null?null:(DB.districtContacts||[]).find(x=>x.id===id);
   return c?(c.gender==='f'?'f':c.gender==='m'?'m':null):kitGenderOf(SAMPLE,id); }
 
@@ -8353,7 +8353,7 @@ function setSession(role,id){
    settings) are unchanged. Was: logout cleared the composer, the circulars draft, the user, the view, the drawer and the account menu
    only, so every item, filter, layer, search and the recent schools were kept for the next sign-in; no history step. Backend: none —
    per-device view. */
-function logout(){ msgComposeReset(); if(DB.ui.drafts) DB.ui.drafts=null; DB.currentUser=null; DB.view='overview'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; noticesEnd(); navReset(); navOut(); render(); } // 2026-12-23 FE stage 2 (FE-D22): noticesEnd, every notice ends with the sign-out. Was: a notice stayed for its time, up to 6 s, on the sign-in page. // the drawer and the account menu never survive a sign-out; 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (c); Q228 (a)): nor does the circulars draft (DB.ui.drafts, the school's logout line, beside msgComposeReset). Was: msgComposeReset(); DB.currentUser=null; …
+function logout(){ if(DOC_BACK) DOC_BACK()/* 2026-12-24 (the reading of every changed line): a document's paper, kept in the page while a phone prints, goes with the sign-out. Was: at the next press */; msgComposeReset(); if(DB.ui.drafts) DB.ui.drafts=null; DB.currentUser=null; DB.view='overview'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; noticesEnd(); navReset(); navOut(); render(); } // 2026-12-23 FE stage 2 (FE-D22): noticesEnd, every notice ends with the sign-out. Was: a notice stayed for its time, up to 6 s, on the sign-in page. // the drawer and the account menu never survive a sign-out; 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (c); Q228 (a)): nor does the circulars draft (DB.ui.drafts, the school's logout line, beside msgComposeReset). Was: msgComposeReset(); DB.currentUser=null; …
 function me(){ const cu=DB.currentUser; if(!cu)return null; return (DB.officers||[]).find(o=>o.id===cu.id); }
 function requireRole(role){ return DB.currentUser && DB.currentUser.role===role; }
 
@@ -10132,7 +10132,7 @@ function feSupLine(){ const s=feSupSubject(); return s?`<p class="fe-sup">${icon
 /* the role word under the account's name (Appendix C §2.1), by the person's own gender; an officer with no post keeps dRoleSub */
 function feRoleWord(u){ const p=u&&fePostOf(u.id); if(!p) return t('dRoleSub');
   if(p.post==='director') return t('feRoleDirector');
-  if(p.post==='supervisor') return t('feRoleSupervisor',kitGenderOf(SAMPLE,u.id)).replace('{s}',feSubName(p.subjectId));
+  if(p.post==='supervisor') return t('feRoleSupervisor',dcGenderOf(u.id)).replace('{s}',feSubName(p.subjectId));
   if(p.post==='studentAffairs') return t('feRoleStudentAffairs');
   return t('dRoleSub'); }
 /* a chip's spoken name (Appendix C §2.1; FE-D8, the review's fix): «‹الدور›: ‹الاسم›»; when the role word holds a colon itself (a technical
@@ -10241,7 +10241,7 @@ function feStuList(rows,sch){ const q=normText(DB.ui.feStuQuery||'');
     return `<section class="card fe-grp"><div class="card-h"><h2 class="fe-h2">${icon('building',{size:18})} ${esc(feSchoolName(id))}</h2><span class="chip chip-gray">${t('dTypeStudents')}: ${N(g.length)}</span></div>
       <div class="fe-tasks">${g.map(x=>{ const nm=personName(feStudent(x.studentId)), gr=feGradeName(x.gradeLevelId);
         /* FE-D6 (the review's fix): «ملف الطالبة» beside a girl's name in the row's spoken name. Was: t('feStudentFile') */
-        return `<button class="fe-row" aria-label="${esc(t('feStudentFile',kitGenderOf(SAMPLE,x.studentId))+': '+nm+' · '+gr)}" onclick="feOpenFile('${x.studentId}')"><span class="fe-row-main"><b>${esc(nm)}</b> <small>${esc(gr)}</small></span><span class="fe-chev">${chevronInline()}</span></button>`; }).join('')}</div></section>`; }).join(''); }
+        return `<button class="fe-row" aria-label="${esc(t('feStudentFile',dcGenderOf(x.studentId))+': '+nm+' · '+gr)}" onclick="feOpenFile('${x.studentId}')"><span class="fe-row-main"><b>${esc(nm)}</b> <small>${esc(gr)}</small></span><span class="fe-chev">${chevronInline()}</span></button>`; }).join('')}</div></section>`; }).join(''); }
 function feStudentsPage(){ const r=Q.feFileList(); if(!r.ok) return feRefusedPage('feStudents');
   const sch=feStuSch(r.rows), ord=(DB.schools||[]).map(s=>s.id).filter(id=>r.rows.some(x=>x.schoolId===id));
   /* 2026-12-23 FE stage 1, the image review (D11): a school filter holds its words alone; the count of students beside «كل المدارس» read as a
@@ -10268,17 +10268,17 @@ function feStudentFilePage(){ const L=Q.feFileList(); if(!L.ok) return feRefused
   const id=DB.ui.feStudentId, row=L.rows.find(x=>x.studentId===id);
   if(!row){ DB.view='feStudents'; return feStudentsPage(); }
   if(DB.ui.feIssue) return feIssuePage(row); // 2026-12-23 FE stage 2 (D2-1, D2-2): a document being issued, a state of this file. Was: none
-  const ar=DB.lang==='ar', st=feStudent(id), nm=personName(st), sg=kitGenderOf(SAMPLE,id); // sg: FE-D6 (the review's fix), the words naming the student follow her gender in a girl's file (the eyebrow, her civil ID). Was: no sg
+  const ar=DB.lang==='ar', st=feStudent(id), nm=personName(st), sg=dcGenderOf(id); // sg: FE-D6 (the review's fix), the words naming the student follow her gender in a girl's file (the eyebrow, her civil ID). Was: no sg
   const P=Q.feFilePart(id,'personal'), A=Q.feFilePart(id,'academic'), C=Q.feFilePart(id,'contacts');
   const dl=items=>`<dl class="fe-dl">${items.map(([k,v,c])=>`<div${c?` class="${c}"`:''}><dt>${t(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`; // c: a class of the item's own (fe-c1 below)
-  const val=v=>v==null||v===''?'—':esc(v);
+  const val=v=>v==null||v===''?feNone():esc(v); // 2026-12-24 (the reading of every changed line, F-1): here and in the five places below a missing value carries its spoken name, as the contact numbers' does (feNone). Was: the bare sign
   const day=x=>`<span class="fe-nw">${esc(D(x))}</span>`; // 2026-12-23 FE stage 1, the image review (D6): a date never breaks inside («١٢ سبتمبر» then «٢٠٢١»). Was: esc(D(…)), which a line's end could part
   const part=(n,ic,title,body)=>`<section class="card fe-part" aria-labelledby="fe-p${n}"><div class="card-h"><h2 class="fe-h2" id="fe-p${n}">${icon(ic,{size:18})} ${t(title)}</h2></div><div class="pad">${body}</div></section>`;
   /* part 1 */
   const pr=(P.ok&&P.personal)||{};
   const ses=f=>feAmdAll().some(x=>x.studentId===id&&x.field===f&&x.session)?` <span class="fe-pw-ses">${t('fePwSes')}</span>`:''; // 2026-12-24 FE stage 3 (D3-3; the fresh review, N6): a value amended in this session says so, as its notice does. Was: the value alone
-  const pd=dl([['feBirthDate',(pr.birthDate?day(pr.birthDate):'—')+ses('birthDate')],['feBirthPlace',val(ar?pr.birthPlace:pr.birthPlaceEn)+ses('birthPlace')],['feNationality',val(ar?pr.nationality:pr.nationalityEn)+ses('nationality')],
-    ['feEnrolled',pr.enrolledYear?esc(N(pr.enrolledYear)):'—']]);
+  const pd=dl([['feBirthDate',(pr.birthDate?day(pr.birthDate):feNone())+ses('birthDate')],['feBirthPlace',val(ar?pr.birthPlace:pr.birthPlaceEn)+ses('birthPlace')],['feNationality',val(ar?pr.nationality:pr.nationalityEn)+ses('nationality')],
+    ['feEnrolled',pr.enrolledYear?esc(N(pr.enrolledYear)):feNone()]]);
   const KIND={studentCivilId:['feDocCivil',0],birthCertificate:['feDocBirth',1],photo:['feDocPhoto',2],guardianCivilId:['feDocGCivil',3]};
   const STATE={onFile:'feOnFile',expired:'feExpired',pending:'feDocPending'};
   const gOrd=g=>{ const x=(SAMPLE.guardianships||[]).find(y=>y.studentId===id&&y.guardianId===g); return x?x.ord:99; };
@@ -10294,10 +10294,10 @@ function feStudentFilePage(){ const L=Q.feFileList(); if(!L.ok) return feRefused
      the years alone */
   const iss=feIssuedHtml(A.ok?A.issued:[]), p2=(years.length?years.map((y,yi)=>{ const t1=y.terms.find(x=>x.term===1), t2=y.terms.find(x=>x.term===2), cur=y.academicYear===cy, ref=t1||y.terms[0]||{};
     const subs=[...new Set(y.terms.flatMap(x=>(x.results||[]).map(r=>r.subjectId)))].sort((a,b)=>subOrd(a)-subOrd(b));
-    const sc=(tm,sid)=>{ const r=tm&&(tm.results||[]).find(x=>x.subjectId===sid); return r?pct(r.score):'—'; }; // 2026-12-23 FE stage 1, the image review (D4): a result is a percentage of the term's maximum, as the parent's and the school's files draw it («٦٨٪» / "68%"). Was: N(r.score), a bare number
+    const sc=(tm,sid)=>{ const r=tm&&(tm.results||[]).find(x=>x.subjectId===sid); return r&&r.score!=null?pct(r.score):feNone(); }; // 2026-12-23 FE stage 1, the image review (D4): a result is a percentage of the term's maximum, as the parent's and the school's files draw it («٦٨٪» / "68%"). Was: N(r.score), a bare number
     const meta=[feSchoolName(ref.schoolId),feGradeName(ref.gradeLevelId)].filter(Boolean).join(' · ')+(cur?` · ${t('feClosedTerm')}`:'');
     const rows=subs.map(sid=>{ const c=(y.comments||[]).find(x=>x.subjectId===sid), a=c&&fePerson(c.authorId);
-      return `<tr><td>${esc(feSubName(sid))}</td><td class="num">${sc(t1,sid)}</td>${cur?'':`<td class="num">${sc(t2,sid)}</td><td>${c?`<span${ownAt(c.comment)}>${esc(c.comment)}</span>${a?`<small><bdi>${esc(personName(a))}</bdi></small>`:''}`:'—'}</td>`}</tr>`; }).join('');
+      return `<tr><td>${esc(feSubName(sid))}</td><td class="num">${sc(t1,sid)}</td>${cur?'':`<td class="num">${sc(t2,sid)}</td><td>${c?`<span${ownAt(c.comment)}>${esc(c.comment)}</span>${a?`<small><bdi>${esc(personName(a))}</bdi></small>`:''}`:feNone()}</td>`}</tr>`; }).join('');
     return `<h3 class="fe-h3" id="fe-y${yi}">${esc(t('feYear').replace('{y}',N(y.academicYear)))}</h3><p class="fe-year-meta">${esc(meta)}</p>
       <table class="fe-tbl${cur?' fe-tbl1':''}" aria-labelledby="fe-y${yi}"><thead><tr><th scope="col">${t('feColSubject')}</th><th scope="col">${t('feColT1')}</th>${cur?'':`<th scope="col">${t('feColT2')}</th><th scope="col">${t('feColComment')}</th>`}</tr></thead><tbody>${rows}</tbody></table>${cur?iss:''}`; }).join('')
     :emptyState(t('feNoYears')))+(years.some(y=>y.academicYear===cy)?'':iss);
@@ -10307,7 +10307,7 @@ function feStudentFilePage(){ const L=Q.feFileList(); if(!L.ok) return feRefused
      the number's first digit «٠» and read as one more zero. English unchanged. Was: <small>· ‹name›</small> in both languages */
   const ph=x=>{ if(!x||!x.phone) return feNone(); const g=fePerson(x.guardianId);
     return `<span class="fe-mask" dir="ltr">${esc(N(x.phone.h))}XXXX${esc(N(x.phone.t))}</span>${g?`${ar?'':' '}<small>${ar?'،':'·'} <bdi>${esc(personName(g))}</bdi></small>`:''}`; };
-  const p4=dl([['feArea',val(ar?ad.area:ad.areaEn)],['feBlock',ad.block!=null?esc(N(ad.block)):'—'],['feStreet',ad.street!=null?esc(N(ad.street)):'—'],['feHouse',ad.house!=null?esc(N(ad.house)):'—'],
+  const p4=dl([['feArea',val(ar?ad.area:ad.areaEn)],['feBlock',ad.block!=null?esc(N(ad.block)):feNone()],['feStreet',ad.street!=null?esc(N(ad.street)):feNone()],['feHouse',ad.house!=null?esc(N(ad.house)):feNone()],
     ['feContact1',ph(cs[0]),'fe-c1'],['feContact2',ph(cs[1])]]); // 2026-12-23 FE stage 1, the image review (D13): the first number begins a line (fe-c1), so the second stands beside it. Was: the first at the end of the address's line, the second alone under «المنطقة»
   return districtBanner()+`<div data-fe-page="feStudentFile">
     <button class="cvx-back" onclick="navBack('feStudents')">${backInline()} ${t('feStudents')}</button>
@@ -10362,7 +10362,7 @@ function feSecL(id,l){ const c=(SAMPLE.sections||[]).find(x=>x.id===id); return 
 function feDocTitle(kind,l){ return feW(FE_DOC_KEY[kind],l||DB.lang); }
 function feDocG(kind){ return kind==='transcript'||kind==='reportCard'?'m':'f'; }
 function feDocMid(kind){ const w=feDocTitle(kind); return DB.lang==='ar'?w:'a '+w.charAt(0).toLowerCase()+w.slice(1); }
-function feDocSay(k,kind,sid,doc){ return t(k,feDocG(kind)).replace('{doc}',()=>doc).replace(/\{file\}/g,()=>t('feStudentFile',kitGenderOf(SAMPLE,sid))); }
+function feDocSay(k,kind,sid,doc){ return t(k,feDocG(kind)).replace('{doc}',()=>doc).replace(/\{file\}/g,()=>t('feStudentFile',dcGenderOf(sid))); }
 /* the file's two actions (D2-1, D2-2), under its head, and the issued documents under the current year's results (D2-5): each with its school
    year and term, a transcript with its language, a transfer certificate with the school it goes to (the sample's model of an issued document
    holds no field for that school, so a record may name none: the agreed symbol, heard as «غير مُسجّل», here and in the sentence. Was: a year
@@ -10383,11 +10383,11 @@ function feOpenIssued(id){ feOnePress(); DB.ui.feIssued=id; RENDERED_VIEW=null; 
 function feBackFile(sid,fk){ feOnePress(); DB.ui.feIssueErr=false; navBack('feStudentFile',{feStudentId:sid,feIssue:null}); fkFocus(fk); const b=fkEl(fk); if(b) b.scrollIntoView({block:'nearest'}); } // 2026-12-23 the review (finding 4): the focused control comes into the window, clear of the two bars (scroll-margin, .fe-iss .btn): after an issue the file opens at its top and the new document's «عرض» lies below. Was: the focus alone
 /* the page's head for a document: its title (or the action), the student with the school and the grade, the eyebrow «ملف الطالب» */
 function feDocHead(title,sid){ const st=feStudent(sid), gr=feGradeName(feGradeOf(st)), at=[esc(feSchoolName(st.schoolId)),gr&&`<span class="fe-nw">${esc(gr)}</span>`].filter(Boolean).join(' · '); // fe-nw: «Grade 5» never parts at a line's end
-  return feHead(esc(title),`<bdi>${esc(personName(st))}</bdi>${at?' · '+at:''}`,t('feStudentFile',kitGenderOf(SAMPLE,sid))); }
+  return feHead(esc(title),`<bdi>${esc(personName(st))}</bdi>${at?' · '+at:''}`,t('feStudentFile',dcGenderOf(sid))); }
 /* an issue page (D2-1, D2-2): the one choice (the transcript's language, Arabic first; the destination school, none chosen), what a transfer
    certificate does not do, «إصدار» and «إلغاء» (the page's back; the review, finding 6. Was: «إصدار» alone), then the document as it would
    be issued, «لم يتم الإصدار» in the stamp's place */
-function feIssuePage(row){ const x=DB.ui.feIssue, sid=row.studentId, sg=kitGenderOf(SAMPLE,sid), tc=x.kind==='transferCertificate', err=tc&&!!DB.ui.feIssueErr;
+function feIssuePage(row){ const x=DB.ui.feIssue, sid=row.studentId, sg=dcGenderOf(sid), tc=x.kind==='transferCertificate', err=tc&&!!DB.ui.feIssueErr;
   const lang=v=>`<button type="button" class="${x.lang===v?'on':''}" aria-pressed="${x.lang===v}" data-fk="fe:lang:${v}" onclick="feIssueLang('${v}')">${t(v==='en'?'feLangEn':'feLangAr')}</button>`;
   const field=tc?`<div class="field"><label for="fe_to">${t('feToSchool')}</label><select class="inp fe-inp" id="fe_to" data-fk="fe:to" aria-required="true"${err?' aria-invalid="true" aria-describedby="fe_to_err"':''} onchange="feIssueTo(this.value)"><option value="">${t('dAnPickSchool')}</option>${feSchoolsTo(sid).map(s=>`<option value="${s.id}"${x.to===s.id?' selected':''}>${esc(schoolNameText(s))}</option>`).join('')}</select>${err?`<p class="fe-err" id="fe_to_err" role="alert">${icon('alert',{size:14})}<span>${t('feRequired')}</span></p>`:''}</div>
       <p class="fe-note">${t('feTransferLine',sg)}</p>`
@@ -10419,7 +10419,7 @@ function feIssuedNow(kind,sid,id){ DB.ui.feIssue=null; DB.ui.feIssued=id; NAV.cu
 const FE_ASK={
   docIssue(kind,sid,v){ const tc=kind==='transferCertificate', k=tc?'feIssueTransfer':'feIssueTranscript'; if(!feCan(k,sid,v)) return null;
     return {title:t(k),ask:feDocSay('feIssueAsk',kind,sid,esc(feDocMid(kind))).replace('{name}',()=>`<bdi>${esc(personName(feStudent(sid)))}</bdi>`),
-      more:`<p class="fe-ask-m">${t(tc?'feToSchool':'feDocLang')}: <b>${esc(tc?feSchoolName(v):t(v==='en'?'feLangEn':'feLangAr'))}</b></p>${tc?`<p class="fe-ask-m">${t('feTransferLine',kitGenderOf(SAMPLE,sid))}</p>`:''}`,
+      more:`<p class="fe-ask-m">${t(tc?'feToSchool':'feDocLang')}: <b>${esc(tc?feSchoolName(v):t(v==='en'?'feLangEn':'feLangAr'))}</b></p>${tc?`<p class="fe-ask-m">${t('feTransferLine',dcGenderOf(sid))}</p>`:''}`,
       yes:()=>tc?A.feIssueTransfer(sid,v):A.feIssueTranscript(sid,v),done:r=>feIssuedNow(kind,sid,r.id)}; },
 };
 function feAsk(kind,...a){ const c=FE_ASK[kind]?FE_ASK[kind](...a):null; if(!c) return; feOnePress(); const el=document.activeElement;
@@ -10432,7 +10432,7 @@ function feAskYes(){ const f=MODAL&&MODAL.from; if(!f) return; const c=FE_ASK[f[
    and its state, then the sheet */
 function feIssuedPage(){ const r=Q.feDocument(DB.ui.feIssued); if(!r.ok) return feRefusedPage('feDocView'); const d=r.doc;
   return `<div data-fe-page="feDocView"><div class="no-print">${districtBanner()}
-    <button class="cvx-back" onclick="feBackFile('${d.studentId}','fe:issued:${d.id}')">${backInline()} ${t('feStudentFile',kitGenderOf(SAMPLE,d.studentId))}</button>
+    <button class="cvx-back" onclick="feBackFile('${d.studentId}','fe:issued:${d.id}')">${backInline()} ${t('feStudentFile',dcGenderOf(d.studentId))}</button>
     ${feDocHead(feDocTitle(d.kind),d.studentId)}
     <div class="fe-acts"><button class="btn btn-primary" data-fk="fe:print" onclick="feOnePress();docPrint()">${icon('printer',{size:16})} ${t('fePrint')}</button><span class="chip chip-gray">${t('feStIssued')}</span></div></div>
     ${feSheet(d)}</div>`; }
@@ -10441,11 +10441,11 @@ function feIssuedPage(){ const r=Q.feDocument(DB.ui.feIssued); if(!r.ok) return 
    a document not issued has none. The bodies are the parent's and the school's, copied by convention; the transfer certificate's is the
    district's own */
 function feDocBy(x,l){ const p=[SAMPLE.schoolEmployees,SAMPLE.districtOfficers].map(L=>(L||[]).find(r=>r.id===x.by)).find(Boolean), q=(SAMPLE.posts||[]).find(r=>r.personId===x.by), k=q?({principal:'feRolePrincipal',studentAffairs:'feRoleStudentAffairs'})[q.post]:null;
-  return {date:x.at,by:p?kitPersonName(SAMPLE,p,l):'',role:p&&k?feW(k,l,kitGenderOf(SAMPLE,x.by)):''}; }
+  return {date:x.at,by:p?kitPersonName(SAMPLE,p,l):'',role:p&&k?feW(k,l,dcGenderOf(x.by)):''}; }
 function feSheet(d){ const l=d.lang||DB.lang, w=(k,g)=>feW(k,l,g), boss=d.districtId?null:(SAMPLE.posts||[]).find(p=>p.post==='principal'&&p.schoolId===d.schoolId);
   const body={reportCard:feCardBody,excellence:feCertBody,transcript:feScriptBody,transferCertificate:feTransferBody}[d.kind];
   return docSheet({lang:l,issuer:{head:w('feMinistry'),name:d.districtId?feRowName('districts',d.districtId,l):feRowName('schools',d.schoolId,l)},title:feDocTitle(d.kind,l),body:body(d,l),
-    sign:d.districtId?w('feSignAffairs'):w('feSignPrincipal',boss?kitGenderOf(SAMPLE,boss.personId):''),issued:d.issued?feDocBy(d.issued,l):null,prepared:null,
+    sign:d.districtId?w('feSignAffairs'):w('feSignPrincipal',boss?dcGenderOf(boss.personId):''),issued:d.issued?feDocBy(d.issued,l):null,prepared:null,
     words:{issuedLabel:w('feIssuedL'),notIssued:w('feNotIssued'),stampLabel:w('feStamp'),demoLine:w('feNotOfficial')},
     who:d.kind==='transcript'?kitPersonName(SAMPLE,feStudent(d.studentId),l):'', // a transcript of more years can run to a second page
     file:feDocTitle(d.kind,l)+feSep(l)+kitPersonName(SAMPLE,feStudent(d.studentId),l)}); }
@@ -10453,7 +10453,7 @@ function feFacts(L){ return `<dl class="doc-facts">${L.map(([k,v])=>`<div><dt>${
 function feFill(text,put){ return text.replace(/\{(\w+)\}/g,(m,k)=>put[k]); }
 /* the transcript: every year's results by subject and term, the newest year first as in the file, each with its grade word; a student with no
    result on file: the file's own line for it */
-function feScriptBody(d,l){ return feFacts([[feW('feStudentW',l,kitGenderOf(SAMPLE,d.studentId)),feNameL(feStudent(d.studentId),l)]])+(d.years.length?'':`<p class="doc-sub">${esc(feW('feNoYears',l))}</p>`)+d.years.map(y=>{ const T2=y.terms.map(x=>x.term);
+function feScriptBody(d,l){ return feFacts([[feW('feStudentW',l,dcGenderOf(d.studentId)),feNameL(feStudent(d.studentId),l)]])+(d.years.length?'':`<p class="doc-sub">${esc(feW('feNoYears',l))}</p>`)+d.years.map(y=>{ const T2=y.terms.map(x=>x.term);
     const cell=(n,id)=>{ const x=y.terms.find(q=>q.term===n).results.find(q=>q.subjectId===id); return `<td>${x&&x.score!=null?`<span class="doc-fig">${kitGradeText(x.score,l)}</span> <span class="fe-nw">${esc(feBandL(x.score,l))}</span>`:feMiss(l)}</td>`; };
     return `<h3 class="doc-h">${esc(feW('feYear',l).replace('{y}',feNumL(y.year,l)))}</h3><p class="doc-sub">${esc([feRowName('gradeLevels',y.gradeLevelId,l),feRowName('schools',y.schoolId,l)].filter(Boolean).join(feSep(l)))}</p>
       <table class="doc-table fe-scr"><thead><tr><th scope="col">${esc(feW('feColSubject',l))}</th>${T2.map(n=>`<th scope="col">${esc(feW('feColT'+n,l))}</th>`).join('')}</tr></thead><tbody>
@@ -10463,16 +10463,16 @@ function feScriptBody(d,l){ return feFacts([[feW('feStudentW',l,kitGenderOf(SAMP
    The student's name never parts at a line's end, on this certificate and on the school's (.fe-nw), nor does the grade: no-break spaces, for a
    line could end between a .fe-nw box and the comma after it (the school's copy). Was: the grade in a .fe-nw box too */
 function feTransferBody(d,l){ const to=feRowName('schools',d.toSchoolId,l);
-  return `<div class="doc-cert"><p class="doc-sentence">${feFill(feW('feTransferText',l,kitGenderOf(SAMPLE,d.studentId)),{district:esc(feRowName('districts',d.districtId,l)),name:`<b class="fe-nw">${feNameL(feStudent(d.studentId),l)}</b>`,
+  return `<div class="doc-cert"><p class="doc-sentence">${feFill(feW('feTransferText',l,dcGenderOf(d.studentId)),{district:esc(feRowName('districts',d.districtId,l)),name:`<b class="fe-nw">${feNameL(feStudent(d.studentId),l)}</b>`,
     school:esc(feRowName('schools',d.fromSchoolId,l)),grade:esc(feRowName('gradeLevels',d.gradeLevelId,l)).replace(/ /g,'&nbsp;'),to:to?`<b>${esc(to)}</b>`:d.issued?feMiss(l):`<span class="fe-gap">${esc(feW('feToSchool',l))}</span>`})}</p></div>`; }
 /* the school's two documents, read here as issued: the report card (the student, the section, the year; each subject with its teacher, its result
    and grade word; the average with its own) and the certificate of excellence (one sentence) */
 function feCardBody(d,l){ const w=(k,g)=>feW(k,l,g), res=v=>v==null?`<td>${feMiss(l)}</td><td>${feMiss(l)}</td>`:`<td class="doc-fig">${kitGradeText(v,l)}</td><td>${esc(feBandL(v,l))}</td>`;
-  return feFacts([[w('feStudentW',kitGenderOf(SAMPLE,d.studentId)),feNameL(feStudent(d.studentId),l)],[w('feSectionW'),esc(feSecL(d.sectionId,l))],[w('feYear').replace('{y}','').trim(),feNumL(d.academicYear,l)]])
+  return feFacts([[w('feStudentW',dcGenderOf(d.studentId)),feNameL(feStudent(d.studentId),l)],[w('feSectionW'),esc(feSecL(d.sectionId,l))],[w('feYear').replace('{y}','').trim(),feNumL(d.academicYear,l)]])
     +`<table class="doc-table"><thead><tr>${['feColSubject','feColTeacher','feColPct','feColGrade'].map(k=>`<th scope="col">${esc(w(k))}</th>`).join('')}</tr></thead><tbody>
       ${d.results.map(x=>`<tr><th scope="row">${esc(feRowName('subjects',x.subjectId,l))}</th><td>${feNameL(x.teacherId?fePerson(x.teacherId):null,l)}</td>${res(x.score)}</tr>`).join('')}
       <tr class="doc-total"><th scope="row" colspan="2">${esc(w('feAvgAll'))}</th>${res(d.average)}</tr></tbody></table>`; }
-function feCertBody(d,l){ return `<div class="doc-cert"><p class="doc-sentence">${feFill(feW('feCertText',l,kitGenderOf(SAMPLE,d.studentId)),{school:esc(feRowName('schools',d.schoolId,l)),name:`<b class="fe-nw">${feNameL(feStudent(d.studentId),l)}</b>`,
+function feCertBody(d,l){ return `<div class="doc-cert"><p class="doc-sentence">${feFill(feW('feCertText',l,dcGenderOf(d.studentId)),{school:esc(feRowName('schools',d.schoolId,l)),name:`<b class="fe-nw">${feNameL(feStudent(d.studentId),l)}</b>`,
     place:`<b>${feW('fePlaced'+d.rank,l)}</b>`,section:`<span class="fe-nw">${esc(feSecL(d.sectionId,l))}</span>`,y:feNumL(d.academicYear,l),avg:`<b>${kitGradeText(d.average,l)}</b>`})}</p></div>`; }
 
 /* ===== FE stage 3, the district's powers (D3-2 to D3-13, D3-26): amendments, registration, staffing, transfers, acting assignments,
@@ -10512,7 +10512,7 @@ function feTasksPowers(p){ const n=(q,open)=>q.ok?q.rows.filter(open).length:0;
   return [{ic:'layers',title:t('feAmend'),n:n(Q.feAmendments(),x=>x.state==='waiting'),go:`navTo('feAmend')`},
     {ic:'swap',title:t('feTrfTask'),n:n(Q.feTransfers(),x=>x.step==='requested'||x.step==='proposed'),go:`navTo('feTransfers')`}]; }
 /* ---- what a write refuses in its fields: field → the T key of its line (fePwBadLine puts its parts in). A visit is on a school day of this year,
-   not after today; an acting assignment begins within the school year and ends no earlier than it begins, one at a time in a department.
+   not after today; an acting assignment begins no earlier than the school year and ends no earlier than it begins, one at a time in a department.
    A day the teacher was away is not refused: the refusal would tell a supervisor about an absence ---- */
 function fePwIsDay(x){ const d=new Date(String(x)+'T12:00:00Z'); return typeof x==='string'&&!isNaN(d)&&d.toISOString().slice(0,10)===x; }
 function fePwEcho(x){ return fePwIsDay(x)&&x>='1900'?D(x,true):''; } // a day in words under its field; none while its year is being typed (2026-12-24, the fresh review, N9)
@@ -10609,7 +10609,7 @@ function feStaffingPage(){ const q=Q.feStaffing(); if(!q.ok) return feRefusedPag
 
 /* ---- D3-6 «النقل»: the transfer requests, each with who asked, the two schools and its step; a row opens one transfer (D3-7) ---- */
 function feTrfStep(x){ return t(({requested:'feTrfAsked',proposed:'feTrfWait',approved:'feTrfYes',rejected:'feTrfNo'})[x.step]); }
-function feTrfBy(x){ return x.requestedBy==='teacher'?t('feTrfByT',kitGenderOf(SAMPLE,x.personId)):t('feTrfByS'); }
+function feTrfBy(x){ return x.requestedBy==='teacher'?t('feTrfByT',dcGenderOf(x.personId)):t('feTrfByS'); }
 function feTransfersPage(){ const q=Q.feTransfers(); if(!q.ok) return feRefusedPage('feTransfers');
   const rows=fePwWaitFirst(q.rows,x=>x.step==='requested'||x.step==='proposed');
   const row=x=>{ const nm=personName(fePerson(x.personId)), path=f=>feFill(t('feTrfPath'),{a:f(feSchoolName(x.fromSchoolId)),b:f(feSchoolName(x.toSchoolId))});
@@ -10640,8 +10640,8 @@ function feTransferPage(){ const q=Q.feTransfers(), x=q.ok?q.rows.find(r=>r.id==
 /* ---- D3-10 «التكليف»: the acting assignments with their dates and state: the current ones, then those not begun, then the ended; «تكليف
    جديد» opens its form (D3-11) ---- */
 /* the head of department on file where the person would act as head (the department may have one, FE-D31), so the director sees who it is; none: '' */
-function feActHead(p){ const h=p&&(SAMPLE.posts||[]).find(x=>x.post==='head'&&x.schoolId===p.schoolId&&x.subjectId===p.subjectId); return h?feFill(t('feActHead',kitGenderOf(SAMPLE,h.personId)),{name:fePwName(h.personId)}):''; }
-function feActRole(id,sub){ return t('feActRole',kitGenderOf(SAMPLE,id)).replace('{s}',()=>feSubName(sub)); }
+function feActHead(p){ const h=p&&(SAMPLE.posts||[]).find(x=>x.post==='head'&&x.schoolId===p.schoolId&&x.subjectId===p.subjectId); return h?feFill(t('feActHead',dcGenderOf(h.personId)),{name:fePwName(h.personId)}):''; }
+function feActRole(id,sub){ return t('feActRole',dcGenderOf(id)).replace('{s}',()=>feSubName(sub)); }
 function feActingPage(){ const q=Q.feActing(); if(!q.ok) return feRefusedPage('feActing');
   const ord={current:0,ahead:1,ended:2}, rows=q.rows.sort((a,b)=>ord[a.state]-ord[b.state]||(a.from===b.from?0:a.from<b.from?1:-1));
   return districtBanner()+`<div data-fe-page="feActing">${feHead(esc(t('feActing')),'')}
@@ -10657,7 +10657,7 @@ function feSupVisitsPage(){ const q=Q.feSupVisits(); if(!q.ok) return feRefusedP
   return districtBanner()+`<div data-fe-page="feSupVisits">${feHead(esc(t('feSupVisits')),fePwSup())}
     ${sup?`<div class="fe-acts"><button class="btn btn-primary" data-fk="fe:form:visit" onclick="fePwFormOpen('visit')">${t('feVisNew')}</button></div>`:''}
     <div class="card">${rows.length?`<ul class="fe-pw-list" role="list">${rows.map(x=>`<li class="fe-pw-rec"><div class="fe-pw-h"><h2 class="fe-h2" id="fe-vis-${x.id}">${fePwName(x.teacherId)}</h2><span class="fe-pw-when">${esc(D(x.date,true))}</span></div>
-      <p class="fe-pw-l">${esc(feSchoolName(x.schoolId))}</p>${sup?'':`<p class="fe-pw-l">${fePwName(x.supervisorId)}${feSep()}${esc(t('feRoleSupervisor',kitGenderOf(SAMPLE,x.supervisorId)).replace('{s}',()=>feSubName(x.subjectId)))}</p>`}
+      <p class="fe-pw-l">${esc(feSchoolName(x.schoolId))}</p>${sup?'':`<p class="fe-pw-l">${fePwName(x.supervisorId)}${feSep()}${esc(t('feRoleSupervisor',dcGenderOf(x.supervisorId)).replace('{s}',()=>feSubName(x.subjectId)))}</p>`}
       <p class="fe-pw-own tw-own"${ownAt(x.notes)}>${esc(x.notes)}</p>${fePwSes(x)}</li>`).join('')}</ul>`:emptyState(t('feVisNone'),icon('mapPin',{size:26}))}</div>
   </div>`; }
 
@@ -10667,13 +10667,13 @@ Object.assign(FE_ASK,{
   amendApprove(id){ const r=feCan('feApproveAmendment',id)?feAmdRow(id):null; if(!r||r.state!=='pending') return null; const w=feAmdWord(r.field);
     return {title:t('feAmdGo'),ask:feFill(t('feAmdAsk'),{f:esc(DB.lang==='ar'?w:w.charAt(0).toLowerCase()+w.slice(1)),name:fePwName(r.studentId)}),
       more:`<p class="fe-ask-m">${t('feAmdFrom')}: <b>${feAmdVal(r,'from')}</b></p><p class="fe-ask-m">${t('feAmdTo')}: <b>${feAmdVal(r,'to')}</b></p>`,
-      yes:()=>A.feApproveAmendment(id),done:()=>fePwDone('fe-amd-'+id,t('feAmdToast',kitGenderOf(SAMPLE,r.studentId)))}; },
+      yes:()=>A.feApproveAmendment(id),done:()=>fePwDone('fe-amd-'+id,t('feAmdToast',dcGenderOf(r.studentId)))}; },
   transferPropose(id){ const r=feCan('feProposeTransfer',id)?feTrfRow(id):null; if(!r||r.state!=='requested') return null;
     return {title:t('feTrfGo'),ask:feFill(t('feTrfAskGo'),{name:fePwName(r.personId),a:fePwWhole(feSchoolName(r.fromSchoolId)),b:fePwWhole(feSchoolName(r.toSchoolId))}),
       yes:()=>A.feProposeTransfer(id),done:()=>fePwDone('fe-trf-ok',t('feTrfToastGo'))}; },
   transferDecide(id,d){ const r=feCan('feDecideTransfer',id,d)?feTrfRow(id):null; if(!r||r.state!=='proposed') return null; const ok=d==='approve';
     return {title:t(ok?'feTrfOk':'feTrfBad'),ask:feFill(t(ok?'feTrfAskOk':'feTrfAskBad'),{name:fePwName(r.personId),b:fePwWhole(feSchoolName(r.toSchoolId))}),more:`<p class="fe-ask-m">${t('feTrfAskSay')}</p>`,
-      yes:()=>A.feDecideTransfer(id,d),done:()=>fePwDone('fe-trf-h2',feFill(t('feTrfToast',kitGenderOf(SAMPLE,r.personId)),{what:t(ok?'feTrfYes':'feTrfNo'),name:personName(fePerson(r.personId))}))}; },
+      yes:()=>A.feDecideTransfer(id,d),done:()=>fePwDone('fe-trf-h2',feFill(t('feTrfToast',dcGenderOf(r.personId)),{what:t(ok?'feTrfYes':'feTrfNo'),name:personName(fePerson(r.personId))}))}; },
 });
 
 /* ---- the forms in a dialog (Appendix C §2.8, the form dialogs; D3-11, D3-13): the confirm's host (MODAL, §nav) with fields; the form's own
@@ -10682,7 +10682,7 @@ Object.assign(FE_ASK,{
    draft of this sign-in (DB.ui.fePwForms), kept when the dialog closes, on a back, a redraw or a change of language or theme, dropped once it
    is saved and at sign-out; fePwTyped: a draft differs from what its form started with, so the leave notice covers it (navChanged, §nav) ---- */
 const FE_PW_FORMS={
-  acting:{ title:()=>t('feActNew'), go:()=>t('feActGo'), demo:v=>t('feActDemo',v.personId?kitGenderOf(SAMPLE,v.personId):''), start:()=>({personId:'',from:TODAY,to:''}),
+  acting:{ title:()=>t('feActNew'), go:()=>t('feActGo'), demo:v=>t('feActDemo',v.personId?dcGenderOf(v.personId):''), start:()=>({personId:'',from:TODAY,to:''}),
     fields(v,e){ const p=feActPeople().find(x=>x.id===v.personId), date=(k,label)=>fePwField('fe_act_'+k,label,e[k],v,a=>`<input class="inp fe-inp" type="date"${a} value="${esc(v[k])}" min="${fePwYear0()}" max="2099-12-31" oninput="fePwFormIn('${k}',this)" onchange="fePwFormIn('${k}',this)">`,fePwEcho(v[k]));
       return fePwField('fe_act_who',t('feActWho'),e.personId,v,a=>`<select class="inp fe-inp"${a} onchange="fePwFormIn('personId',this)">${fePwPeople(feActPeople(),v.personId,t('feActPick'),x=>personName(x)+feSep()+feSubName(x.subjectId))}</select>`)
         +`<div class="field"><span class="fe-lbl">${t('feActWhat')}</span><p class="fe-pw-ro${p?'':' none'}" id="fe_act_what" data-live aria-live="polite">${p?`${esc(feActRole(p.id,p.subjectId))} <span class="fe-pw-2">${esc(feSchoolName(p.schoolId))}</span>`:t('feActHint')}</p><p class="fe-pw-echo" id="fe_act_head" data-live aria-live="polite">${feActHead(p)}</p></div>`
@@ -10792,13 +10792,13 @@ function feCpBare(id){ const p=feCpPerson(id); return `<bdi${DB.lang==='en'&&!p.
 function feCpNm(id){ return `<span class="fe-cp-nm">${feCpBare(id)}</span>`; }
 function feCpWhole(x){ return `<span class="fe-cp-nm">${esc(x)}</span>`; }
 /* the post's words by the person's own gender; a teacher with no post reads the subject, as everywhere in the portal */
-function feCpRole(id){ const g=kitGenderOf(SAMPLE,id), q=(SAMPLE.posts||[]).find(p=>p.personId===id), of=k=>t(k,g).replace('{s}',()=>feSubName(q.subjectId));
+function feCpRole(id){ const g=dcGenderOf(id), q=(SAMPLE.posts||[]).find(p=>p.personId===id), of=k=>t(k,g).replace('{s}',()=>feSubName(q.subjectId));
   if(!q) return feSubName((feCpPerson(id)||{}).subjectId);
   return q.post==='head'?of('feHeadOf'):q.post==='supervisor'?of('feRoleSupervisor'):q.post==='director'?t('feRoleDirector'):t(q.post==='deputy'?'feRoleDeputy':'feRolePrincipal',g); }
 function feCpWho(id){ return personName(feCpPerson(id))+feSep()+feCpRole(id).replace(': ',feSep()); } // the trail's «‹الاسم›، ‹الدور›»; the line has its own colon, so a supervisor's post takes a comma for its own (2026-12-24, the review, N4. Was: two colons in one line)
 /* the step's words: the first line alone in a list; on the sheet the second too (an opinion given; a disagreement beside an approval) */
 function feCpStep(e){ return e.step==='enter'?[t('feEvNotEntered')]:e.step==='opinion'?[t('feEvWaitOpinion')]:e.step==='disputed'?[t('feEvDisputed')]:e.step==='approved'?[t('feEvApproved')].concat(e.disagreement?[t('feEvDisputed')]:[])
-  :[e.approver==='director'?t('feEvWaitDirector'):t('feEvWaitPrincipal',kitGenderOf(SAMPLE,e.approverId))].concat(e.opinion?[t('feEvOpinionIn')]:[]); }
+  :[e.approver==='director'?t('feEvWaitDirector'):t('feEvWaitPrincipal',dcGenderOf(e.approverId))].concat(e.opinion?[t('feEvOpinionIn')]:[]); }
 function feCpWord(k,F){ const x=(F||SAMPLE.evalForms[0]).scale.find(z=>z.key===k); return x?(DB.lang==='ar'?x.name:x.nameEn):null; }
 /* a sentence with names in it: in markup each {n} or {g} stands whole with the mark beside it («؟», "’s"); in a notice (plain text) a name is isolated */
 function feCpSaid(k,put){ return esc(t(k)).replace(/[^\s{]*\{([ng])\}[^\s{]*/g,(m,x)=>`<span class="fe-cp-nm">${m.replace(`{${x}}`,()=>put[x])}</span>`).replace(/\{(\w)\}/g,(m,x)=>put[x]); }
@@ -10888,7 +10888,7 @@ function feEvalPage(){ const id=DB.ui.feEvalSel, r=Q.feEval(id); if(!r.ok) retur
 function feCpParts(r,only){ const e=r.eval, nm=x=>DB.lang==='ar'?x.name:x.nameEn, F=SAMPLE.evalForms.find(x=>x.kind===e.kind);
   return {sampleTag:t('feEvSample'),missing:{sign:'\u2014',spoken:t('feNotOnFile')},scale:F.scale.map(x=>({key:x.key,name:nm(x),needsReasons:x.needsReasons})),
     counts:{title:t('feEvCounts'),lines:[t('feEvLate').replace('{n}',N(r.counts.late)),t('feEvAbsent').replace('{n}',N(r.counts.absent))]},
-    groups:F.groups.filter(g=>!only||g.key===only).map(g=>({title:nm(g),line:g.key==='technical'&&e.supervisorId?t('feEvTechLine',kitGenderOf(SAMPLE,e.supervisorId)):null,
+    groups:F.groups.filter(g=>!only||g.key===only).map(g=>({title:nm(g),line:g.key==='technical'&&e.supervisorId?t('feEvTechLine',dcGenderOf(e.supervisorId)):null,
       factors:g.factors.map(x=>({id:x.key,name:nm(x),word:feCpWord((r.factors.find(f=>f.id===x.key)||{}).word,F)}))}))}; }
 /* the sheet (D3-20's page too). The opinion's part: the text; the line while it is waited for; the missing sign where the subject has no supervisor;
    none for a leader, whose form has no technical factors. The trail: who took each step, in order, none before the entry */
@@ -10946,7 +10946,7 @@ function feCpField(id){ const x=document.getElementById(id); if(x){ x.focus({pre
 /* ---- the confirms (Appendix C §2.8; feAsk): each names its person or school and says what the demo does; a step no longer open answers null, at
    the opening and again at «تأكيد» ---- */
 Object.assign(FE_ASK,{
-  opinionAdd(id){ if(!feCpOpen('feAddOpinion',id)||!feCpText(feCpDraft(id).text)) return null; const e=feCpRow(id), up=feCpPost(e.approverId)==='director', g=kitGenderOf(SAMPLE,e.approverId);
+  opinionAdd(id){ if(!feCpOpen('feAddOpinion',id)||!feCpText(feCpDraft(id).text)) return null; const e=feCpRow(id), up=feCpPost(e.approverId)==='director', g=dcGenderOf(e.approverId);
     return {title:t('feCpAdd'),ask:feCpSaid('feCpAddAsk',{n:feCpBare(e.personId),s:t(up?'feEvNextDirector':'feEvNextPrincipal',g)}),yes:()=>A.feAddOpinion(id,{text:feCpDraft(id).text}),
       done:()=>feCpSent(id,feCpTold('feCpAdded',{s:t(up?'feEvToDirector':'feEvToPrincipal',g)}))}; },
   leaderEnter(id){ if(!feCpOpen('feEnterEval',id)) return null; const e=feCpRow(id), d=feCpDraft(id);

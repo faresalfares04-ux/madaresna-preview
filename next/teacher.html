@@ -3046,6 +3046,7 @@ const T = {
   feTermN:{ar:'الفصل {n}',en:'Term {n}'},
   feThisYear:{ar:'العام الحالي',en:'This year'},
   feOldNotes:{ar:'ملاحظات المعلّمين السابقين',en:'Earlier teachers’ notes'},
+  feNoteNow:{ar:'، الآن في {s}',en:', now at {s}'}, // 2026-12-24 (the reading of every changed line): the writer of an earlier note who has moved to another school; the note was written at this one. Was: the other school's name alone, which read as the student's school of that year
   feNoteShow:{ar:'عرض الملاحظة',en:'Show note'},
   feNoteHide:{ar:'إخفاء الملاحظة',en:'Hide note'},
   feNoOldNotes:{ar:'لا ملاحظات سابقة',en:'No earlier notes'},
@@ -6354,7 +6355,7 @@ const Q={
   },
   /* ===== §fe reads: 2026-12-23 FE stage 2 (DECISIONS-FE §4.3, §5.2; Appendix B §4.3; Appendix C §4.1) =====
      The one way a row of this portal's restricted block (SAMPLE_FE) reaches a screen. Each read asks feCan first (§fe) and answers
-     {ok:false, reason:'perm'} to anyone else, an unknown id included; no answer carries a restricted row's own id, and none is kept in
+     {ok:false, reason:'perm'} to anyone else, an unknown id included; no answer carries a restricted row's own id but an evaluation's (feEvalList, feEval), and none is kept in
      DB. The connected platform enforces the same rows on the server.
      · feSubjectHistory(studentId, subjectId) → {ok, terms, notes}. terms: the two school years before this one, oldest first, one
        {year, term, score} for each term of a year the record holds (score null: no figure on file); [] when no past term has a figure
@@ -12792,7 +12793,7 @@ function feSubjectPast(s,sub){
     :`<p class="fe-line">${t('feNoHist')}</p>`;
   const open=(DB.ui.feNotes||{}).open||{}, ar=DB.lang==='ar', sep=ar?'، ':' · ';
   const notes=h.notes.length?`<div class="fe-notes">${h.notes.map((n,i)=>{ const k=sub.id+'|'+i, on=!!open[k], id='fe_nt_'+sub.id+'_'+i, w=feAuthor(n.authorId), act=t(on?'feNoteHide':'feNoteShow');
-      const sch=w&&w.school?(ar?'، ':', ')+w.school:'';
+      const sch=w&&w.school?t('feNoteNow').replace('{s}',()=>w.school):'';
       return `<div class="fe-note"><button type="button" class="fe-note-h" data-fk="fe:nt:${k}" aria-expanded="${on}"${on?` aria-controls="${id}"`:''} onclick="feNoteToggle('${k}')">
           <span class="fe-note-w">${yr(n.year)}${sep}${w?`<bdi>${esc(w.name)}</bdi>${esc(sch)}`:feSym()}</span> <span class="fe-note-a">${act}</span></button>
         ${on?`<p class="fe-note-b tw-own" id="${id}"${ownAt(n.comment)}>${esc(n.comment)}</p>`:''}</div>`; }).join('')}</div>`

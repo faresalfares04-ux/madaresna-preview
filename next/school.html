@@ -6254,7 +6254,7 @@ function setSession(role,id){
    drawn again, and the next sign-in never walks this trail. Was: logout cleared the user, the view, the drawer and the drafts only, so MODAL,
    every selection, filter and reveal, DB.ui.qBy, PICK and REPPRINT were kept for the next sign-in; no history step. Backend: none —
    per-device view. */
-function logout(){ DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; if(DB.ui.drafts) DB.ui.drafts=null; if(DB.ui.dlgDraft) DB.ui.dlgDraft=null; noticesEnd(); navReset(); navOut(); render(); } // 2026-12-23 FE stage 2 (FE-D22): noticesEnd, every notice ends with the sign-out. Was: a notice stayed for its time, up to 6 s, on the sign-in page and on the next account's first page // the drawer never survives a sign-out; 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q129 (a)): nor do the drafts (§drafts — the next account starts with empty fields). Was: no draft
+function logout(){ if(DOC_BACK) DOC_BACK()/* 2026-12-24 (the reading of every changed line): a document's paper, kept in the page while a phone prints, goes with the sign-out. Was: at the next press */; DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; if(DB.ui.drafts) DB.ui.drafts=null; if(DB.ui.dlgDraft) DB.ui.dlgDraft=null; noticesEnd(); navReset(); navOut(); render(); } // 2026-12-23 FE stage 2 (FE-D22): noticesEnd, every notice ends with the sign-out. Was: a notice stayed for its time, up to 6 s, on the sign-in page and on the next account's first page // the drawer never survives a sign-out; 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q129 (a)): nor do the drafts (§drafts — the next account starts with empty fields). Was: no draft
 
 function me(){
   const cu=DB.currentUser; if(!cu)return null;
@@ -7501,7 +7501,7 @@ const NAV={ready:false,sid:'',n:0,pid:Math.random().toString(36).slice(2),depth:
 const NAV_UI=['dirSel','classSel','curSel','repStudent','acctSel','mnSel','lvSel','stSel','wlSel',
   'userTab','classStage','classMatrix','curStage','curTerm','curView','curSub','repSection','repView','repSort','ttMode','ttSection','ttTeacher','covDate',
   'dutyDate','dutyKind','lvFilter','mrvFilter','mrvRepFilter','acctFilter','acctRecOpen','acctAwaitOpen','acctAuditOpen','stDesig','stDept','stSort','stQ',
-  'wlSort','attRange','qBy','feSel','feDocSec','feDocSel','feDocFrom','feEvalSel','feEvalFrom','feEvalForm']; // the 46 screen items (plan-SC3 §1: 39; FE stage 1 adds feSel, stage 2 the next three, stage 3 the last three: 2026-12-24, the evaluation open, the page it was opened from and whether its entry form is asked for; what a person types never is one): the 9 selections, then the 30 view keys; qBy {view: text} is copied (navClone). 2026-12-20 FE stage 1 (DECISIONS-FE §6): + feSel, the student whose file is open (feFile), in the DB literal as null, so a back re-applies it and a sign-out resets it (NAV_OUT). 2026-12-23 FE stage 2 (DECISIONS-FE §5.2, §6): + feDocSec, the section «الوثائق والشهادات» shows, feDocSel, the document open (feDocView), and feDocFrom, the page it was opened from (its back), kept and reset the same way
+  'wlSort','attRange','qBy','feSel','feDocSec','feDocSel','feDocFrom','feEvalSel','feEvalFrom','feEvalForm']; // the 46 screen items (plan-SC3 §1: 39; FE stage 1 adds feSel, stage 2 the next three, stage 3 the last three: 2026-12-24, the evaluation open, the page it was opened from and whether its entry form is asked for; what a person types on that form never is one): the 9 selections, then the 30 view keys; qBy {view: text}, the lists' typed searches, is copied (navClone). 2026-12-20 FE stage 1 (DECISIONS-FE §6): + feSel, the student whose file is open (feFile), in the DB literal as null, so a back re-applies it and a sign-out resets it (NAV_OUT). 2026-12-23 FE stage 2 (DECISIONS-FE §5.2, §6): + feDocSec, the section «الوثائق والشهادات» shows, feDocSel, the document open (feDocView), and feDocFrom, the page it was opened from (its back), kept and reset the same way
 function navClone(v){ return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v; }
 function navSnap(){ const o={app:'sch',sid:NAV.sid,view:DB.view,scrollY:Math.round(window.scrollY||0)}; NAV_UI.forEach(k=>{ if(DB.ui[k]!==undefined) o[k]=navClone(DB.ui[k]); }); return o; } // an item never set (qBy before the first search typed) is left out of the snapshot
 /* which screen a snapshot shows: the view + its item (two snapshots with the same key are the same screen) */
@@ -11862,10 +11862,10 @@ function evalForm(d){ evCss();
   return `<div class="fe-ev fe-ev-form${side?' fe-ev-two':''}">${side?`<div class="fe-ev-col fe-ev-side">${side}</div>`:''}<div class="fe-ev-col">${groups}${evCard(d.grade.title,set('grade','',d.grade.title,d.gradeValue,er.grade)+reasons)}</div></div>`; }
 /* ===== §evaluation sheet end ===== */
 
-/* ===== §fe school — 2026-12-20 FE stage 1 (DECISIONS-FE §4, §5.1, §6; Appendix B §3 to §5; Appendix C §2, §3.1; owner Q396 (a), Q398 (a),
+/* ===== §fe school: 2026-12-20 FE stage 1 (DECISIONS-FE §4, §5.1, §6; Appendix B §3 to §5; Appendix C §2, §3.1; owner Q396 (a), Q398 (a),
    Q405 (a), Q411 (a)): the principal's (emp1 «souad») and the deputy principal's (emp2 «badriya») student-file screens, and the one
    permission predicate of the school's FE reads, writes and views.
-   • feCan(member or view, ...args) — the only permission test: the session must be the school's (requireRole('admin')) and the signed-in
+   • feCan(member or view, ...args): the only permission test: the session must be the school's (requireRole('admin')) and the signed-in
      person must hold the principal's or the deputy principal's post at this school (SAMPLE.posts); FE_MAY says which post may use which
      member or view; a student argument must be a student of this school with a file (feInScope), a file part one of FE_PARTS. ad1 holds no
      post: every FE read, write and view refuses her (Q396 (a)). Every Q.fe* and A.fe* calls it first; the router asks it before it draws.
