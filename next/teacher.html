@@ -1702,6 +1702,63 @@ html[dir="ltr"] .tw-own{text-align:left}
 :is(input,textarea)[dir="auto"]{direction:inherit;unicode-bidi:plaintext}
 html[dir="rtl"] :is(input,textarea)[dir="auto"]{text-align:right}
 html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
+/* 2026-12-23 FE stage 2 (DECISIONS-FE §5.2, §6; Appendix C §4.1; owner "approved for FE only. Stop after its gate and wait."): the student's
+   earlier record in the subject and the health marker (T2-1, T2-2). New classes only: no rule above changes. The marker is words and an
+   icon in the text's ink, never a colour; the chart's bars take the subject's colour from the data (.subj-mark), its words and figures
+   the text inks. Was: none */
+.fe-mark{display:flex;align-items:center;gap:.35rem;margin-top:.35rem;font-size:.84rem;font-weight:700;line-height:1.5;color:var(--ink-2)}
+.fe-mark .lic{flex:none}
+.att-t .fe-mark{margin-top:.1rem;font-size:.78rem;font-weight:600}
+.fe-solo{margin-top:1.1rem;max-width:46rem}
+.fe-sec{padding:1.1rem 1.3rem;border-top:1px solid var(--line-2)}
+.fe-h3{font-size:.92rem;font-weight:800;margin-bottom:.7rem}
+.fe-line{font-size:.86rem;line-height:1.6;color:var(--ink-2)}
+.fe-chart{max-width:34rem}
+.fe-plot,.fe-figs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.fe-plot{height:120px;border-bottom:1px solid var(--field-edge)}
+.fe-slot{display:flex;align-items:flex-end;justify-content:center}
+.fe-bar{display:block;width:24px;min-height:2px;border-radius:4px 4px 0 0}
+.fe-figs{list-style:none;margin:.5rem 0 0;padding:0}
+.fe-figs li{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:0;text-align:center}
+.fe-fig-l{font-size:.72rem;line-height:1.5;color:var(--ink-2)}
+.fe-fig-l>span{display:block}
+.fe-figs b{margin-top:auto;font-size:.86rem}
+.fe-notes{display:flex;flex-direction:column;gap:.6rem}
+.fe-note{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.fe-note-h{display:flex;align-items:center;gap:1rem;width:100%;min-height:44px;padding:.65rem .9rem;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.fe-note-h:hover{background:var(--gray-soft)}
+.fe-note-h:focus-visible{outline-offset:-3px}
+.fe-note-w{flex:1;min-width:0;font-size:.88rem;font-weight:700;line-height:1.6}
+.fe-note-a{flex:none;font-size:.84rem;font-weight:700;color:var(--brand)}
+.fe-note-b{padding:.1rem .9rem .8rem;font-size:.9rem;line-height:1.7;overflow-wrap:anywhere;white-space:pre-line}
+/* 2026-12-23 FE stage 2 (T2-4 to T2-8): the head of department's pages, in the school's fe- forms: a stack of cards, the tasks as whole-row
+   buttons, the people's and the visits' rows, a refused field's line. Was: none */
+.fe-stack{display:flex;flex-direction:column;gap:1.1rem}
+.fe-card .card-h h2{font-size:1rem;font-weight:800}
+.fe-by{margin-top:.1rem;font-size:.82rem;line-height:1.6;color:var(--ink-2)}
+.fe-list{display:flex;flex-direction:column}
+.fe-task{display:flex;align-items:center;gap:.85rem;width:100%;min-height:44px;padding:.85rem 1.3rem;border:0;border-bottom:1px solid var(--line-2);background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.fe-task:last-child,.fe-list>.fe-row:last-child{border-bottom:0}
+.fe-task:hover{background:var(--gray-soft)}
+.fe-task:focus-visible{outline-offset:-3px}
+.fe-task-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--gray-soft);color:var(--ink-2)}
+.fe-task-t{flex:1;min-width:0;font-weight:700}
+.fe-row{display:flex;align-items:flex-start;gap:.6rem .85rem;padding:.85rem 1.3rem;border-bottom:1px solid var(--line-2)}
+.fe-row .avatar{flex:none}
+.fe-row-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:.2rem}
+.fe-row-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 .6rem}
+.fe-row-h>.mchip-sample{padding-inline:0}
+.fe-row-t{font-size:.95rem;font-weight:700}
+.fe-row-s{display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.82rem;line-height:1.6;color:var(--ink-2)}
+.fe-row-n{margin-top:.3rem;font-size:.9rem;line-height:1.7;overflow-wrap:anywhere;white-space:pre-line}
+.fe-body{display:flex;flex-direction:column;gap:1rem;padding:1.1rem 1.3rem}
+.fe-foot{padding:.8rem 1.3rem;border-top:1px solid var(--line-2)}
+.fe-note-top{margin:-.6rem 0 1rem;line-height:1.6}
+.fe-act{display:flex;justify-content:flex-end}
+.fe-ta{min-height:160px;resize:vertical;line-height:1.7}
+.fe-err{display:flex;align-items:center;gap:.35rem;margin-top:.4rem;font-size:.82rem;font-weight:600;color:var(--red-ink)}
+.fe-err .lic{flex:none}
+.fe-t th:first-child{width:40%}
 /* §edit/delete — declared at the END of the sheet on purpose: `.bubble-msg.gone` and
    `.bubble-msg.editing` are the same specificity as `.bubble-msg.me`, so source order is what
    decides, and anything placed earlier would silently lose. Borders use currentColor so the same
@@ -2948,6 +3005,57 @@ const T = {
   feHeadOf:{ar:'رئيس قسم {s}',arF:'رئيسة قسم {s}',en:'Head of {s}'},
   /* 2026-12-20 FE stage 1 (Appendix C §2.10; Appendix B §5 item 3, §10 B-25): the refusal form's line (feRefused). Was: none. */
   feRefusedPage:{ar:'غير متاح: هذه الصفحة خارج صلاحيات هذا الحساب.',en:'Not available: this page is outside this account’s permissions.'},
+  /* 2026-12-23 FE stage 2 (DECISIONS-FE §4.3, §5.2; Appendix C §2.9, §2.10, C-12; owner "approved for FE only. Stop after its gate and
+     wait."): the two writes' own words. A refusal by the role: feNoAction, feNotDept (by the teacher's own gender); a field: feNeed,
+     feVisitDay (chkExamDate's form); a saved visit: feVisitSaved, the toast's fallback form (who receives a visit on the connected
+     platform is not decided, the manual's M8); the report's text: savedLocal, the school's and the parent's word. Was: none. */
+  feNoAction:{ar:'غير متاح: هذا الإجراء خارج صلاحيات هذا الحساب.',en:'Not available: this action is outside this account’s permissions.'},
+  feNotDept:{ar:'غير متاح: هذا المعلّم ليس في قسمك.',arF:'غير متاح: هذه المعلّمة ليست في قسمك.',en:'Not available: this teacher is not in your department.'},
+  feNeed:{ar:'هذا الحقل مطلوب.',en:'This field is required.'},
+  feVisitDay:{ar:'تاريخ الزيارة: يوم دراسي من {s} حتى {e}',en:'Visit date: a school day from {s} to {e}'},
+  feVisitSaved:{ar:'حُفظت الزيارة · هذه الجلسة فقط',en:'Visit saved · this session only'},
+  savedLocal:{ar:'حُفظ محليًا',en:'Saved locally'},
+  /* 2026-12-23 FE stage 2 (Appendix C §2.11, T2-1, T2-2): the student's page: the earlier record in the subject (its chart's spoken
+     name, the terms, this year), the earlier teachers' notes, the health marker, the missing figure's spoken word (the school's
+     notOnFile), and the line under the name when a head opens a student outside their own sections (sheetRO's form). Was: none. */
+  feHist:{ar:'السجل السابق في المادة',en:'Earlier record in the subject'},
+  feNoHist:{ar:'لا سجل سابق في هذه المادة',en:'No earlier record in this subject'},
+  feNotSubject:{ar:'غير متاح: سجل هذه المادة خارج صلاحيات هذا الحساب.',en:'Not available: this subject’s record is outside this account’s permissions.'},
+  feChartOf:{ar:'درجات {n} في {s} حسب الفصل',en:'{n}’s {s} grades by term'},
+  feTermN:{ar:'الفصل {n}',en:'Term {n}'},
+  feThisYear:{ar:'العام الحالي',en:'This year'},
+  feOldNotes:{ar:'ملاحظات المعلّمين السابقين',en:'Earlier teachers’ notes'},
+  feNoteShow:{ar:'عرض الملاحظة',en:'Show note'},
+  feNoteHide:{ar:'إخفاء الملاحظة',en:'Hide note'},
+  feNoOldNotes:{ar:'لا ملاحظات سابقة',en:'No earlier notes'},
+  feAlert:{ar:'يوجد تنبيه صحي، راجع الإدارة',en:'Health alert: see the school administration'},
+  notOnFile:{ar:'غير مُسجّل',en:'Not on file'},
+  feSheetDept:{ar:'للاطلاع فقط، في مادة القسم.',en:'View only, in the department’s subject.'},
+  /* 2026-12-23 FE stage 2 (Appendix C §2.2, §2.8, §2.11, T2-3 to T2-8): the head of department's area: the menu's group and its four
+     pages, their heads and lists, the visit's form, and «تأكيد», the designed dialog's word where its action has none of its own
+     (the school's). feHeadView follows the head's gender. Was: none. */
+  feNavDept:{ar:'القسم',en:'Department'},
+  feNavMine:{ar:'قسمي',en:'My department'},
+  feNavSubject:{ar:'المادة في المدرسة',en:'Subject across the school'},
+  feNavVisits:{ar:'الزيارات الصفّية',en:'Classroom visits'},
+  feNavReport:{ar:'التقرير السنوي للقسم',en:'Annual department report'},
+  feDeptOf:{ar:'قسم {s}',en:'{s} department'},
+  feSubjectIn:{ar:'{s} في المدرسة',en:'{s} across the school'},
+  feDeptTasks:{ar:'مهام القسم',en:'Department tasks'},
+  feDeptPeople:{ar:'معلّمو القسم',en:'Department teachers'},
+  feDeptAlone:{ar:'لا يضم القسم معلّمين آخرين',en:'The department has no other teachers'},
+  feVisitsN:{ar:'الزيارات',en:'Visits'},
+  feNotTaught:{ar:'لا تُدرَّس المادة في هذه الشعبة',en:'The subject is not taught in this section'},
+  feNoVisits:{ar:'لا زيارات مسجّلة',en:'No visits recorded'},
+  feVisitNew:{ar:'تسجيل زيارة صفّية',en:'Record a classroom visit'},
+  feVisitNotes:{ar:'ملاحظات التوجيه',en:'Guidance notes'},
+  feVisitDemo:{ar:'تحفظ النسخة التجريبية الزيارة في هذه الجلسة فقط.',en:'The demo saves the visit in this session only.'},
+  feResults:{ar:'النتائج حسب الشعبة',en:'Results by section'},
+  feCompetence:{ar:'كفاءة المعلّمين',en:'Teachers’ competence'},
+  feNoEvals:{ar:'لا تقييمات معتمدة',en:'No approved evaluations'},
+  feHeadView:{ar:'رأي رئيس القسم',arF:'رأي رئيسة القسم',en:'Head of department’s opinion'},
+  feTeacher:{ar:'المعلّم',arF:'المعلّمة',en:'Teacher'}, // the word beside a teacher's own name, by that person's gender (the report's cell label on a phone); a column's head stays `teacher`
+  confirm:{ar:'تأكيد',en:'Confirm'},
 };
 function t(k,g){ const e=T[k]; return e ? (g==='f'&&DB.lang==='ar'&&e.arF?e.arF:e[DB.lang]) : k; }
 
@@ -6177,6 +6285,49 @@ const Q={
       items.push({cat:e.categoryId,score:sId==null?null:sc(Q.examMark(e.id,sId)),max:e.max}); });
     return items;
   },
+  /* ===== §fe reads: 2026-12-23 FE stage 2 (DECISIONS-FE §4.3, §5.2; Appendix B §4.3; Appendix C §4.1) =====
+     The one way a row of this portal's restricted block (SAMPLE_FE) reaches a screen. Each read asks feCan first (§fe) and answers
+     {ok:false, reason:'perm'} to anyone else, an unknown id included; no answer carries a restricted row's own id, and none is kept in
+     DB. The connected platform enforces the same rows on the server.
+     · feSubjectHistory(studentId, subjectId) → {ok, terms, notes}. terms: the two school years before this one, oldest first, one
+       {year, term, score} for each term of a year the record holds (score null: no figure on file); [] when no past term has a figure
+       in the subject. notes: the past years' notes in the subject, newest first, {year, authorId, comment} (Q419 (a): this year's
+       notes are not among them). A teacher: the subject they teach the student's section; a head: the department's subject, for any
+       student of the school. Backend: GET /students/:id/subjects/:sub/history
+     · feHealthMarker(studentId) → {ok, alert}: whether there is an alert, and nothing about it (Q414). A teacher: the students of
+       their own sections; a head: any student of the school. Backend: GET /students/:id/health/marker
+     · feDeptTeachers() → {ok, rows:[{personId, sections, visits}]}: the department's other teachers, each with the sections where they
+       teach its subject and the number of the head's recorded visits. Backend: GET /departments/me/teachers
+     · feDeptSubject() → {ok, subjectId, rows:[{sectionId, teacherId, taught, students:[{studentId, grade}]}]}: every section of the
+       school, its students' grade in the department's subject (null: none yet); taught false: the section does not take the subject.
+       Backend: GET /departments/me/sections
+     · feClassVisits() → {ok, rows:[{date, teacherId, sectionId, notes, sample}]}: the visits the signed-in head recorded, newest first
+       (sample false: recorded in this session). Backend: GET /departments/me/visits
+     · feDeptReport() → {ok, year, text, own, results:[{sectionId, teacherId, students, avg}]}: this year's report: the head's text (own
+       true: saved in this session) and each section's results. Backend: GET /departments/me/report?year= */
+  feSubjectHistory(studentId,subjectId){
+    if(!feCan('feSubjectHistory',studentId,subjectId)) return FE_PERM();
+    const now=feYearNow(), rows=SAMPLE_FE.termResults.filter(r=>r.studentId===studentId&&r.academicYear<now);
+    const score=(y,n)=>{ const r=rows.find(x=>x.academicYear===y&&x.term===n), m=r&&r.results.find(x=>x.subjectId===subjectId); return m&&Number.isFinite(m.score)?m.score:null; };
+    const terms=[...new Set(rows.map(r=>r.academicYear))].sort().slice(-2).flatMap(y=>[1,2].map(n=>({year:y,term:n,score:score(y,n)})));
+    const notes=SAMPLE_FE.yearComments.filter(c=>c.studentId===studentId&&c.subjectId===subjectId&&c.academicYear<now)
+      .sort((a,b)=>a.academicYear<b.academicYear?1:a.academicYear>b.academicYear?-1:0).map(c=>({year:c.academicYear,authorId:c.authorId,comment:c.comment}));
+    return {ok:true,terms:terms.some(x=>x.score!=null)?terms:[],notes};
+  },
+  feHealthMarker(studentId){ if(!feCan('feHealthMarker',studentId)) return FE_PERM(); return {ok:true,alert:SAMPLE_FE.healthAlerts.includes(studentId)}; },
+  feDeptTeachers(){ if(!feCan('feDeptTeachers')) return FE_PERM(); const sub=feHeadSub(), vis=Q.feClassVisits().rows;
+    return {ok:true,rows:feDeptOthers().map(x=>({personId:x.id,sections:feTaught(x.id,sub),visits:vis.filter(v=>v.teacherId===x.id).length}))}; },
+  feDeptSubject(){ if(!feCan('feDeptSubject')) return FE_PERM(); const sub=feHeadSub();
+    return {ok:true,subjectId:sub,rows:DB.classes.map(c=>{ const a=c.subjects.find(x=>x.subjectId===sub);
+      return {sectionId:c.id,teacherId:a?a.teacherId||null:null,taught:!!a,students:a?Q.classStudents(c.id).map(s=>({studentId:s.id,grade:Q.studentSubjectPct(s,sub)})):[]}; })}; },
+  feClassVisits(){ if(!feCan('feClassVisits')) return FE_PERM(); const id=me().id;
+    const row=(v,sample)=>({date:v.date,teacherId:v.teacherId,sectionId:v.sectionId,notes:v.notes,sample});
+    const rows=(DB.feVisitsNew||[]).filter(v=>v.headId===id).reverse().map(v=>row(v,false)).concat(SAMPLE_FE.classVisits.filter(v=>v.headId===id).map(v=>row(v,true)));
+    return {ok:true,rows:rows.map((r,i)=>[r,i]).sort((a,b)=>a[0].date<b[0].date?1:a[0].date>b[0].date?-1:a[1]-b[1]).map(x=>x[0])}; },
+  feDeptReport(){ if(!feCan('feDeptReport')) return FE_PERM(); const id=me().id, sub=feHeadSub(), year=feYearNow(), mine=(DB.feDeptText||{})[id];
+    const r=SAMPLE_FE.deptReports.find(x=>x.headId===id&&x.academicYear===year);
+    return {ok:true,year,text:mine!=null?mine:r?r.summary:'',own:mine!=null,
+      results:DB.classes.filter(c=>c.subjects.some(x=>x.subjectId===sub)).map(c=>({sectionId:c.id,teacherId:c.subjects.find(x=>x.subjectId===sub).teacherId||null,students:Q.classStudents(c.id).length,avg:Q.subjectAvg([c.id],sub)}))}; },
 };
 
 
@@ -6195,7 +6346,7 @@ function setSession(role,id){
   toast(DB.lang==='ar'?'مرحباً '+u.name:'Welcome \u2068'+personName(u)+'\u2069'); return true;
 }
 
-function logout(){ msgComposeReset(); DB.ui.msgBcDraft=''; DB.ui.msgFrom=null; DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; navOut(); render(); } // the drawer never survives a sign-out; 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6; T-07): nor a broadcast draft, nor (§4.7) msgOpenPersonFrom's origin. Backend: none — per-device view. 2026-11-13 teacher pass P7 (DECISIONS-P7 §2; owner: back never leaves the portal): navOut — inside the ⏻ tap the current entry becomes a signed-out guard with the sign-in screen above it (§nav). Backend: none — per-device view.
+function logout(){ msgComposeReset(); feSignOut(); DB.ui.msgBcDraft=''; DB.ui.msgFrom=null; DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; navOut(); render(); } // the drawer never survives a sign-out; 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6; T-07): nor a broadcast draft, nor (§4.7) msgOpenPersonFrom's origin. Backend: none — per-device view. 2026-11-13 teacher pass P7 (DECISIONS-P7 §2; owner: back never leaves the portal): navOut — inside the ⏻ tap the current entry becomes a signed-out guard with the sign-in screen above it (§nav). Backend: none — per-device view. 2026-12-23 FE stage 2: feSignOut: nor what a head typed on the department's pages (§fe)
 
 function me(){
   const cu=DB.currentUser; if(!cu)return null;
@@ -8127,6 +8278,33 @@ const A={
     DB.units.push({id:uid('u'),lessons:[],...o});
     closeModal(); toast(t('saved'));
   },
+  /* ===== §fe writes: 2026-12-23 FE stage 2 (DECISIONS-FE §4.3, §5.2; Appendix B §4.3; Appendix C T2-7, T2-8) =====
+     A head of department's two writes, for this session only. Each asks feCan first: a refusal by the role shows its words, answers
+     {ok:false, reason:'perm'} and changes nothing. A refused field answers {ok:false, reason:'invalid', fields} (field → its line's
+     key) and changes nothing: the screen shows each line under its field. Both are in SES_WRITES (§session changed).
+     · feAddClassVisit(teacherId, {sectionId, notes, date?}): a visit to another teacher of the head's own department, in a section
+       where that teacher teaches the subject; date: a school day of this school year up to today (none given: today); notes: required.
+       Kept in DB.feVisitsNew, read back by Q.feClassVisits. Backend: POST /departments/me/visits
+     · feSaveDeptReport(text): the head's own text of this year's report, required. Kept in DB.feDeptText[the head], read back by
+       Q.feDeptReport. The text already saved, saved again while a notice still stands (a second press of «حفظ»), answers ok and
+       says nothing more; later, the notice says it is saved again.
+       Backend: PUT /departments/me/report */
+  feAddClassVisit(teacherId,o){
+    if(!requireRole('teacher')||!feCan('feAddClassVisit',teacherId)){ toast(feNoVisit(teacherId),'err'); return FE_PERM(); }
+    o=o||{}; const date=o.date===undefined?TODAY:o.date, notes=typeof o.notes==='string'?o.notes.trim():'', fields={};
+    if(!date) fields.date='feNeed'; else if(typeof date!=='string'||!isSchoolDay(date)||date<feVisitFrom()||date>TODAY) fields.date='feVisitDay';
+    if(!feTaught(teacherId,feHeadSub()).includes(o.sectionId)) fields.sectionId='feNeed';
+    if(!notes) fields.notes='feNeed';
+    if(Object.keys(fields).length) return {ok:false,reason:'invalid',fields};
+    (DB.feVisitsNew||(DB.feVisitsNew=[])).push({headId:me().id,teacherId,sectionId:o.sectionId,subjectId:feHeadSub(),date,notes,at:CLOCK.at()});
+    DB.ui.feVisit=null; closeModal(); toast(t('feVisitSaved'),'info',6000); return {ok:true};
+  },
+  feSaveDeptReport(text){
+    if(!requireRole('teacher')||!feCan('feSaveDeptReport')){ toast(t('feNoAction'),'err'); return FE_PERM(); }
+    const v=typeof text==='string'?text.trim():''; if(!v) return {ok:false,reason:'invalid',fields:{text:'feNeed'}};
+    const own=DB.feDeptText||(DB.feDeptText={}), same=own[me().id]===v;
+    own[me().id]=v; DB.ui.feRep=null; render(); if(!same||!document.querySelector('#toasts .toast')) toast(t('savedLocal')); return {ok:true};
+  },
 };
 
 /* ===== §session changed — 2026-11-13 teacher pass P8 (DECISIONS-P8 §5; owner: plan.md §I as revised) — whether this page
@@ -8140,6 +8318,8 @@ const A={
    deleteExam, addAnnouncementToClasses, deleteMaterial ({ok:true}); attachScanRecord (answers the record's key, null when
    refused); attachStudyAid, addMaterial, renameMaterial (the lesson's materials changed — attachStudyAid answers
    {ok:true} also when the sample was already there, and the other two answer nothing either way).
+   2026-12-23 FE stage 2 (DECISIONS-FE §4.3; Appendix B §4.3): 24 with a head of department's two writes, feAddClassVisit and
+   feSaveDeptReport ({ok:true}). Was: 22.
    Not wrapped: the read receipts (markRead, markAllRead, markThreadRead); the members used before a sign-in
    (requestPasswordReset, verifyStaffCode, matchStaffCivilId, completeStaffActivation, setStaffPassword); the members that
    record nothing (reportBlockedMessage, generateStudyAids); the school's members, refused to a teacher (requireRole('admin'):
@@ -8153,7 +8333,8 @@ const SES_WRITES={ // member → how its success shows (0: the answer is {ok:tru
   sendMessage:0, sendNewMessage:0, startConversation:0, msgEdit:0, msgDelete:0, reportMessage:0, broadcastToSection:0,
   setGrade:0, setExamMark:0, setGradeCategories:0, setAttendance:0, setAttendanceMany:0,
   addAssignment:{own:1}, deleteAssignment:0, addExam:{own:1}, deleteExam:0, addAnnouncementToClasses:0, deleteMaterial:0,
-  attachScanRecord:{ok:r=>r!=null}, attachStudyAid:{fp:sesMats}, addMaterial:{fp:sesMats}, renameMaterial:{fp:sesMats}
+  attachScanRecord:{ok:r=>r!=null}, attachStudyAid:{fp:sesMats}, addMaterial:{fp:sesMats}, renameMaterial:{fp:sesMats},
+  feAddClassVisit:0, feSaveDeptReport:0 // 2026-12-23 FE stage 2 (§fe writes). Was: the 22 above
 };
 /* 2026-11-13 teacher pass P8 review (DECISIONS-P8 §4, §5, §8) — the wrappers are installed one by one through sesWrap, not by a loop over A[k]: the
    manual's checker (tools/manualqa.mjs) reads static A.x members only. The same 22 members, the same behaviour (a member
@@ -8189,6 +8370,8 @@ A.attachScanRecord=sesWrap(A.attachScanRecord,SES_WRITES.attachScanRecord);
 A.attachStudyAid=sesWrap(A.attachStudyAid,SES_WRITES.attachStudyAid);
 A.addMaterial=sesWrap(A.addMaterial,SES_WRITES.addMaterial);
 A.renameMaterial=sesWrap(A.renameMaterial,SES_WRITES.renameMaterial);
+A.feAddClassVisit=sesWrap(A.feAddClassVisit,SES_WRITES.feAddClassVisit);
+A.feSaveDeptReport=sesWrap(A.feSaveDeptReport,SES_WRITES.feSaveDeptReport);
 /* ===== §session changed end ===== */
 
 /* 2026-11-12 teacher pass P5 (DECISIONS-P5 §1, §5; T-10) — the demo holds no real file, so every download saves a stand-in
@@ -8249,7 +8432,14 @@ let MODAL=null;
 
 function openModal(title,bodyHtml,desc){ MODAL={title,bodyHtml,desc:desc||null}; render(); } // 2026-11-13 teacher pass P8 review (DECISIONS-P8 §1, §5): desc — the id of the text that describes the dialog (aria-describedby; the leave notice). Backend: none — per-device view.
 
-function closeModal(){ MODAL=null; render(); }
+/* 2026-12-23 FE stage 2 (Appendix C T2-7): feDlgOff (§fe): a visit's form closed by the person («إلغاء», the ✕, Escape, the page behind it)
+   drops what it held, as every form here. Any other dialog closed, the leave notice first of all, leaves the draft as it is, as does a back
+   or a change of page (neither comes through here): its typed notes stay for the notice and the next opening. The dialog's own kind
+   (MODAL.fe) tells them apart. Was: MODAL=null; render() */
+/* 2026-12-23 FE stage 2 (the fresh review of the parent's and the district's stage 2, finding 2): the backdrop closes a dialog on a single
+   press alone (render()'s .modal-bg: event.detail<2). The second press of a quick pair on the button that opened a dialog fell on the
+   backdrop and shut it unread. Was: any press on the backdrop */
+function closeModal(){ const kind=MODAL&&MODAL.fe; MODAL=null; feDlgOff(kind); render(); }
 
 /* ===== §dialog — 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-05, T-08) — ONE teacher dialog helper for the three dialog
    kinds: the modal (.modal — new task, new exam, announcement, weights, add / rename material, the AI viewers and chooser),
@@ -8418,6 +8608,10 @@ function navTo(v){ const d=drawerSnap(); RENDERED_VIEW=null; DB.ui.msgFrom=null;
 const NAV={ready:false,sid:'',n:0,pid:Math.random().toString(36).slice(2),depth:0,stack:[],cur:null,back:false,skip:null,t:0,pos:0,top:0,g:0,ask:false,flush:false,base:null,deadAt:null,leaving:false}; // sid = this page life (pid) + the sign-in count, so an entry left from before a reload or an earlier sign-in is never taken for one of this trail. 2026-11-13 teacher pass P8 (DECISIONS-P8 §5): pos = the current entry's place in this page life, top = this page life's last entry, g = this sign-in's guard, ask = show the leave notice once the first screen is back. Backend: none — per-device view.
 const NAV_UI=['openAssignment','openExam','subject','subjectFocus','gbClass','gbSubject','gbBreak','attClass','attDate','repStudent','covRow','annClass','cwTab','cwSec','cwStatus','msgFrom','backTo','dashSec','tdDone','tdFollowAll'];
 function navClone(v){ return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v; }
+/* 2026-12-23 FE stage 2 (DECISIONS-FE §5.2; Appendix C T2-7, T2-8; the parent's navChanged): what the leave guard protects: a change this
+   page made (SESSION_CHANGED), or text a head of department typed and has not saved (feTyped, §fe: a visit's notes, the report's text).
+   Read in navDeadPop and navPop. The typed text itself is never in a history entry (NAV_UI does not name it). Was: SESSION_CHANGED alone */
+function navChanged(){ return SESSION_CHANGED||feTyped(); }
 function navSnap(){ const o={app:'tch',sid:NAV.sid,view:DB.view,scrollY:Math.round(window.scrollY||0)}; NAV_UI.forEach(k=>{ o[k]=DB.ui[k]===undefined?null:navClone(DB.ui[k]); });
   if(o.view==='messages'&&o.msgFrom){ o.msgThread=DB.ui.openThread||null; o.msgTo=navClone(DB.ui.msgDraft)||null; } // 2026-11-13 teacher pass P7 review (DECISIONS-P7 §2): a conversation opened from a page is part of that screen (ids only). Backend: none — per-device view.
   return o; }
@@ -8545,7 +8739,7 @@ function navDeadPop(s){ const pid=navPidOf(s), b=NAV.base;
   const was=NAV.deadAt||(b&&navPidOf(b)===pid?{pid,pos:b.pos}:null), back=!(was&&was.pid===pid&&s.pos>=was.pos);
   NAV.deadAt={pid,pos:s.pos};
   if(!back) return; // a forward: nothing moves
-  if(DB.currentUser&&SESSION_CHANGED&&!NAV.leaving){ // jumped past the guard with a change on the page
+  if(DB.currentUser&&navChanged()&&!NAV.leaving){ // jumped past the guard with a change on the page (2026-12-23 FE stage 2: navChanged. Was: SESSION_CHANGED)
     if(b&&navPidOf(b)===pid){ navFirst(s.pos-b.pos,navBefore()>0); return; } // 2026-11-26 PV (DECISIONS-PV §1 stage 3; Q22): NAV.base's life — the first screen with the notice, the trail kept (above)
     navStay(); NAV.ask=navBefore()>0; navAsk(); return; } // an older life: the known limit (above)
   NAV.leaving=true; const at=pid+'#'+s.pos;
@@ -8564,8 +8758,8 @@ function navPop(e){
   if(life&&st.sid===NAV.sid&&!st.guard){ if(sk&&sk.depth===st.depth&&sk.key===navKey(st)) return; // «رجوع» has already drawn this screen
     NAV.stack[st.depth]=st; navApply(st); navAsk(); return; }
   if(life){ // the guard, or an entry of an earlier sign-in of this page life: a step out of the portal
-    if(back&&!SESSION_CHANGED){ if(!navLeave(st.pos)&&!navBottom(st.pos)) navGuardStay(); return; } // this page changed nothing: leave normally (P8 review: nothing below — the first screen on the page life's first entry; the next back is the browser's own)
-    navFirst(st.pos,back&&SESSION_CHANGED&&navBefore()>0); return; } // changed: the first screen again, with the notice; nothing below: no notice (it could not leave)
+    if(back&&!navChanged()){ if(!navLeave(st.pos)&&!navBottom(st.pos)) navGuardStay(); return; } // 2026-12-23 FE stage 2: navChanged. Was: SESSION_CHANGED. This page changed nothing: leave normally (P8 review: nothing below — the first screen on the page life's first entry; the next back is the browser's own)
+    navFirst(st.pos,back&&navChanged()&&navBefore()>0); return; } // changed (2026-12-23 FE stage 2: navChanged. Was: SESSION_CHANGED): the first screen again, with the notice; nothing below: no notice (it could not leave)
   navStay(); }
 function navInit(){ if(NAV.ready) return; NAV.ready=true;
   { const s0=history.state; NAV.base=navDeadOf(s0)?{sid:s0.sid,pos:s0.pos}:null; } // 2026-11-13 teacher pass P8 coordinator: the entry this page was reloaded onto (navDeadPop). Backend: none — per-device view.
@@ -8748,6 +8942,9 @@ const ICONS={
      gradebook's current-weight toggle, which drew U+25B4 and U+25BE. Was: none */
   plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
   chevronDown:'<path d="m6 9 6 6 6-6"/>',
+  /* 2026-12-23 FE stage 2 (the stage 1 image review): info is the parent's Lucide "info" (parent.html ICONS, byte for byte), drawn by the
+     refusal page alone (feRefused). Was: none (icon('info') fell back to the warning triangle; no other call named it) */
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
 };
 /* ===== §directional icons: ICON_DIR and icon(name,opts), one block in the five portals (PO4; owner Q364 to Q368 (a)) =====
    The one direction rule. ICON_DIR names every icon that has a start side and an end side, and says how Arabic draws it:
@@ -9883,8 +10080,10 @@ function feTchChips(){ return ['t1','t4','t5'].map(id=>(DB.teachers||[]).find(x=
    data-fe-refused="<view>": the portal's own back to the landing page (backBtn, the dashboard), one h1 (pageHead) and the line in the
    portal's own empty state; nothing of a view. teacherPortal's default draws it for an fe name it has no case for; an fe name has no
    page of its own there, so its h1 is the line itself, as the district's refusal form. Was: none (such a name drew the dashboard). */
+/* 2026-12-23 FE stage 2 (Appendix C §2.10): a head of department's page refused to anyone else keeps its own name as its h1 (as the
+   school's form). Was: the line itself for every name (no such page) */
 function feRefused(v){ return `<div data-fe-refused="${v}">${backBtn('dashboard',backLabel('dashboard'))}
-    ${pageHead(t('feRefusedPage'))}
+    ${pageHead(FE_NAV[v]?backLabel(v):t('feRefusedPage'))}
     <div class="card">${emptyState(t('feRefusedPage'),icon('info',{size:26}))}</div></div>`; }
 function authScreen(){
   const demo=APP.demo;
@@ -9971,14 +10170,17 @@ function appShell(body){
   /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-91, T-89; REPORT-P7 §9) — the lit link says so (aria-current="page", as the tab bar's lit tab); a link with
      a badge is named with the count's word after its label («الرسائل — غير مقروءة: ٢», countName; the exact count, not «٩+»).
      Backend: none — per-device view. */
+  /* 2026-12-23 FE stage 2 (DECISIONS-FE §5.2; Appendix C §2.2, T2-3): a head of department's menu ends with the group «القسم» (feNavGroups,
+     §fe). Its entries carry data-view and take their icon from FE_NAV; a student's page opened from one of them keeps that entry lit
+     (feLit). APP.nav keeps its eight rows, and everyone else's menu is drawn as before. Was: APP.navGroups alone. */
   const navLink=v=>{
-    const ic=(APP.nav.find(n=>n[0]===v)||[])[1];
+    const ic=(APP.nav.find(n=>n[0]===v)||[])[1]||FE_NAV[v];
     const bc=badgeFor(v), badge=bc?`<span class="pill num">${badgeCap(bc)}</span>`:'';
-    const active=DB.view===v || (APP.activeMap[v]||[]).includes(DB.view);
+    const active=DB.view===v || (feLit()?feLit()===v:(APP.activeMap[v]||[]).includes(DB.view));
     const label=APP.navLabel[v]?t(APP.navLabel[v]):t(v);
-    return `<button class="sb-link ${active?'on':''}"${DB.view===v?' aria-current="page"':active?' aria-current="true"':''}${bc?` aria-label="${esc(countName(label,bc,'unreadWord'))}"`:''} onclick="navTo('${v}')"><span class="ic">${icon(ic,{size:18})}</span>${label}${badge}</button>`;
+    return `<button class="sb-link ${active?'on':''}"${FE_NAV[v]?` data-view="${v}"`:''}${DB.view===v?' aria-current="page"':active?' aria-current="true"':''}${bc?` aria-label="${esc(countName(label,bc,'unreadWord'))}"`:''} onclick="navTo('${v}')"><span class="ic">${icon(ic,{size:18})}</span>${label}${badge}</button>`;
   };
-  const nav=(APP.navGroups||[{items:APP.nav.map(n=>n[0])}]).map(g=>
+  const nav=feNavGroups(APP.navGroups||[{items:APP.nav.map(n=>n[0])}]).map(g=>
     `${g.label?`<div class="sb-sec">${t(g.label)}</div>`:''}<div class="sb-grp">${g.items.map(navLink).join('')}</div>`).join('');
   /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §1; T-55, Q13 A) — the phone tab bar (student.html's .btab; CSS shows it at
      ≤860 px only). APP.bottomTabs rows [key, icon, label key, badge kind]. A tab is on as its sidebar link is (activeMap);
@@ -10037,7 +10239,7 @@ function appShell(body){
       <main id="main" class="content">${body}</main>
       ${bottomTabs}
     </div>
-  </div>${AISCAN.open?aiScanOverlay():''}${AIVIEW?aiCardsOverlay():''}${MODAL?`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalT"${MODAL.desc?` aria-describedby="${MODAL.desc}"`:''}>
+  </div>${AISCAN.open?aiScanOverlay():''}${AIVIEW?aiCardsOverlay():''}${MODAL?`<div class="modal-bg" onclick="if(event.target===this&&event.detail<2)closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalT"${MODAL.desc?` aria-describedby="${MODAL.desc}"`:''}>
     <div class="modal-h"><h3 id="modalT">${esc(MODAL.title)}</h3><button class="icon-btn" aria-label="${esc(t('close'))}" onclick="closeModal()">${icon('x',{size:16})}</button></div>
     <div class="modal-b">${MODAL.bodyHtml}</div>
   </div></div>`:''}`;
@@ -10178,7 +10380,8 @@ const APP={
     {label:'navClasses',items:['myClasses','subjects','reports']},
     {label:'navComms',items:['messages','notifications']},
   ],
-  navLabel:{dashboard:'home',myClasses:'myClasses',subjects:'curriculumMaterials',coursework:'courseworkGrading',takeAtt:'takeAtt',messages:'messages',notifications:'notifications',reports:'reports',studentsOverview:'studentSheet'},
+  navLabel:{dashboard:'home',myClasses:'myClasses',subjects:'curriculumMaterials',coursework:'courseworkGrading',takeAtt:'takeAtt',messages:'messages',notifications:'notifications',reports:'reports',studentsOverview:'studentSheet',
+    feDept:'feNavMine',feDeptSubject:'feNavSubject',feDeptVisits:'feNavVisits',feDeptReport:'feNavReport'}, // 2026-12-23 FE stage 2 (Appendix C §2.2): a head's four pages, named in the menu, the tab's title and «العودة إلى …». Was: the nine above
   // 2026-11-12 teacher pass P4 (DECISIONS-P4 §5.3): navLabel.studentsOverview names the student sheet in every «العودة إلى …» (the gradebook and Messages opened from it) — not a sidebar entry. Backend: none — per-device view.
   activeMap:{coursework:['assignment','gradebook','grading','examResults'],subjects:['subject'],reports:['studentsOverview'],myClasses:['announcements'],dashboard:['coverLesson']},
   // 2026-11-12 teacher pass P6 (DECISIONS-P6 §3; owner): activeMap.dashboard — the cover lesson page is opened from the home's cover card, so «الرئيسية» stays lit there. Backend: none — per-device view.
@@ -11728,6 +11931,8 @@ function attSetDate(v){ if(!/^\d{4}-\d\d-\d\d$/.test(v||'')) return; const c=att
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-30) — each register row's avatar takes avStyle(id): its fill plus the readable ink (avInk). Backend: none — presentational. */
 /* 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 teacher §3 Take attendance): each row's avatar letters, name and option group's
    aria-label, and «آخر من سجّل», take personName. Was: the names as written. */
+/* 2026-12-23 FE stage 2 (DECISIONS-FE §5.2, Q414; Appendix C T2-2): a student with a health alert carries the marker under the name (feMark, §fe);
+   every other row, and a section with none, is drawn as before. Was: none */
 function tchAttendance(tt){
   if(RENDERED_VIEW!=='takeAtt'&&!NAV.back){ if(!ATT_DEEP) DB.ui.attClass=null; DB.ui.attDate=TODAY; } // 2026-11-13 teacher pass P7 (DECISIONS-P7 §2): a back / forward re-applies the section and date it left (NAV.back), not the entry reset. Backend: none — per-device view.
   ATT_DEEP=false;
@@ -11740,7 +11945,7 @@ function tchAttendance(tt){
   const g=kitGenderOf(SAMPLE,tt.id), dis=x=>x?' aria-disabled="true"':'';
   const opt=(s,v,k,ic,lbl)=>`<button type="button" class="${v===k?'on-'+k:''}${pulseKey===s.id+':'+k?' att-pulse':''}" data-fk="att:${s.id}:${k}" aria-pressed="${v===k}"${c.ro?' disabled':''} onclick="DB.ui.attPulse='${s.id}:${k}';A.setAttendance('${date}','${sec.id}','${s.id}','${k}')">${icon(ic,{size:13})} ${t(lbl)}</button>`;
   const rows=stus.map(s=>{ const v=rec[s.id];
-    return `<tr><td><span class="avatar" style="${avStyle(s.id)};width:30px;height:30px;font-size:.75rem;border-radius:8px">${esc(initials(personName(s)))}</span> <b><bdi>${esc(personName(s))}</bdi></b></td>
+    return `<tr><td><span class="avatar" style="${avStyle(s.id)};width:30px;height:30px;font-size:.75rem;border-radius:8px">${esc(initials(personName(s)))}</span> <b><bdi>${esc(personName(s))}</bdi></b>${feMark(s.id)}</td>
     <td><div class="att-opt" role="group" aria-label="${esc(personName(s))}">${opt(s,v,'p','check','present')}${opt(s,v,'l','clock','late')}${opt(s,v,'a','x','absent')}</div></td></tr>`;}).join('');
   const by=reg.recordedById?Q.tch(reg.recordedById):null;
   const who=reg.recordedById?`${t('attLastBy')} <bdi>${esc(by?personName(by):'—')}</bdi>`:t('attNotYet'); // 2026-11-19 P11b (DECISIONS-P11b §1): personName. Was: by.name
@@ -11861,8 +12066,15 @@ function sheetNameBtn(s,sectionId,plain){ const sn=personName(s), nm=plain?esc(s
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-30) — the sheet head's avatar takes avStyle(id): its fill plus the readable ink (avInk). Backend: none — presentational. */
 /* 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 teacher §3 Student sheet): the h1, the avatar letters, the guardians' names and
    each «راسل ‹name›» button take personName. Was: the names as written. */
+/* 2026-12-23 FE stage 2 (DECISIONS-FE §5.2, Q414, Q415 (a), Q419 (a); Appendix C T2-1; owner "approved for FE only. Stop after its gate and
+   wait."): the health marker under the name and section lines (feMark), and at the end of each subject card the subject's earlier record
+   and the earlier teachers' notes (feSubjectPast). A head of department who opens a student outside their own sections gets feHeadSheet:
+   the department's subject card and the marker only. The card heads are level 2 for a screen reader (aria-level), since the two new
+   heads inside a card are level 3; nothing of today's sheet moves. Was: neither, and «غير متاح» for that head. Backend: the reads of §fe. */
 function tchStudentSheet(tt){
   const r=DB.ui.repStudent||{}, from=r.from&&r.from!=='studentsOverview'?r.from:'reports', back=backBtn(from,backLabel(from),'back-44');
+  feNotesReset(r.studentId);
+  if(!sheetAllowed(r.studentId,r.sectionId)&&feHeadMaySee(r)) return feHeadSheet(r,back);
   if(!sheetAllowed(r.studentId,r.sectionId)) return `${back}<h1 class="vh">${t('studentSheet')}</h1><div class="card" style="margin-top:.8rem">${emptyState(t('sheetNA'),icon('users',{size:34}))}</div>`;
   const s=Q.stu(r.studentId), cls=Q.cls(r.sectionId), ar=DB.lang==='ar';
   const reach=(role,id)=>kitActivated(SAMPLE,id)||!!Q.findThread(tt.id,role,id);
@@ -11870,7 +12082,7 @@ function tchStudentSheet(tt){
     ?`<button class="btn ${cl} btn-sm" onclick="msgOpenPersonFrom('${role}','${id}','${sid}')">${icon('message',{size:14})} <span>${t('msgPerson')} <bdi>${esc(nm)}</bdi></span></button>`
     :`<span class="small muted">${t('noLoginTag')}</span>`;
   const att=Q.attStats(cls.id,s.id);
-  const attCard=`<div class="card sheet-card"><div class="card-h"><h3>${esc(t('sheetAttIn').replace('{s}',secShort(cls)))}</h3></div>
+  const attCard=`<div class="card sheet-card"><div class="card-h"><h3 aria-level="2">${esc(t('sheetAttIn').replace('{s}',secShort(cls)))}</h3></div>
     <div class="card-pad"><div class="sheet-fig"><span class="stat-v num">${pct(att.rate)}</span><span class="small muted">${t('attRate')}</span></div>
       <div class="sheet-counts"><span class="chip chip-navy num">${t('present')}: ${N(att.p)}</span><span class="chip chip-navy num">${t('late')}: ${N(att.l)}</span><span class="chip chip-navy num">${t('absent')}: ${N(att.a)}</span></div></div></div>`;
   const subCards=tchPairs(tt.id).filter(p=>p.cls.id===cls.id).map(p=>{
@@ -11883,16 +12095,16 @@ function tchStudentSheet(tt){
       return `<tr><td><b dir="auto">${esc(a.title)}</b></td><td class="num" data-lbl="${esc(t('due'))}" style="white-space:nowrap">${D(a.due)}</td>
         <td data-lbl="${esc(t('status'))}">${pill(ts.state)}</td>
         <td class="num" data-lbl="${esc(t('score'))}">${ts.grade!=null?`${N(ts.grade)}${ts.max!=null?` / ${N(ts.max)}`:''}`:'—'}</td></tr>`; }).join('');
-    return `<div class="card sheet-card"><div class="card-h"><h3><span style="margin-inline-end:.3rem">${p.sub.icon}</span>${esc(subjectName(p.sub))}</h3>
+    return `<div class="card sheet-card"><div class="card-h"><h3 aria-level="2"><span style="margin-inline-end:.3rem">${p.sub.icon}</span>${esc(subjectName(p.sub))}</h3>
         <button class="link sheet-gb" onclick="tdFollowGb('${cls.id}','${p.sub.id}','${s.id}')">${t('gradebook')} ${chevronInline()}</button></div>
       <div class="card-pad sheet-facts">
         <div class="ctx-row"><span class="ctx-l">${t('subjectGrade')}</span><span>${avg!=null?`<span class="chip chip-gray num">${pct2(avg)}</span> <span class="chip chip-gray">${Q.gradeWord(avg)}</span>`:'—'}</span></div>
         <div class="ctx-row"><span class="ctx-l">${t('doneOfDue')}</span><span class="ctx-v num">${tallyHtml(Q.studentTaskTally(s.id,cls.id,p.sub.id))}</span></div></div>
       ${rows?`<div class="t-wrap"><table class="rep-t t-fit sheet-t"><thead><tr><th>${t('assignments')}</th><th>${t('due')}</th><th>${t('status')}</th><th>${t('score')}</th></tr></thead><tbody>${rows}</tbody></table></div>`
-        :`<div class="card-pad small muted">${t('sheetNoTasks')}</div>`}</div>`;
+        :`<div class="card-pad small muted">${t('sheetNoTasks')}</div>`}${feSubjectPast(s,p.sub)}</div>`;
   }).join('');
   const gs=Q.studentGuardians(s.id);
-  const guardCard=`<div class="card sheet-card"><div class="card-h"><h3>${ar?'أولياء الأمور':'Guardians'}</h3></div><div class="card-pad">
+  const guardCard=`<div class="card sheet-card"><div class="card-h"><h3 aria-level="2">${ar?'أولياء الأمور':'Guardians'}</h3></div><div class="card-pad">
     ${gs.length?gs.map(g=>`<div class="sheet-guard"><span class="min0"><b><bdi>${esc(personName(g))}</bdi></b><small class="muted">${esc(g.relationK?t(g.relationK):g.relation)}</small></span>${msgBtn('parent',g.id,personName(g),s.id,'btn-ghost')}</div>`).join('')
       :`<div class="small muted">${t('ctxNoGuardian')}</div>`}</div></div>`;
   return `${back}
@@ -11901,7 +12113,7 @@ function tchStudentSheet(tt){
       <span class="avatar" style="${avStyle(s.id)};width:46px;height:46px;font-size:1rem">${esc(initials(personName(s)))}</span>
       <div class="sheet-who"><h1 class="sheet-name"><bdi>${esc(personName(s))}</bdi></h1>
         <div class="small muted">${t('studentSheet')} · ${esc(clsLabel(cls.name))}</div>
-        <div class="small muted">${t('sheetRO')}</div></div>
+        <div class="small muted">${t('sheetRO')}</div>${feMark(s.id)}</div>
       ${msgBtn('student',s.id,personName(s),s.id,'btn-ghost')}
     </div></div>
   <div class="sheet-grid"><div class="sheet-main">${subCards}</div><div class="sheet-side">${attCard}${guardCard}</div></div>`;
@@ -12296,6 +12508,246 @@ function tchCoverLesson(tt){
     </div>`;
 }
 
+/* ===== §fe: the features pass, this portal's stage 2: 2026-12-23 (DECISIONS-FE §4.1, §4.3, §5.2; Appendix B §1 to §3, §4.3, §5;
+   Appendix C §4.1, T2-1 to T2-8; owner "approved for FE only. Stop after its gate and wait.") =====
+   Who may what (feCan, the one predicate every Q.fe*, A.fe*, view and menu entry asks first; FE_MAY's rows are Appendix B's):
+   · a teacher: the record of the subject they teach a student's section, and the health marker of that section's students (a section
+     only covered today is not theirs, the sheet's own rule);
+   · a head of department (a 'head' post of this school): the department's subject and the marker for any student of the school, the
+     department's four pages, and the two writes: a visit to another teacher of the department, the year's report;
+   · anyone else, an unknown name and an unknown id: nothing.
+   A refusal is always FE_PERM(): exactly {ok:false, reason:'perm'}. */
+function FE_PERM(){ return {ok:false,reason:'perm'}; }
+/* the school year now (the district's), and the first day a visit of this year can carry (its first term's start) */
+function feYearNow(){ const S=SAMPLE, sc=S.schools.find(x=>x.id===S.meta.demoSchoolId); return S.districts.find(x=>x.id===sc.districtId).academicYear; }
+function feVisitFrom(){ return SAMPLE.terms.filter(x=>x.academicYear===feYearNow()&&x.start).map(x=>x.start).sort()[0]||TODAY; }
+/* the subject of u's department (u: a teacher, the signed-in one when none is given), null when u heads none */
+function feHeadSub(u){ u=u||(requireRole('teacher')?me():null); const p=u&&SAMPLE.posts.find(x=>x.personId===u.id&&x.post==='head'&&x.schoolId===SAMPLE.meta.demoSchoolId); return p?p.subjectId:null; }
+/* the other teachers of the signed-in head's department, and the sections where a teacher teaches a subject */
+function feDeptOthers(){ const u=me(), sub=feHeadSub(); return sub?DB.teachers.filter(x=>x.subjectId===sub&&x.id!==u.id):[]; }
+function feTaught(tid,sub){ return DB.classes.filter(c=>c.subjects.some(x=>x.subjectId===sub&&x.teacherId===tid)).map(c=>c.id); }
+function feStu(id){ return typeof id==='string'?DB.students.find(x=>x.id===id)||null:null; }
+function feIsHead(u){ return !!feHeadSub(u); }
+const FE_MAY={
+  feSubjectHistory:(u,sid,sub)=>{ const s=feStu(sid); return !!s&&DB.subjects.some(x=>x.id===sub)&&(feHeadSub(u)===sub||teacherOwns(u.id,s.classId,sub)); },
+  feHealthMarker:(u,sid)=>{ const s=feStu(sid); return !!s&&(feIsHead(u)||teacherOwns(u.id,s.classId)); },
+  feDeptTeachers:feIsHead, feDeptSubject:feIsHead, feClassVisits:feIsHead, feDeptReport:feIsHead,
+  feAddClassVisit:(u,tid)=>feDeptOthers().some(x=>x.id===tid), feSaveDeptReport:feIsHead,
+  feDept:feIsHead, feDeptVisits:feIsHead // the views feDeptSubject and feDeptReport take their reads' rows above
+};
+function feCan(member,...a){ const u=requireRole('teacher')?me():null;
+  return !!u&&typeof member==='string'&&Object.prototype.hasOwnProperty.call(FE_MAY,member)&&FE_MAY[member](u,...a)===true; }
+/* a refused visit's words: a head who names a teacher of another department reads why, by that teacher's gender; anyone else the role's line */
+function feNoVisit(tid){ const p=feHeadSub()&&typeof tid==='string'&&tid!==me().id?DB.teachers.find(x=>x.id===tid):null; return p?t('feNotDept',kitGenderOf(SAMPLE,p.id)):t('feNoAction'); }
+/* text a head typed and has not saved, in this sign-in only (NAV.sid): a visit's notes (DB.ui.feVisit), the report's text (DB.ui.feRep);
+   feSignOut drops both, with the notes left open and a dialog of feDlg still on screen (its body reads the draft), and ends every notice
+   (feNoticesOff): a notice stays up to six seconds, so the next person to sign in on this page could read what the last one was told */
+function feTyped(){ const v=DB.ui.feVisit, r=DB.ui.feRep, on=x=>!!(x&&DB.currentUser&&x.sess===NAV.sid);
+  return (on(v)&&!!String(v.v.notes||'').trim())||on(r); }
+function feSignOut(){ if(MODAL&&MODAL.fe) MODAL=null; ['feVisit','feRep','feRepErr','feNotes'].forEach(k=>{ delete DB.ui[k]; }); feNoticesOff(); }
+/* the notices on screen, and what is said of them: the regions msgSay writes in outside a dialog are put anew, empty (a line it has still to
+   write, a moment after its notice, goes to the one taken away), and one it made inside a dialog goes with its words */
+function feNoticesOff(){ const w=document.getElementById('toasts'); if(w) w.textContent='';
+  ['toast-say','toast-alert'].forEach(id=>{ const e=document.getElementById(id); if(e) e.replaceWith(e.cloneNode(false)); });
+  document.querySelectorAll('.msg-say-p,.msg-say-a').forEach(e=>e.remove()); }
+/* ---- a missing figure: the agreed symbol (U+2014), heard as «غير مُسجّل», the school's feSym ---- */
+function feSym(){ return `<span aria-hidden="true">\u2014</span><span class="vh">${t('notOnFile')}</span>`; }
+/* ---- the health marker (Q414): the words and the alert icon, both in the text's own ink, and nothing about the alert; '' without one ---- */
+function feMark(sid){ const m=Q.feHealthMarker(sid); return m.ok&&m.alert?`<div class="fe-mark">${icon('alert',{size:14})}<span>${t('feAlert')}</span></div>`:''; }
+/* ---- T2-1, the student's page: the subject's earlier record and the earlier teachers' notes, at the end of the subject's card ----
+   The chart: one bar for each term of the two years before this one, oldest on the reading-start side, then this year's current grade (the
+   card's own figure); one hue, the subject's colour from the data (.subj-mark: its dark step), on a scale of 0 to 100. Every figure is
+   listed under its bar, so nothing rests on the bars or on the colour; a term with no figure has no bar and draws the symbol; with no
+   past term at all the words stand alone (no chart of one bar). The notes: a card for each past year, its whole head the button that opens
+   its text in place, named by its own words. The open notes are kept by subject and place in the list (DB.ui.feNotes: nothing of a note,
+   and never in a history entry) and start closed on every arrival. */
+function feSubjectPast(s,sub){
+  const h=Q.feSubjectHistory(s.id,sub.id), sec=(k,x)=>`<div class="fe-sec"><h3 class="fe-h3">${t(k)}</h3>${x}</div>`;
+  if(!h.ok) return sec('feHist',`<p class="fe-line">${t('feNotSubject')}</p>`);
+  const now=Q.studentSubjectPct(s,sub.id), yr=y=>`<span class="num">${N(y)}</span>`;
+  const cols=h.terms.map(x=>({lbl:`${yr(x.year)} <span>${t('feTermN').replace('{n}',N(x.term))}</span>`,v:x.score,fig:x.score!=null?pct(x.score):null})).concat({lbl:`<span>${t('feThisYear')}</span>`,v:now,fig:now!=null?pct2(now):null});
+  const chart=h.terms.length?`<div class="fe-chart" style="--n:${cols.length}">
+      <div class="fe-plot" role="img" aria-label="${esc(t('feChartOf').replace('{n}',()=>personName(s)).replace('{s}',()=>subjectName(sub)))}">${cols.map(c=>`<span class="fe-slot">${c.v!=null?`<span class="fe-bar subj-mark" style="--c:${sub.color};background:${sub.color};height:${Math.max(0,Math.min(100,c.v))}%"></span>`:''}</span>`).join('')}</div>
+      <ul class="fe-figs" role="list">${cols.map(c=>`<li><span class="fe-fig-l">${c.lbl}</span> <b class="num">${c.fig||feSym()}</b></li>`).join('')}</ul></div>`
+    :`<p class="fe-line">${t('feNoHist')}</p>`;
+  const open=(DB.ui.feNotes||{}).open||{}, ar=DB.lang==='ar', sep=ar?'، ':' · ';
+  const notes=h.notes.length?`<div class="fe-notes">${h.notes.map((n,i)=>{ const k=sub.id+'|'+i, on=!!open[k], id='fe_nt_'+sub.id+'_'+i, w=feAuthor(n.authorId), act=t(on?'feNoteHide':'feNoteShow');
+      const sch=w&&w.school?(ar?'، ':', ')+w.school:'';
+      return `<div class="fe-note"><button type="button" class="fe-note-h" data-fk="fe:nt:${k}" aria-expanded="${on}"${on?` aria-controls="${id}"`:''} onclick="feNoteToggle('${k}')">
+          <span class="fe-note-w">${yr(n.year)}${sep}${w?`<bdi>${esc(w.name)}</bdi>${esc(sch)}`:feSym()}</span> <span class="fe-note-a">${act}</span></button>
+        ${on?`<p class="fe-note-b tw-own" id="${id}"${ownAt(n.comment)}>${esc(n.comment)}</p>`:''}</div>`; }).join('')}</div>`
+    :`<p class="fe-line">${t('feNoOldNotes')}</p>`;
+  return sec('feHist',chart)+sec('feOldNotes',notes);
+}
+/* a note's author: a teacher of any school on file, with the school's name when it is not this one; null when not on file */
+function feAuthor(id){ const S=SAMPLE, p=S.teachers.find(x=>x.id===id)||S.districtContacts.find(x=>x.id===id); if(!p) return null;
+  const sc=p.schoolId!==S.meta.demoSchoolId?S.schools.find(x=>x.id===p.schoolId):null;
+  return {name:personName(p),school:sc?(DB.lang==='ar'?sc.name:(sc.nameEn||sc.name)):''}; }
+function feNotesReset(sid){ const o=DB.ui.feNotes; if(!o||o.sid!==sid||(RENDERED_VIEW!=='studentsOverview'&&!NAV.back)) DB.ui.feNotes={sid,open:{}}; }
+function feNoteToggle(k){ const o=DB.ui.feNotes; if(!o) return; o.open[k]=!o.open[k]; render(); }
+/* ---- a head of department and a student outside their own sections (Q415 (a)): the name, the section, the marker, and the department's
+   subject only: its grade and word, its earlier record and notes. No task, attendance, guardian or message of another teacher's section ---- */
+function feHeadMaySee(r){ const s=feStu(r.studentId); return !!s&&s.classId===r.sectionId&&feIsHead(me())&&feCan('feSubjectHistory',s.id,feHeadSub()); }
+function feHeadSheet(r,back){
+  const s=feStu(r.studentId), cls=Q.cls(r.sectionId), sub=Q.sub(feHeadSub()), avg=Q.studentSubjectPct(s,sub.id);
+  return `${back}
+  <div class="card detail sheet-head" style="margin-top:.8rem">
+    <div class="detail-head">
+      <span class="avatar" style="${avStyle(s.id)};width:46px;height:46px;font-size:1rem">${esc(initials(personName(s)))}</span>
+      <div class="sheet-who"><h1 class="sheet-name"><bdi>${esc(personName(s))}</bdi></h1>
+        <div class="small muted">${t('studentSheet')} · ${esc(clsLabel(cls.name))}</div>
+        <div class="small muted">${t('feSheetDept')}</div>${feMark(s.id)}</div>
+    </div></div>
+  <div class="fe-solo"><div class="card sheet-card"><div class="card-h"><h3 aria-level="2"><span style="margin-inline-end:.3rem">${sub.icon}</span>${esc(subjectName(sub))}</h3></div>
+      <div class="card-pad sheet-facts">
+        <div class="ctx-row"><span class="ctx-l">${t('subjectGrade')}</span><span>${avg!=null?`<span class="chip chip-gray num">${pct2(avg)}</span> <span class="chip chip-gray">${Q.gradeWord(avg)}</span>`:feSym()}</span></div></div>
+      ${feSubjectPast(s,sub)}</div></div>`;
+}
+/* ---- T2-3: the menu's group «القسم», for a head only: its four entries and their icons ---- */
+const FE_NAV={feDept:'users',feDeptSubject:'chart',feDeptVisits:'clipboard',feDeptReport:'book'};
+function feNavGroups(g){ return feCan('feDept')?g.concat([{label:'feNavDept',items:Object.keys(FE_NAV)}]):g; }
+/* the department's entry a student's page was opened from, '' for every other page */
+function feLit(){ const f=DB.view==='studentsOverview'&&DB.ui.repStudent?DB.ui.repStudent.from:''; return FE_NAV[f]?f:''; }
+
+/* ---- the designed dialog of the features pass (Q432 (a); Appendix C §2.8), one helper for its confirms and its forms ----
+   feDlg(kind, …args) opens the row FE_DLG[kind]; the row's function answers, at every draw:
+     title     the action's name, the dialog's title
+     text      what the demo does, in the present tense; the dialog's description (aria-describedby)
+     form      a form's fields (feField); none: a confirm, its text as the body, its focus starting on «إلغاء»
+     yes       what the button does: its write closes the dialog when it succeeds; a refused form stays open, redrawn with its lines
+     yesLabel  the button's word («تأكيد» when none)
+   It is the portal's own dialog (openModal's MODAL, §dialog): Escape, «إلغاء», the ✕ and the page behind it close it and change
+   nothing, and focus goes back to the button that opened it. Its body is drawn anew at every render, so a redraw keeps what the form
+   holds. The four confirm() prompts of this portal stay as they are. Backend: none: per-device view. */
+const FE_DLG={
+  visitNew:()=>{ const d=DB.ui.feVisit, v=d.v, e=d.err||{}, secs=feTaught(v.teacherId,feHeadSub()), opt=(id,on,w)=>`<option value="${id}"${on?' selected':''}>${esc(w)}</option>`;
+    return {title:t('feVisitNew'),text:t('feVisitDemo'),yesLabel:t('save'),yes:feVisitSave,form:
+      feField('fe_v_date',t('date'),e.date,a=>`<input type="date" id="fe_v_date" value="${esc(v.date)}" min="${feVisitFrom()}" max="${TODAY}"${a} oninput="feVisitIn('date',this.value);dateEcho(this)" onchange="feVisitIn('date',this.value);dateEcho(this)">
+        <div class="date-echo" id="fe_v_date_echo" aria-live="polite">${dateEchoTxt(v.date)}</div>`,'fe_v_date_echo')
+      +feField('fe_v_teacher',t('teacher'),'',()=>`<select id="fe_v_teacher" onchange="feVisitTeacher(this.value)">${feDeptOthers().map(x=>opt(x.id,x.id===v.teacherId,personName(x))).join('')}</select>`)
+      +feField('fe_v_section',t('attSection'),e.sectionId,a=>`<select id="fe_v_section"${a} onchange="feVisitIn('sectionId',this.value)">${secs.map(id=>opt(id,id===v.sectionId,clsLabel(Q.cls(id).name))).join('')}</select>`)
+      +feField('fe_v_notes',t('feVisitNotes'),e.notes,a=>`<textarea id="fe_v_notes" dir="auto"${a} oninput="feVisitIn('notes',this.value)">${esc(v.notes)}</textarea>`)}; }
+};
+function feDlg(kind,...args){ if(!Object.prototype.hasOwnProperty.call(FE_DLG,kind)) return; const row=()=>FE_DLG[kind](...args);
+  MODAL={fe:kind,title:row().title,desc:'feDlgT',yes:()=>row().yes(),get bodyHtml(){ return feDlgBody(row()); }}; render(); }
+function feDlgBody(c){ const btns=`<button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
+      <button class="btn btn-primary" data-fk="fe:dlg:yes" onclick="MODAL.yes()">${c.yesLabel||t('confirm')}</button></div>`;
+  return c.form?`${c.form}<div class="modal-actions ma-sticky"><p class="modal-hint ma-hint" id="feDlgT">${c.text}</p>${btns}`
+    :`<p id="feDlgT">${c.text}</p><div class="modal-actions">${btns}`; }
+/* ---- a quick pair of presses (a double click, a double tap) ---- the second one falls on what the first one drew under the finger: the page
+   behind a form just opened (it closed the form, and a note kept from before was lost), the button under a form just closed (the form
+   opened again), the next page's own back (two pages back for one press), a note just opened (closed again), the tab bar under a form just
+   saved. So on the pages and the dialogs of the features pass (feOwn) that second press does nothing, wherever the pair began or lands;
+   every other press of the portal is as it was. The second of a pair is told by the browser's own count (event.detail), and for a finger
+   also by its time and place, within half a second and a finger's width of the press before it: an iPhone counts every tap as a first one.
+   A finger's second press has a lift of its own (lifted, after the last click): the click a browser sends to a label's field, with the label's
+   own count in Firefox, has none and goes through. A key's press (detail 0) is never one. The browser counts by the computer's own
+   double-click time, which a person may set long, so a counted press is a second one within one second alone. A pair on a date field goes
+   through: the field opens the browser's own calendar, and a second press taken from it shut the calendar again. Kept, in the listeners'
+   own block: the last press's time, place, control and whether it was on one of these, and when a finger last left the screen. Backend: none: per-device view. */
+function feOwn(e){ return !!(e&&e.closest&&(e.closest('[data-fe-page],[data-fe-refused],.fe-note')||(MODAL&&MODAL.fe&&e.closest('.modal-bg')))); }
+{ let last=null, lifted=null;
+  window.addEventListener('touchend',e=>{ lifted=e.timeStamp; },{capture:true,passive:true});
+  window.addEventListener('click',e=>{ if(!e.detail) return;
+    const l=last, gap=l?e.timeStamp-l.t:Infinity, finger=lifted!==null&&e.timeStamp-lifted<500&&!(l&&lifted<=l.t), near=!!l&&Math.abs(e.clientX-l.x)<30&&Math.abs(e.clientY-l.y)<30;
+    const second=(e.detail>1&&gap<1000)||(finger&&near&&gap<500), own=feOwn(e.target)||(second&&l.own), field=second&&l.on===e.target&&e.target.type==='date';
+    last={t:e.timeStamp,x:e.clientX,y:e.clientY,own,on:e.target}; if(second&&own&&!field){ e.preventDefault(); e.stopPropagation(); } },true); }
+/* what the person's closing of a dialog of this helper drops, by its kind: the visit's form drops its own draft and nothing else */
+function feDlgOff(kind){ if(kind==='visitNew'&&DB.ui.feVisit) DB.ui.feVisit=null; }
+/* a form's field: its label, its control (ctl is given the refused state's attributes) and, when refused, the line under it */
+function feField(id,label,err,ctl,desc){ const by=[desc,err?id+'_err':''].filter(Boolean).join(' ');
+  return `<div class="field"><label for="${id}">${label}</label>${ctl((by?` aria-describedby="${by}"`:'')+(err?' aria-invalid="true"':''))}${err?feErr(id,err):''}</div>`; }
+function feErr(id,k){ return `<p class="fe-err" id="${id}_err">${icon('alert',{size:14})}<span>${t(k).replace('{s}',D(feVisitFrom())).replace('{e}',D(TODAY))}</span></p>`; }
+
+/* ---- T2-4 «قسمي»: the department's tasks (its other three pages) and its other teachers, each with their sections and the head's visits ---- */
+function feDeptPage(){
+  if(!feCan('feDept')) return feRefused('feDept');
+  const sub=subjectName(Q.sub(feHeadSub())), rows=Q.feDeptTeachers().rows;
+  const task=(v,w)=>`<button class="fe-task" data-fk="fe:go:${v}" onclick="navTo('${v}')"><span class="fe-task-ic" aria-hidden="true">${icon(FE_NAV[v],{size:18})}</span><span class="fe-task-t">${w}</span>${chevronInline()}</button>`;
+  return `<div data-fe-page="feDept">${backBtn('dashboard',backLabel('dashboard'),'back-44')}
+    ${pageHead(t('feDeptOf').replace('{s}',()=>sub))}
+    <div class="fe-stack">
+      <div class="card fe-card"><div class="card-h"><h2>${t('feDeptTasks')}</h2></div>
+        <div class="fe-list">${task('feDeptSubject',esc(t('feSubjectIn').replace('{s}',()=>sub)))+task('feDeptVisits',t('feNavVisits'))+task('feDeptReport',t('feNavReport'))}</div></div>
+      <div class="card fe-card"><div class="card-h"><h2>${t('feDeptPeople')}</h2></div>
+        ${rows.length?`<div class="fe-list">${rows.map(r=>`<div class="fe-row">${feWho(r.personId)}<div class="fe-row-m"><b class="fe-row-t"><bdi>${esc(personName(Q.tch(r.personId)))}</bdi></b>
+            <span class="fe-row-s">${r.sections.length?`<span>${r.sections.map(id=>esc(clsLabel(Q.cls(id).name))).join(DB.lang==='ar'?'، ':' · ')}</span>`:''}<span>${t('feVisitsN')}: <b class="num">${N(r.visits)}</b></span></span></div></div>`).join('')}</div>`
+          :emptyState(t('feDeptAlone'),icon('users',{size:34}))}</div>
+    </div></div>`;
+}
+function feWho(id){ const p=Q.tch(id); return `<span class="avatar" style="${avStyle(id)};width:36px;height:36px;font-size:.85rem" aria-hidden="true">${esc(initials(personName(p)))}</span>`; }
+
+/* ---- T2-5 «‹المادة› في المدرسة»: a card for every section: its teacher on a line of their own under it, its students' grade in the subject
+   and its word; each name opens the student's page (sheetOpen: the whole page for a student of the head's own sections, else the
+   department's subject only) ---- */
+function feSubjectPage(){
+  if(!feCan('feDeptSubject')) return feRefused('feDeptSubject');
+  const r=Q.feDeptSubject(), on=r.rows.filter(x=>x.taught);
+  const name=(s,cid)=>`<button class="link-btn sheet-link" data-fk="fe:stu:${s.id}" onclick="sheetOpen('${s.id}','${cid}')" aria-label="${esc(t('studentSheet'))}: ${esc(personName(s))}"><b>${esc(personName(s))}</b></button>`;
+  const row=(x,cid)=>{ const s=Q.stu(x.studentId); return `<tr><td>${name(s,cid)}</td><td data-lbl="${esc(t('subjectGrade'))}">${feGrade(x.grade)}</td></tr>`; };
+  return `<div data-fe-page="feDeptSubject">${backBtn('feDept',backLabel('feDept'),'back-44')}
+    ${pageHead(t('feSubjectIn').replace('{s}',()=>subjectName(Q.sub(r.subjectId))),[[t('phSections'),on.length],[t('students'),on.reduce((n,x)=>n+x.students.length,0)]])}
+    <p class="small muted fe-note-top">${t('demoRosterNote')}</p>
+    <div class="fe-stack">${r.rows.map(x=>{ const c=Q.cls(x.sectionId), who=x.teacherId?Q.tch(x.teacherId):null;
+      return `<div class="card fe-card"><div class="card-h"><div><h2>${esc(clsLabel(c.name))}</h2>${who?`<p class="fe-by"><bdi>${esc(personName(who))}</bdi></p>`:''}</div></div>
+        ${x.taught?`<div class="t-wrap"><table class="rep-t t-fit fe-t"><thead><tr><th>${t('name')}</th><th>${t('subjectGrade')}</th></tr></thead><tbody>${x.students.map(s=>row(s,x.sectionId)).join('')}</tbody></table></div>`
+          :`<div class="fe-body"><p class="fe-line">${t('feNotTaught')}</p></div>`}</div>`; }).join('')}</div></div>`;
+}
+function feGrade(v){ return v!=null?`<span class="chip chip-gray num">${pct2(v)}</span> <span class="chip chip-gray">${Q.gradeWord(v)}</span>`:feSym(); }
+
+/* ---- T2-6 «الزيارات الصفّية»: the head's recorded visits, newest first: the teacher, the day, the section and the notes; a sample visit and one
+   recorded in this session each carry the portal's own marker. T2-7: its form (FE_DLG.visitNew) ---- */
+function feVisitsPage(){
+  if(!feCan('feDeptVisits')) return feRefused('feDeptVisits');
+  const rows=Q.feClassVisits().rows, any=feDeptOthers().length>0;
+  return `<div data-fe-page="feDeptVisits">${backBtn('feDept',backLabel('feDept'),'back-44')}
+    ${pageHead(t('feNavVisits'),null,any?`<button class="btn btn-primary" data-fk="fe:visit:new" onclick="feVisitOpen()">${icon('plus',{size:16})} ${t('feVisitNew')}</button>`:'')}
+    ${any?'':`<p class="fe-line fe-note-top">${t('feDeptAlone')}</p>`}
+    <div class="card fe-card">${rows.length?`<div class="fe-list">${rows.map(v=>`<div class="fe-row">${feWho(v.teacherId)}<div class="fe-row-m"><div class="fe-row-h"><h2 class="fe-row-t"><bdi>${esc(personName(Q.tch(v.teacherId)))}</bdi></h2>${v.sample?smpChip():`<span class="chip mchip-sample">${t('bcNotSent')}</span>`}</div>
+          <span class="fe-row-s"><span>${D(v.date,true)}</span><span>${esc(clsLabel(Q.cls(v.sectionId).name))}</span></span>
+          <p class="fe-row-n tw-own"${ownAt(v.notes)}>${esc(v.notes)}</p></div></div>`).join('')}</div>`
+      :emptyState(t('feNoVisits'),icon('clipboard',{size:34}))}</div></div>`;
+}
+/* the form's draft (DB.ui.feVisit: this sign-in's, never in a history entry): today, the department's first other teacher and their first
+   section; a draft kept by a back is opened again as it was */
+function feVisitOpen(){ if(!feCan('feDeptVisits')||!feDeptOthers().length) return; const d=DB.ui.feVisit;
+  if(!d||d.sess!==NAV.sid){ const tid=feDeptOthers()[0].id; DB.ui.feVisit={sess:NAV.sid,v:{date:TODAY,teacherId:tid,sectionId:feTaught(tid,feHeadSub())[0]||'',notes:''},err:null}; } else d.err=null;
+  feDlg('visitNew'); }
+function feVisitIn(k,val){ const d=DB.ui.feVisit; if(d) d.v[k]=val; }
+function feVisitTeacher(id){ const d=DB.ui.feVisit; if(!d) return; const L=feTaught(id,feHeadSub()); d.v.teacherId=id; if(!L.includes(d.v.sectionId)) d.v.sectionId=L[0]||''; render(); }
+function feVisitSave(){ const d=DB.ui.feVisit; if(!d) return; const r=A.feAddClassVisit(d.v.teacherId,{date:d.v.date,sectionId:d.v.sectionId,notes:d.v.notes});
+  if(!r||r.reason!=='invalid') return; d.err=r.fields; render();
+  const el=document.getElementById({date:'fe_v_date',sectionId:'fe_v_section',notes:'fe_v_notes'}[['date','sectionId','notes'].find(k=>r.fields[k])]); if(el) el.focus(); }
+
+/* ---- T2-8 «التقرير السنوي للقسم»: the year's results by section (the figures of the portal's own reads), the teachers' competence (no approved
+   evaluation yet to show), and the head's opinion, one text saved in this session. The typed text is DB.ui.feRep only while it differs
+   from the saved one: the leave notice covers it, it stays until it is saved or the person signs out, and no marker stands over it
+   («بيانات تجريبية» and «لم يُرسل · هذه الجلسة فقط» speak of the saved text: hidden from the first letter typed) ---- */
+function feReportPage(){
+  if(!feCan('feDeptReport')) return feRefused('feDeptReport');
+  const r=Q.feDeptReport(), d=feRepDraft(); if(RENDERED_VIEW!=='feDeptReport') DB.ui.feRepErr=false;
+  const err=DB.ui.feRepErr, g=kitGenderOf(SAMPLE,me().id);
+  return `<div data-fe-page="feDeptReport">${backBtn('feDept',backLabel('feDept'),'back-44')}
+    ${pageHead(t('feNavReport'),[[t('feDeptOf').replace('{s}',()=>subjectName(Q.sub(feHeadSub())))+(DB.lang==='ar'?'، ':' · ')+t('academicYear'),N(r.year)]])}
+    <div class="fe-stack">
+      <div class="card fe-card"><div class="card-h"><h2>${t('feResults')}</h2></div>
+        <div class="t-wrap"><table class="rep-t t-fit"><thead><tr><th>${t('attSection')}</th><th>${t('teacher')}</th><th>${t('students')}</th><th>${t('avgScore')}</th></tr></thead><tbody>${r.results.map(x=>`<tr><td><b>${esc(clsLabel(Q.cls(x.sectionId).name))}</b></td>
+          <td data-lbl="${esc(t('feTeacher',kitGenderOf(SAMPLE,x.teacherId)))}">${x.teacherId?`<bdi>${esc(personName(Q.tch(x.teacherId)))}</bdi>`:feSym()}</td><td data-lbl="${esc(t('students'))}"><span class="num">${N(x.students)}</span></td><td data-lbl="${esc(t('avgScore'))}">${feGrade(x.avg)}</td></tr>`).join('')}</tbody></table></div>
+        <p class="small muted fe-foot">${t('demoRosterNote')}</p></div>
+      <div class="card fe-card"><div class="card-h"><h2>${t('feCompetence')}</h2></div><div class="fe-body"><p class="fe-line">${t('feNoEvals')}</p></div></div>
+      <div class="card fe-card"><div class="card-h"><h2>${t('feHeadView',g)}</h2>${d?'':r.own?sesChip():r.text?smpChip():''}</div>
+        <div class="fe-body"><div><textarea class="inp fe-ta" id="fe_rep" data-fk="fe:rep:text" dir="auto" aria-label="${esc(t('feHeadView',g))}"${err?' aria-invalid="true" aria-describedby="fe_rep_err"':''} oninput="feRepIn(this.value)">${esc(d?d.text:r.text)}</textarea>${err?feErr('fe_rep','feNeed'):''}</div>
+          <div class="fe-act"><button class="btn btn-primary" data-fk="fe:rep:save" onclick="feRepSave()">${t('save')}</button></div></div></div>
+    </div></div>`;
+}
+function feRepDraft(){ const d=DB.ui.feRep; return d&&d.sess===NAV.sid?d:null; }
+function feRepIn(v){ const r=Q.feDeptReport(); if(!r.ok) return; DB.ui.feRep=v===r.text?null:{sess:NAV.sid,text:v};
+  const f=document.getElementById('fe_rep'), c=f&&f.closest('.fe-card').querySelector('.card-h .mchip-sample'); if(c) c.style.visibility=DB.ui.feRep?'hidden':''; }
+/* the refused line is taken away before the write, whose own redraw then shows a text saved after a refusal with no line under it */
+function feRepSave(){ const el=document.getElementById('fe_rep'); DB.ui.feRepErr=false; const r=A.feSaveDeptReport(el?el.value:'');
+  if(!r||r.reason!=='invalid') return; DB.ui.feRepErr=true; render(); const f=document.getElementById('fe_rep'); if(f) f.focus(); }
+/* ===== §fe end ===== */
+
 function teacherPortal(){
   const tt=me();
   switch(DB.view){
@@ -12314,6 +12766,11 @@ function teacherPortal(){
     case 'announcements':return tchAnnouncements(tt);
     case 'assignment':return tchAssignment(tt);
     case 'coverLesson':return tchCoverLesson(tt); // 2026-11-12 teacher pass P6 (DECISIONS-P6 §3; owner): the cover lesson page (covOpen). Backend: none — per-device view.
+    /* 2026-12-23 FE stage 2 (Appendix C T2-4 to T2-8): a head of department's pages (§fe; each refuses anyone else). Was: none */
+    case 'feDept':return feDeptPage();
+    case 'feDeptSubject':return feSubjectPage();
+    case 'feDeptVisits':return feVisitsPage();
+    case 'feDeptReport':return feReportPage();
     default:return /^fe[A-Z][A-Za-z0-9]*$/.test(DB.view)?feRefused(DB.view):tchDashboard(tt); // 2026-12-20 FE stage 1 (Appendix B §5 item 3, §10 B-25): an fe name with no case here (a member name such as feFileList, another portal's view) draws the refusal form, for every account; any other name draws the dashboard as before. Was: default:return tchDashboard(tt);
   }
 }

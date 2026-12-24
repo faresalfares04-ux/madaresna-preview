@@ -1075,6 +1075,34 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 /* 2026-12-23 FE stage 1, the image review (D7): on the phone every document row has one layout, the name and its dates on the first line, the
    state and «عرض» on the second, at its two ends. Was: the state and the button wrapped by each row's own words */
 @media(max-width:640px){.fe-docs .fe-doc-id{flex-basis:100%}.fe-docs .fe-doc .btn{margin-inline-start:auto}}
+/* 2026-12-23 FE stage 2 (DECISIONS-FE §5.2; Appendix C G2-1, G2-2; owner Q397 (a), Q408 (a)): the issued documents under the current year's
+   results, one layout at every width (the words, then «عرض» at the end of the line), and a document's page: the print button and the state
+   above the sheet, whose own look is the shared block's (docSheet). The year after the list keeps the line above it. The missing symbol on
+   the paper takes the paper's ink, so it prints dark in every theme. Was: none */
+.fe-issued{margin-top:1.2rem}
+.fe-issued+.fe-year{border-top:1px solid var(--line-2);margin-top:1rem;padding-top:1rem}
+.fe-iss{display:flex;align-items:center;gap:.5rem .8rem;padding:.75rem 0;border-top:1px solid var(--line-2)}
+.fe-iss:first-child{border-top:0;padding-top:.2rem}
+.fe-iss:last-child{padding-bottom:.2rem}
+.fe-iss .fe-doc-id{flex:1 1 0}
+.fe-iss .btn{flex:none}
+.fe-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .8rem;margin:0 0 1.1rem}
+/* the transcript's years set the same columns on the paper too (D12's rule), so a term reads against the one above it; a grade word stays
+   whole (.fe-nw). Was: each year's table with its own widths from its words, the terms of two years a step apart */
+.fe-scr{table-layout:fixed}
+.fe-scr th:first-child{width:40%}
+@media(max-width:760px){.fe-iss .btn,.fe-tools .btn{min-height:44px}}
+/* 2026-12-23 FE stage 2, the review (finding 5): on a phone «رجوع» (the refusal's too), the crumbs above it and the child switcher are targets
+   of 44 px too, on FE's pages alone; «أبنائي», a short word, is made wide enough by padding its margin takes back, so nothing moves. Was: 31,
+   22 and 31 px high, «أبنائي» 29 px wide */
+@media(max-width:760px){[data-fe-page] .cvx-back,[data-fe-refused] .cvx-back{min-height:44px}
+  [data-fe-page] .crumb{display:inline-flex;align-items:center;min-height:44px}
+  [data-fe-page] .crumb:first-child{padding-inline:calc(.2rem + 8px);margin-inline:-8px}
+  [data-fe-page] .fe-head .seg button{min-height:44px}}
+/* 2026-12-23 FE stage 2, the review (finding 4, here too): the control a back gives the focus to (feBack) stands clear of the top bar and the
+   tab bar, for the browser's own scroll to a focused control reads this margin. Was: on a phone it could stand under the tab bar, as the
+   fourth personal document's «عرض» did */
+[data-fe-fk]{scroll-margin-block:5rem}
 /* ===== §fe css end ===== */
 /* performance — subject progress bars (FIXED subject colours, single-sourced) */
 .psubj-list{display:flex;flex-direction:column;gap:.9rem}
@@ -1719,7 +1747,9 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
   .cv-thread{grid-template-columns:1fr}
   .cvx-rail{display:none}
 }
-@media print{.sidebar,.topbar,.no-print{display:none!important}.content{padding:0;max-width:none}.card{box-shadow:none}}
+/* 2026-12-23 FE stage 2: the phone's tab bar and its unread count stay off the paper, as in the district (a document is printed from its page).
+   Was: .sidebar,.topbar,.no-print alone */
+@media print{.sidebar,.topbar,.btab,.no-print{display:none!important}.content{padding:0;max-width:none}.card{box-shadow:none}}
 /* §edit/delete — declared at the END of the sheet on purpose: `.bubble-msg.gone` and
    `.bubble-msg.editing` are the same specificity as `.bubble-msg.me`, so source order is what
    decides, and anything placed earlier would silently lose. Borders use currentColor so the same
@@ -4941,7 +4971,7 @@ function setSession(role,id){
   toast(DB.lang==='ar'?'مرحباً '+u.name:'Welcome \u2068'+personName(u)+'\u2069'); return true;
 }
 
-function logout(){ msgComposeReset(); feSignOut(); DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; navOut(); render(); } // the drawer and the account menu never survive a sign-out. 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q23): navOut — inside the sign-out tap (all three buttons: the sidebar's, the account menu's and the settings page's «تسجيل الخروج») the current entry becomes a signed-out guard and the sign-in screen goes above it, as the student's ST and the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step. Backend: none — per-device view. 2026-12-20 FE stage 1 (§fe; the owner's Q393 note): feSignOut drops FE's screen state (the update form's typed values, the document shown, the document picked, the form's error), so nothing restricted and nothing typed survives the sign-in boundary. Was: none.
+function logout(){ msgComposeReset(); feSignOut(); DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; noticesEnd(); navOut(); render(); } // 2026-12-23 FE stage 2 (FE-D22): noticesEnd, every notice ends with the sign-out. Was: a notice stayed for its time on the sign-in page. // the drawer and the account menu never survive a sign-out. 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q23): navOut — inside the sign-out tap (all three buttons: the sidebar's, the account menu's and the settings page's «تسجيل الخروج») the current entry becomes a signed-out guard and the sign-in screen goes above it, as the student's ST and the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step. Backend: none — per-device view. 2026-12-20 FE stage 1 (§fe; the owner's Q393 note): feSignOut drops FE's screen state (the update form's typed values, the document shown, the document picked, the form's error), so nothing restricted and nothing typed survives the sign-in boundary. Was: none.
 
 function me(){
   const cu=DB.currentUser; if(!cu)return null;
@@ -6514,9 +6544,18 @@ function toast(msg,kind,ms){
   w.appendChild(el); setTimeout(()=>el.remove(),ms||2600);
   msgSay(msg,kind==='err',ms); // §toasts: read out as well — polite, an error assertive (msgSay, §attachments block)
 }
+/* 2026-12-23 FE stage 2, the review (DECISIONS-FE FE-D22; the school's noticesEnd, by convention): the sign-out ends every notice of the
+   page, whatever feature raised it, not only FE's: the shown ones (#toasts) and their spoken copies (#toast-say, #toast-alert and the two
+   regions msgSay makes inside a dialog). Each region is put back empty as a new element, so a line msgSay still has to add (60 ms after its
+   notice, in the gated §attachments block) goes nowhere. A notice is for the account that was signed in, and some name a person or a
+   document. Was: none, a notice stayed for its time on the sign-in page. Backend: none (per-device view) */
+function noticesEnd(){ document.querySelectorAll('#toasts > *').forEach(e=>e.remove()); document.querySelectorAll('#toast-say,#toast-alert,.msg-say-p,.msg-say-a').forEach(e=>e.replaceWith(e.cloneNode(false))); }
 
 let MODAL=null;
 
+/* 2026-12-23 FE stage 2 (the fresh review of the parent's and the district's stage 2, finding 2): the backdrop closes a dialog on a single
+   press alone (render()'s .modal-bg: event.detail<2). The second press of a quick pair on the button that opened a dialog fell on the
+   backdrop and shut it unread. Was: any press on the backdrop */
 function closeModal(){ const ask=!!(MODAL&&MODAL.desc); MODAL=null; render(); if(ask&&DB.currentUser) drawerArrive(); } // 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q22): when the leave notice closes («إلغاء», its close button, Escape or the backdrop) focus goes to the page's main heading (drawerArrive, the gated §drawer block's own, only called), never the page body, as the student's ST. Was: MODAL=null; render(). Backend: none — per-device view.
 
 /* ===== §nav — 2026-11-23 PA (DECISIONS-PA §1 stage 4; plan §1.2, §3; Q15–Q23) — browser history for this single-page app, built new.
@@ -6573,14 +6612,14 @@ function closeModal(){ const ask=!!(MODAL&&MODAL.desc); MODAL=null; render(); if
    no entry, no guard, no notice, and «رجوع» opened its page by setView.
    Backend: none — per-device view (history entries are UI state on this device; nothing is sent, no Q/A seam, no clock). ===== */
 const NAV={ready:false,sid:'',n:0,pid:Math.random().toString(36).slice(2),depth:0,stack:[],cur:null,skip:null,t:0,pos:0,top:0,g:0,ask:false,base:null,deadAt:null,leaving:false}; // the teacher's NAV without back and flush: sid = this page life (pid) + the sign-in count, so an entry left from before a reload or an earlier sign-in is never taken for one of this trail; pos = the current entry's place in this page life, top = this page life's last entry, g = this sign-in's guard, ask = show the leave notice once the first screen is back, base = the entry this page was reloaded onto (navInit), deadAt = the last earlier-life entry stood on, leaving = a leave under way. Backend: none — per-device view.
-const NAV_UI=['childId','subjectKey','convKey','threadReturn','councilId','actId','notifFilter','pnChild','calYM','calSel','calChild','calType','calExpand','feDoc','feRenewPick']; // the 13 screen items (plan §1.2): threadReturn {view, pnChild} and calYM {y, m} are copied (navClone) 2026-12-20 FE stage 1 (§fe): + feDoc (the document page of the child's file) and feRenewPick (the document picked on «إرسال نسخة مجدّدة»), so 15; the update form's typed values are never an item (history entries never hold text people type).
+const NAV_UI=['childId','subjectKey','convKey','threadReturn','councilId','actId','notifFilter','pnChild','calYM','calSel','calChild','calType','calExpand','feDoc','feRenewPick','feIssued']; // the 13 screen items (plan §1.2): threadReturn {view, pnChild} and calYM {y, m} are copied (navClone) 2026-12-20 FE stage 1 (§fe): + feDoc (the document page of the child's file) and feRenewPick (the document picked on «إرسال نسخة مجدّدة»), so 15; 2026-12-23 FE stage 2: + feIssued (the issued document shown, feDocView), so 16; the update form's typed values are never an item (history entries never hold text people type).
 function navClone(v){ return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v; }
 function navSnap(){ const o={app:'par',sid:NAV.sid,view:DB.view,scrollY:Math.round(window.scrollY||0)}; NAV_UI.forEach(k=>{ if(DB.ui[k]!==undefined) o[k]=navClone(DB.ui[k]); else if(k==='childId') o[k]=null; }); return o; } // 2026-11-23 PA (DECISIONS-PA §1 stage 4): an item never set (undefined) is left out of the snapshot, so a back onto the entry leaves it as it is (navApply re-applies only the items an entry holds): the calendar reads an unset day and fold as its first visit (calSel / calExpand === undefined → today, folded), which the teacher's null would not be, and a filter chosen later is kept as before PA. Was (the teacher's): o[k]=DB.ui[k]===undefined?null:navClone(DB.ui[k]). 2026-11-24 PA (review router PA4-1; teacher-pass plan §I, back re-applies the screen the person came from): the child alone is held as null when none was chosen (the teacher's form for that item), so a back onto «الامتحانات» drawn with the first child shows the first child again, not a child chosen on a later screen; its three readers (exams, performance, the subject page) read null as unset (the first child). Was: the child left out too, so a back kept the later child and navSync then rewrote the entry with it. Backend: none — per-device view.
 /* 'dashboard' — the view a sign-in lands on, drawn by parentPortal's default branch as «أبنائي» — is the screen 'children' (Q23) */
 function navView(v){ return v==='dashboard'?'children':v; }
 /* which screen a snapshot shows: the view + its item (two snapshots with the same key are the same screen) */
 function navKey(s){ const v=navView(s.view), it={performance:s.childId,subjectDetail:s.childId+'/'+s.subjectKey,thread:s.convKey,councilItem:s.councilId,activity:s.actId,
-    feChildFile:s.childId+'/'+(s.feDoc||''),feRenew:s.childId,feUpdate:s.childId}[v]; // 2026-12-20 FE stage 1 (§fe): the child's file by its child and its document, the two form pages by their child. Was: the five items above
+    feChildFile:s.childId+'/'+(s.feDoc||''),feRenew:s.childId,feUpdate:s.childId,feDocView:s.feIssued}[v]; // 2026-12-20 FE stage 1 (§fe): the child's file by its child and its document, the two form pages by their child. Was: the five items above. 2026-12-23 FE stage 2: + feDocView by its document
   return v+'|'+(it==null?'':it); }
 /* the screen on show as it was last drawn, with the scroll of this moment */
 function navCur(){ return Object.assign({},NAV.cur||navSnap(),{scrollY:Math.round(window.scrollY||0)}); }
@@ -7388,7 +7427,7 @@ function appShell(body){
       <main id="main" class="content">${body}</main>
       ${bottomTabs}
     </div>
-  </div>${MODAL?`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal ${MODAL.cls||''}"${MODAL.desc?` role="dialog" aria-modal="true" aria-labelledby="modalT" aria-describedby="${MODAL.desc}"`:''}>
+  </div>${MODAL?`<div class="modal-bg" onclick="if(event.target===this&&event.detail<2)closeModal()"><div class="modal ${MODAL.cls||''}"${MODAL.desc?` role="dialog" aria-modal="true" aria-labelledby="modalT" aria-describedby="${MODAL.desc}"`:''}>
     <div class="modal-h"><h3${MODAL.desc?' id="modalT"':''}>${esc(MODAL.title)}</h3><button class="icon-btn" aria-label="${DB.lang==='ar'?'إغلاق':'Close'}" onclick="closeModal()">${icon('x',{size:16})}</button></div>
     <div class="modal-b">${MODAL.bodyHtml}</div>
   </div></div>`:''}`;
@@ -8702,6 +8741,121 @@ A.markConversationRead=(parentId,key)=>{ if(!requireRole('parent'))return {ok:fa
   Q.myChildren(parentId).forEach(c=>{ const cc=c;
     (cc.messages||[]).forEach(m=>{ if(shown.has(m.id)&&msgConvKey(c.id,{stub:m.stub||'admin',teacherId:m.teacherId||null})===key)m.read=true; }); });
   return {ok:true}; };
+/* ===== §document layout: docSheet(d) and docPrint(), one block in the school, the parent and the district (2026-12-23 FE stage 2;
+   DECISIONS-FE §5.2, Q408 (a); plans/features/STAGE-2.md §2; Appendix C §2.4) =====
+   Every issued document is drawn on this one sheet: the school's report card and certificate of excellence, the district's transcript
+   and transfer certificate, and the same documents opened by a guardian. Byte-identical in the three portals (tools/blocks.mjs, gate
+   docLayout). It reads nothing of the portal but what it is given: no t(), no DB, no SAMPLE.
+   docSheet(d) returns the document as one string of HTML. d:
+     lang      'ar' or 'en', the document's own language: its lang, its direction, its digits (whatever the page's language is);
+     issuer    {head, name}: the head line and the issuer's own name (the school's or the district's);
+     title     the document's title;
+     body      the body's HTML, built by the caller and put in as it is (every other value is escaped here);
+     sign      the signature box's label (the box stays empty);
+     issued    {date, by, role} or null: the stamp is drawn and the issue line names them;
+     prepared  {date, by, role} or null: on a document not issued, the preparation line. date is 'YYYY-MM-DD' (a time after it is not
+               shown), written in the document's language; by and role may be missing (no record of the issuer): the line then holds the
+               date alone. Without issued, the stamp's place reads words.notIssued;
+     words     {issuedLabel, preparedLabel, notIssued, stampLabel, demoLine}: the caller's words in the document's language;
+     who       optional: whose document it is. The sheet's last line then says so again, with the demo line, for a document that can run
+               to a second page (a transcript): the last page alone still says whose it is and that it is not official;
+     file      optional: the name the browser offers for the PDF (the title when it is not given).
+   The body's own classes, so a document reads the same wherever it opens: dl.doc-facts (a div of dt and dd a fact); table.doc-table
+   (th scope="col" heads; td.doc-fig a figure; tr.doc-total its last row, the average); h3.doc-h and p.doc-sub (a year of a transcript
+   and the line under it); div.doc-cert holding p.doc-sentence (a certificate). No subject colour, no emblem, no image on the paper; the
+   caller's mark of a missing result (.rep-em, .fe-miss) takes the paper's ink, never the theme's; a name or a section of a certificate in
+   .fe-nw stays whole where a line can hold it, and breaks inside where the sheet is narrower than it.
+   docPrint() prints the sheet on the page, and nothing else of it, through the browser's own dialog, which prints it or saves it as a
+   PDF: A4, one page, the light palette in every theme; a transcript (a body with h3.doc-h) prints closer set, so three school years take
+   one page, and more of them a second (who, above). For the print the sheet is copied into a box of
+   its own (#doc-print, never on screen), the page takes the document's name, and @page is A4 with no margin (the browser then adds no
+   header or footer of its own); all of it is put back when the dialog has closed: at once where print() waits for its dialog (afterprint
+   has come when it returns), else at the next press on the page or step back, 600 ms after it at the earliest (a phone's print() returns at
+   once and draws the page after it; the second tap of a quick pair took the paper away before that). A second print puts the first one
+   back before it starts.
+   Backend: none (per-device view): the caller hands it the document it has read. ===== */
+const DOC_CSS=`
+.doc-sheet{--doc-ink:var(--ink);--doc-ink2:var(--ink-2);--doc-soft:var(--muted);--doc-line:var(--line);--doc-paper:var(--surface);
+  display:flex;flex-direction:column;width:100%;max-width:794px;margin-inline:auto;padding:clamp(1.25rem,5.6vw,3.3rem) clamp(.75rem,3vw + .1rem,3.3rem);
+  background:var(--doc-paper);color:var(--doc-ink);border:1px solid var(--doc-line);border-radius:6px;box-shadow:var(--sh-1);
+  font-size:1rem;line-height:1.65;text-align:start;overflow-wrap:break-word}
+@media screen and (min-width:861px){.doc-sheet{aspect-ratio:210/297}}
+.doc-top{text-align:center;padding-bottom:1.05rem;border-bottom:3px double var(--doc-soft)}
+.doc-head{font-size:.88rem;font-weight:600;color:var(--doc-ink2)}
+.doc-issuer{font-family:var(--dis),var(--ar),sans-serif;font-size:1.2rem;font-weight:800;line-height:1.5}
+.doc-demo{display:inline-block;margin-top:.55rem;padding:.14rem .75rem;border:1px solid var(--doc-soft);border-radius:4px;font-size:.8rem;font-weight:700;color:var(--doc-ink2)}
+.doc-title{font-size:clamp(1.2rem,5.4vw,1.45rem);font-weight:800;line-height:1.5;letter-spacing:0;text-align:center;text-wrap:balance;margin:1.55rem 0 1.25rem;color:var(--doc-ink)}
+.doc-body{flex:1 1 auto;display:flex;flex-direction:column}
+.doc-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.6rem,1fr));gap:.75rem 1.2rem;margin-bottom:1.3rem}
+.doc-facts dt{font-size:.8rem;color:var(--doc-soft)}
+.doc-facts dd{font-weight:700}
+.doc-table{width:100%;border-collapse:collapse;font-size:clamp(.78rem,3.3vw,.92rem);margin-bottom:1rem;break-inside:avoid}
+.doc-table thead th{background:none;color:var(--doc-ink2);font-size:.88em;font-weight:700;letter-spacing:0;text-transform:none;text-align:start;vertical-align:bottom;padding:.45rem .55rem;border-bottom:1.5px solid var(--doc-soft)}
+.doc-table tbody :is(th,td){background:none;color:inherit;font-weight:400;text-align:start;vertical-align:top;padding:.45rem .55rem;border-bottom:1px solid var(--doc-line)}
+.doc-table tbody tr,.doc-table tbody tr:hover{background:none;transition:none}
+.doc-table .doc-fig{font-family:var(--dis),var(--ar),sans-serif;font-weight:700;white-space:nowrap}
+.doc-table .doc-total :is(th,td){font-weight:800;border-top:1.5px solid var(--doc-soft);border-bottom:0;padding-top:.6rem}
+.doc-h{font-size:1.02rem;font-weight:800;color:var(--doc-ink);margin-top:.35rem;break-after:avoid}
+.doc-sub{font-size:.84rem;color:var(--doc-ink2);margin-bottom:.35rem;break-after:avoid}
+.doc-sheet:has(.doc-cert) .doc-title{font-size:clamp(1.7rem,6.2vw,2.3rem);margin:clamp(1.5rem,6vw,3.8rem) 0 0}
+.doc-cert{margin:auto 0;padding:1.4rem 0;text-align:center}
+.doc-sentence{font-size:clamp(1.12rem,4.4vw,1.42rem);line-height:2.15;max-width:37rem;margin-inline:auto;text-wrap:balance}
+.doc-sentence b{font-weight:800}
+.doc-sentence .fe-nw{display:inline-block;max-width:100%;white-space:normal}
+.doc-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 1.3rem;margin-top:1.5rem;break-inside:avoid}
+.doc-sign{flex:1 1 10rem;max-width:18.5rem;min-height:7.6rem;border:1px solid var(--doc-soft);border-radius:4px;padding:.5rem .8rem;font-size:.84rem;font-weight:600;color:var(--doc-ink2)}
+.doc-stamp{flex:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:8.6rem;height:8.6rem;padding:1.05rem;border:2px solid var(--doc-ink2);border-radius:50%;text-align:center;color:var(--doc-ink2);font-size:.76rem;font-weight:700;line-height:1.45}
+.doc-stamp::before{content:"";position:absolute;inset:4px;border:1px solid currentColor;border-radius:50%}
+.doc-stamp-l{margin-top:.3rem;padding-top:.3rem;border-top:1px solid currentColor}
+.doc-stamp.doc-none{border:1.5px dashed var(--doc-soft);font-size:.84rem}
+.doc-stamp.doc-none::before{display:none}
+.doc-line{margin-top:1.1rem;padding-top:.75rem;border-top:1px solid var(--doc-line);font-size:.86rem;color:var(--doc-ink2);break-inside:avoid}
+.doc-who{margin-top:.25rem;font-size:.86rem;color:var(--doc-ink2);break-inside:avoid;break-before:avoid}
+.doc-sheet :is(.rep-em,.fe-miss){color:inherit}
+@media(max-width:480px){.doc-table :is(thead,tbody) :is(th,td){padding-inline:.28rem}}
+#doc-print{display:none}
+@media print{
+  .doc-sheet{--doc-ink:#0F172A;--doc-ink2:#334155;--doc-soft:#64748B;--doc-line:#CBD5E1;--doc-paper:#FFFFFF;border:0;border-radius:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.doc-on,html.doc-on body{display:block!important;background:#FFFFFF!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+  html.doc-on body>*:not(#doc-print){display:none!important}
+  html.doc-on #doc-print{display:block}
+  #doc-print .doc-sheet{max-width:none;min-height:295mm;padding:15mm 17mm 13mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  #doc-print .doc-sheet:has(.doc-h){padding:10mm 16mm 9mm;line-height:1.45}
+  #doc-print .doc-sheet:has(.doc-h) .doc-title{margin:.5rem 0 .4rem}
+  #doc-print .doc-sheet:has(.doc-h) .doc-facts{margin-bottom:.4rem}
+  #doc-print .doc-sheet:has(.doc-h) .doc-table{margin-bottom:.45rem;font-size:.86rem}
+  #doc-print .doc-sheet:has(.doc-h) .doc-table :is(thead,tbody) :is(th,td){padding-block:.14rem}
+  #doc-print .doc-sheet:has(.doc-h) .doc-h{margin-top:.2rem}
+  #doc-print .doc-sheet:has(.doc-h) .doc-foot{margin-top:.45rem}
+  #doc-print .doc-sheet:has(.doc-h) .doc-line{margin-top:.55rem;padding-top:.4rem}
+}`;
+const DOC_MONTHS={ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+let DOC_BACK=null; // what puts the page back after a print (docPrint), while one is under way
+function docEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function docDay(v,ar){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||'')); if(!m) return docEsc(v);
+  const s=`${+m[3]} ${DOC_MONTHS[ar?'ar':'en'][m[2]-1]} ${m[1]}`; return ar?s.replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):s; }
+function docCss(){ if(document.getElementById('doc-css')) return; const s=document.createElement('style'); s.id='doc-css'; s.textContent=DOC_CSS; document.head.appendChild(s); } // with the first sheet drawn
+function docSheet(d){ docCss();
+  const ar=d.lang!=='en', w=d.words||{}, i=d.issuer||{}, e=docEsc;
+  const line=(label,x)=>`<p class="doc-line">${e(label)}: ${docDay(x.date,ar)}${x.by?(ar?'، ':' · ')+`<bdi>${e(x.by)}</bdi>`+(x.role?(ar?'، ':', ')+e(x.role):''):''}</p>`;
+  return `<article class="doc-sheet" lang="${ar?'ar':'en'}" dir="${ar?'rtl':'ltr'}" aria-label="${e(d.title)}" data-file="${e(d.file||d.title)}">
+    <div class="doc-top"><p class="doc-head">${e(i.head)}</p><p class="doc-issuer"><bdi>${e(i.name)}</bdi></p><p class="doc-demo">${e(w.demoLine)}</p></div>
+    <h2 class="doc-title">${e(d.title)}</h2>
+    <div class="doc-body">${d.body||''}</div>
+    <div class="doc-foot"><div class="doc-sign">${e(d.sign)}</div>${d.issued?`<div class="doc-stamp"><bdi>${e(i.name)}</bdi><span class="doc-stamp-l">${e(w.stampLabel)}</span></div>`:`<div class="doc-stamp doc-none">${e(w.notIssued)}</div>`}</div>
+    ${d.issued?line(w.issuedLabel,d.issued):d.prepared?line(w.preparedLabel,d.prepared):''}${d.who?`<p class="doc-who"><bdi>${e(d.who)}</bdi> · ${e(w.demoLine)}</p>`:''}</article>`; }
+function docPrint(){ if(DOC_BACK) DOC_BACK();
+  const s=document.querySelector('.doc-sheet'); if(!s) return;
+  const root=document.documentElement, was=document.title, name=s.getAttribute('data-file')||was, box=document.createElement('div'), page=document.createElement('style');
+  box.id='doc-print'; box.setAttribute('aria-hidden','true'); box.appendChild(s.cloneNode(true)); page.textContent='@page{size:A4 portrait;margin:0}';
+  const back=()=>{ if(DOC_BACK!==back) return; DOC_BACK=null; box.remove(); page.remove(); root.classList.remove('doc-on'); if(document.title===name) document.title=was; };
+  let closed=false; const end=()=>{ closed=true; };
+  DOC_BACK=back; document.head.appendChild(page); document.body.appendChild(box); root.classList.add('doc-on'); document.title=name;
+  window.addEventListener('afterprint',end);
+  try{ window.print(); }finally{ window.removeEventListener('afterprint',end);
+    if(closed) back(); else setTimeout(()=>['pointerdown','keydown','popstate'].forEach(k=>window.addEventListener(k,back,{capture:true,once:true})),600); } }
+/* ===== §document layout end ===== */
+
 /* ===== §fe: 2026-12-20 FE stage 1 (DECISIONS-FE §3.1, §4.3, §5.1, §6; Appendix B §4.2, §5; Appendix C §2.3, §2.9, §2.10, §3.2; owner
    Q393, Q409, Q410, Q412, Q432 (a); "approved for FE only. Stop after its gate and wait."): the child's file «ملف الطالب». NEW.
    • The reads and writes (Appendix B §4.2 and the contract of §5): Q.feFileList(), Q.feFilePart(studentId, part), A.feSubmitRenewal(docId),
@@ -8721,6 +8875,10 @@ A.markConversationRead=(parentId,key)=>{ if(!requireRole('parent'))return {ok:fa
      screen state (feSignOut); the card's link only for a child this guardian may open; a spoken name never holds two colons
      (feDocSay); a term with no score draws feMiss; each refusal reason and each field fault its own words (feWhy, feUpdSend); a
      form's error cleared on the way out (feClearErr, feLeave); the words that name the student follow a girl's gender (FE-D6).
+   • 2026-12-23 FE stage 2 (DECISIONS-FE §5.2, FE-D13; Appendix C G2-1, G2-2; owner Q397 (a), Q408 (a)): the issued documents: the list in
+     part 2 (Q.feFilePart, academic: issued) and one document as a page of its own (feDocView, Q.feDocument(docId)), read only, on the
+     shared sheet with «طباعة أو حفظ PDF». feCan answers for a document of his own family's children that is ISSUED: one prepared is the
+     school's own business and answers perm, as an id this file does not hold. NAV_UI gains feIssued. No new write. Was: none.
    Backend: the connected platform's student-file reads and the guardian's submissions to the school (the manual's rows); the demo's
    records stay on this page only. ===== */
 Object.assign(T,{
@@ -8794,16 +8952,49 @@ Object.assign(T,{
   feMax5:{ar:'خمسة أرقام على الأكثر.',en:'Five digits at most.'},
   feRenewPending:{ar:'لهذه الوثيقة نسخة مجدّدة بانتظار تحقّق المدرسة.',en:'This document already has a renewed copy waiting for the school to verify.'},
   feInvalid:{ar:'لم تُقبل القيم: راجع الحقول.',en:'The values were not accepted: check the fields.'},
+  /* 2026-12-23 FE stage 2 (DECISIONS-FE §5.2, FE-D13; Appendix C §2.3, §2.4; owner Q397 (a), Q408 (a)): the issued documents in the child's
+     file and the document itself, the school's words. A word beside the child's name follows a girl's gender (arF); the signature line and
+     the issuer's post follow the principal's. The paper's «الإعداد» and «لم يتم الإصدار» are not here: a guardian's file holds issued
+     documents alone. The transfer certificate's words (feTransferCert, feToSchool, feTransferText) are the district's, by convention
+     (FE-D23). Was: none */
+  feIssuedDocs:{ar:'الوثائق الصادرة',en:'Issued documents'},
+  feNoIssued:{ar:'لا وثائق صادرة',en:'No issued documents'},
+  feStIssued:{ar:'تم الإصدار',en:'Issued'},
+  feTermFull:{ar:'الفصل الدراسي الأول',en:'First term'},
+  feReportCard:{ar:'كشف درجات الفصل الدراسي الأول',en:'First term report card'},
+  feExcellence:{ar:'شهادة تفوّق',en:'Certificate of excellence'},
+  feTranscript:{ar:'بيان الدرجات',en:'Transcript'},
+  feTransferCert:{ar:'شهادة انتقال',en:'Transfer certificate'},
+  feToSchool:{ar:'المدرسة المنتقل إليها',en:'Destination school'},
+  fePrint:{ar:'طباعة أو حفظ PDF',en:'Print or save as PDF'},
+  feMinistry:{ar:'وزارة التربية، دولة الكويت',en:'Ministry of Education, State of Kuwait'},
+  feNotOfficial:{ar:'النسخة التجريبية · ليست وثيقة رسمية',en:'The demo · not an official document'},
+  feStamp:{ar:'ختم تجريبي',en:'Sample stamp'},
+  feIssuedL:{ar:'الإصدار',en:'Issued'},
+  feSignPrincipal:{ar:'توقيع مدير المدرسة',arF:'توقيع مديرة المدرسة',en:'Principal signature'},
+  feSignAffairs:{ar:'توقيع مراقبة الامتحانات وشؤون الطلبة',en:'Signature: Examinations and student affairs'},
+  feRolePrincipal:{ar:'مدير المدرسة',arF:'مديرة المدرسة',en:'Principal'},
+  feRoleAffairs:{ar:'مراقبة الامتحانات وشؤون الطلبة',en:'Examinations and student affairs'},
+  feStudentW:{ar:'الطالب',arF:'الطالبة',en:'Student'},
+  feSectionW:{ar:'الشعبة',en:'Section'},
+  fePlaced1:{ar:'المركز الأول',en:'first'},
+  fePlaced2:{ar:'المركز الثاني',en:'second'},
+  fePlaced3:{ar:'المركز الثالث',en:'third'},
+  feCertText:{ar:'تشهد {school} بأن الطالب {name} حصل على {place} في {section} في الفصل الدراسي الأول من العام الدراسي {y}، بمعدّل {avg}.',arF:'تشهد {school} بأن الطالبة {name} حصلت على {place} في {section} في الفصل الدراسي الأول من العام الدراسي {y}، بمعدّل {avg}.',en:'{school} certifies that {name} placed {place} in {section} in the first term of the {y} school year, with an average of {avg}.'},
+  feTransferText:{ar:'تشهد {district} بأن الطالب {name} مقيّد في {school}، {grade}، ومُنح هذه الشهادة للانتقال إلى {to}.',arF:'تشهد {district} بأن الطالبة {name} مقيّدة في {school}، {grade}، ومُنحت هذه الشهادة للانتقال إلى {to}.',en:'{district} certifies that {name} is enrolled at {school}, {grade}, and is given this certificate to transfer to {to}.'},
 });
 /* the predicate (Appendix B §5): the reads, the writes and the views it answers for; a student of the signed-in guardian's family that
-   this file's block holds; a renewal's student is its document's */
-const FE_CAN=['feFileList','feFilePart','feSubmitRenewal','feSubmitUpdate','feChildFile','feRenew','feUpdate'];
+   this file's block holds; a renewal's student is its document's; an issued document's is its own (2026-12-23 FE stage 2: feDocument and
+   feDocView, for a document that is issued. Was: the seven names before them) */
+const FE_CAN=['feFileList','feFilePart','feSubmitRenewal','feSubmitUpdate','feChildFile','feRenew','feUpdate','feDocument','feDocView'];
+function feIssuedAll(){ return SAMPLE_FE.issuedDocs||[]; } // the block's rows, frozen; a function of its own so a check can stand in a row the sample does not hold (a certificate, one only prepared)
+function feIssuedRow(id){ return feIssuedAll().find(d=>d.id===id&&d.state==='issued')||null; }
 function feFamily(){ const u=DB.currentUser; if(!u||u.role!=='parent') return [];
   const held=new Set((SAMPLE_FE.studentPersonal||[]).map(r=>r.studentId));
   return SAMPLE.guardianships.filter(g=>g.guardianId===u.id&&held.has(g.studentId)).map(g=>g.studentId); }
 function feCan(m,...a){ const u=DB.currentUser; if(!u||u.role!=='parent'||!FE_CAN.includes(m)) return false;
   if(m==='feFileList') return true;
-  const sid=m==='feSubmitRenewal'?((SAMPLE_FE.studentDocs||[]).find(d=>d.id===a[0])||{}).studentId:a[0];
+  const row=m==='feSubmitRenewal'?(SAMPLE_FE.studentDocs||[]).find(d=>d.id===a[0]):feIssuedRow(a[0]), sid=['feSubmitRenewal','feDocument','feDocView'].includes(m)?(row||{}).studentId:a[0];
   return typeof sid==='string'&&feFamily().includes(sid); }
 function feRows(fam,sid){ return (SAMPLE_FE[fam]||[]).filter(r=>r.studentId===sid); }
 function feCopy(o){ return o==null?o:JSON.parse(JSON.stringify(o)); }
@@ -8833,7 +9024,9 @@ Q.feFilePart=(studentId,part)=>{ if(!feCan('feFilePart',studentId)) return {ok:f
       return {year:y,current:y===DB.config.academicYear,schoolId:ts[0].schoolId,gradeLevelId:ts[0].gradeLevelId,
         terms:ts.map(r=>({term:r.term,results:feCopy(r.results)})),
         comments:yc.filter(c=>c.academicYear===y).map(c=>({subjectId:c.subjectId,authorId:c.authorId,comment:c.comment}))}; });
-    const issued=feRows('issuedDocs',sid).map(d=>{ const o=feCopy(d); delete o.sample; return o; });
+    /* 2026-12-23 FE stage 2 (G2-1): the documents that are issued, the newest first; a transfer certificate's with the school it goes to (FE-D23). Was: every row of the block, as it lay */
+    const issued=feIssuedAll().filter(d=>d.studentId===sid&&d.state==='issued').map(d=>({id:d.id,kind:d.kind,state:d.state,academicYear:d.academicYear||null,term:d.term||null,issuedAt:d.issuedAt,districtId:d.districtId||null,toSchoolId:d.toSchoolId||null}))
+      .sort((a,b)=>a.issuedAt<b.issuedAt?1:a.issuedAt>b.issuedAt?-1:0);
     return {ok:true,studentId:sid,years,issued}; }
   if(part==='health'){ const h=feRows('studentHealth',sid)[0]||null;
     return {ok:true,studentId:sid,health:h?{vaccinations:feCopy(h.vaccinations),alerts:feCopy(h.alerts),emergencyGuardianId:h.emergencyGuardianId}:null}; }
@@ -8841,6 +9034,20 @@ Q.feFilePart=(studentId,part)=>{ if(!feCan('feFilePart',studentId)) return {ok:f
     return {ok:true,studentId:sid,address:c?feCopy(c.address):null,contacts:c?feCopy(c.contacts):[],
       pending:{address:pa?feCopy(pa.address):null,contacts:mine.filter(s=>s.kind==='contacts').map(s=>feCopy(s.contact))}}; }
   return {ok:false,reason:'perm'}; }; // a part this read does not know answers as a refusal does (the contract: the same in every portal). Was: reason 'part'
+/* 2026-12-23 FE stage 2 (G2-2; Appendix B §4.2): one issued document with all it says, read only: a report card its results by subject, each
+   with the section's teacher of it (a subject with no score: null), and the average of the scores (kitGrade, two decimals); a certificate its
+   place and the average; a transcript (the district's) every year's results and its own language; a transfer certificate (the district's,
+   FE-D23) the child's school and grade and the school it goes to, in the district's shape. Was: the three before it */
+Q.feDocument=(docId)=>{ if(!feCan('feDocument',docId)) return {ok:false,reason:'perm'};
+  const r=feIssuedRow(docId), sid=r.studentId, years=Q.feFilePart(sid,'academic').years, d={id:r.id,kind:r.kind,state:r.state,studentId:sid,issued:{by:r.issuedById||null,at:r.issuedAt}};
+  if(r.kind==='transcript') return {ok:true,doc:Object.assign(d,{lang:r.lang,districtId:r.districtId,years:years.map(y=>({year:y.year,schoolId:y.schoolId,gradeLevelId:y.gradeLevelId,terms:y.terms}))})};
+  if(r.kind==='transferCertificate'){ const st=SAMPLE.students.find(x=>x.id===sid), sc=SAMPLE.sections.find(x=>x.id===st.sectionId);
+    return {ok:true,doc:Object.assign(d,{districtId:r.districtId,fromSchoolId:st.schoolId,gradeLevelId:sc?sc.gradeLevelId:null,toSchoolId:r.toSchoolId||null})}; }
+  const cid=(SAMPLE.students.find(x=>x.id===sid)||{}).sectionId, y=years.find(x=>x.year===r.academicYear), tm=y&&y.terms.find(x=>x.term===r.term), got=tm?tm.results.filter(x=>x.score!=null):[], tt=SAMPLE.teachingAssignments.filter(a=>a.sectionId===cid);
+  Object.assign(d,{schoolId:r.schoolId,sectionId:cid,academicYear:r.academicYear,term:r.term,average:got.length?kitGrade(got.reduce((n,x)=>n+x.score,0)/got.length):null});
+  if(r.kind==='excellence') d.rank=r.rank;
+  else d.results=DB.subjects.filter(s=>got.some(x=>x.subjectId===s.id)||tt.some(a=>a.subjectId===s.id)).map(s=>{ const x=got.find(q=>q.subjectId===s.id), a=tt.find(q=>q.subjectId===s.id); return {subjectId:s.id,score:x?x.score:null,teacherId:a&&a.teacherId||null}; });
+  return {ok:true,doc:d}; };
 /* a renewed copy: a labelled placeholder waiting for the school (Q409 (a)); one waiting copy a document at most */
 A.feSubmitRenewal=(docId)=>{ if(!feCan('feSubmitRenewal',docId)) return {ok:false,reason:'perm'};
   const d=SAMPLE_FE.studentDocs.find(x=>x.id===docId);
@@ -8874,8 +9081,9 @@ function fePerson(id){ return SAMPLE.guardians.find(x=>x.id===id)||SAMPLE.teache
 function feName(p){ return p?`<bdi>${esc(personName(p))}</bdi>`:''; }
 function feSchool(id){ const s=SAMPLE.schools.find(x=>x.id===id); return s?feBi(s.name,s.nameEn):''; }
 function feGrade(id){ const g=SAMPLE.gradeLevels.find(x=>x.id===id); return g?feBi(g.name,g.nameEn):''; }
-/* the agreed symbol for a figure or a person not on file (PO1's answer): the lone mark, heard as «غير مُسجّل» */
-function feMiss(){ return `<span class="fe-miss" aria-hidden="true">\u2014</span><span class="fe-vh">${esc(t('feNotOnFile'))}</span>`; }
+/* the agreed symbol for a figure or a person not on file (PO1's answer): the lone mark, heard as «غير مُسجّل»; l, a document's own
+   language (2026-12-23 FE stage 2. Was: the page's alone) */
+function feMiss(l){ return `<span class="fe-miss" aria-hidden="true">\u2014</span><span class="fe-vh">${esc(l?feW('feNotOnFile',l):t('feNotOnFile'))}</span>`; }
 /* 2026-12-23 FE stage 1, the image review: a date never breaks inside (D6: "4 May" then "2026"), so it is drawn on one line. Was: D(…) in the
    words around it. And the name after a contact number (D3; owner T-71, Q298 (a)): «،» in Arabic, where « · » stood beside the number's
    first digit «٠» and read as one more zero; English unchanged. Was: ' · ' in both languages */
@@ -8909,22 +9117,37 @@ function feKidSwitch(){ const kids=feFamily(), cid=feChildOf(); if(kids.length<2
   return `<div class="seg" role="group" aria-label="${esc(t('pChildren'))}">${kids.map(k=>{ const c=Q.child(k);
     return `<button type="button" class="${k===cid?'on':''}" aria-pressed="${k===cid}" data-fe-fk="kid-${k}" onclick="feSwitch('${k}')">${esc(c?childName(c):k)}</button>`; }).join('')}</div>`; }
 const feLog=()=>`<p class="fe-log">${icon('info',{size:16})}<span>${esc(t('feLogLine'))}</span></p>`;
+/* 2026-12-23 FE stage 2, the review (finding 11): a quick pair of presses acts once. The first press draws another page, so the second falls
+   on whatever stands there now. feOnePress(), called by a move as it acts, drops that second press wherever it lands, on an older screen's
+   control too. It is called by every move of these pages: the card's link to the file (feOpenFile: the other child, or the renewed copy's
+   page), «إرسال نسخة مجدّدة» (feOpenRenew: «رجوع», the crumbs), «تحديث العنوان ووسائل التواصل» (feOpenUpdate: «رجوع», in a window as short as
+   a phone's with the browser's bars, 553 to 664 high), «عرض» of a document (feOpenDoc, feOpenIssued), «رجوع» and «إلغاء» (feBack: the
+   file's own «رجوع», «أبنائي») and the print button (a second print). The browser counts the presses of a pair in event.detail (a key gives
+   0, a new press 1), whatever the time between them, so a counted one is the second of a pair for one second only; a finger's is known by
+   its time and place too, for a browser that counts each tap 1. The next new press, or a key, ends it. The same function in the parent and the district, by convention. Was: the second press acted on the new page. Backend:
+   none (per-device view) */
+function feOnePress(){ const a=window.event; if(!a||a.type!=='click'||!a.detail) return;
+  const stop=e=>{ const gap=e.timeStamp-a.timeStamp;
+    if((e.detail>1&&gap<1000)||(e.detail===1&&e.pointerType!=='mouse'&&gap<400&&Math.hypot(e.clientX-a.clientX,e.clientY-a.clientY)<30)){ e.preventDefault(); e.stopImmediatePropagation(); }
+    else document.removeEventListener('click',stop,true); };
+  document.addEventListener('click',stop,true); }
 /* ---- the moves: each page opens with the focus on its heading; «رجوع» and «إلغاء» go back through history (navBack) and give the
    focus back to the control that opened the page ---- */
-function feOpenFile(cid){ DB.ui.childId=cid; DB.ui.feDoc=null; setView('feChildFile'); window.scrollTo(0,0); drawerArrive(); }
-function feOpenDoc(id){ DB.ui.feDoc=id; setView('feChildFile'); window.scrollTo(0,0); drawerArrive(); }
-function feOpenRenew(){ DB.ui.feDoc=null; DB.ui.feRenewPick=null; DB.ui.feRenewErr=false; setView('feRenew'); window.scrollTo(0,0); drawerArrive(); }
-function feOpenUpdate(){ const cid=feChildOf(), d=DB.ui.feUpd; if(d&&d.cid===cid&&d.sess===NAV.sid) d.err=null; else DB.ui.feUpd=feUpdStart(cid);
+function feOpenFile(cid){ feOnePress(); DB.ui.childId=cid; DB.ui.feDoc=null; setView('feChildFile'); window.scrollTo(0,0); drawerArrive(); }
+function feOpenDoc(id){ feOnePress(); DB.ui.feDoc=id; setView('feChildFile'); window.scrollTo(0,0); drawerArrive(); }
+function feOpenIssued(id){ feOnePress(); DB.ui.feIssued=id; setView('feDocView'); window.scrollTo(0,0); drawerArrive(); } // 2026-12-23 FE stage 2 (G2-2)
+function feOpenRenew(){ feOnePress(); DB.ui.feDoc=null; DB.ui.feRenewPick=null; DB.ui.feRenewErr=false; setView('feRenew'); window.scrollTo(0,0); drawerArrive(); }
+function feOpenUpdate(){ feOnePress(); const cid=feChildOf(), d=DB.ui.feUpd; if(d&&d.cid===cid&&d.sess===NAV.sid) d.err=null; else DB.ui.feUpd=feUpdStart(cid);
   DB.ui.feDoc=null; setView('feUpdate'); window.scrollTo(0,0); drawerArrive(); }
 function feFocus(fk){ const b=fk&&document.querySelector(`[data-fe-fk="${fk}"]`); if(b&&drawerVis(b)) b.focus(); else drawerArrive(); }
-function feBack(to,fk){ if(to==='feChildFile') DB.ui.feDoc=null; feClearErr(); navBack(to); feFocus(fk); }
+function feBack(to,fk){ feOnePress(); if(to==='feChildFile') DB.ui.feDoc=null; feClearErr(); navBack(to); feFocus(fk); }
 /* a form's error belongs to that visit: cleared on the way out («رجوع», «إلغاء», a send), and by the router whenever another page is
    drawn (feLeave: the crumbs, the menu, the browser's back), so the browser's forward never draws an old error again (the review) */
 function feClearErr(){ if(DB.ui.feRenewErr) DB.ui.feRenewErr=false; if(DB.ui.feUpd&&DB.ui.feUpd.err) DB.ui.feUpd.err=null; }
 function feLeave(){ if(DB.view!=='feRenew'&&DB.ui.feRenewErr) DB.ui.feRenewErr=false; if(DB.view!=='feUpdate'&&DB.ui.feUpd&&DB.ui.feUpd.err) DB.ui.feUpd.err=null; }
 /* the sign-out (logout): FE's screen state goes (the owner's Q393 note): the update form's typed values, the document shown, the
-   document picked, the form's error; each back to unset, as before any sign-in */
-function feSignOut(){ ['feUpd','feDoc','feRenewPick','feRenewErr'].forEach(k=>{ delete DB.ui[k]; }); }
+   document picked, the form's error, the issued document shown (2026-12-23 FE stage 2, feIssued); each back to unset, as before any sign-in */
+function feSignOut(){ ['feUpd','feDoc','feRenewPick','feRenewErr','feIssued'].forEach(k=>{ delete DB.ui[k]; }); }
 function feSwitch(k){ DB.ui.childId=k; DB.ui.feDoc=null; render(); feFocus('kid-'+k); }
 /* part 2's school year (the file, feChildFileView): every subject of the year's terms; a term's score as a percentage of the term's maximum, a
    term with no score for a subject the agreed missing symbol (feMiss: U+2014, heard as «غير مُسجّل»; the review. Was: «لم تُرصد»); a
@@ -8963,8 +9186,10 @@ function feChildFileView(){
   const p1=`<section class="card fe-part" aria-labelledby="fe_h1"><div class="card-h"><h2 id="fe_h1">${t('feP1')}</h2>
       <button type="button" class="btn btn-ghost btn-sm" data-fe-fk="renew" onclick="feOpenRenew()">${t('feRenewBtn')}</button></div>
     <div class="card-pad"><p class="fe-line">${t('feP1Line')}</p>${dl1}<h3>${t('feDocs')}</h3><div class="fe-docs">${docs}</div></div></section>`;
+  /* 2026-12-23 FE stage 2 (G2-1): the issued documents stand under the current year's results, as in the school's file. Was: the years alone */
+  const iss=feIssuedHtml(Ac.issued), yrs=Ac.years.map(y=>feYearHtml(y)+(y.current?iss:'')).join('')+(Ac.years.some(y=>y.current)?'':iss);
   const p2=`<section class="card fe-part" aria-labelledby="fe_h2"><div class="card-h"><h2 id="fe_h2">${t('feP2')}</h2></div>
-    <div class="card-pad">${Ac.years.length?Ac.years.map(feYearHtml).join(''):`<p class="fe-line">${t('feNoYears')}</p>`}</div></section>`;
+    <div class="card-pad">${Ac.years.length?'':`<p class="fe-line">${t('feNoYears')}</p>`}${yrs}</div></section>`;
   /* part 3: the health summary */
   const h=H.health;
   const vac=h&&h.vaccinations.length?`<ul class="fe-list">${h.vaccinations.map(v=>`<li>${esc(feBi(v.name,v.nameEn))}: ${t(v.state==='due'?'feVaccDue':'feVaccDone')}</li>`).join('')}</ul>`:feMiss();
@@ -9002,6 +9227,80 @@ function feDocPage(cid,c,name,d,g){
       <div class="fe-doc"><div class="fe-doc-id"><div class="fe-sub">${feT('feFiledOn',{d:feDay(d.date)})}</div>
         ${d.state==='pending'?`<div class="fe-sub">${t('feRenewed')}: ${t('fePlaceholder')}</div>`:''}</div>${feChip(d)}</div></section></div>`;
 }
+/* ===== 2026-12-23 FE stage 2 (DECISIONS-FE §5.2, FE-D13; Appendix B §4.2; Appendix C §2.4, G2-1, G2-2; owner Q397 (a), Q408 (a)): the
+   issued documents. feIssuedHtml: the list in part 2 of the file. feDocView (feIssuedView): one document as a page of its own, read only,
+   with its own history entry; «رجوع» goes back to the file and gives the focus back to its «عرض». The paper is the shared sheet (§document
+   layout, docSheet) under the school's or the district's own name, and docPrint prints it alone.
+   A document is drawn in its own language (a transcript's, chosen when it was issued; any other's, the page's), so its words, digits, names
+   and grade words are read by that language (feW, feNumL, feNameL, feBandL), never by t(). One scale, the school policy's bands, and no
+   mastery line (FE-D13). The bodies are the school's (files/school.html, feCardBody, feCertBody, feScriptBody), copied by convention.
+   The fourth kind, the district's transfer certificate (FE-D23): its words, its answer and its body (feTransferBody) are the district's
+   (files/district.html), copied by convention; no sample row of a guardian's child holds one. Was: none ===== */
+const FE_DOC_KEY={reportCard:'feReportCard',excellence:'feExcellence',transcript:'feTranscript',transferCertificate:'feTransferCert'};
+function feW(k,l,g){ const e=T[k]; return g==='f'&&l==='ar'&&e.arF?e.arF:e[l]; }
+function feNumL(x,l){ return l==='ar'?String(x).replace(/[0-9]/g,d=>AR_D[d]):String(x); }
+function feBandL(v,l){ const g=kitGrade(v); return g==null?'':feW((GRADE_BANDS.find(b=>g>=b.min)||GRADE_BANDS[GRADE_BANDS.length-1]).key,l); } // Q.gradeWord's rule
+function feNameL(p,l){ return p?`<bdi${l==='en'&&!p.nameEn?' lang="ar" dir="rtl"':''}>${esc(kitPersonName(SAMPLE,p,l))}</bdi>`:feMiss(l); } // a person with no English spelling: the Arabic name in its own direction (Q413 (a))
+function feDocTitle(kind,l){ return feW(FE_DOC_KEY[kind],l||DB.lang); }
+function feIssuerName(d,l){ const x=d.districtId?SAMPLE.districts.find(r=>r.id===d.districtId):SAMPLE.schools.find(r=>r.id===d.schoolId); return x?(l==='ar'?x.name:(x.nameEn||x.name)):''; }
+/* the list: each document with its school year and term (a transcript, which holds every year: the district that issued it; a transfer
+   certificate: the school it goes to, the district's own line; the sample's model of an issued document holds no field for that school, so a
+   record may name none: the agreed symbol, heard as «غير مُسجّل», here and in the sentence), its day and «عرض» named by its title, two of
+   one title numbered (the school's actNo form) */
+function feIssuedHtml(L){ const sep=DB.lang==='ar'?'، ':', ';
+  const no=d=>{ const same=L.filter(x=>x.kind===d.kind); return same.length>1?` (${N(same.indexOf(d)+1)})`:''; };
+  const row=d=>`<div class="fe-iss"><div class="fe-doc-id"><b>${esc(feDocTitle(d.kind))}</b>
+      <div class="fe-sub">${d.kind==='transferCertificate'?t('feToSchool')+': '+(esc(feSchool(d.toSchoolId))||feMiss()):d.districtId?esc(feIssuerName(d,DB.lang)):feT('feYear',{y:N(d.academicYear)})+sep+t('feTermFull')}</div>
+      <div class="fe-sub">${t('feIssuedL')}: ${feDay(d.issuedAt.slice(0,10))}</div></div>
+    <button type="button" class="btn btn-ghost btn-sm" data-fe-fk="issued-${d.id}" aria-label="${esc(feT('feViewA11y',{x:feDocTitle(d.kind)})+no(d))}" onclick="feOpenIssued('${d.id}')">${t('feView')}</button></div>`;
+  return `<div class="fe-issued"><h3>${t('feIssuedDocs')}</h3>${L.length?`<div>${L.map(row).join('')}</div>`:`<p class="fe-line">${t('feNoIssued')}</p>`}</div>`; }
+function feIssuedView(){
+  const id=DB.ui.feIssued, r=feCan('feDocView',id)?Q.feDocument(id):null; if(!r||!r.ok) return feRefused('feDocView',t('feIssuedDocs'));
+  const d=r.doc, cid=d.studentId, c=Q.child(cid), name=c?childName(c):'', title=feDocTitle(d.kind);
+  return `<div data-fe-page="feDocView"><div class="no-print">${feCrumbs(cid,name,title)}
+    <button class="cvx-back" onclick="feBack('feChildFile','issued-${d.id}')">${backInline()} ${t('cvBack')}</button>
+    ${feHead(name,esc(title),'',feG(cid))}
+    <div class="fe-tools"><button type="button" class="btn btn-primary fe-send" data-fe-fk="print" onclick="feOnePress();docPrint()">${icon('printer',{size:16})} ${t('fePrint')}</button><span class="chip chip-gray">${t('feStIssued')}</span></div></div>
+    ${feSheet(d)}</div>`;
+}
+/* who issued it and when; with no record of the issuer (a sample row), the day alone */
+function feDocBy(x,l){ const p=[SAMPLE.schoolEmployees,SAMPLE.districtOfficers].map(L=>(L||[]).find(r=>r.id===x.by)).find(Boolean), r=(SAMPLE.posts||[]).find(q=>q.personId===x.by), k=r?({principal:'feRolePrincipal',studentAffairs:'feRoleAffairs'})[r.post]:null;
+  return {date:x.at,by:p?kitPersonName(SAMPLE,p,l):'',role:p&&k?feW(k,l,kitGenderOf(SAMPLE,x.by)):''}; }
+function feSheet(d){ const l=d.lang||DB.lang, w=(k,g)=>feW(k,l,g), boss=d.districtId?null:(SAMPLE.posts||[]).find(p=>p.post==='principal'&&p.schoolId===d.schoolId), body={reportCard:feCardBody,excellence:feCertBody,transcript:feScriptBody,transferCertificate:feTransferBody}[d.kind];
+  return docSheet({lang:l,issuer:{head:w('feMinistry'),name:feIssuerName(d,l)},title:feDocTitle(d.kind,l),body:body(d,l),
+    sign:d.districtId?w('feSignAffairs'):w('feSignPrincipal',boss?kitGenderOf(SAMPLE,boss.personId):''),issued:feDocBy(d.issued,l),prepared:null,
+    words:{issuedLabel:w('feIssuedL'),stampLabel:w('feStamp'),demoLine:w('feNotOfficial')}, // the words of a paper not issued are not a guardian's (the words above)
+    who:d.kind==='transcript'?kitPersonName(SAMPLE,feStudentRow(d.studentId),l):'', // a transcript of more years can run to a second page
+    file:feDocTitle(d.kind,l)+(l==='ar'?'، ':', ')+kitPersonName(SAMPLE,feStudentRow(d.studentId),l)}); }
+function feStudentRow(id){ return SAMPLE.students.find(x=>x.id===id)||null; }
+function feSecName(id){ const c=SAMPLE.sections.find(x=>x.id===id); return c?clsLabel(c.name):''; }
+function feFacts(L){ return `<dl class="doc-facts">${L.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`; }
+function feSubjL(id,l){ const s=Q.sub(id); return s?esc(l==='ar'?s.name:(s.en||s.name)):feMiss(l); }
+/* the report card: the student, the section, the school year; the term's results by subject with each subject's teacher and grade word, and the
+   average with its own */
+function feCardBody(d,l){ const w=(k,g)=>feW(k,l,g);
+  const res=v=>v==null?`<td>${feMiss(l)}</td><td>${feMiss(l)}</td>`:`<td class="doc-fig">${kitGradeText(v,l)}</td><td>${esc(feBandL(v,l))}</td>`;
+  return feFacts([[w('feStudentW',feG(d.studentId)),feNameL(feStudentRow(d.studentId),l)],[w('feSectionW'),esc(feSecName(d.sectionId))],[w('feYear').replace('{y}','').trim(),feNumL(d.academicYear,l)]])
+    +`<table class="doc-table"><thead><tr>${['feSubject','assignTeacher','percent','finalGrade'].map(k=>`<th scope="col">${esc(w(k))}</th>`).join('')}</tr></thead><tbody>
+      ${d.results.map(x=>`<tr><th scope="row">${feSubjL(x.subjectId,l)}</th><td>${feNameL(x.teacherId?fePerson(x.teacherId):null,l)}</td>${res(x.score)}</tr>`).join('')}
+      <tr class="doc-total"><th scope="row" colspan="2">${esc(w('avgScore'))}</th>${res(d.average)}</tr></tbody></table>`; }
+/* the certificate of excellence: one sentence (Appendix C §2.4), by the student's gender; the name never parts at a line's end (.fe-nw) */
+function feCertBody(d,l){
+  const put={school:esc(feIssuerName(d,l)),name:`<b class="fe-nw">${feNameL(feStudentRow(d.studentId),l)}</b>`,place:`<b>${feW('fePlaced'+d.rank,l)}</b>`,section:`<span class="fe-nw">${esc(feSecName(d.sectionId))}</span>`,y:feNumL(d.academicYear,l),avg:`<b>${kitGradeText(d.average,l)}</b>`};
+  return `<div class="doc-cert"><p class="doc-sentence">${feW('feCertText',l,feG(d.studentId)).replace(/\{(\w+)\}/g,(m,k)=>put[k])}</p></div>`; }
+/* the transfer certificate (the district's, FE-D23): one sentence (Appendix C §2.4), by the student's gender; the name never parts at a line's
+   end (.fe-nw), nor does the grade: no-break spaces, for a line could end between a .fe-nw box and the comma after it (the school's copy).
+   A record that names no school to go to says so in its place (feMiss), as the school's copy does */
+function feTransferBody(d,l){ const gl=SAMPLE.gradeLevels.find(x=>x.id===d.gradeLevelId), to=feIssuerName({schoolId:d.toSchoolId},l);
+  const put={district:esc(feIssuerName(d,l)),name:`<b class="fe-nw">${feNameL(feStudentRow(d.studentId),l)}</b>`,school:esc(feIssuerName({schoolId:d.fromSchoolId},l)),grade:gl?esc(l==='ar'?gl.name:(gl.nameEn||gl.name)).replace(/ /g,'&nbsp;'):feMiss(l),to:to?`<b>${esc(to)}</b>`:feMiss(l)};
+  return `<div class="doc-cert"><p class="doc-sentence">${feW('feTransferText',l,feG(d.studentId)).replace(/\{(\w+)\}/g,(m,k)=>put[k])}</p></div>`; }
+/* the transcript (the district's): every year's results by subject and term, the newest year first as in the file, each with its grade word */
+function feScriptBody(d,l){ const sep=l==='ar'?'، ':', ';
+  return feFacts([[feW('feStudentW',l,feG(d.studentId)),feNameL(feStudentRow(d.studentId),l)]])+d.years.map(y=>{ const gl=SAMPLE.gradeLevels.find(x=>x.id===y.gradeLevelId), T2=y.terms.map(x=>x.term);
+    const cell=(n,id)=>{ const x=y.terms.find(q=>q.term===n).results.find(q=>q.subjectId===id); return `<td>${x&&x.score!=null?`<span class="doc-fig">${kitGradeText(x.score,l)}</span> <span class="fe-nw">${esc(feBandL(x.score,l))}</span>`:feMiss(l)}</td>`; };
+    return `<h3 class="doc-h">${esc(feW('feYear',l).replace('{y}',feNumL(y.year,l)))}</h3><p class="doc-sub">${gl?esc(l==='ar'?gl.name:(gl.nameEn||gl.name))+sep:''}${esc(feIssuerName({schoolId:y.schoolId},l))}</p>
+      <table class="doc-table fe-scr"><thead><tr><th scope="col">${esc(feW('feSubject',l))}</th>${T2.map(n=>`<th scope="col">${esc(feW('feTerm'+n,l))}</th>`).join('')}</tr></thead><tbody>
+      ${DB.subjects.filter(s=>y.terms.some(x=>x.results.some(r=>r.subjectId===s.id))).map(s=>`<tr><th scope="row">${feSubjL(s.id,l)}</th>${T2.map(n=>cell(n,s.id)).join('')}</tr>`).join('')}</tbody></table>`; }).join(''); }
 /* ---- feRenew: pick the document; the page is its own confirmation (Appendix C C-18) ---- */
 function feRenewView(){
   const cid=feChildOf(); if(!cid||!feCan('feRenew',cid)) return feRefused('feRenew',t('feRenewBtn'));
@@ -10540,6 +10839,7 @@ function parentPortal(){
     case 'feChildFile': body=feChildFileView(); break;
     case 'feRenew': body=feRenewView(); break;
     case 'feUpdate': body=feUpdateView(); break;
+    case 'feDocView': body=feIssuedView(); break; // 2026-12-23 FE stage 2 (Appendix B §3; §fe): one issued document. Was: none
     /* 2026-12-20 FE stage 1 (Appendix B §5 item 3, §10 B-25): an fe name with no case above (a member name such as feFileList, another
        portal's view) draws the refusal form, its h1 the line itself (it has no page of its own), for every account; any other name draws
        أبنائي as before. Was: case 'children': default: body=parentChildren(); break; */
@@ -10572,9 +10872,10 @@ const APP={
   navGroups:[{items:['children']},{label:'navStudy',items:['calendar','exams']},{label:'navConnect',items:['notifs','communication']},{label:'navCommunity',items:['activities','council']}],
   navFoot:['settings'],
   navLabel:{children:'pChildren',dashboard:'pChildren',calendar:'calendar',exams:'pExams',notifs:'notifications',communication:'messages',activities:'pActivities',council:'pCouncilShort',settings:'settings',performance:'pPerformance',subjectDetail:'pSubjectDetail',thread:'pThread',activity:'pActivityDetail',councilItem:'pCouncilShort',
-    feChildFile:'feFile',feRenew:'feRenewBtn',feUpdate:'feUpdateBtn'}, // 2026-12-20 FE stage 1 (§fe): the top bar's title of the three new pages. Was: none
+    feChildFile:'feFile',feRenew:'feRenewBtn',feUpdate:'feUpdateBtn', // 2026-12-20 FE stage 1 (§fe): the top bar's title of the three new pages. Was: none
+    feDocView:'feIssuedDocs'}, // 2026-12-23 FE stage 2 (§fe): an issued document's page. Was: none
   navBadge:{notifs:()=>Q.parentUnreadTotal(DB.currentUser.id)}, // live unread bell, from the stub source (NO communication badge → avoid double-counting the same unread)
-  activeMap:{children:['performance','subjectDetail','dashboard','feChildFile','feRenew','feUpdate'],communication:['thread'],activities:['activity'],council:['councilItem']}, // login lands on DB.view='dashboard' → highlight أبنائي. 2026-12-20 FE stage 1 (§fe): + feChildFile, feRenew, feUpdate, lit under «أبنائي» (Appendix C §2.2)
+  activeMap:{children:['performance','subjectDetail','dashboard','feChildFile','feRenew','feUpdate','feDocView'],communication:['thread'],activities:['activity'],council:['councilItem']}, // login lands on DB.view='dashboard' → highlight أبنائي. 2026-12-20 FE stage 1 (§fe): + feChildFile, feRenew, feUpdate, lit under «أبنائي» (Appendix C §2.2); 2026-12-23 FE stage 2: + feDocView
   /* §hierarchy: the phone tab bar is the sidebar's order MINUS الامتحانات and مجلس أولياء الأمور —
      both stay reachable in the drawer. RTL right-to-left: أبنائي، التقويم، الإشعارات، الرسائل، الأنشطة.
      The messages item is «الرسائل» / Messages everywhere (the `messages` key, as in student.html); its view id
