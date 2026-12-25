@@ -8716,11 +8716,14 @@ let MODAL=null;
      neighbour beside a control that kept its place are pressed as before. The browser counts a pair in event.detail; a finger's is known
      by its time and place too, since an iPhone counts every tap as a first one. Was: only where the first press's own function asked for
      it (pairOnce, feOnePress), so the message windows, the search, the map's window and a hand-in let the second press through.
+   • 2026-12-25 PO5 (the same; PO5-D46): a word and the round button or the box it belongs to are one control. A phone's browser first moves
+     the page until that control stands well inside the window, then hands the word's press on to it: near the window's foot another thing
+     stood under the finger by then, and the choice was dropped as a second press. Was: the first tap only moved the page.
    A script's click and a key's press (detail 0) go through. Backend: none (per-device view) */
 { let down=null, one=null;
   const sig=n=>{ const c=n&&n.closest?n.closest('a[href],button,summary,label,input,select,textarea,[role="button"],[onclick]'):null; if(!c) return {c:null,k:'',f:'',x:0,y:0};
       const on=c.getAttribute('onclick')||'', r=c.getBoundingClientRect(); return {c,k:[c.tagName,c.id,on,c.getAttribute('href'),c.getAttribute('for'),c.getAttribute('data-fk')].join('\n'),f:c.tagName+' '+on.split('(')[0],x:r.left+r.width/2,y:r.top+r.height/2}; },
-    same=(a,b)=>a.c===b.c||a.k===b.k||a.f===b.f&&Math.hypot(a.x-b.x,a.y-b.y)<8,
+    same=(a,b)=>a.c===b.c||!!a.c&&!!b.c&&(a.c.control===b.c||b.c.control===a.c)||a.k===b.k||a.f===b.f&&Math.hypot(a.x-b.x,a.y-b.y)<8,
     pair=e=>{ const a=one&&one.e, gap=a?e.timeStamp-a.timeStamp:-1; return gap>=0&&(e.detail>1&&gap<1000||e.detail===1&&e.pointerType!=='mouse'&&gap<400&&Math.hypot(e.clientX-a.clientX,e.clientY-a.clientY)<30); },
     off=e=>pair(e)&&!same(one.s,sig(e.target))&&!same(one.s,sig(document.elementFromPoint(one.e.clientX,one.e.clientY)));
   window.addEventListener('mousedown',e=>{ down=e.target; if(off(e)) e.preventDefault(); },true);
