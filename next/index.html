@@ -249,8 +249,8 @@ footer{border-top:1px solid var(--line);background:var(--surface-2);padding:var(
       <li><span data-k="ixVisit4">كل ما تراه بيانات تجريبية، والنسخة التجريبية لا ترسل شيئًا. إعادة التحميل تبدأ من جديد، ولا يبقى إلا اللغة والمظهر وتسجيلات الأندية ودخولك في التبويب نفسه.</span></li>
       <li><span data-k="ixVisit6">ما يحمل وسم «خارج النسخة التجريبية» موصوف ولا يعمل.</span></li>
     </ul>
-    <div class="visit-cn" id="cnRow" hidden><span data-k="ixCnLine">ويبقى على هذا المتصفّح أيضًا ما سُجّل في الحضور، حتى يُمسح.</span><button onclick="openInfo('m-cn')"><span data-k="ixCnClear">مسح ما سُجّل</span></button></div>
-    <p class="visit-cn" id="cnSaid" tabindex="-1" hidden><span data-k="ixCnDone">مُسح ما سُجّل، وعاد السجلّ كما كان.</span></p>
+    <div class="visit-cn" id="cnRow" hidden><span data-k="ixCnLine">ويبقى على هذا المتصفّح أيضًا ما سُجّل في الحضور والتغطية والمناوبة، حتى يُمسح.</span><button onclick="openInfo('m-cn')"><span data-k="ixCnClear">مسح ما سُجّل</span></button></div>
+    <p class="visit-cn" id="cnSaid" tabindex="-1" hidden><span data-k="ixCnDone">مُسح ما سُجّل، وعادت البوابات كما كانت.</span></p>
     <p class="visit-foot"><span data-k="ixVisit7">أرسل ملاحظاتك إلى من شاركك هذا الرابط.</span></p>
   </section>
   <div class="apps">
@@ -343,7 +343,7 @@ footer{border-top:1px solid var(--line);background:var(--surface-2);padding:var(
 <div class="modal-bg" id="m-cn" hidden onclick="if(event.target===this&&event.detail<2)closeInfo()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-cn-t" aria-describedby="m-cn-p">
     <div class="modal-h"><h3 id="m-cn-t"><span data-k="ixCnClear">مسح ما سُجّل</span></h3><button class="x" onclick="closeInfo()" data-ka="ixClose" aria-label="إغلاق">✕</button></div>
-    <div class="modal-b"><p id="m-cn-p"><span data-k="ixCnAsk">هل تمسح ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ يعود السجلّ كما كان.</span></p>
+    <div class="modal-b"><p id="m-cn-p"><span data-k="ixCnAsk">هل تمسح ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ تعود البوابات كما كانت.</span></p>
       <div class="cn-acts"><button onclick="closeInfo()"><span data-k="ixCancel">إلغاء</span></button><button class="cn-go" onclick="connectDo()"><span data-k="ixCnClear">مسح ما سُجّل</span></button></div></div></div></div>
 <!-- ============ FAQ ============ -->
 <div class="modal-bg" id="m-faq" hidden onclick="if(event.target===this&&event.detail<2)closeInfo()">
@@ -505,10 +505,10 @@ const T={
   ixVisit3:{ar:'يمكنك تغيير اللغة من صفحة الدخول، وبعد الدخول تجد اللغة والمظهر في الشريط العلوي أو في قائمة الحساب.',en:'You can switch the language on the sign-in page. After sign-in, the language and theme are in the top bar or the account menu.'},
   ixVisit4:{ar:'كل ما تراه بيانات تجريبية، والنسخة التجريبية لا ترسل شيئًا. إعادة التحميل تبدأ من جديد، ولا يبقى إلا اللغة والمظهر وتسجيلات الأندية ودخولك في التبويب نفسه.',en:'Everything is sample data, and the demo sends nothing. A reload starts afresh: only the language, the theme, the club sign-ups and your sign-in in that tab are kept.'},
   /* 2026-12-25 PO5 (DECISIONS-PO5 §11; owner Q469 (a), Q470 (a)): the connected flow's line in the visitors' box, the clearing, its question and what it did. Was: none */
-  ixCnLine:{ar:'ويبقى على هذا المتصفّح أيضًا ما سُجّل في الحضور، حتى يُمسح.',en:'What was recorded in the attendance register also stays in this browser, until it is cleared.'},
+  ixCnLine:{ar:'ويبقى على هذا المتصفّح أيضًا ما سُجّل في الحضور والتغطية والمناوبة، حتى يُمسح.',en:'What was recorded in attendance, cover and duty also stays in this browser, until it is cleared.'},
   ixCnClear:{ar:'مسح ما سُجّل',en:'Clear what was recorded'},
-  ixCnAsk:{ar:'هل تمسح ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ يعود السجلّ كما كان.',en:'Clear what was recorded in the demo in this browser? The register goes back to what it was.'},
-  ixCnDone:{ar:'مُسح ما سُجّل، وعاد السجلّ كما كان.',en:'What was recorded is cleared. The register is back to what it was.'},
+  ixCnAsk:{ar:'هل تمسح ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ تعود البوابات كما كانت.',en:'Clear what was recorded in the demo in this browser? The portals go back to how they were.'},
+  ixCnDone:{ar:'مُسح ما سُجّل، وعادت البوابات كما كانت.',en:'What was recorded is cleared. The portals are back to how they were.'},
   ixCancel:{ar:'إلغاء',en:'Cancel'},
   ixVisit6:{ar:'ما يحمل وسم «خارج النسخة التجريبية» موصوف ولا يعمل.',en:'Anything marked “Not in the demo” is described, not working.'},
   ixVisit7:{ar:'أرسل ملاحظاتك إلى من شاركك هذا الرابط.',en:'Send your feedback to whoever shared this link with you.'},
@@ -649,32 +649,37 @@ function readLang(){
 function langAddress(now){ try{ const u=new URL(location.href), l=u.searchParams.get('lang'); if(l!==null&&l!==now){ u.searchParams.delete('lang'); history.replaceState(history.state,'',u.href); } }catch(e){} }
 window.addEventListener('popstate',()=>langAddress(document.documentElement.lang));
 function saveLang(l){ try{ localStorage.setItem(LANG_KEY,l); }catch(e){} langAddress(''); }
-/* ===== §connect: a mark recorded in the teacher's register, seen in the parent's portal of this same browser =====
-   2026-12-25 PO5 (DECISIONS-PO5 §11; plans/connect/plan.md; owner 2026-12-25, Q465 to Q473). One entry on this device,
-   'madaresna:connect' = {"v":"E3","att":{"2026-06-14|c5a":{"s1":"a"}}}: a date, a section, a student's number and one letter
-   (p present, l late, a absent). Never a name, a reason, a note or who recorded it. v is the sample's version: an entry of
-   another version is no entry.
-   • connectOn: a page opened from the disk has no flow: nothing read, nothing kept, nothing drawn.
-   • connectRead(v,regs,may): the marks kept for these students alone (may: their numbers). The entry is only ASKED, once for each of
-     the sample's own registers (regs) and each of these students, so a day with no register, another section, another student,
-     another letter and a mark equal to the sample's never come out of it, whatever it holds.
-   • connectSave(v,rows): the entry written anew from these rows alone (none: taken away); true when it reads back as written.
-   • connectHeld: whether there is an entry; connectWipe: takes this entry away and nothing else; true when it is gone.
-   It is the demo's behaviour on one device, not a rule for the connected platform, where the guardian reads the child's register
-   from the server. One byte-identical block in the teacher, the parent, the student and the launcher, gated by tools/blocks.mjs
-   ('connect'). Was: what a teacher recorded was seen in the teacher's page alone, until it was refreshed. */
+/* ===== §connect: what one portal shows of what another recorded, in this same browser =====
+   2026-12-25 the connected flow (DECISIONS-PO5 §11; the owner's answers Q465 (b), Q466 (a), Q467 (b), Q468 (a), Q470 (a), Q472 (a), Q473 (a)),
+   with COVER (DECISIONS-COVER §3). One entry, CONNECT_KEY, holding ids, dates and codes alone, never a name, a reason or a note:
+     {"v":"E3", "att":{"2026-06-14|c5a":{"s1":"a"}}, "staff":{…}, "seen":{…}}
+   v: the sample's version (an entry of another version is no entry). att: by day and section, the pupils whose mark in the teacher's register
+   is not the sample's own, 'p' present, 'l' late or 'a' absent. staff and seen: the school's covers and duties and the teachers'
+   confirmations, read and written by their own block (§connect staff), which the student's, the teacher's and the school's portals hold.
+     connectOn()            the pages come from one site (opened from the disk, the flow is off and every page is as before)
+     connectRead(v,regs,may)the rows [{date, sectionId, studentId, mark}] a page may show: regs = its own registers of the days it draws
+                            ([{date, sectionId, marks}], each pupil's own mark), may = the ids the signed-in person may see. A mark of any other pupil
+                            is left out here, before the page holds it, and so are a day the page does not draw and a word it does not know
+     connectSave(v,rows)    writes the teacher's marks; true when it reads back as written
+     connectPut(v,part,x)   writes one part of the entry and leaves the others as they stand; an entry with nothing in it is taken away
+     connectHeld()          an entry is there · connectWipe() takes the whole of it away (true when it is gone)
+   One byte-identical block in the launcher, the student's, the teacher's, the parent's and the school's portal (tools/blocks.mjs, 'connect').
+   Backend: none, it stands in for the demo alone: on the connected platform every portal reads the school's one record from the
+   server, which returns each person only their own rows. */
 const CONNECT_KEY='madaresna:connect';
 function connectOn(){ return location.protocol!=='file:'; }
-function connectRead(v,regs,may){ const out=[], has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null; let att=null;
-  if(connectOn()) try{ const o=JSON.parse(localStorage.getItem(CONNECT_KEY)); if(o&&o.v===v) att=o.att; }catch(e){}
+function connectRaw(v){ if(connectOn()) try{ const o=JSON.parse(localStorage.getItem(CONNECT_KEY)); if(o&&o.v===v) return o; }catch(e){} return {}; }
+function connectRead(v,regs,may){ const out=[], has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null, att=connectRaw(v).att;
   if(!att||typeof att!=='object') return out;
   for(const r of regs){ const day=has(att,r.date+'|'+r.sectionId); if(!day||typeof day!=='object') continue;
     for(const id of may){ const own=has(r.marks,id), mark=has(day,id);
       if(own&&mark!==own&&(mark==='p'||mark==='l'||mark==='a')) out.push({date:r.date,sectionId:r.sectionId,studentId:id,mark}); } }
   return out; }
-function connectSave(v,rows){ const att={}; for(const r of rows){ const k=r.date+'|'+r.sectionId; (att[k]=att[k]||{})[r.studentId]=r.mark; }
-  const s=rows.length?JSON.stringify({v,att}):null;
+function connectPut(v,part,x){ if(!connectOn()) return false; const o=connectRaw(v), n={v};
+  for(const k of ['att','staff','seen']){ const y=k===part?x:o[k]; if(y&&typeof y==='object'&&Object.keys(y).length) n[k]=y; }
+  const s=Object.keys(n).length>1?JSON.stringify(n):null;
   try{ if(s===null) localStorage.removeItem(CONNECT_KEY); else localStorage.setItem(CONNECT_KEY,s); return localStorage.getItem(CONNECT_KEY)===s; }catch(e){ return false; } }
+function connectSave(v,rows){ const att={}; for(const r of rows){ const k=r.date+'|'+r.sectionId; (att[k]=att[k]||{})[r.studentId]=r.mark; } return connectPut(v,'att',att); }
 function connectHeld(){ try{ return connectOn()&&localStorage.getItem(CONNECT_KEY)!==null; }catch(e){ return false; } }
 function connectWipe(){ try{ localStorage.removeItem(CONNECT_KEY); return localStorage.getItem(CONNECT_KEY)===null; }catch(e){ return false; } }
 /* ===== §connect end ===== */

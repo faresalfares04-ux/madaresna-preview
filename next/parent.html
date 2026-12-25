@@ -2535,10 +2535,10 @@ function D(iso,withDay){
 }
 /* ===== §sample data — written by tools/sample.mjs from data/sample.json; never edit by hand =========
    ONE frozen set of plain sample records, byte-identical in all five portals (gate: tools/blocks.mjs 'sample').
-   part E3 · source md5 49d5f16b · 1681 records · meta.clock.today 2026-06-14 · nowMin 575 */
+   part E3 · source md5 e4b7e38b · 1681 records · meta.clock.today 2026-06-14 · nowMin 575 */
 const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "meta":{"version":"E3","lineage":"seed","clock":{"today":"2026-06-14","nowMin":575,"tz":"Asia/Kuwait","schoolDays":[0,1,2,3,4]},"demoPassword":"1234","demoSchoolId":"sch_fayhaa"},
-"policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2}},
+"policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2},"duty":{"places":[{"id":"gate","name":"البوابة الرئيسية","nameEn":"Main gate"},{"id":"yard","name":"الساحة","nameEn":"Yard"},{"id":"corridors","name":"الممرات","nameEn":"Corridors"},{"id":"canteen","name":"المقصف","nameEn":"Canteen"}],"times":[{"id":"morning","name":"قبل طابور الصباح","nameEn":"Before the morning line","kind":"duty","startMin":430,"endMin":450},{"id":"break","name":"الفسحة","nameEn":"Break","kind":"supervision","startMin":600,"endMin":620},{"id":"dismissal","name":"الانصراف","nameEn":"Dismissal","kind":"duty","startMin":770,"endMin":790}]}},
 "config":{"subjectColors":{"sub_ar":"#047857","sub_math":"#1D4ED8","sub_sci":"#0F766E","sub_en":"#7C3AED","sub_isl":"#B45309","sub_soc":"#BE123C","spare":["#4338CA","#0E7490"]}},
 "districts":[
 {"id":"dst_capital","name":"منطقة الجون التعليمية","nameEn":"Al-Joun Educational District","academicYear":"2025/2026","currentTermId":"trm_2025-26_2"}
@@ -2673,7 +2673,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"stf_t3","personId":"t3","empNo":"EMP-1180","deptSubjectId":"sub_sci","designation":"teacher","joinDate":"2013-09-01","civil":{"h":"28","t":"7"},"emergency":{"name":"حصة المطيري","nameEn":"Hessa Al-Mutairi","relation":"الزوجة"},"quals":[{"degree":"بكالوريوس","spec":"العلوم","year":"2012"}],"ranks":[{"rank":"معلّم","year":"2013"},{"rank":"معلّم أول","year":"2020"}],"transfers":[{"school":"مدرسة الصواري المتوسطة","from":"2013","to":"2018"}],"sample":true},
 {"id":"stf_t4","personId":"t4","empNo":"EMP-1204","deptSubjectId":"sub_en","designation":"head","joinDate":"2015-09-01","civil":{"h":"29","t":"3"},"emergency":{"name":"عبدالله الكندري","nameEn":"Abdullah Al-Kandari","relation":"الزوج"},"quals":[{"degree":"بكالوريوس","spec":"اللغة الإنجليزية","year":"2014"}],"ranks":[{"rank":"معلّم","year":"2015"}],"transfers":[],"sample":true},
 {"id":"stf_t5","personId":"t5","empNo":"EMP-1231","deptSubjectId":"sub_isl","designation":"teacher","joinDate":"2016-09-01","civil":{"h":"28","t":"9"},"emergency":{"name":"نوف الرشيدي","nameEn":"Nouf Al-Rashidi","relation":"الزوجة"},"quals":[{"degree":"بكالوريوس","spec":"الدراسات الإسلامية","year":"2015"}],"ranks":[{"rank":"معلّم","year":"2016"}],"transfers":[],"sample":true},
-{"id":"stf_ad1","personId":"ad1","empNo":"EMP-0907","designation":"deputy","joinDate":"2007-09-01","civil":{"h":"27","t":"2"},"emergency":{"name":"فهد العصفور","nameEn":"Fahad Al-Asfour","relation":"الأخ"},"quals":[{"degree":"بكالوريوس","spec":"نظم المعلومات","year":"2006"}],"ranks":[{"rank":"إداري","year":"2007"}],"transfers":[],"sample":true},
+{"id":"stf_ad1","personId":"ad1","empNo":"EMP-0907","designation":"ithead","joinDate":"2007-09-01","civil":{"h":"27","t":"2"},"emergency":{"name":"فهد العصفور","nameEn":"Fahad Al-Asfour","relation":"الأخ"},"quals":[{"degree":"بكالوريوس","spec":"نظم المعلومات","year":"2006"}],"ranks":[{"rank":"إداري","year":"2007"}],"transfers":[],"sample":true},
 {"id":"stf_emp1","personId":"emp1","empNo":"EMP-0641","designation":"principal","joinDate":"2003-09-01","civil":{"h":"26","t":"5"},"emergency":{"name":"طارق الخالدي","nameEn":"Tareq Al-Khaldi","relation":"الابن"},"quals":[{"degree":"ماجستير","spec":"الإدارة التربوية","year":"2010"},{"degree":"بكالوريوس","spec":"اللغة العربية","year":"2002"}],"ranks":[{"rank":"معلّم","year":"2003"},{"rank":"معلّم أول","year":"2011"},{"rank":"مدير مساعد","year":"2016"},{"rank":"مدير مدرسة","year":"2021"}],"transfers":[{"school":"مدرسة السنبوك الابتدائية","from":"2003","to":"2011"},{"school":"مدرسة البوصلة الابتدائية","from":"2011","to":"2021"}],"sample":true},
 {"id":"stf_emp2","personId":"emp2","empNo":"EMP-0788","designation":"deputy","joinDate":"2008-09-01","civil":{"h":"28","t":"1"},"emergency":{"name":"مشاري العجمي","nameEn":"Meshari Al-Ajmi","relation":"الزوج"},"quals":[{"degree":"بكالوريوس","spec":"العلوم","year":"2007"}],"ranks":[{"rank":"معلّم","year":"2008"},{"rank":"معلّم أول","year":"2015"},{"rank":"مدير مساعد","year":"2019"}],"transfers":[{"school":"مدرسة الأفق الثانوية","from":"2008","to":"2015"}],"sample":true},
 {"id":"stf_emp3","personId":"emp3","empNo":"EMP-1310","designation":"registrar","joinDate":"2017-09-01","civil":{"h":"29","t":"6"},"emergency":{"name":"خالد الدوسري","nameEn":"Khaled Al-Dosari","relation":"الأب"},"quals":[{"degree":"دبلوم","spec":"إدارة مكتبية","year":"2016"}],"ranks":[],"transfers":[],"sample":true},
@@ -3651,13 +3651,13 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"lv_t5_2026-06-15","personId":"t5","type":"sick","from":"2026-06-15","to":"2026-06-15","note":"","status":"rejected","source":"teacher","submittedAt":"2026-06-08T10:30","decidedById":"ad1","decidedAt":"2026-06-09T09:00","decisionNote":"يلزم تقرير طبي","absenceId":null,"sample":true}
 ],
 "dutyAssignments":[
-{"id":"dt_t1_2026-06-14_supervision","personId":"t1","date":"2026-06-14","kind":"supervision","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t1_2026-06-15_duty","personId":"t1","date":"2026-06-15","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t1_2026-06-17_duty","personId":"t1","date":"2026-06-17","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t2_2026-06-14_duty","personId":"t2","date":"2026-06-14","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t2_2026-06-15_supervision","personId":"t2","date":"2026-06-15","kind":"supervision","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t5_2026-06-16_duty","personId":"t5","date":"2026-06-16","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t4_2026-06-17_supervision","personId":"t4","date":"2026-06-17","kind":"supervision","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true}
+{"id":"dt_t1_2026-06-14_break","personId":"t1","date":"2026-06-14","place":"yard","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t1_2026-06-15_dismissal","personId":"t1","date":"2026-06-15","place":"gate","time":"dismissal","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t1_2026-06-17_morning","personId":"t1","date":"2026-06-17","place":"gate","time":"morning","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t2_2026-06-14_dismissal","personId":"t2","date":"2026-06-14","place":"gate","time":"dismissal","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t2_2026-06-15_break","personId":"t2","date":"2026-06-15","place":"corridors","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t5_2026-06-16_morning","personId":"t5","date":"2026-06-16","place":"gate","time":"morning","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t4_2026-06-17_break","personId":"t4","date":"2026-06-17","place":"canteen","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true}
 ],
 "meetingMinutes":[
 {"id":"mn_2026-06-08_heads","title":"متابعة خطط الفصل الدراسي الثاني","date":"2026-06-08","kind":"heads","attendeeIds":["stf_emp1","stf_ad1","stf_t1"],"agenda":["مراجعة نسب إنجاز المنهج حتى الأسبوع الثامن","خطة معالجة الضعف في اللغة العربية","جاهزية المختبر للفصل الثاني"],"body":"استُعرضت نسب الإنجاز لكل قسم، واتُّفق على رفع خطة معالجة للغة العربية خلال أسبوع. كُلّف رئيس قسم الرياضيات بمتابعة جدول الحصص الناقصة، وأُقرّ عقد اجتماع متابعة بعد أسبوعين.","recordedById":"ad1","recordedAt":"2026-06-08T13:20","sample":true},
@@ -5020,7 +5020,7 @@ function setSession(role,id,kept){ // 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner
   toast(DB.lang==='ar'?'مرحباً '+u.name:'Welcome \u2068'+personName(u)+'\u2069'); return true;
 }
 
-function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ if(DOC_BACK) DOC_BACK()/* 2026-12-24 (the reading of every changed line): a document's paper, kept in the page while a phone prints, goes with the sign-out. Was: at the next press */; msgComposeReset(); feSignOut(); DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; noticesEnd(); navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // 2026-12-23 FE stage 2 (FE-D22): noticesEnd, every notice ends with the sign-out. Was: a notice stayed for its time on the sign-in page. // the drawer and the account menu never survive a sign-out. 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q23): navOut — inside the sign-out tap (all three buttons: the sidebar's, the account menu's and the settings page's «تسجيل الخروج») the current entry becomes a signed-out guard and the sign-in screen goes above it, as the student's ST and the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step. Backend: none — per-device view. 2026-12-20 FE stage 1 (§fe; the owner's Q393 note): feSignOut drops FE's screen state (the update form's typed values, the document shown, the document picked, the form's error), so nothing restricted and nothing typed survives the sign-in boundary. Was: none.
+function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ if(DOC_BACK) DOC_BACK()/* 2026-12-24 (the reading of every changed line): a document's paper, kept in the page while a phone prints, goes with the sign-out. Was: at the next press */; msgComposeReset(); feSignOut(); DB.currentUser=null; connectApply();/* 2026-12-25 COVER (its strict review): the marks kept in this browser leave the page with the sign-out. Was: at the next sign-in */ DB.view='dashboard'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; noticesEnd(); navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // 2026-12-23 FE stage 2 (FE-D22): noticesEnd, every notice ends with the sign-out. Was: a notice stayed for its time on the sign-in page. // the drawer and the account menu never survive a sign-out. 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q23): navOut — inside the sign-out tap (all three buttons: the sidebar's, the account menu's and the settings page's «تسجيل الخروج») the current entry becomes a signed-out guard and the sign-in screen goes above it, as the student's ST and the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step. Backend: none — per-device view. 2026-12-20 FE stage 1 (§fe; the owner's Q393 note): feSignOut drops FE's screen state (the update form's typed values, the document shown, the document picked, the form's error), so nothing restricted and nothing typed survives the sign-in boundary. Was: none.
 
 function me(){
   const cu=DB.currentUser; if(!cu)return null;
@@ -7098,32 +7098,37 @@ function readLang(){
 function langAddress(now){ try{ const u=new URL(location.href), l=u.searchParams.get('lang'); if(l!==null&&l!==now){ u.searchParams.delete('lang'); history.replaceState(history.state,'',u.href); } }catch(e){} }
 window.addEventListener('popstate',()=>langAddress(document.documentElement.lang));
 function saveLang(l){ try{ localStorage.setItem(LANG_KEY,l); }catch(e){} langAddress(''); }
-/* ===== §connect: a mark recorded in the teacher's register, seen in the parent's portal of this same browser =====
-   2026-12-25 PO5 (DECISIONS-PO5 §11; plans/connect/plan.md; owner 2026-12-25, Q465 to Q473). One entry on this device,
-   'madaresna:connect' = {"v":"E3","att":{"2026-06-14|c5a":{"s1":"a"}}}: a date, a section, a student's number and one letter
-   (p present, l late, a absent). Never a name, a reason, a note or who recorded it. v is the sample's version: an entry of
-   another version is no entry.
-   • connectOn: a page opened from the disk has no flow: nothing read, nothing kept, nothing drawn.
-   • connectRead(v,regs,may): the marks kept for these students alone (may: their numbers). The entry is only ASKED, once for each of
-     the sample's own registers (regs) and each of these students, so a day with no register, another section, another student,
-     another letter and a mark equal to the sample's never come out of it, whatever it holds.
-   • connectSave(v,rows): the entry written anew from these rows alone (none: taken away); true when it reads back as written.
-   • connectHeld: whether there is an entry; connectWipe: takes this entry away and nothing else; true when it is gone.
-   It is the demo's behaviour on one device, not a rule for the connected platform, where the guardian reads the child's register
-   from the server. One byte-identical block in the teacher, the parent, the student and the launcher, gated by tools/blocks.mjs
-   ('connect'). Was: what a teacher recorded was seen in the teacher's page alone, until it was refreshed. */
+/* ===== §connect: what one portal shows of what another recorded, in this same browser =====
+   2026-12-25 the connected flow (DECISIONS-PO5 §11; the owner's answers Q465 (b), Q466 (a), Q467 (b), Q468 (a), Q470 (a), Q472 (a), Q473 (a)),
+   with COVER (DECISIONS-COVER §3). One entry, CONNECT_KEY, holding ids, dates and codes alone, never a name, a reason or a note:
+     {"v":"E3", "att":{"2026-06-14|c5a":{"s1":"a"}}, "staff":{…}, "seen":{…}}
+   v: the sample's version (an entry of another version is no entry). att: by day and section, the pupils whose mark in the teacher's register
+   is not the sample's own, 'p' present, 'l' late or 'a' absent. staff and seen: the school's covers and duties and the teachers'
+   confirmations, read and written by their own block (§connect staff), which the student's, the teacher's and the school's portals hold.
+     connectOn()            the pages come from one site (opened from the disk, the flow is off and every page is as before)
+     connectRead(v,regs,may)the rows [{date, sectionId, studentId, mark}] a page may show: regs = its own registers of the days it draws
+                            ([{date, sectionId, marks}], each pupil's own mark), may = the ids the signed-in person may see. A mark of any other pupil
+                            is left out here, before the page holds it, and so are a day the page does not draw and a word it does not know
+     connectSave(v,rows)    writes the teacher's marks; true when it reads back as written
+     connectPut(v,part,x)   writes one part of the entry and leaves the others as they stand; an entry with nothing in it is taken away
+     connectHeld()          an entry is there · connectWipe() takes the whole of it away (true when it is gone)
+   One byte-identical block in the launcher, the student's, the teacher's, the parent's and the school's portal (tools/blocks.mjs, 'connect').
+   Backend: none, it stands in for the demo alone: on the connected platform every portal reads the school's one record from the
+   server, which returns each person only their own rows. */
 const CONNECT_KEY='madaresna:connect';
 function connectOn(){ return location.protocol!=='file:'; }
-function connectRead(v,regs,may){ const out=[], has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null; let att=null;
-  if(connectOn()) try{ const o=JSON.parse(localStorage.getItem(CONNECT_KEY)); if(o&&o.v===v) att=o.att; }catch(e){}
+function connectRaw(v){ if(connectOn()) try{ const o=JSON.parse(localStorage.getItem(CONNECT_KEY)); if(o&&o.v===v) return o; }catch(e){} return {}; }
+function connectRead(v,regs,may){ const out=[], has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null, att=connectRaw(v).att;
   if(!att||typeof att!=='object') return out;
   for(const r of regs){ const day=has(att,r.date+'|'+r.sectionId); if(!day||typeof day!=='object') continue;
     for(const id of may){ const own=has(r.marks,id), mark=has(day,id);
       if(own&&mark!==own&&(mark==='p'||mark==='l'||mark==='a')) out.push({date:r.date,sectionId:r.sectionId,studentId:id,mark}); } }
   return out; }
-function connectSave(v,rows){ const att={}; for(const r of rows){ const k=r.date+'|'+r.sectionId; (att[k]=att[k]||{})[r.studentId]=r.mark; }
-  const s=rows.length?JSON.stringify({v,att}):null;
+function connectPut(v,part,x){ if(!connectOn()) return false; const o=connectRaw(v), n={v};
+  for(const k of ['att','staff','seen']){ const y=k===part?x:o[k]; if(y&&typeof y==='object'&&Object.keys(y).length) n[k]=y; }
+  const s=Object.keys(n).length>1?JSON.stringify(n):null;
   try{ if(s===null) localStorage.removeItem(CONNECT_KEY); else localStorage.setItem(CONNECT_KEY,s); return localStorage.getItem(CONNECT_KEY)===s; }catch(e){ return false; } }
+function connectSave(v,rows){ const att={}; for(const r of rows){ const k=r.date+'|'+r.sectionId; (att[k]=att[k]||{})[r.studentId]=r.mark; } return connectPut(v,'att',att); }
 function connectHeld(){ try{ return connectOn()&&localStorage.getItem(CONNECT_KEY)!==null; }catch(e){ return false; } }
 function connectWipe(){ try{ localStorage.removeItem(CONNECT_KEY); return localStorage.getItem(CONNECT_KEY)===null; }catch(e){ return false; } }
 /* ===== §connect end ===== */
@@ -7141,7 +7146,7 @@ function connectWipe(){ try{ localStorage.removeItem(CONNECT_KEY); return localS
    does not return it (R-75). Backend: none (this browser's own storage); on the connected platform the server returns the child's register. */
 DB.connect=[];
 const CN_REGS=SAMPLE.attendanceRegisters.filter(r=>r.date<=TODAY);
-function connectApply(){ const was=DB.connect; DB.connect=connectRead(SAMPLE.meta.version,CN_REGS,DB.children.map(c=>c.id));
+function connectApply(){ const was=DB.connect; DB.connect=connectRead(SAMPLE.meta.version,CN_REGS,DB.currentUser?DB.children.map(c=>c.id):[]); // 2026-12-25 COVER (its strict review): for nobody when nobody is signed in. Was: the children whoever is signed in
   DB.connect.forEach(r=>{ r.read=was.some(x=>x.read&&x.date===r.date&&x.studentId===r.studentId&&x.mark===r.mark); }); p1Attendance(DB.connect); }
 function connectNews(childId){ return DB.connect.filter(r=>r.studentId===childId&&r.mark==='a').sort((a,b)=>a.date<b.date?1:-1); }
 function connectDay(iso){ return `${(DB.lang==='ar'?AR_DAYS:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'])[isoDow(iso)]} ${dayMonth(iso)}`; }
@@ -7913,9 +7918,9 @@ Object.assign(T,{
   cnFrom:{ar:'سجّله المعلّم في النسخة التجريبية على هذا المتصفّح.',en:'Recorded by the teacher in the demo, in this browser.'},
   cnFigures:{ar:'تشمل هذه الأرقام ما سُجّل في النسخة التجريبية على هذا المتصفّح.',en:'These figures include what was recorded in the demo, in this browser.'},
   cnClear:{ar:'مسح ما سُجّل',en:'Clear what was recorded'},
-  cnAsk:{ar:'هل تمسح ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ يعود السجلّ كما كان.',arF:'هل تمسحين ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ يعود السجلّ كما كان.',en:'Clear what was recorded in the demo in this browser? The register goes back to what it was.'},
-  cnDone:{ar:'مُسح ما سُجّل، وعاد السجلّ كما كان.',en:'What was recorded is cleared. The register is back to what it was.'},
-  cnStayed:{ar:'وبقي ما سُجّل في الحضور.',en:'What was recorded in the attendance register stayed.'},
+  cnAsk:{ar:'هل تمسح ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ تعود البوابات كما كانت.',arF:'هل تمسحين ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ تعود البوابات كما كانت.',en:'Clear what was recorded in the demo in this browser? The portals go back to how they were.'},
+  cnDone:{ar:'مُسح ما سُجّل، وعادت البوابات كما كانت.',en:'What was recorded is cleared. The portals are back to how they were.'},
+  cnStayed:{ar:'وبقي ما سُجّل على هذا المتصفّح.',en:'What was recorded in this browser stayed.'}, // 2026-12-25 COVER (DECISIONS-COVER §3): all that this browser keeps, not the register alone. Was: «يعود السجلّ كما كان», «وعاد السجلّ كما كان», «وبقي ما سُجّل في الحضور»
   attMonthlyTrend:{ar:'نسبة الحضور الشهرية',en:'Monthly attendance rate'},
   attExcused:{ar:'غياب بعذر',en:'Excused absences'},
   attUnexcused:{ar:'غياب بدون عذر',en:'Unexcused absences'},
@@ -10651,13 +10656,14 @@ function catMeta(it){
 }
 function councilCard(it,past){
   const cm=catMeta(it);
+  /* 2026-12-25 COVER (the owner's item 7): the card says the meeting's hour beside its day, as its page does. Was: the day alone */
   /* 2026-12-11 PO1 fix 3 (po1-review-words-2 N4): the .pcl-cd countdown stands mid-line, after «·»: calCountday(it.date,true) keeps pRel's words. Was: calCountday(it.date) */
   return `<div class="card card-pad pcl-card ${cm.cls}${past?' pcl-past':''}" onclick="pcOpen('${it.id}')" role="button" tabindex="0">
       <div class="pcl-top">
         <span class="pcl-cat">${icon(cm.ic,{size:13})} ${esc(bi(it.kind))}</span>
       </div>
       <b class="pcl-title">${esc(bi(it.title))}</b>
-      <div class="pcl-when"><span>${icon('calendar',{size:15})}</span><b class="num">${esc(D(it.date,true))}</b><span class="pcl-cd num">· ${esc(calCountday(it.date,true))}</span></div>
+      <div class="pcl-when"><span>${icon('calendar',{size:15})}</span><b class="num">${esc(D(it.date,true))}${it.time?(DB.lang==='ar'?'، ':', ')+esc(bi(it.time)):''}</b><span class="pcl-cd num">· ${esc(calCountday(it.date,true))}</span></div>
       ${it.location?`<div class="tiny muted pcl-meta"><span>${icon('building',{size:13})} ${esc(bi(it.location))}</span></div>`:''}
       <p class="small muted pcl-body">${esc(bi(it.body))}</p>
       <div class="pcl-foot">

@@ -759,6 +759,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 /* --- attendance --- */
 .att-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .cn-line{margin:.8rem 0 0;line-height:1.7} /* 2026-12-25 PO5 (DECISIONS-PO5 §11): the connected flow's line under the attendance figures. Was: none */
+.dash-today .cn-line{margin:0;padding:0 1.3rem 1rem} /* 2026-12-25 COVER: under the home's lessons it stands inside the card, as they do. Was: none (the card has no padding of its own: the line began at its edge) */
 .att-stat{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:1.3rem 1rem;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-1)}
 .att-stat .att-ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-bottom:.1rem}
 .att-stat .dis{font-size:2rem;font-weight:800;line-height:1}
@@ -2152,6 +2153,7 @@ const T = {
   /* session D part D1 (DECISIONS-D1 §3b): a lesson whose teacher is absent and that the school has not covered yet — the
      who-line says so in words INSTEAD of the absent teacher's name (same neutral treatment as a covered lesson) */
   ttPending:{ar:'بانتظار التغطية',en:'Awaiting cover'},
+  ttNone:{ar:'بلا معلّم',en:'No teacher'}, // 2026-12-25 COVER: a lesson that is over with nobody in it, in the school's own words. Was: none (it went on waiting for cover)
   /* 2026-10-22 session D part D3 (DECISIONS-D3 §2, owner D3 #1): the line under a COVERED lesson naming the absent subject
      teacher — «بدلاً من <bdi>name</bdi>» (ttFor; the strip, the day row, the home row — never a week cell, never an
      awaiting row) */
@@ -2224,8 +2226,9 @@ const T = {
   daysPresent:{ar:'أيام الحضور',en:'Days present'},
   daysLate:{ar:'أيام التأخّر',en:'Days late'},
   /* 2026-12-25 PO5 (DECISIONS-PO5 §11; owner Q467 (b), Q470 (a)): the connected flow: the line under the attendance figures, and the end of the line after a refresh. Was: none */
+  cnCover:{ar:'تغطية الحصص كما سُجّلت في بوابة المدرسة، في النسخة التجريبية على هذا المتصفّح.',en:'Cover as recorded in the school portal, in the demo in this browser.'}, // 2026-12-25 COVER (DECISIONS-COVER §10). Was: none
   cnFigures:{ar:'تشمل هذه الأرقام ما سُجّل في النسخة التجريبية على هذا المتصفّح.',en:'These figures include what was recorded in the demo, in this browser.'},
-  cnStayed:{ar:'وبقي ما سُجّل في الحضور.',en:'What was recorded in the attendance register stayed.'},
+  cnStayed:{ar:'وبقي ما سُجّل على هذا المتصفّح.',en:'What was recorded in this browser stayed.'},
   daysAbsent:{ar:'أيام الغياب',en:'Days absent'},
   marginTitle:{ar:'هامش الغياب المتبقي',en:'Remaining absence margin'},
   statusSafe:{ar:'في الوضع الآمن',en:'Safe zone'},
@@ -2488,10 +2491,10 @@ function dayMonth(iso){ const d=new Date(iso+'T12:00:00'); return `${N(d.getDate
 function dueWordHtml(iso){ const w=dueWord(iso); return w.today?`<b class="due-today">${esc(w.text)}</b>`:`<span class="num">${esc(w.text)}</span>`; }
 /* ===== §sample data — written by tools/sample.mjs from data/sample.json; never edit by hand =========
    ONE frozen set of plain sample records, byte-identical in all five portals (gate: tools/blocks.mjs 'sample').
-   part E3 · source md5 49d5f16b · 1681 records · meta.clock.today 2026-06-14 · nowMin 575 */
+   part E3 · source md5 e4b7e38b · 1681 records · meta.clock.today 2026-06-14 · nowMin 575 */
 const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "meta":{"version":"E3","lineage":"seed","clock":{"today":"2026-06-14","nowMin":575,"tz":"Asia/Kuwait","schoolDays":[0,1,2,3,4]},"demoPassword":"1234","demoSchoolId":"sch_fayhaa"},
-"policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2}},
+"policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2},"duty":{"places":[{"id":"gate","name":"البوابة الرئيسية","nameEn":"Main gate"},{"id":"yard","name":"الساحة","nameEn":"Yard"},{"id":"corridors","name":"الممرات","nameEn":"Corridors"},{"id":"canteen","name":"المقصف","nameEn":"Canteen"}],"times":[{"id":"morning","name":"قبل طابور الصباح","nameEn":"Before the morning line","kind":"duty","startMin":430,"endMin":450},{"id":"break","name":"الفسحة","nameEn":"Break","kind":"supervision","startMin":600,"endMin":620},{"id":"dismissal","name":"الانصراف","nameEn":"Dismissal","kind":"duty","startMin":770,"endMin":790}]}},
 "config":{"subjectColors":{"sub_ar":"#047857","sub_math":"#1D4ED8","sub_sci":"#0F766E","sub_en":"#7C3AED","sub_isl":"#B45309","sub_soc":"#BE123C","spare":["#4338CA","#0E7490"]}},
 "districts":[
 {"id":"dst_capital","name":"منطقة الجون التعليمية","nameEn":"Al-Joun Educational District","academicYear":"2025/2026","currentTermId":"trm_2025-26_2"}
@@ -2626,7 +2629,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"stf_t3","personId":"t3","empNo":"EMP-1180","deptSubjectId":"sub_sci","designation":"teacher","joinDate":"2013-09-01","civil":{"h":"28","t":"7"},"emergency":{"name":"حصة المطيري","nameEn":"Hessa Al-Mutairi","relation":"الزوجة"},"quals":[{"degree":"بكالوريوس","spec":"العلوم","year":"2012"}],"ranks":[{"rank":"معلّم","year":"2013"},{"rank":"معلّم أول","year":"2020"}],"transfers":[{"school":"مدرسة الصواري المتوسطة","from":"2013","to":"2018"}],"sample":true},
 {"id":"stf_t4","personId":"t4","empNo":"EMP-1204","deptSubjectId":"sub_en","designation":"head","joinDate":"2015-09-01","civil":{"h":"29","t":"3"},"emergency":{"name":"عبدالله الكندري","nameEn":"Abdullah Al-Kandari","relation":"الزوج"},"quals":[{"degree":"بكالوريوس","spec":"اللغة الإنجليزية","year":"2014"}],"ranks":[{"rank":"معلّم","year":"2015"}],"transfers":[],"sample":true},
 {"id":"stf_t5","personId":"t5","empNo":"EMP-1231","deptSubjectId":"sub_isl","designation":"teacher","joinDate":"2016-09-01","civil":{"h":"28","t":"9"},"emergency":{"name":"نوف الرشيدي","nameEn":"Nouf Al-Rashidi","relation":"الزوجة"},"quals":[{"degree":"بكالوريوس","spec":"الدراسات الإسلامية","year":"2015"}],"ranks":[{"rank":"معلّم","year":"2016"}],"transfers":[],"sample":true},
-{"id":"stf_ad1","personId":"ad1","empNo":"EMP-0907","designation":"deputy","joinDate":"2007-09-01","civil":{"h":"27","t":"2"},"emergency":{"name":"فهد العصفور","nameEn":"Fahad Al-Asfour","relation":"الأخ"},"quals":[{"degree":"بكالوريوس","spec":"نظم المعلومات","year":"2006"}],"ranks":[{"rank":"إداري","year":"2007"}],"transfers":[],"sample":true},
+{"id":"stf_ad1","personId":"ad1","empNo":"EMP-0907","designation":"ithead","joinDate":"2007-09-01","civil":{"h":"27","t":"2"},"emergency":{"name":"فهد العصفور","nameEn":"Fahad Al-Asfour","relation":"الأخ"},"quals":[{"degree":"بكالوريوس","spec":"نظم المعلومات","year":"2006"}],"ranks":[{"rank":"إداري","year":"2007"}],"transfers":[],"sample":true},
 {"id":"stf_emp1","personId":"emp1","empNo":"EMP-0641","designation":"principal","joinDate":"2003-09-01","civil":{"h":"26","t":"5"},"emergency":{"name":"طارق الخالدي","nameEn":"Tareq Al-Khaldi","relation":"الابن"},"quals":[{"degree":"ماجستير","spec":"الإدارة التربوية","year":"2010"},{"degree":"بكالوريوس","spec":"اللغة العربية","year":"2002"}],"ranks":[{"rank":"معلّم","year":"2003"},{"rank":"معلّم أول","year":"2011"},{"rank":"مدير مساعد","year":"2016"},{"rank":"مدير مدرسة","year":"2021"}],"transfers":[{"school":"مدرسة السنبوك الابتدائية","from":"2003","to":"2011"},{"school":"مدرسة البوصلة الابتدائية","from":"2011","to":"2021"}],"sample":true},
 {"id":"stf_emp2","personId":"emp2","empNo":"EMP-0788","designation":"deputy","joinDate":"2008-09-01","civil":{"h":"28","t":"1"},"emergency":{"name":"مشاري العجمي","nameEn":"Meshari Al-Ajmi","relation":"الزوج"},"quals":[{"degree":"بكالوريوس","spec":"العلوم","year":"2007"}],"ranks":[{"rank":"معلّم","year":"2008"},{"rank":"معلّم أول","year":"2015"},{"rank":"مدير مساعد","year":"2019"}],"transfers":[{"school":"مدرسة الأفق الثانوية","from":"2008","to":"2015"}],"sample":true},
 {"id":"stf_emp3","personId":"emp3","empNo":"EMP-1310","designation":"registrar","joinDate":"2017-09-01","civil":{"h":"29","t":"6"},"emergency":{"name":"خالد الدوسري","nameEn":"Khaled Al-Dosari","relation":"الأب"},"quals":[{"degree":"دبلوم","spec":"إدارة مكتبية","year":"2016"}],"ranks":[],"transfers":[],"sample":true},
@@ -3604,13 +3607,13 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"lv_t5_2026-06-15","personId":"t5","type":"sick","from":"2026-06-15","to":"2026-06-15","note":"","status":"rejected","source":"teacher","submittedAt":"2026-06-08T10:30","decidedById":"ad1","decidedAt":"2026-06-09T09:00","decisionNote":"يلزم تقرير طبي","absenceId":null,"sample":true}
 ],
 "dutyAssignments":[
-{"id":"dt_t1_2026-06-14_supervision","personId":"t1","date":"2026-06-14","kind":"supervision","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t1_2026-06-15_duty","personId":"t1","date":"2026-06-15","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t1_2026-06-17_duty","personId":"t1","date":"2026-06-17","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t2_2026-06-14_duty","personId":"t2","date":"2026-06-14","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t2_2026-06-15_supervision","personId":"t2","date":"2026-06-15","kind":"supervision","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t5_2026-06-16_duty","personId":"t5","date":"2026-06-16","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t4_2026-06-17_supervision","personId":"t4","date":"2026-06-17","kind":"supervision","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true}
+{"id":"dt_t1_2026-06-14_break","personId":"t1","date":"2026-06-14","place":"yard","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t1_2026-06-15_dismissal","personId":"t1","date":"2026-06-15","place":"gate","time":"dismissal","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t1_2026-06-17_morning","personId":"t1","date":"2026-06-17","place":"gate","time":"morning","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t2_2026-06-14_dismissal","personId":"t2","date":"2026-06-14","place":"gate","time":"dismissal","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t2_2026-06-15_break","personId":"t2","date":"2026-06-15","place":"corridors","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t5_2026-06-16_morning","personId":"t5","date":"2026-06-16","place":"gate","time":"morning","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t4_2026-06-17_break","personId":"t4","date":"2026-06-17","place":"canteen","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true}
 ],
 "meetingMinutes":[
 {"id":"mn_2026-06-08_heads","title":"متابعة خطط الفصل الدراسي الثاني","date":"2026-06-08","kind":"heads","attendeeIds":["stf_emp1","stf_ad1","stf_t1"],"agenda":["مراجعة نسب إنجاز المنهج حتى الأسبوع الثامن","خطة معالجة الضعف في اللغة العربية","جاهزية المختبر للفصل الثاني"],"body":"استُعرضت نسب الإنجاز لكل قسم، واتُّفق على رفع خطة معالجة للغة العربية خلال أسبوع. كُلّف رئيس قسم الرياضيات بمتابعة جدول الحصص الناقصة، وأُقرّ عقد اجتماع متابعة بعد أسبوعين.","recordedById":"ad1","recordedAt":"2026-06-08T13:20","sample":true},
@@ -5134,7 +5137,7 @@ const Q={
        (DB.classes[].subjects[].teacherId); room = the slot's own room (roomOf — session B part B4);
        substitute = the substitute's name when that DATED slot is covered — the school's coverage row for the date of
        `day` in TODAY's week (ttDate), the student's section and the period (stuCoverFor) — else null; sample = that
-       coverage row is sample data. Returns null off the timetable (weekend, bad index).
+       coverage row, since COVER a waiting one too, is the sample's own as it stands (covOwn). Returns null off the timetable (weekend, bad index).
        Session D part D1 (DECISIONS-D1 §3b) — two fields more, every field above unchanged (teacher stays the slot
        teacher's name): substituteId = the covered row's substitute id (its gender words, kitGenderOf), else null;
        pending = true when that dated slot is AWAITING cover — a row of DB.stuAwaitingCover by the same date + section
@@ -5150,7 +5153,7 @@ const Q={
   lesson(s,day,p){
     const tt=DB.timetable[s.classId]; if(!tt||!tt[day]||p<0||p>=tt[day].length) return null;
     const subjectId=tt[day][p], pm=DB.periodMin[p], cv=stuCoverFor(ttDate(day),s.classId,p);
-    return {period:p,subjectId,start:pm[0],end:pm[1],teacher:ttTeacher(s,subjectId),room:roomOf(s.classId,day,p),substitute:cv?(personName(Q.tch(cv.substituteId))||null):null,sample:!!(cv&&cv.sample),   // 2026-11-19 P11b (DECISIONS-P11b §1): by substituteId. Was: cv?cv.substitute:null
+    return {period:p,subjectId,start:pm[0],end:pm[1],teacher:ttTeacher(s,subjectId),room:roomOf(s.classId,day,p),substitute:cv?(personName(Q.tch(cv.substituteId))||null):null,sample:covOwn(cv?(cv.sample?cv:null):stuAwaitFor(ttDate(day),s.classId,p)),   // 2026-11-19 P11b (DECISIONS-P11b §1): by substituteId. Was: cv?cv.substitute:null
       substituteId:cv?cv.substituteId:null,pending:!cv&&!!stuAwaitFor(ttDate(day),s.classId,p)};
   },
   /* §timetable — Q.timetableNow(s, now, dow) → where the app clock falls in the school day.
@@ -5380,7 +5383,7 @@ function setSession(role,id,kept){ // 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner
   /* 2026-11-19 P11b (DECISIONS-P11b §1 "The sign-in toast"; plan §8 student, Sign-in): in English "Welcome " and the name as
      shown (personName), isolated with U+2068 / U+2069 as msgNoLoginNotice does, so an Arabic fallback keeps its order; the
      Arabic toast is byte-identical. Was: 'Welcome ' + the Arabic name, not isolated. */
-  if(kept){ toast(t('signinKept')+(DB.connect.length?' '+t('cnStayed'):''),'info',6000); return true; } // 2026-12-24 PO5: the one line after a refresh. Was: none
+  if(kept){ toast(t('signinKept')+(DB.connect.length||DB.connectCover?' '+t('cnStayed'):''),'info',6000); return true; } // 2026-12-24 PO5: the one line after a refresh. Was: none
   toast(DB.lang==='ar'?t('welcome')+' '+u.name:t('welcome')+' \u2068'+personName(u)+'\u2069'); return true; // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §10): the word is welcome's. Was: 'مرحباً ' / 'Welcome '
 }
 
@@ -7742,51 +7745,133 @@ function readLang(){
 function langAddress(now){ try{ const u=new URL(location.href), l=u.searchParams.get('lang'); if(l!==null&&l!==now){ u.searchParams.delete('lang'); history.replaceState(history.state,'',u.href); } }catch(e){} }
 window.addEventListener('popstate',()=>langAddress(document.documentElement.lang));
 function saveLang(l){ try{ localStorage.setItem(LANG_KEY,l); }catch(e){} langAddress(''); }
-/* ===== §connect: a mark recorded in the teacher's register, seen in the parent's portal of this same browser =====
-   2026-12-25 PO5 (DECISIONS-PO5 §11; plans/connect/plan.md; owner 2026-12-25, Q465 to Q473). One entry on this device,
-   'madaresna:connect' = {"v":"E3","att":{"2026-06-14|c5a":{"s1":"a"}}}: a date, a section, a student's number and one letter
-   (p present, l late, a absent). Never a name, a reason, a note or who recorded it. v is the sample's version: an entry of
-   another version is no entry.
-   • connectOn: a page opened from the disk has no flow: nothing read, nothing kept, nothing drawn.
-   • connectRead(v,regs,may): the marks kept for these students alone (may: their numbers). The entry is only ASKED, once for each of
-     the sample's own registers (regs) and each of these students, so a day with no register, another section, another student,
-     another letter and a mark equal to the sample's never come out of it, whatever it holds.
-   • connectSave(v,rows): the entry written anew from these rows alone (none: taken away); true when it reads back as written.
-   • connectHeld: whether there is an entry; connectWipe: takes this entry away and nothing else; true when it is gone.
-   It is the demo's behaviour on one device, not a rule for the connected platform, where the guardian reads the child's register
-   from the server. One byte-identical block in the teacher, the parent, the student and the launcher, gated by tools/blocks.mjs
-   ('connect'). Was: what a teacher recorded was seen in the teacher's page alone, until it was refreshed. */
+/* ===== §connect: what one portal shows of what another recorded, in this same browser =====
+   2026-12-25 the connected flow (DECISIONS-PO5 §11; the owner's answers Q465 (b), Q466 (a), Q467 (b), Q468 (a), Q470 (a), Q472 (a), Q473 (a)),
+   with COVER (DECISIONS-COVER §3). One entry, CONNECT_KEY, holding ids, dates and codes alone, never a name, a reason or a note:
+     {"v":"E3", "att":{"2026-06-14|c5a":{"s1":"a"}}, "staff":{…}, "seen":{…}}
+   v: the sample's version (an entry of another version is no entry). att: by day and section, the pupils whose mark in the teacher's register
+   is not the sample's own, 'p' present, 'l' late or 'a' absent. staff and seen: the school's covers and duties and the teachers'
+   confirmations, read and written by their own block (§connect staff), which the student's, the teacher's and the school's portals hold.
+     connectOn()            the pages come from one site (opened from the disk, the flow is off and every page is as before)
+     connectRead(v,regs,may)the rows [{date, sectionId, studentId, mark}] a page may show: regs = its own registers of the days it draws
+                            ([{date, sectionId, marks}], each pupil's own mark), may = the ids the signed-in person may see. A mark of any other pupil
+                            is left out here, before the page holds it, and so are a day the page does not draw and a word it does not know
+     connectSave(v,rows)    writes the teacher's marks; true when it reads back as written
+     connectPut(v,part,x)   writes one part of the entry and leaves the others as they stand; an entry with nothing in it is taken away
+     connectHeld()          an entry is there · connectWipe() takes the whole of it away (true when it is gone)
+   One byte-identical block in the launcher, the student's, the teacher's, the parent's and the school's portal (tools/blocks.mjs, 'connect').
+   Backend: none, it stands in for the demo alone: on the connected platform every portal reads the school's one record from the
+   server, which returns each person only their own rows. */
 const CONNECT_KEY='madaresna:connect';
 function connectOn(){ return location.protocol!=='file:'; }
-function connectRead(v,regs,may){ const out=[], has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null; let att=null;
-  if(connectOn()) try{ const o=JSON.parse(localStorage.getItem(CONNECT_KEY)); if(o&&o.v===v) att=o.att; }catch(e){}
+function connectRaw(v){ if(connectOn()) try{ const o=JSON.parse(localStorage.getItem(CONNECT_KEY)); if(o&&o.v===v) return o; }catch(e){} return {}; }
+function connectRead(v,regs,may){ const out=[], has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null, att=connectRaw(v).att;
   if(!att||typeof att!=='object') return out;
   for(const r of regs){ const day=has(att,r.date+'|'+r.sectionId); if(!day||typeof day!=='object') continue;
     for(const id of may){ const own=has(r.marks,id), mark=has(day,id);
       if(own&&mark!==own&&(mark==='p'||mark==='l'||mark==='a')) out.push({date:r.date,sectionId:r.sectionId,studentId:id,mark}); } }
   return out; }
-function connectSave(v,rows){ const att={}; for(const r of rows){ const k=r.date+'|'+r.sectionId; (att[k]=att[k]||{})[r.studentId]=r.mark; }
-  const s=rows.length?JSON.stringify({v,att}):null;
+function connectPut(v,part,x){ if(!connectOn()) return false; const o=connectRaw(v), n={v};
+  for(const k of ['att','staff','seen']){ const y=k===part?x:o[k]; if(y&&typeof y==='object'&&Object.keys(y).length) n[k]=y; }
+  const s=Object.keys(n).length>1?JSON.stringify(n):null;
   try{ if(s===null) localStorage.removeItem(CONNECT_KEY); else localStorage.setItem(CONNECT_KEY,s); return localStorage.getItem(CONNECT_KEY)===s; }catch(e){ return false; } }
+function connectSave(v,rows){ const att={}; for(const r of rows){ const k=r.date+'|'+r.sectionId; (att[k]=att[k]||{})[r.studentId]=r.mark; } return connectPut(v,'att',att); }
 function connectHeld(){ try{ return connectOn()&&localStorage.getItem(CONNECT_KEY)!==null; }catch(e){ return false; } }
 function connectWipe(){ try{ localStorage.removeItem(CONNECT_KEY); return localStorage.getItem(CONNECT_KEY)===null; }catch(e){ return false; } }
 /* ===== §connect end ===== */
+/* ===== §connect staff: the school's covers, duties and absences, for the one person who asks =====
+   2026-12-25 COVER (DECISIONS-COVER §3; owner: "a cover is seen only by the school, the substitute, the absent teacher and that section's
+   students; a duty only by the school and that teacher"). The entry's two parts (§connect), ids, dates and codes alone:
+     "staff":{"abs":[{"t":"t1","from":"2026-06-14","to":"2026-06-14","p":[1,2],"lv":"lv_…"}],   who is absent (p: some lessons of one day; lv: of which leave)
+       "cov":[{"d":"2026-06-14","s":"c5a","p":1,"by":"t5","n":1}],                              every lesson of an absent teacher; by: who takes it
+       "duty":[{"d":"2026-06-14","at":"break","pl":"yard","t":"t1","n":0}],                     who watches where and when
+       "off":[{"k":"cov","d":"2026-06-14","s":"c5a","p":1,"t":"t5","n":1}]}                     what was taken off somebody
+     "seen":{"t5":["cov|2026-06-14|c5a|1|1"]}                                                   what each teacher confirmed
+   n numbers each teacher's own assignments (0: the sample's), so a confirmation holds for one assignment and for no later one of the same lesson.
+     connectStaff(S,who)      {abs, cov, duty, off, kept, moved} for ONE reader: {school:true}, {teacher:'t5'} or {section:'c5a'}. The school's
+                              lists as kept, else the sample's own (kept: they come from this browser; moved: this reader's rows are not the
+                              sample's). Fresh rows, each held to the page's own sample: a school day, a lesson of the timetable whose teacher
+                              is absent then, a teacher of the school who is present and free. A teacher gets the covers he takes, the covers of his
+                              own lessons (without the number), his absences, his duties and what was taken off him; a section its covers alone
+     connectStaffSave(S,rows) writes the school's lists (the same rows); equal to the sample's with nothing taken off, the part is taken away
+     connectAcks(S,who)       the confirmed keys, each of a lesson in the timetable or a duty's time: a teacher his own ['cov|…']; the school all of them ['t5|cov|…']; anybody else none
+     connectAcksSave(S,teacherId,keys)  one teacher's own keys
+     connectNext(S,rows,t)    the number of teacher t's next assignment: above every number of his own rows and confirmations (none left above them: the first free one), so it tells him nothing of another's
+     connectKey(kind,row)     'cov|date|section|period|n', 'duty|date|time|n', and either after 'off|' for what was taken off (its row says `what`: cov or duty)
+   One byte-identical block in the student's, the teacher's and the school's portal (tools/blocks.mjs, 'connectStaff'). The parent's and the
+   district's portals and the launcher do not hold it. Backend: none, as §connect. */
+function connectKey(kind,r){ return kind==='off'?'off|'+connectKey(r.what,r):kind==='cov'?['cov',r.date,r.sectionId,r.period,r.n].join('|'):['duty',r.date,r.time,r.n].join('|'); }
+function connectLists(S,st){
+  const sch=S.meta.demoSchoolId, list=x=>Array.isArray(x)?x.filter(r=>r&&typeof r==='object'):[], num=n=>Number.isInteger(n)&&n>=0&&n<1e6, once=new Set(), first=k=>!once.has(k)&&!!once.add(k);
+  const TCH=new Set(S.teachers.filter(t=>t.schoolId===sch).map(t=>t.id)), SEC=new Set(S.sections.filter(c=>c.schoolId===sch).map(c=>c.id));
+  const PER=S.periods, TIME=kitBy(S.policy.duty.times), PLACE=kitBy(S.policy.duty.places), has=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
+  const iso=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&new Date(d+'T00:00:00Z').getTime()>0&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d, sort=(l,k)=>l.sort((a,b)=>k(a)<k(b)?-1:k(a)>k(b)?1:0);
+  const off=S.calendarEvents.filter(e=>e.type==='holiday'), day=d=>iso(d)&&d<=kitTermEnd(S)&&S.meta.clock.schoolDays.includes(kitWeekday(d))&&!off.some(h=>h.date<=d&&d<=(h.end||h.date));
+  const slot=(d,s,p)=>S.timetableSlots.find(x=>x.sectionId===s&&x.period===p&&x.day===kitWeekday(d))||null, teaches=(t,d,p)=>S.timetableSlots.some(x=>x.teacherId===t&&x.period===p&&x.day===kitWeekday(d));
+  const abs=list(st.abs).filter(r=>TCH.has(r.t)&&iso(r.from)&&iso(r.to)&&r.from<=r.to&&+r.to.slice(0,4)-r.from.slice(0,4)<2&&(r.p===undefined||(r.from===r.to&&Array.isArray(r.p)&&r.p.length&&r.p.every((p,i)=>PER.some(x=>x.ord===p)&&(!i||r.p[i-1]<p))))&&first('abs|'+r.t+'|'+r.from))
+    .map(r=>({teacherId:r.t,from:r.from,to:r.to,periods:r.p?r.p.slice():null,leaveId:typeof r.lv==='string'&&r.lv.startsWith('lv_'+r.t+'_')&&/^lv_t\d+_[\d-]+(_\d+)?$/.test(r.lv)?r.lv:null}));
+  const away=(t,d,p)=>abs.some(a=>a.teacherId===t&&a.from<=d&&d<=a.to&&(!a.periods||p===undefined||a.periods.includes(p)));
+  const cov=list(st.cov).filter(r=>day(r.d)&&SEC.has(r.s)&&num(r.p)&&slot(r.d,r.s,r.p)&&away(slot(r.d,r.s,r.p).teacherId,r.d,r.p)&&first('cov|'+r.d+'|'+r.s+'|'+r.p)).map(r=>{ const x=slot(r.d,r.s,r.p);
+    const by=TCH.has(r.by)&&num(r.n)&&r.by!==x.teacherId&&!away(r.by,r.d,r.p)&&!teaches(r.by,r.d,r.p)&&first('by|'+r.by+'|'+r.d+'|'+r.p);
+    return {date:r.d,day:x.day,sectionId:r.s,period:r.p,subjectId:x.subjectId,absentTeacherId:x.teacherId,substituteId:by?r.by:null,n:by?r.n:null}; });
+  const at=(d,r)=>({date:r.d,time:r.at,place:r.pl,kind:TIME[r.at].kind,personId:r.t,n:r.n}), watch=r=>day(r.d)&&has(TIME,r.at)&&has(PLACE,r.pl)&&TCH.has(r.t)&&num(r.n);
+  const beside=(r,x)=>x.startMin<=TIME[r.at].endMin&&TIME[r.at].startMin<=x.endMin;
+  const duty=list(st.duty).filter(r=>watch(r)&&!abs.some(a=>a.teacherId===r.t&&a.from<=r.d&&r.d<=a.to&&(!a.periods||PER.some(x=>a.periods.includes(x.ord)&&beside(r,x))))&&first('duty|'+r.d+'|'+r.at+'|'+r.t)).map(r=>at(r.d,r));
+  const gone=list(st.off).filter(r=>TCH.has(r.t)&&num(r.n)&&(r.k==='cov'?day(r.d)&&SEC.has(r.s)&&num(r.p)&&!!slot(r.d,r.s,r.p):r.k==='duty'&&watch(r))&&first('off|'+r.k+'|'+r.d+'|'+(r.k==='cov'?r.s+'|'+r.p:r.at)+'|'+r.t+'|'+r.n))
+    .map(r=>r.k==='cov'?{what:'cov',date:r.d,day:kitWeekday(r.d),sectionId:r.s,period:r.p,subjectId:slot(r.d,r.s,r.p).subjectId,absentTeacherId:slot(r.d,r.s,r.p).teacherId,personId:r.t,n:r.n}:{what:'duty',...at(r.d,r)});
+  return {abs:sort(abs,a=>a.from+a.teacherId),cov:sort(cov,c=>c.date+c.period+c.sectionId),duty:sort(duty,d=>d.date+String(TIME[d.time].startMin).padStart(4,'0')+d.personId),off:gone}; }
+function connectOwn(L,who){ const t=who.teacher, s=who.section; if(who.school===true) return L; const mine=x=>x===t;
+  return {abs:t?L.abs.filter(a=>mine(a.teacherId)):[],duty:t?L.duty.filter(d=>mine(d.personId)):[],off:t?L.off.filter(o=>mine(o.personId)):[],
+    cov:L.cov.filter(c=>t?mine(c.substituteId)||mine(c.absentTeacherId):!!s&&c.sectionId===s).map(c=>t&&mine(c.substituteId)?c:{...c,n:null})}; }
+function connectSample(S){ const cov=S.coverageEntries.map(e=>({d:e.date,s:e.sectionId,p:e.period,...(e.substituteId?{by:e.substituteId,n:0}:{})}));
+  return {abs:S.staffAbsences.map(a=>{ const lv=S.leaveRequests.find(l=>l.absenceId===a.id); return {t:a.personId,from:a.from,to:a.to,...(a.scope==='periods'?{p:a.periods}:{}),...(lv?{lv:lv.id}:{})}; }),
+    cov,duty:S.dutyAssignments.map(d=>({d:d.date,at:d.time,pl:d.place,t:d.personId,n:0})),off:[]}; }
+function connectStaff(S,who){ const st=connectRaw(S.meta.version).staff, kept=!!st&&['abs','cov','duty','off'].every(k=>Array.isArray(st[k])), base=connectOwn(connectLists(S,connectSample(S)),who);
+  const own=kept?connectOwn(connectLists(S,st),who):base; return {...own,kept,moved:kept&&JSON.stringify(own)!==JSON.stringify(base)}; }
+function connectStaffSave(S,rows){
+  const st=rows&&{abs:rows.abs.map(a=>({t:a.teacherId,from:a.from,to:a.to,...(a.periods?{p:a.periods}:{}),...(a.leaveId?{lv:a.leaveId}:{})})),
+    cov:rows.cov.map(c=>({d:c.date,s:c.sectionId,p:c.period,...(c.substituteId?{by:c.substituteId,n:c.n}:{})})),duty:rows.duty.map(d=>({d:d.date,at:d.time,pl:d.place,t:d.personId,n:d.n})),
+    off:rows.off.map(o=>o.what==='cov'?{k:'cov',d:o.date,s:o.sectionId,p:o.period,t:o.personId,n:o.n}:{k:'duty',d:o.date,at:o.time,pl:o.place,t:o.personId,n:o.n})};
+  return connectPut(S.meta.version,'staff',st&&JSON.stringify(connectLists(S,st))!==JSON.stringify(connectLists(S,connectSample(S)))?st:null); }
+function connectNext(S,rows,t){ const own=connectOwn({abs:[],cov:rows.cov,duty:rows.duty,off:rows.off},{teacher:t}), used=new Set([0,...own.cov.concat(own.duty,own.off).map(r=>r.n||0),...connectAcks(S,{teacher:t}).map(k=>+k.slice(k.lastIndexOf('|')+1))]), top=1+Math.max(...used);
+  let n=1; while(used.has(n)) n++; return top<1e6?top:n; }
+function connectAcks(S,who){ const seen=connectRaw(S.meta.version).seen, sch=S.meta.demoSchoolId, out=[]; if(!seen||typeof seen!=='object') return out;
+  const real=k=>{ const a=k.replace('off|','').split('|'), d=new Date(a[1]+'T00:00:00Z'); return !isNaN(d)&&d.toISOString().slice(0,10)===a[1]&&(a[0]==='cov'?S.timetableSlots.some(x=>x.sectionId===a[2]&&x.period===+a[3]&&x.day===kitWeekday(a[1])):S.policy.duty.times.some(x=>x.id===a[2])); };
+  for(const t of S.teachers) if(t.schoolId===sch&&(who.school===true||t.id===who.teacher)&&Object.prototype.hasOwnProperty.call(seen,t.id)&&Array.isArray(seen[t.id]))
+    for(const k of seen[t.id]) if(typeof k==='string'&&/^(off\|)?(cov\|20[\d-]{8}\|c\d+[a-z]\|\d|duty\|20[\d-]{8}\|[a-z]+)\|\d{1,6}$/.test(k)&&real(k)) out.push(who.school===true?t.id+'|'+k:k);
+  return out; }
+function connectAcksSave(S,teacherId,keys){ const o=connectRaw(S.meta.version).seen, seen=o&&typeof o==='object'&&!Array.isArray(o)?{...o}:{};
+  if(keys.length) seen[teacherId]=[...new Set(keys)].sort(); else delete seen[teacherId]; return connectPut(S.meta.version,'seen',seen); }
+/* ===== §connect staff end ===== */
 /* ---- the connected flow in the student's portal (§connect; DECISIONS-PO5 §11; Q467 (b)) ----
    DB.connect: the marks kept in this browser for the SIGNED-IN student alone, put into DB.attendance over the sample's own while that
    student is signed in (connectApply: at each sign-in and sign-out, and when another page of this browser records or clears), so that the
    attendance page says what the parent's says. connectFoot: the line under the figures. This portal keeps nothing and clears nothing:
    the clearing is the teacher's, the parent's and the launcher's. connectSeen: an open page that shows attendance follows at once, the
    focus where it was, unless a dialog is open or something is being typed. With nothing kept the page is what it was.
+   2026-12-25 COVER (DECISIONS-COVER §10; owner: "that section's students see the substitute everywhere the lesson's teacher is named"): when the
+   school recorded something that touches a lesson of this student's section, DB.stuCoverage and DB.stuAwaitingCover hold that section's rows of
+   it (§connect staff, {section}) in the place of the sample's, and Q.lesson, the one read of every lesson drawn, names the substitute or
+   says «بانتظار التغطية»; connectCoverFoot is the line under the lessons. No absence, no duty, no confirmation and no other section's row
+   comes here. Was: the sample's rows alone.
    Backend: none (this browser's own storage). */
-DB.connect=[];
+DB.connect=[]; DB.connectCover=false;
+const CN_COVERS=[DB.stuCoverage,DB.stuAwaitingCover];
+function connectCover(){ const cu=DB.currentUser, s=cu&&cu.role==='student'?Q.stu(cu.id):null, st=s?connectStaff(SAMPLE,{section:s.classId}):null; DB.connectCover=!!st&&st.moved;
+  const own=r=>SAMPLE.coverageEntries.some(e=>e.date===r.date&&e.sectionId===r.sectionId&&e.period===r.period&&e.substituteId===r.substituteId&&!!e.sample), at=r=>({date:r.date,sectionId:r.sectionId,period:r.period});
+  [DB.stuCoverage,DB.stuAwaitingCover]=!DB.connectCover?CN_COVERS:[st.cov.filter(r=>r.substituteId).map(r=>({...at(r),day:r.day,subjectId:r.subjectId,substituteId:r.substituteId,sample:own(r)})),st.cov.filter(r=>!r.substituteId).map(r=>({...at(r),sample:SAMPLE.coverageEntries.some(e=>e.date===r.date&&e.sectionId===r.sectionId&&e.period===r.period&&!e.substituteId)}))]; }
+/* covOwn: a row the sample has as it stands (its chip and its note are for those alone). connectCoverFoot: the line stands where the days drawn differ from the sample's, a cover taken off among them */
+function covOwn(r){ return !!r&&(!DB.connectCover||!!r.sample); }
+function connectCoverFoot(sec,from,to){ const on=L=>JSON.stringify(L.map(rows=>rows.filter(r=>r.sectionId===sec&&r.date>=from&&r.date<=to).map(r=>[r.date,r.period,r.substituteId||''].join('|')).sort()));
+  return DB.connectCover&&on([DB.stuCoverage,DB.stuAwaitingCover])!==on(CN_COVERS)?`<p class="small muted cn-line">${esc(t('cnCover'))}</p>`:''; }
 const CN_REGS=SAMPLE.attendanceRegisters.filter(r=>r.date<=TODAY&&DB.attendance[r.date+'|'+r.sectionId]);
 function connectApply(){ const cu=DB.currentUser, own=r=>CN_REGS.find(x=>x.date===r.date&&x.sectionId===r.sectionId).marks[r.studentId], put=(r,m)=>{ DB.attendance[r.date+'|'+r.sectionId][r.studentId]=m; };
   DB.connect.forEach(r=>put(r,own(r)));
-  DB.connect=cu&&cu.role==='student'?connectRead(SAMPLE.meta.version,CN_REGS,[cu.id]):[]; DB.connect.forEach(r=>put(r,r.mark)); }
+  DB.connect=cu&&cu.role==='student'?connectRead(SAMPLE.meta.version,CN_REGS,[cu.id]):[]; DB.connect.forEach(r=>put(r,r.mark)); connectCover(); }
 function connectFoot(){ return DB.connect.length?`<p class="small muted cn-line">${esc(t('cnFigures'))}</p>`:''; }
 function connectBusy(){ return !!MODAL||drawerAbove()||!!DB.ui.sbOpen||!!DB.ui.acctMenu||writingOn(); }
-function connectSeen(){ if(!connectOn()||!DB.currentUser) return; const was=JSON.stringify(DB.connect); connectApply(); if(JSON.stringify(DB.connect)===was) return;
-  if(!['attendance','profile'].includes(DB.view)||connectBusy()) return;
+function connectSeen(){ if(!connectOn()||!DB.currentUser) return; const marks=()=>JSON.stringify(DB.connect), covers=()=>JSON.stringify([DB.stuCoverage,DB.stuAwaitingCover]), a=marks(), b=covers(); connectApply();
+  if(!((marks()!==a&&['attendance','profile'].includes(DB.view))||(covers()!==b&&['dashboard','timetable'].includes(DB.view)))||connectBusy()) return; // 2026-12-25 COVER: + the lessons. Was: the marks alone
   render(); }
 window.addEventListener('storage',e=>{ if(e.key===CONNECT_KEY||e.key===null) connectSeen(); });
 window.addEventListener('pageshow',e=>{ if(e.persisted) connectSeen(); });
@@ -8943,13 +9028,13 @@ function todaySchedule(s){
   for(let p=0;;p++){
     const L=Q.lesson(s,q.dow,p); if(!L) break;
     const sub=Q.sub(L.subjectId), now=!!(q.current&&q.current.period===p);
-    if(L.pending||(L.substitute&&L.sample)) smp=true;
+    if((L.pending||L.substitute)&&L.sample) smp=true;
     rows+=`<div class="td-row${now?' now':''}" style="--c:${sub.color}" data-period="${p}">
       <span class="td-time num">${fmtMin(L.start)}</span>
       <span class="td-main"><b class="td-sub">${subDot(sub)}<span>${esc(subjectName(sub))}</span>${now?`<span class="tl-pill">${t('ttNow')}</span>`:''}</b><span class="td-tch">${ttWho(L)}</span>${ttFor(L,'span','td-for tt-for')}</span>
       <span class="td-pn">${t('period')} ${N(p+1)}</span></div>`;
   }
-  return `<div class="card dash-today">${head(smp)}<div class="td-list">${rows}</div></div>`;
+  return `<div class="card dash-today">${head(smp)}<div class="td-list">${rows}</div>${connectCoverFoot(s.classId,TODAY,TODAY)}</div>`; // 2026-12-25 COVER: + the line of what the school recorded. Was: none
 }
 
 /* BUILD 8 — recent activity = recorded grades and teacher comments only (announcements have their own card). Each
@@ -9073,10 +9158,11 @@ function ttTeacher(s,subId){
 /* ONE switch for the marker's swap icon (owner D3 #1: word-only as shipped; both versions captured). A top-level `let`,
    so a capture can run `SUB_ICON=true;render()` on a fresh page — no URL flag, no UI. */
 let SUB_ICON=false;
-function ttWho(L){
+/* 2026-12-25 COVER: `day` (0 = Sunday, the week's own; today's without it): a lesson with no substitute waits for cover until its end, and then had no teacher. Was: ttWho(L), waiting for ever */
+function ttWho(L,day){
   if(!L) return '';
   if(L.substitute) return `<bdi>${esc(L.substitute)}</bdi> <span class="tt-subtag">${SUB_ICON?icon('swap',{size:11}):''}${t('ttSubTag',kitGenderOf(SAMPLE,L.substituteId))}</span>`;
-  if(L.pending) return `<span class="tt-pending">${t('ttPending')}</span>`;
+  if(L.pending){ const d=day==null?TODAY:ttDate(day); return `<span class="tt-pending">${t(d<TODAY||(d===TODAY&&L.end<=NOW_MIN)?'ttNone':'ttPending')}</span>`; }
   return L.teacher?(DB.lang==='ar'?esc(L.teacher):`<bdi>${esc(L.teacher)}</bdi>`):'';   // 2026-11-19 P11b (DECISIONS-P11b §1; review F1): in <bdi> in English. Was: esc(L.teacher)
 }
 /* 2026-10-22 session D part D3 (DECISIONS-D3 §2): the line «بدلاً من <bdi>absent teacher</bdi>» under a COVERED lesson
@@ -9192,7 +9278,7 @@ function ttWeekView(s){
       const sub=Q.sub(L.subjectId);
       const top=(L.start-T0)*PX, h=(L.end-L.start)*PX, isNow=isToday&&info.cur===p;
       blocks+=`<div class="wk-block ${isNow?'now':''} ${(L.substitute||L.pending)?'has-sub':''}" style="--c:${sub.color};top:${top}px;height:${h}px">
-        <b class="wk-sub subj-ink subj-ink-t">${esc(subjectName(sub))}</b><span class="wk-rng num" dir="ltr">${clockRange(L.start,L.end,'–')}</span><span class="wk-tch${L.substitute?' wk-tch-sub':''}">${ttWho(L)}</span><span class="wk-room">${esc(L.room)}</span></div>`;
+        <b class="wk-sub subj-ink subj-ink-t">${esc(subjectName(sub))}</b><span class="wk-rng num" dir="ltr">${clockRange(L.start,L.end,'–')}</span><span class="wk-tch${L.substitute?' wk-tch-sub':''}">${ttWho(L,d)}</span><span class="wk-room">${esc(L.room)}</span></div>`;
       // 2026-10-22 session D part D3 (DECISIONS-D3 §2): the block keeps the name + the marker; no «بدلاً من» line (an 85-px block is full)
     }
     /* now-line: across today's column only, above every block (z-index), centred on the time; its pill is in the
@@ -9217,11 +9303,12 @@ function stuTimetable(s){
   const toggle=`<div class="tt-toggle">
     <button class="${view==='day'?'on':''}" onclick="DB.ui.ttView='day';render()">${t('ttDay')}</button>
     <button class="${view==='week'?'on':''}" onclick="DB.ui.ttView='week';render()">${t('ttWeek')}</button></div>`;
-  const cov=(DB.stuCoverage||[]).concat(DB.stuAwaitingCover||[]).some(c=>c.sectionId===s.classId&&c.date>=ttDate(0)&&c.date<=ttDate(4));
+  const cov=(DB.stuCoverage||[]).concat(DB.stuAwaitingCover||[]).some(c=>c.sectionId===s.classId&&c.date>=ttDate(0)&&c.date<=ttDate(4)&&covOwn(c)); // 2026-12-25 COVER: + covOwn. Was: any row, a recorded one too
+  const told=view==='week'?connectCoverFoot(s.classId,ttDate(0),ttDate(4)):connectCoverFoot(s.classId,TODAY,TODAY); // the day view draws today alone, and its line speaks of today alone
   return `<div class="page-head"><div><h1>${icon('clock',{size:24})} ${t('timetable')}</h1>
       <p class="muted">${esc(clsLabel(Q.cls(s.classId).name))} · ${t('weeklyTimetable')}${cov?` <span class="act-sample-chip">${t('sampleChip')}</span>`:''}</p></div>${toggle}</div>
     ${view==='week'?ttWeekView(s):ttDayView(s)}
-    ${cov?`<p class="tt-subnote">${t('ttSubNote')}</p>`:''}`;
+    ${told||(cov?`<p class="tt-subnote">${t('ttSubNote')}</p>`:'')}`; // 2026-12-25 COVER: one line, the school's record where it moved something of the days drawn, else the sample's. Was: the sample's
 }
 
 /* ===== Activities views — read via Q.*, write via A.* (through actSignUp/actWithdraw).

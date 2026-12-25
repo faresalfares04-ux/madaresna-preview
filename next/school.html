@@ -467,7 +467,6 @@ fieldset.field{border:0;min-width:0}
 .tt-modes{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
 /* ===== §duty (Phase 6) — counts and concentration read as NUMBERS + order. No hue: there is
    no "too many duties" colour, and the two protected state grids are not extended. */
-.duty-assign-row{position:relative;display:flex;align-items:center;gap:.6rem}
 .duty-n{font-size:.74rem;color:var(--muted);white-space:nowrap}
 .duty-tally{display:flex;flex-direction:column;gap:.35rem}
 .duty-t{display:flex;align-items:center;gap:.7rem;background:var(--bg);border:1px solid var(--line);
@@ -695,14 +694,51 @@ fieldset.field{border:0;min-width:0}
 .cal-hol-h{margin-bottom:.15rem}
 .cal-hol-row:last-child{border-bottom:0}
 .cal-hol-d{display:inline-flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.45rem;color:var(--ink-2)}
-.cov-row{flex-wrap:wrap}
+.cov-row{flex-wrap:wrap}.cov-row .acct-q-act,.duty-list .acct-q-act{flex-shrink:1;min-width:0} /* its buttons go to a second line on a phone */
 .cov-act{position:relative;display:inline-block}
 .cov-pop{position:static;width:100%;flex-basis:100%;max-width:none;min-width:0;margin-top:.7rem;padding:0;gap:0;overflow:hidden}
 /* §duty — the ranked candidate list is far taller than a compact popover. Declared AFTER
    .tt-pop (source order decides between equal-specificity class rules) so it actually wins,
    becoming a STATIC inline row child that the card's overflow cannot clip. */
 .duty-pop{position:static;width:100%;flex-basis:100%;max-width:none;min-width:0;margin-top:.7rem;padding:0;gap:0;overflow:hidden}
-.duty-assign-row{flex-wrap:wrap}
+/* 2026-12-25 COVER (DECISIONS-COVER §4 to §6): the page's second word and the line to the other page; the menu's count of lessons with no teacher, neutral; the two steps' line; whether he confirmed;
+   the day's table of duties (each time a row, its boxes side by side, the open box's list a full row under them: dense), a list at 760 px and under; the letter's preview. Was: none; .duty-assign-row, for the
+   button that is gone */
+.cov-alt{font-size:.9rem;font-weight:700;color:var(--ink-2);font-family:var(--body,inherit);margin-inline-start:.35rem;white-space:nowrap}
+.cov-cross{margin-top:.3rem;font-size:.86rem;color:var(--ink-2)}
+.cov-due{align-items:center;margin-bottom:1rem}
+.sb-link .pill.due{background:var(--gray-soft);color:var(--ink-2);border:1px solid var(--line)}
+.cov-ctx{font-size:.83rem;color:var(--ink-2)}
+.cov-ack{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:600;color:var(--ink-2)}
+.cov-pop-h{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.4rem .75rem;color:var(--ink-2)}
+.cov-say{padding:.2rem .75rem .6rem;line-height:1.85;color:var(--ink)}
+.cov-say p{margin:0}
+.cov-say-how{color:var(--ink-2);font-size:.86rem}
+.cov-say-acts{display:flex;flex-wrap:wrap;gap:.5rem;padding:.6rem .75rem .75rem;border-top:1px solid var(--line-2)}
+.cn-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;color:var(--ink-2);font-size:.86rem;line-height:1.7}
+.cn-line span{flex:1 1 18rem;min-width:0}
+[data-theme="dark"] input[type="date"],[data-theme="dark"] input[type="time"]{color-scheme:dark} /* 2026-12-25 COVER: the browser's own calendar and clock signs in a field were black on the dark field. Was: none */
+.duty-heads,.duty-row{display:grid;grid-template-columns:minmax(8.5rem,1.15fr) repeat(4,minmax(0,1fr));grid-auto-flow:row dense}
+.duty-heads{border-top:1px solid var(--line);background:var(--surface-2);font-size:.78rem;font-weight:800;color:var(--ink-2)}
+.duty-heads span{padding:.55rem 1rem}
+.duty-row{border-top:1px solid var(--line)}
+.duty-when,.duty-box{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;padding:.85rem 1rem;min-width:0}
+.duty-when h4{font-size:.92rem;margin:0}
+.duty-when .num{font-size:.82rem;color:var(--ink-2)}
+.duty-box{border-inline-start:1px solid var(--line-2)}
+.duty-box .btn{margin-top:auto}
+.duty-pl{display:none;font-size:.84rem;color:var(--ink-2)}
+.duty-who{display:flex;flex-direction:column;gap:.2rem;font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}
+.duty-who.none{color:var(--muted)}
+.duty-row .duty-pop{grid-column:1/-1;width:auto;margin:0 1rem 1rem}
+.duty-list{border-top:1px solid var(--line)}
+.mail{border:1px solid var(--line);border-radius:12px;margin-top:.9rem;background:var(--surface);line-height:1.8}
+.mail dl{margin:0}.mail dl>div{display:flex;flex-wrap:wrap;gap:.1rem .7rem}.mail dt{color:var(--ink-2);min-width:5.5rem}.mail dd{margin:0;font-weight:600;flex:1 1 9rem;min-width:0;overflow-wrap:anywhere}
+.mail-h{padding:.75rem 1rem;border-bottom:1px solid var(--line)}
+.mail-b{padding:.9rem 1rem}.mail-b p{margin:0 0 .6rem}.mail-b dl{margin-bottom:.8rem}.mail-b p:last-child{margin:0}
+@media(max-width:760px){.duty-heads{display:none}.duty-row{grid-template-columns:minmax(0,1fr)}.duty-when{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;background:var(--surface-2)}
+  .duty-box{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;border-inline-start:0;border-top:1px solid var(--line-2)}.duty-pl{display:block;flex:0 0 6.2rem}.duty-who{flex:1 1 7rem}.duty-box .btn{margin-top:0}
+  .duty-box .btn,.cov-row .acct-q-act .btn,.duty-list .acct-q-act .btn,.cov-say-acts .btn,.cov-pop-h .btn,.cov-due .cls-chip,.cn-line .btn,.cov-grid-btn{min-height:44px}.cov-cross .cov-detail-link{display:inline-flex;align-items:center;min-height:44px}}
 /* §trend point tooltip — declared AFTER .tt-pop / .cov-pop / .duty-pop per the standing source-order
    rule in this file. The tip is an HTML sibling of the SVG inside a positioned wrapper, so nothing
    clips it; the card sets no overflow. Neutral/slate only — no traffic-light colour, and NO .att-*
@@ -1589,6 +1625,7 @@ const T = {
   announcements:{ar:'الإعلانات',en:'Announcements'},
   navPeople:{ar:'الأشخاص والوصول',en:'People & access'},
   schedules:{ar:'الجداول الدراسية',en:'Timetables'},
+  schedStays:{ar:'التغييرات هنا تبقى في بوابة المدرسة: لا تصل إلى بوابتي المعلّم والطالب في النسخة التجريبية.',en:'Changes here stay in the school portal: in the demo they don’t reach the teacher and student portals.'}, // 2026-12-25 COVER (DECISIONS-COVER §14): under the timetable and under a section's teachers
   schedLead:{ar:'ابنِ الجدول الأسبوعي لكل شعبة. التوفّر والتعارض محسوبان مباشرة من الجدول.',en:'Build each section’s weekly grid. Availability & clashes are computed live from the grid.'}, // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6 schedLead; Q264): a full stop and a new sentence ("are" in English, as the record). Was: «…شعبة — التوفّر…» / "…grid — availability & clashes computed…"
   schedBuilder:{ar:'جدول الشعبة',en:'Section grid'},
   schedTeacherWeek:{ar:'جدول المعلّم',arF:'جدول المعلّمة',en:'Teacher week'},
@@ -1654,7 +1691,62 @@ const T = {
   covMarkBtn:{ar:'تسجيل غياب اليوم المحدَّد',en:'Record absence for the selected day'},
   covNoClasses:{ar:'لا حصص مجدولة لهذا المعلّم في هذا اليوم.',en:'This teacher has no scheduled classes that day.'},
   covAlready:{ar:'غياب هذا المعلّم مسجّل لهذا اليوم بالفعل.',arF:'غياب هذه المعلّمة مسجّل لهذا اليوم بالفعل.',en:'Absence already recorded for this day.'},
-  covPendingSub:{ar:'بانتظار تعيين بديل',en:'Awaiting substitute'},
+  covPendingSub:{ar:'بلا معلّم',en:'No teacher'}, // 2026-12-25 COVER (DECISIONS-COVER §1): the one word for a lesson nobody takes yet, on the home, in «مهامي», in the menu and here. Was: «بانتظار تعيين بديل» / "Awaiting substitute"
+  /* 2026-12-25 COVER (DECISIONS-COVER §1, §4 to §6; owner, the message of that day): the words of the cover's and the duty's two steps, of what is due, of the
+     confirmation, of the email's preview and of what this browser keeps. «حصص الاحتياط» stands beside «تغطية اليوم»; nothing else is renamed. Was: none */
+  covAlt:{ar:'حصص الاحتياط',en:'Cover lessons'},
+  covToDuty:{ar:'لمراقبة مكان في وقت محدّد:',en:'To watch a place at a set time:'},
+  dutyToCov:{ar:'لحصة غاب معلّمها:',en:'For a lesson whose teacher is absent:'},
+  covNoTeacherN:{ar:'حصص بلا معلّم',en:'Lessons with no teacher'},
+  covDueToday:{ar:'حصص بلا معلّم اليوم',en:'Lessons with no teacher today'},
+  covDueOn:{ar:'حصص بلا معلّم، {d}',en:'Lessons with no teacher, {d}'},
+  covDueMore:{ar:'أيام أخرى فيها حصص بلا معلّم',en:'Other days with lessons that have no teacher'},
+  covAbsence:{ar:'غياب',en:'Absent'},
+  covToday:{ar:'اليوم',en:'Today'},
+  covInPlace:{ar:'بدلاً من',en:'In place of'},
+  covOver:{ar:'انتهت',en:'Over'},
+  dutyOver:{ar:'انتهى',en:'Over'},
+  covChange:{ar:'تغيير البديل',en:'Change substitute'},
+  covMailBtn:{ar:'معاينة البريد',en:'Preview the email'},
+  covOffBand:{ar:'غير متاحين في هذا الوقت',en:'Not available at this time'},
+  covBusyThis:{ar:'يغطّي هذه الحصة',arF:'تغطّي هذه الحصة',en:'Covers this lesson'},
+  covSayTitle:{ar:'قبل الحفظ',en:'Before saving'},
+  covSayCov:{ar:'تصل إلى {n} حصة احتياط في {c}: {s}، {r}، {d}، من {a} إلى {b}، بدلاً من {x}.',en:'{n} gets a cover lesson in {c}: {s}, {r}, {d}, {a} to {b}, in place of {x}.'},
+  covSayDuty:{ar:'يصل إلى {n} إسناد {k}: {p}، {t}، {d}، من {a} إلى {b}.',en:'{n} gets {k}: {p}, {t}, {d}, {a} to {b}.'},
+  covSayCovNo:{ar:'تُسجَّل باسم {n} حصة احتياط في {c}: {s}، {r}، {d}، من {a} إلى {b}، بدلاً من {x}.',en:'A cover lesson is recorded for {n} in {c}: {s}, {r}, {d}, {a} to {b}, in place of {x}.'}, // for a teacher with no active account, after the sentence that says so
+  covSayDutyNo:{ar:'يُسجَّل باسم {n} إسناد {k}: {p}، {t}، {d}، من {a} إلى {b}.',en:'Recorded for {n}: {k}, {p}, {t}, {d}, {a} to {b}.'},
+  covHowHere:{ar:'يظهر في بوابته على هذا المتصفّح، ولا يُرسل بريد.',arF:'يظهر في بوابتها على هذا المتصفّح، ولا يُرسل بريد.',en:'It shows in their portal in this browser. No email is sent.'},
+  covHowNone:{ar:'لا ترسله النسخة التجريبية.',en:'The demo doesn’t send it.'},
+  covHowNoAcct:{ar:'حسابه غير مفعّل، فلا يصله هذا في بوابته.',arF:'حسابها غير مفعّل، فلا يصلها هذا في بوابتها.',en:'This account is not active, so it does not reach the teacher in the portal.'},
+  covSayOff:{ar:'وتُرفع الحصة عن {o}.',en:'It is taken off {o}.'},
+  covSayDutyK:{ar:'مناوبة',en:'a duty'}, covSaySupK:{ar:'إشراف',en:'a supervision duty'},
+  covSave:{ar:'تعيين',en:'Assign'},
+  dutySave:{ar:'إسناد',en:'Assign'},
+  covBackList:{ar:'رجوع إلى القائمة',en:'Back to the list'},
+  covAcked:{ar:'أكّد الاطّلاع',arF:'أكّدت الاطّلاع',en:'Confirmed'},
+  covNotAcked:{ar:'لم يؤكّد الاطّلاع',arF:'لم تؤكّد الاطّلاع',en:'Not confirmed'},
+  covNoReason:{ar:'السبب لا يُحفظ في هذا المتصفّح',en:'The reason is not kept in this browser'},
+  covReleased:{ar:'ورُفع عنه ما أُسند إليه في وقت غيابه: {n}.',arF:'ورُفع عنها ما أُسند إليها في وقت غيابها: {n}.',en:'Taken off this teacher for the time of the absence: {n}.'},
+  covHoliday:{ar:'عطلة رسمية: لا حصص لتغطيتها.',en:'Public holiday: no classes to cover.'},
+  covTermOver:{ar:'بعد نهاية العام الدراسي: لا حصص لتغطيتها.',en:'After the end of the school year: no classes to cover.'},
+  dutyHoliday:{ar:'عطلة رسمية: لا إسناد مناوبة.',en:'Public holiday: no duty assignment.'},
+  dutyTermOver:{ar:'بعد نهاية العام الدراسي: لا إسناد مناوبة.',en:'After the end of the school year: no duty assignment.'},
+  mailTitle:{ar:'معاينة البريد',en:'Email preview'},
+  mailNote:{ar:'لم ترسله النسخة التجريبية. في المنصة المتصلة يصل إلى بريد المعلّم.',arF:'لم ترسله النسخة التجريبية. في المنصة المتصلة يصل إلى بريد المعلّمة.',en:'The demo did not send it. On the connected platform it reaches the teacher’s email.'},
+  mailTo:{ar:'إلى',en:'To'}, mailSubj:{ar:'الموضوع',en:'Subject'},
+  mailCovS:{ar:'حصة احتياط',en:'Cover lesson'},
+  mailCovT:{ar:'عُيّنت لك حصة احتياط:',en:'You have been given a cover lesson:'},
+  mailDutyT:{ar:'أُسند إليك:',en:'You have been assigned:'},
+  mailSec:{ar:'الشعبة',en:'Section'}, mailRoom:{ar:'القاعة',en:'Room'}, mailDay:{ar:'التاريخ',en:'Date'}, mailTime:{ar:'الوقت',en:'Time'}, mailPlace:{ar:'المكان',en:'Place'}, mailWhen:{ar:'الفترة',en:'When'},
+  mailFromTo:{ar:'من {a} إلى {b}',en:'{a} to {b}'},
+  mailEnd:{ar:'أكّد الاطّلاع في بوابة المعلّم، في صفحة «جدولي».',arF:'أكّدي الاطّلاع في بوابة المعلّم، في صفحة «جدولي».',en:'Please confirm in the teacher portal, on “My timetable”.'},
+  mailClose:{ar:'إغلاق',en:'Close'},
+  cnLine:{ar:'في النسخة التجريبية، يظهر ما تسجّله هنا في بوابة المعلّم وبوابة طلبة الشعبة على هذا المتصفّح، ولا يُرسل شيء.',arF:'في النسخة التجريبية، يظهر ما تسجّلينه هنا في بوابة المعلّم وبوابة طلبة الشعبة على هذا المتصفّح، ولا يُرسل شيء.',en:'In the demo, what you record here also shows in the teacher’s portal and the section’s student portal in this browser. Nothing is sent.'},
+  cnLineDuty:{ar:'في النسخة التجريبية، يظهر ما تسجّله هنا في بوابة المعلّم على هذا المتصفّح، ولا يُرسل شيء.',arF:'في النسخة التجريبية، يظهر ما تسجّلينه هنا في بوابة المعلّم على هذا المتصفّح، ولا يُرسل شيء.',en:'In the demo, what you record here also shows in the teacher’s portal in this browser. Nothing is sent.'}, // a duty reaches the school and that teacher alone
+  cnClear:{ar:'مسح ما سُجّل',en:'Clear what was recorded'},
+  cnAsk:{ar:'هل تمسح ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ تعود البوابات كما كانت.',arF:'هل تمسحين ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ تعود البوابات كما كانت.',en:'Clear what was recorded in the demo in this browser? The portals go back to how they were.'},
+  cnDone:{ar:'مُسح ما سُجّل، وعادت البوابات كما كانت.',en:'What was recorded is cleared. The portals are back to how they were.'},
+  cnStayed:{ar:'وبقي ما سُجّل على هذا المتصفّح.',en:'What was recorded in this browser stayed.'},
   covCovered:{ar:'مُغطّاة',en:'Covered'},
   covAssignBtn:{ar:'تعيين بديل',en:'Assign substitute'},
   covUnassign:{ar:'إلغاء التعيين',en:'Unassign'},
@@ -1672,6 +1764,7 @@ const T = {
   /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §1; owner 2026-11-14) — covCascade says what the demo did and what the connected platform does; no later-delivery promise, no timing claim. */
   covCascade:{ar:'لا ترسله النسخة التجريبية؛ في المنصة المتصلة يصل إلى المعلّم البديل والطلبة.',en:'The demo doesn’t send it; on the connected platform it reaches the substitute and the students.'},
   covBusyCover:{ar:'يغطّي',arF:'تغطّي',en:'Covering'},
+  covBusyClub:{ar:'لديه نادٍ في هذا الوقت',arF:'لديها نادٍ في هذا الوقت',en:'Has a club at that time'}, // 2026-12-25 COVER (DECISIONS-COVER §14, COV-D21): a duty meets the club he supervises. Was: none
   covClashMsg:{ar:'تعارض: المعلّم البديل مشغول هذه الحصة. لم يُحفَظ.',arF:'تعارض: المعلّمة البديلة مشغولة هذه الحصة. لم يُحفَظ.',en:'Clash: the substitute is busy this slot. Not saved.'}, // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6 covClashMsg; Q264): a full stop before «لم يُحفَظ.» / "Not saved." (ar and arF). Was: «…الحصة — لم يُحفَظ.» / "…slot — not saved."
   /* ===== §substitution (Phase 5) — expertise banding. Neutral labels only: band 2 is a
      legitimate choice per the domain rule (one subject taught, any subject coverable), so it
@@ -1689,6 +1782,7 @@ const T = {
   mnEdit:{ar:'تعديل المحضر',en:'Edit minute'},
   mnTitleLbl:{ar:'عنوان الاجتماع',en:'Meeting title'},
   mnDate:{ar:'التاريخ',en:'Date'},
+  mnTime:{ar:'الوقت (اختياري)',en:'Time (optional)'}, mnPlace:{ar:'المكان (اختياري)',en:'Place (optional)'}, // 2026-12-25 COVER (DECISIONS-COVER §14, COV-D23): the minutes say when and where the meeting was. Was: the day alone
   mnKind:{ar:'نوع الاجتماع',en:'Meeting kind'},
   mnAttendees:{ar:'الحضور',en:'Attendees'},
   mnAttShort:{ar:'الحضور',en:'Attending'}, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): a label before the number. Was: «حاضرًا» / "attending" after it
@@ -1718,7 +1812,8 @@ const T = {
   mnReadOnly:{ar:'للاطّلاع فقط',en:'view only'},
   mnNoAccess:{ar:'لا صلاحية للاطّلاع على المحاضر',en:'No access to meeting minutes'},
   mnViewTeacherNote:{ar:'نطاق «معلّم» لا تعرضه بوّابة المعلّم في النسخة التجريبية؛ لا تُحاكى جلسة معلّم هنا.',en:'The teacher portal does not show the “Teacher” scope in the demo; no teacher session is simulated here.'}, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (a); A-38, B-26, Q143 (a)): says what the demo does, «بوّابة» with its shadda. Was: «…يُطبَّق في بوابة المعلّم عند بناء تلك الشاشة — …» / "…applies in the teacher portal when that surface is built — …"
-  mnAuthorOnly:{ar:'التسجيل والتعديل مقصوران على مدير المدرسة والمدير المساعد.',en:'Recording and editing are limited to the principal and deputy.'},
+  mnAuthorOnly:{ar:'التسجيل والتعديل مقصوران على مدير المدرسة والمدير المساعد وحساب إدارة المدرسة.',en:'Recording and editing are limited to the principal, the deputy and the school’s administration account.'}, // 2026-12-25 COVER (DECISIONS-COVER §8): the rule names the administration account itself (leaveApprover). Was: the principal and the deputy alone
+  adminAcct:{ar:'حساب إدارة المدرسة',en:'the school’s administration account'},
   mnNeedTitle:{ar:'أدخل عنوان الاجتماع.',en:'Enter a meeting title.'},
   mnNeedItem:{ar:'أدخل نص البند.',en:'Enter the agenda item.'},
   auditMinuteSave:{ar:'تسجيل/تعديل محضر',en:'Recorded/edited a minute'},
@@ -1776,17 +1871,16 @@ const T = {
   dutyLead:{ar:'إسناد المناوبة والإشراف ليوم محدّد. العدد والعبء ظاهران ليقرّر المدير التوزيع.',en:'Assign duty and supervision for a given day. Counts and teaching load are shown so the head decides distribution.'}, // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6 dutyLead; Q264): a full stop and a new sentence. Was: «…محدّد — العدد…» / "…day — counts…"
   dutyKindDuty:{ar:'مناوبة',en:'Duty'},
   dutyKindSup:{ar:'إشراف',en:'Supervision'},
-  dutyAssignTitle:{ar:'إسناد مناوبة',en:'Assign duty'},
-  dutyAssignBtn:{ar:'اختيار معلّم',en:'Choose a teacher'},
+  dutyNobody:{ar:'لا أحد',en:'Nobody'}, // 2026-12-25 COVER (DECISIONS-COVER §5, D-1): an empty box says so. Was: none
+  dutyCols:{ar:'الوقت',en:'Time'},
   dutyPickTitle:{ar:'المعلّمون مرتّبون بالأقل مناوبةً',en:'Teachers ordered by fewest duties'},
   dutyOnDate:{ar:'المناوبة في هذا اليوم',en:'On duty this day'},
-  dutyNone:{ar:'لا إسناد لهذا اليوم',en:'No assignments for this day'},
   dutyCountLbl:{ar:'المناوبات المسجّلة',en:'Recorded duties'}, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): a label before the number. Was: «مناوبة مسجّلة» / "recorded duties" after it
   dutyTallyTitle:{ar:'توزيع المناوبات',en:'Duty distribution'},
   dutySpan:{ar:'المدى المسجّل',en:'Recorded span'},
   dutyRemove:{ar:'إزالة',en:'Remove'},
-  dutyBlockedAbsent:{ar:'غائب في هذا اليوم',arF:'غائبة في هذا اليوم',en:'Absent this day'},
-  dutyBlockedAlready:{ar:'مُسند له هذا النوع في هذا اليوم',arF:'مُسند لها هذا النوع في هذا اليوم',en:'Already assigned this kind today'},
+  dutyBlockedAbsent:{ar:'غائب في هذا الوقت',arF:'غائبة في هذا الوقت',en:'Absent at this time'}, // 2026-12-25 COVER (DECISIONS-COVER §5, D-3): by the time, not the day. Was: «غائب في هذا اليوم» / "Absent this day"
+  dutyBlockedAlready:{ar:'له مناوبة أو إشراف في هذا الوقت',arF:'لها مناوبة أو إشراف في هذا الوقت',en:'Already on duty at this time'}, // 2026-12-25 COVER (D-3). Was: «مُسند له هذا النوع في هذا اليوم» / "Already assigned this kind today"
   dutyWeekend:{ar:'يوم عطلة (الجمعة/السبت): لا إسناد مناوبة.',en:'Weekend day: no duty assignment.'}, // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6 dutyWeekend; Q264): a colon. Was: «…(الجمعة/السبت) — لا…» / "Weekend day — no…"
   dutySortNote:{ar:'الترتيب: الأقل مناوبةً ثم الأخف عبئًا تدريسيًا. لا توجد قاعدة توزيع أو حد أقصى.',en:'Order: fewest duties, then lightest teaching load. No distribution rule or cap exists.'},
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6 dutyTallyNote; Q264): a full stop and a new sentence. Was: «…أعلاه — لا توجد…» / "…above — no distribution…" */
@@ -1795,7 +1889,6 @@ const T = {
   auditDutyRemove:{ar:'إزالة مناوبة',en:'Removed duty'},
   covBandSame:{ar:'متفرّغ · يدرّس نفس المادة',en:'Free · teaches this subject'},
   covBandOther:{ar:'متفرّغ · مادة أخرى',en:'Free · different subject'},
-  covBandBusy:{ar:'مشغول',en:'Busy'},
   covNoFree:{ar:'لا يوجد معلّم متفرّغ في هذه الحصة.',en:'No teacher is free this period.'},
   covShowGrid:{ar:'عرض الجدول',en:'View schedule'},
   covGridOf:{ar:'جدول',en:'Schedule of'},
@@ -1805,7 +1898,6 @@ const T = {
      no account record) in the coverage and duty pickers and the covered tag — muted text, the rows stay selectable */
   /* 2026-12-11 PO1 (DECISIONS-PO1 §4; later-yet §2.2 row 25; Q265 (a), the owner's words): «بعد» / "yet" dropped, byte-identical in the five portals; the state mark noLoginMark beside a teacher with no account (the duty and cover pickers, the coverage list). Was: «لم يُفعَّل الحساب بعد» / "Account not activated yet" */
   noLoginTag:{ar:'لم يُفعَّل الحساب',en:'Account not activated'},
-  covNeedsN:{ar:'حصص تحتاج تغطية',en:'Slots needing coverage'}, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): a label before the number. Was: after it, en "slots need coverage"
   auditAbsence:{ar:'تسجيل غياب',en:'Recorded absence'},
   auditAbsenceClear:{ar:'إلغاء غياب',en:'Cleared absence'},
   /* ===== §absence (Phase 3a) — absence as a first-class record.
@@ -1846,7 +1938,7 @@ const T = {
   lvApproverWho:{ar:'يعتمد الإجازات',en:'May approve'},
   lvApproverYes:{ar:'جلستك الحالية تملك صلاحية الاعتماد',en:'Your session may approve'},
   lvApproverNo:{ar:'جلستك الحالية لا تملك صلاحية الاعتماد؛ المراجعة للعرض فقط.',en:'Your session may not approve; review is read-only.'}, // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6 lvApproverNo; Q264): «؛» / ";". Was: «…الاعتماد — المراجعة…» / "…approve — review…"
-  lvNotApprover:{ar:'الاعتماد مقصور على مدير المدرسة والمدير المساعد.',en:'Only the principal and deputy may approve.'},
+  lvNotApprover:{ar:'الاعتماد مقصور على مدير المدرسة والمدير المساعد وحساب إدارة المدرسة.',en:'Only the principal, the deputy and the school’s administration account may approve.'}, // 2026-12-25 COVER (DECISIONS-COVER §8). Was: the principal and the deputy alone
   lvRecordBtn:{ar:'تسجيل طلب',en:'Record a request'},
   lvRecordTitle:{ar:'تسجيل طلب إجازة',en:'Record a leave request'},
   lvOfficeNote:{ar:'يُستخدم هذا النموذج لتسجيل طلب ورد إلى الإدارة بوسيلة أخرى (ورقيًا أو هاتفيًا)، ولا يُنشئ طلبًا في بوابة المعلّم.',en:'Use this to record a request received at the office by other means; it does not create a request in the teacher portal.'}, // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6 lvOfficeNote; Q264): «، ولا» / ";". Was: «…هاتفيًا) — لا…» / "…means — it…"
@@ -1908,6 +2000,14 @@ const T = {
   annType:{ar:'النوع',en:'Type'},
   annTypeAnn:{ar:'إعلان',en:'Announcement'},
   annTypeEvent:{ar:'فعالية',en:'Event'},
+  /* 2026-12-25 COVER (DECISIONS-COVER §14, COV-D22): an event says its day, its time and its place: the composer's three fields, shown for «فعالية» alone, and a refusal for each. Was: none */
+  annEvDate:{ar:'تاريخ الفعالية',en:'Event date'},
+  annEvTime:{ar:'وقت الفعالية',en:'Event time'},
+  annEvPlace:{ar:'مكان الفعالية',en:'Event place'},
+  annEvNeedDate:{ar:'أدخل تاريخ الفعالية: اليوم أو بعده',en:'Enter the event’s date: today or later'},
+  annEvNeedTime:{ar:'أدخل وقت الفعالية',en:'Enter the event’s time'},
+  annEvNeedPlace:{ar:'أدخل مكان الفعالية',en:'Enter the event’s place'},
+  annEvLate:{ar:'مضى هذا الوقت اليوم. اختر وقتاً لاحقاً.',en:'That time has passed today. Choose a later one.'},
   annAudience:{ar:'الجمهور',en:'Audience'},
   annAudAll:{ar:'كل المدرسة',en:'Whole school'},
   annPublish:{ar:'نشر الإعلان',en:'Publish'},
@@ -2845,10 +2945,10 @@ function D(iso,withDay){
 }
 /* ===== §sample data — written by tools/sample.mjs from data/sample.json; never edit by hand =========
    ONE frozen set of plain sample records, byte-identical in all five portals (gate: tools/blocks.mjs 'sample').
-   part E3 · source md5 49d5f16b · 1681 records · meta.clock.today 2026-06-14 · nowMin 575 */
+   part E3 · source md5 e4b7e38b · 1681 records · meta.clock.today 2026-06-14 · nowMin 575 */
 const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "meta":{"version":"E3","lineage":"seed","clock":{"today":"2026-06-14","nowMin":575,"tz":"Asia/Kuwait","schoolDays":[0,1,2,3,4]},"demoPassword":"1234","demoSchoolId":"sch_fayhaa"},
-"policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2}},
+"policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2},"duty":{"places":[{"id":"gate","name":"البوابة الرئيسية","nameEn":"Main gate"},{"id":"yard","name":"الساحة","nameEn":"Yard"},{"id":"corridors","name":"الممرات","nameEn":"Corridors"},{"id":"canteen","name":"المقصف","nameEn":"Canteen"}],"times":[{"id":"morning","name":"قبل طابور الصباح","nameEn":"Before the morning line","kind":"duty","startMin":430,"endMin":450},{"id":"break","name":"الفسحة","nameEn":"Break","kind":"supervision","startMin":600,"endMin":620},{"id":"dismissal","name":"الانصراف","nameEn":"Dismissal","kind":"duty","startMin":770,"endMin":790}]}},
 "config":{"subjectColors":{"sub_ar":"#047857","sub_math":"#1D4ED8","sub_sci":"#0F766E","sub_en":"#7C3AED","sub_isl":"#B45309","sub_soc":"#BE123C","spare":["#4338CA","#0E7490"]}},
 "districts":[
 {"id":"dst_capital","name":"منطقة الجون التعليمية","nameEn":"Al-Joun Educational District","academicYear":"2025/2026","currentTermId":"trm_2025-26_2"}
@@ -2983,7 +3083,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"stf_t3","personId":"t3","empNo":"EMP-1180","deptSubjectId":"sub_sci","designation":"teacher","joinDate":"2013-09-01","civil":{"h":"28","t":"7"},"emergency":{"name":"حصة المطيري","nameEn":"Hessa Al-Mutairi","relation":"الزوجة"},"quals":[{"degree":"بكالوريوس","spec":"العلوم","year":"2012"}],"ranks":[{"rank":"معلّم","year":"2013"},{"rank":"معلّم أول","year":"2020"}],"transfers":[{"school":"مدرسة الصواري المتوسطة","from":"2013","to":"2018"}],"sample":true},
 {"id":"stf_t4","personId":"t4","empNo":"EMP-1204","deptSubjectId":"sub_en","designation":"head","joinDate":"2015-09-01","civil":{"h":"29","t":"3"},"emergency":{"name":"عبدالله الكندري","nameEn":"Abdullah Al-Kandari","relation":"الزوج"},"quals":[{"degree":"بكالوريوس","spec":"اللغة الإنجليزية","year":"2014"}],"ranks":[{"rank":"معلّم","year":"2015"}],"transfers":[],"sample":true},
 {"id":"stf_t5","personId":"t5","empNo":"EMP-1231","deptSubjectId":"sub_isl","designation":"teacher","joinDate":"2016-09-01","civil":{"h":"28","t":"9"},"emergency":{"name":"نوف الرشيدي","nameEn":"Nouf Al-Rashidi","relation":"الزوجة"},"quals":[{"degree":"بكالوريوس","spec":"الدراسات الإسلامية","year":"2015"}],"ranks":[{"rank":"معلّم","year":"2016"}],"transfers":[],"sample":true},
-{"id":"stf_ad1","personId":"ad1","empNo":"EMP-0907","designation":"deputy","joinDate":"2007-09-01","civil":{"h":"27","t":"2"},"emergency":{"name":"فهد العصفور","nameEn":"Fahad Al-Asfour","relation":"الأخ"},"quals":[{"degree":"بكالوريوس","spec":"نظم المعلومات","year":"2006"}],"ranks":[{"rank":"إداري","year":"2007"}],"transfers":[],"sample":true},
+{"id":"stf_ad1","personId":"ad1","empNo":"EMP-0907","designation":"ithead","joinDate":"2007-09-01","civil":{"h":"27","t":"2"},"emergency":{"name":"فهد العصفور","nameEn":"Fahad Al-Asfour","relation":"الأخ"},"quals":[{"degree":"بكالوريوس","spec":"نظم المعلومات","year":"2006"}],"ranks":[{"rank":"إداري","year":"2007"}],"transfers":[],"sample":true},
 {"id":"stf_emp1","personId":"emp1","empNo":"EMP-0641","designation":"principal","joinDate":"2003-09-01","civil":{"h":"26","t":"5"},"emergency":{"name":"طارق الخالدي","nameEn":"Tareq Al-Khaldi","relation":"الابن"},"quals":[{"degree":"ماجستير","spec":"الإدارة التربوية","year":"2010"},{"degree":"بكالوريوس","spec":"اللغة العربية","year":"2002"}],"ranks":[{"rank":"معلّم","year":"2003"},{"rank":"معلّم أول","year":"2011"},{"rank":"مدير مساعد","year":"2016"},{"rank":"مدير مدرسة","year":"2021"}],"transfers":[{"school":"مدرسة السنبوك الابتدائية","from":"2003","to":"2011"},{"school":"مدرسة البوصلة الابتدائية","from":"2011","to":"2021"}],"sample":true},
 {"id":"stf_emp2","personId":"emp2","empNo":"EMP-0788","designation":"deputy","joinDate":"2008-09-01","civil":{"h":"28","t":"1"},"emergency":{"name":"مشاري العجمي","nameEn":"Meshari Al-Ajmi","relation":"الزوج"},"quals":[{"degree":"بكالوريوس","spec":"العلوم","year":"2007"}],"ranks":[{"rank":"معلّم","year":"2008"},{"rank":"معلّم أول","year":"2015"},{"rank":"مدير مساعد","year":"2019"}],"transfers":[{"school":"مدرسة الأفق الثانوية","from":"2008","to":"2015"}],"sample":true},
 {"id":"stf_emp3","personId":"emp3","empNo":"EMP-1310","designation":"registrar","joinDate":"2017-09-01","civil":{"h":"29","t":"6"},"emergency":{"name":"خالد الدوسري","nameEn":"Khaled Al-Dosari","relation":"الأب"},"quals":[{"degree":"دبلوم","spec":"إدارة مكتبية","year":"2016"}],"ranks":[],"transfers":[],"sample":true},
@@ -3961,13 +4061,13 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"lv_t5_2026-06-15","personId":"t5","type":"sick","from":"2026-06-15","to":"2026-06-15","note":"","status":"rejected","source":"teacher","submittedAt":"2026-06-08T10:30","decidedById":"ad1","decidedAt":"2026-06-09T09:00","decisionNote":"يلزم تقرير طبي","absenceId":null,"sample":true}
 ],
 "dutyAssignments":[
-{"id":"dt_t1_2026-06-14_supervision","personId":"t1","date":"2026-06-14","kind":"supervision","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t1_2026-06-15_duty","personId":"t1","date":"2026-06-15","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t1_2026-06-17_duty","personId":"t1","date":"2026-06-17","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t2_2026-06-14_duty","personId":"t2","date":"2026-06-14","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t2_2026-06-15_supervision","personId":"t2","date":"2026-06-15","kind":"supervision","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t5_2026-06-16_duty","personId":"t5","date":"2026-06-16","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t4_2026-06-17_supervision","personId":"t4","date":"2026-06-17","kind":"supervision","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true}
+{"id":"dt_t1_2026-06-14_break","personId":"t1","date":"2026-06-14","place":"yard","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t1_2026-06-15_dismissal","personId":"t1","date":"2026-06-15","place":"gate","time":"dismissal","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t1_2026-06-17_morning","personId":"t1","date":"2026-06-17","place":"gate","time":"morning","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t2_2026-06-14_dismissal","personId":"t2","date":"2026-06-14","place":"gate","time":"dismissal","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t2_2026-06-15_break","personId":"t2","date":"2026-06-15","place":"corridors","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t5_2026-06-16_morning","personId":"t5","date":"2026-06-16","place":"gate","time":"morning","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t4_2026-06-17_break","personId":"t4","date":"2026-06-17","place":"canteen","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true}
 ],
 "meetingMinutes":[
 {"id":"mn_2026-06-08_heads","title":"متابعة خطط الفصل الدراسي الثاني","date":"2026-06-08","kind":"heads","attendeeIds":["stf_emp1","stf_ad1","stf_t1"],"agenda":["مراجعة نسب إنجاز المنهج حتى الأسبوع الثامن","خطة معالجة الضعف في اللغة العربية","جاهزية المختبر للفصل الثاني"],"body":"استُعرضت نسب الإنجاز لكل قسم، واتُّفق على رفع خطة معالجة للغة العربية خلال أسبوع. كُلّف رئيس قسم الرياضيات بمتابعة جدول الحصص الناقصة، وأُقرّ عقد اجتماع متابعة بعد أسبوعين.","recordedById":"ad1","recordedAt":"2026-06-08T13:20","sample":true},
@@ -5472,7 +5572,7 @@ const DB={
   lang:'ar',
   currentUser:null,
   view:'dashboard',
-  ui:{role:'student',sbOpen:false,theme:'light',calMonth:TODAY.slice(0,7),calView:'month',openAssignment:null,notifReadAt:'2000-01-01',q:'',searchOpen:false,gbClass:null,gbSubject:null,attClass:null,attDate:TODAY,repStudent:null,annClass:null,hwClass:null,userTab:'students',dirSel:null,dirReveal:null,qReveal:null,acctReveal:null,gradeQueue:null,settingsTab:'general',acctInvite:false,acctSel:null,acctFilter:'all',acctRecOpen:false,acctAuditOpen:false,acctAwaitOpen:false,classSel:null,classMatrix:false,classStage:'all',classAssign:null,curStage:'all',curTerm:'الفصل الدراسي الثاني',curView:'matrix',curSel:null,curSub:'all',ttMode:'grid',ttSection:null,ttCell:null,ttTeacher:null,covDate:null,covPick:null,covGrid:null,absScope:'full',lvSel:null,lvFilter:'pending',dutyDate:null,dutyKind:'duty',dutyPick:false,mnSel:null,mnPrint:null,wlSel:null,wlSort:'load',stSel:null,stQ:'',stDesig:'all',stDept:'all',stSort:'name',stReveal:null,repSection:null,repView:'list',repSort:'priority',repPrinted:{},attRange:'week',trendPt:null,mrvFilter:'new',mrvRepFilter:'new',feSel:null,feDocSec:null,feDocSel:null,feDocFrom:null,feEvalSel:null,feEvalFrom:null,feEvalForm:false},
+  ui:{role:'student',sbOpen:false,theme:'light',calMonth:TODAY.slice(0,7),calView:'month',openAssignment:null,notifReadAt:'2000-01-01',q:'',searchOpen:false,gbClass:null,gbSubject:null,attClass:null,attDate:TODAY,repStudent:null,annClass:null,hwClass:null,userTab:'students',dirSel:null,dirReveal:null,qReveal:null,acctReveal:null,gradeQueue:null,settingsTab:'general',acctInvite:false,acctSel:null,acctFilter:'all',acctRecOpen:false,acctAuditOpen:false,acctAwaitOpen:false,classSel:null,classMatrix:false,classStage:'all',classAssign:null,curStage:'all',curTerm:'الفصل الدراسي الثاني',curView:'matrix',curSel:null,curSub:'all',ttMode:'grid',ttSection:null,ttCell:null,ttTeacher:null,covDate:null,covPick:null,covWho:null,covGrid:null,absScope:'full',lvSel:null,lvFilter:'pending',dutyDate:null,dutyPick:null,dutyWho:null,mnSel:null,mnPrint:null,wlSel:null,wlSort:'load',stSel:null,stQ:'',stDesig:'all',stDept:'all',stSort:'name',stReveal:null,repSection:null,repView:'list',repSort:'priority',repPrinted:{},attRange:'week',trendPt:null,mrvFilter:'new',mrvRepFilter:'new',feSel:null,feDocSec:null,feDocSel:null,feDocFrom:null,feEvalSel:null,feEvalFrom:null,feEvalForm:false},
   /* the coursework and the exams come from the §sample loader (session C part C3): `assignments` stays an empty
      placeholder so the store keeps its key order (the loader adds DB.exams and DB.examMarks) */
   assignments:[],
@@ -5613,7 +5713,7 @@ const DB={
   DB.leave=S.leaveRequests.map(l=>({id:l.id,personRef:pref(l.personId),type:l.type,from:l.from,to:l.to,note:l.note,status:l.status,source:l.source,submittedAt:l.submittedAt,
     decidedBy:l.decidedById,decidedAt:l.decidedAt,decisionNote:l.decisionNote,absenceId:l.absenceId,sample:l.sample}));
   /* today's duty and minute stamps carry ':00' seconds; the source keeps the one stamp format (no seconds) */
-  DB.duty=S.dutyAssignments.map(d=>({id:d.id,personRef:pref(d.personId),date:d.date,kind:d.kind,scope:d.scope,periods:kitClone(d.periods),note:d.note,recordedBy:d.recordedById,recordedAt:d.recordedAt+':00',sample:d.sample}));
+  DB.duty=S.dutyAssignments.map(d=>({id:d.id,personRef:pref(d.personId),date:d.date,place:d.place,time:d.time,kind:d.kind,n:0,note:d.note,/* 2026-12-25 COVER (DECISIONS-COVER §2): where and when, and the assignment's number. Was: scope 'day' and periods */recordedBy:d.recordedById,recordedAt:d.recordedAt+':00',sample:d.sample}));
   DB.minutes=S.meetingMinutes.map(m=>({id:m.id,title:m.title,date:m.date,kind:m.kind,attendees:kitClone(m.attendeeIds),agenda:m.agenda.map(item=>({item})),body:m.body,recordedBy:m.recordedById,recordedAt:m.recordedAt+':00',sample:m.sample}));
   /* part B4 (structure). The units = the teacher's 17 (the nine shared ones + the MoE maths units, ST-32) in the block's
      source order, in the one legacy shape every portal builds with the kit (kitUnits: {id,subjectId,grade,term,title,
@@ -5707,6 +5807,7 @@ const DB={
 const STAFF_DESIGS=[
   {id:'principal', ar:'مدير مدرسة',      arF:'مديرة مدرسة',       en:'Principal',           tier:'all'},
   {id:'deputy',    ar:'مدير مساعد',      arF:'مديرة مساعدة',      en:'Deputy principal',    tier:'all'},
+  {id:'ithead',    ar:'رئيس وحدة تقنية المعلومات', arF:'رئيسة وحدة تقنية المعلومات', en:'Head of the IT Unit', tier:'all'}, // 2026-12-25 COVER (DECISIONS-COVER §8; owner: "Make her file say her real post"): ad1's own post, the words of the account's title; the scope the account has today. Was: ad1's file read «مدير مساعد»
   {id:'head',      ar:'رئيس قسم',        arF:'رئيسة قسم',         en:'Head of department',  tier:'staff'},
   {id:'teacher',   ar:'معلّم',           arF:'معلّمة',            en:'Teacher',             tier:'self'},
   {id:'registrar', ar:'مسجّل',           arF:'مسجّلة',            en:'Registrar',           tier:'none'},
@@ -5766,14 +5867,14 @@ function deptName(id){ const d=staffDepts().find(x=>x.id===id); return d?d.name:
    STAFF_DESIGS designations (head / teacher). Attendees are stored as staff-record ids
    (stf_*) and resolved through Q.staffPerson — never free-text names.
    VISIBILITY reuses the existing staffScope() tier (all|staff may view; self may not) and
-   AUTHORING reuses leaveApprover()'s exact predicate — no second permission system.
+   AUTHORING reuses leaveApprover()'s exact predicate (the principal, the deputy principal, the school's administration account), no second permission system.
    "Saved to a file" = the record persists + a REAL local print (the report-card precedent);
    official distribution/archiving stays an honest stub. ===== */
 const MN_KINDS=[['heads','mnKindHeads'],['teachers','mnKindTeachers']];
 function mnKindLabel(k){ const f=MN_KINDS.find(x=>x[0]===k); return f?t(f[1]):t('mnKindHeads'); }
 /* default attendee filter for a kind — a SHORTLIST only; nothing is ever auto-ticked,
    because attendance is a fact the recorder asserts, not something the system presumes. */
-function mnDefaultDesigs(kind){ return kind==='teachers'?['principal','deputy','teacher']:['principal','deputy','head']; }
+function mnDefaultDesigs(kind){ return kind==='teachers'?['principal','deputy','ithead','teacher']:['principal','deputy','ithead','head']; }
 /* ===== §message reviews (مراجعة الرسائل) — the human side of the language filter ============
    A portal refuses to send a message whose text matches the school's word list, and hands the
    ATTEMPT here for a person to read. Nothing is automatic: there is no counter, no threshold, no
@@ -6058,8 +6159,8 @@ const Q={
      week boundary (no weekStart/termStart anywhere), so claiming "this week" would invent one.
      The UI states the real date span the records cover instead. ===== */
   duties(){ return (DB.duty||[]).slice().sort((a,b)=> a.date.localeCompare(b.date)||a.id.localeCompare(b.id)); },
-  dutiesOnDate(date){ return (DB.duty||[]).filter(d=>d.date===date)
-    .sort((a,b)=>a.kind.localeCompare(b.kind)||a.id.localeCompare(b.id)); },
+  dutiesOnDate(date){ const at=(L,id)=>L.findIndex(x=>x.id===id), {times,places}=SAMPLE.policy.duty; return (DB.duty||[]).filter(d=>d.date===date) // 2026-12-25 COVER (DECISIONS-COVER §5): by the time, then the place, as the day's table stands. Was: by the kind
+    .sort((a,b)=>at(times,a.time)-at(times,b.time)||at(places,a.place)-at(places,b.place)||a.id.localeCompare(b.id)); },
   dutyCount(personId){ return (DB.duty||[]).filter(d=>d.personRef.id===personId).length; },
   dutySpan(){ const ds=(DB.duty||[]).map(d=>d.date).sort();
     return ds.length?{from:ds[0],to:ds[ds.length-1],n:ds.length}:null; },
@@ -6073,13 +6174,12 @@ const Q={
      no second absence source is created. Blocked candidates are SHOWN with the reason
      (same idiom as the Phase-5 «مشغول» band) so unavailability is explained, not hidden.
      Order: assignable first → fewest recorded duties → lightest teaching load → Arabic name. */
-  dutyCandidates(date,kind){
-    return DB.teachers.map(tt=>{
-      let blocked=null;
-      if(Q.isAbsentOn(tt.id,date)) blocked={reason:'absent'};
-      else if((DB.duty||[]).some(d=>d.personRef.id===tt.id&&d.date===date&&d.kind===kind)) blocked={reason:'already'};
-      return {teacher:tt,count:Q.dutyCount(tt.id),load:Q.teacherLoad(tt.id),blocked};
-    }).sort((a,b)=> ((a.blocked?1:0)-(b.blocked?1:0)) || (a.count-b.count)
+  /* 2026-12-25 COVER (DECISIONS-COVER §5, D-3): by the time, not the day: absent then (a lesson of his right before or right after it counts, COV-D10), on
+     another duty then, teaching or covering then (covBusyAt, by the minutes). Was: (date, kind), blocked by an absence of any part of the day, or by a duty of
+     the same kind on it */
+  dutyCandidates(date,time){ const T=dutyTimeOf(time);
+    return DB.teachers.map(tt=>({teacher:tt,count:Q.dutyCount(tt.id),load:Q.teacherLoad(tt.id),blocked:T?covBusyAt(tt.id,date,T.startMin,T.endMin,true):null}))
+    .sort((a,b)=> ((a.blocked?1:0)-(b.blocked?1:0)) || (a.count-b.count)
         || (a.load-b.load) || personCmp(a.teacher,b.teacher));
   },
   /* ===== §leave reads (Phase 4) — leave is the WORKFLOW record; absence stays the
@@ -6096,22 +6196,18 @@ const Q={
   // availability = the date's weekday column), then layers the date's coverage on top:
   // teachers absent that date are excluded; a substitute already covering another class in
   // the same slot counts as busy. Free-first, then lightest weekly load.
-  substituteCandidates(date,day,period,absentTeacherId){
-    const busyGrid=Q.slotAvailability(day,period);           // no exceptSection — must be fully free
-    const dayList=DB.coverage[date]||[];
-    /* §absence: absentees come from the ABSENCE RECORDS, not from coverage rows. This closes a
-       latent bug — a teacher absent with NO scheduled classes generates no coverage rows, and
-       under the old row-derived logic would have been offered as an available substitute. */
-    const absentIds=Q.absencesOnDate(date).map(a=>a.personRef.id);
-    const covering={}; dayList.forEach(e=>{ if(e.substituteId&&e.period===period) covering[e.substituteId]=e; });
-    return DB.teachers
-      .filter(tt=>tt.id!==absentTeacherId&&!absentIds.includes(tt.id))
-      .map(tt=>{ const b=busyGrid[tt.id], cv=covering[tt.id];
-        return {teacher:tt, load:Q.teacherLoad(tt.id),
-          busy: b?{sectionId:b.sectionId,subjectId:b.subjectId,coverage:false}
-               : (cv?{sectionId:cv.sectionId,subjectId:cv.subjectId,coverage:true}:null)}; })
+  /* 2026-12-25 COVER (DECISIONS-COVER §4, S-4; owner: "Never offer a teacher who is absent, teaching, covering or on duty at that time"): every teacher but the
+     absent one, each free or with why he is not at that time (covBusyAt, by the lesson's minutes): absent (then, not that day), teaching, covering, on duty. Was:
+     the day's absentees left out unseen, whichever lessons they miss; a duty at that time not asked */
+  substituteCandidates(date,day,period,absentTeacherId){ const m=covMin(period);
+    return DB.teachers.filter(tt=>tt.id!==absentTeacherId)
+      .map(tt=>{ const b=m?covBusyAt(tt.id,date,m[0],m[1]):null; return {teacher:tt,load:Q.teacherLoad(tt.id),busy:b?{...b,coverage:b.reason==='cover'}:null}; })
       .sort((a,b)=> ((a.busy?1:0)-(b.busy?1:0)) || (a.load-b.load) || personCmp(a.teacher,b.teacher));
   },
+  /* 2026-12-25 COVER (DECISIONS-COVER §4, S-1; owner: "Lessons with no teacher come up by themselves … for today and every coming day"): the days from today on that
+     have a lesson whose teacher is absent and nobody takes, the earliest first, each with its lessons: {date, rows}. A lesson of today that is over is not counted
+     (COV-D4). Read by the home, «مهامي», the menu's count and the page's own days. Was: none. Backend: the school's cover list (R-65) */
+  uncoveredDays(){ return Object.keys(DB.coverage).filter(d=>d>=TODAY).sort().map(d=>({date:d,rows:Q.coverageForDate(d).filter(e=>!e.substituteId&&!covOver(d,e.period))})).filter(x=>x.rows.length); },
   /* ===== لوحة المتابعة (school monitoring insights) ===== */
   attSeries(){ // real daily attendance % over every recorded school day (DB.attDays — the registers, part C1)
     return DB.attDays.map(day=>{
@@ -6282,8 +6378,8 @@ function setSession(role,id,kept){ // 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner
   AUTH_NOTE=false;
   /* 2026-12-20 FE stage 1 (DECISIONS-FE §4.1, Q405 (a); Appendix B §1): the principal and the deputy principal land on «مهامي» (feTasks);
      ad1 lands on the dashboard as before. Was: DB.view='dashboard' for every account */
-  DB.currentUser={role,id:u.id}; DB.view=feCan('feTasks')?'feTasks':'dashboard'; signinKeep('school',u.id); navStart(kept); render(); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1; Q116 (a), Q121 (a)): navStart — inside the sign-in tap (the form, loginByEmail, and the demo chip; both through here, on success only) the current entry becomes the guard and the first screen goes above it, as the parent's PA (§nav): a sign-in starts a fresh back trail. Was: no history step (a back from any screen left the portal). Backend: none — per-device view.
-  if(kept){ toast(t('signinKept'),'info',6000); return true; } // 2026-12-24 PO5: the one line after a refresh. Was: none
+  DB.currentUser={role,id:u.id}; DB.view=feCan('feTasks')?'feTasks':'dashboard'; signinKeep('school',u.id); connectApply();/* 2026-12-25 COVER (DECISIONS-COVER §4, S-9): the covers, duties and absences this browser keeps. Was: none */ navStart(kept); render(); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 1; Q116 (a), Q121 (a)): navStart — inside the sign-in tap (the form, loginByEmail, and the demo chip; both through here, on success only) the current entry becomes the guard and the first screen goes above it, as the parent's PA (§nav): a sign-in starts a fresh back trail. Was: no history step (a back from any screen left the portal). Backend: none — per-device view.
+  if(kept){ toast(t('signinKept')+(DB.connect?' '+t('cnStayed'):''),'info',6000); return true; } // 2026-12-24 PO5: the one line after a refresh. Was: none
   toast(DB.lang==='ar'?'مرحباً '+u.name:'Welcome \u2068'+personName(u)+'\u2069'); return true; // 2026-11-20 P11c (DECISIONS-P11c §1 welcome toasts; C17, QS8): only the name swaps, isolated in English; the Arabic toast is byte-identical. Was: (DB.lang==='ar'?'مرحباً ':'Welcome ')+u.name
 }
 
@@ -6482,6 +6578,7 @@ const A={
   },
   deleteUser(role,id){
     if(!requireRole('admin'))return;
+    cnFresh();
     const nm=(role==='student'?Q.stu(id):Q.tch(id)||{}).name||id; // capture name before removal (audit target)
     if(role==='student'){
       DB.students=DB.students.filter(s=>s.id!==id);
@@ -6490,10 +6587,11 @@ const A={
       Object.keys(DB.examMarks).forEach(k=>{if(k.endsWith('|'+id))delete DB.examMarks[k];}); // F3: exam marks go with the student
       Object.values(DB.attendance).forEach(rec=>delete rec[id]);
     }else{
+      covForget(id); // 2026-12-25 COVER (DECISIONS-COVER §7 of the owner's message): nothing stays on a person who is no longer on file. Was: his covers, duties, absences and waiting leave requests stayed under «—»
       DB.teachers=DB.teachers.filter(s=>s.id!==id);
       DB.classes.forEach(c=>c.subjects=c.subjects.filter(x=>x.teacherId!==id));
     }
-    logAudit('auditDeleteUser',nm,null); // ref null — record no longer exists; 2026-11-20 P11c (DECISIONS-P11c §1.3; C16): no person piece either — the name stays as written in both languages
+    connectNote(); logAudit('auditDeleteUser',nm,null); // ref null — record no longer exists; 2026-11-20 P11c (DECISIONS-P11c §1.3; C16): no person piece either — the name stays as written in both languages
     toast(t('savedLocal')); render();
   },
   saveClass(o,editId){
@@ -6547,10 +6645,13 @@ const A={
     if(!requireRole('admin'))return {ok:false,reason:'auth'};
     if(!o||!(o.title||'').trim()){toast(DB.lang==='ar'?'أدخل عنوان الإعلان':'Enter a title','err');return {ok:false,reason:'title'};}
     if(!(o.body||'').trim()){toast(DB.lang==='ar'?'أدخل نص الإعلان':'Enter the body','err');return {ok:false,reason:'body'};}
+    /* 2026-12-25 COVER (DECISIONS-COVER §14, COV-D22): an event is published with its day (today or later), its time 'HH:MM' and its place, each required, kept as event {date, startMin, place}. Was: none asked */
+    const ev=o.type==='event'?Object(o.event):null, evNo=(k,w)=>{ toast(t(w),'err'); return {ok:false,reason:k}; };
+    if(ev){ if(!/^\d{4}-\d{2}-\d{2}$/.test(ev.date||'')||ev.date<TODAY) return evNo('date','annEvNeedDate'); if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(ev.time||'')) return evNo('time','annEvNeedTime'); if(ev.date===TODAY&&+ev.time.slice(0,2)*60+ +ev.time.slice(3)<=NOW_MIN) return evNo('time','annEvLate'); if(!String(ev.place||'').trim()) return evNo('place','annEvNeedPlace'); }
     /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (g); R-17, B-25, Q138 (a), Q169 (a)): the composer's optional English title and text are stored as titleEn / bodyEn, only when filled (the
        loader's shape). Was: {id,type,title,body,audience,date,sample} */
     const te=String(o.titleEn||'').trim(), be=String(o.bodyEn||'').trim();
-    DB.schoolAnnouncements.unshift({id:uid('sa'),type:o.type==='event'?'event':'ann',title:o.title.trim(),body:o.body.trim(),...(te?{titleEn:te}:{}),...(be?{bodyEn:be}:{}),audience:o.audience||{scope:'all'},date:TODAY,sample:false});
+    DB.schoolAnnouncements.unshift({id:uid('sa'),type:o.type==='event'?'event':'ann',title:o.title.trim(),body:o.body.trim(),...(te?{titleEn:te}:{}),...(be?{bodyEn:be}:{}),audience:o.audience||{scope:'all'},...(ev?{event:{date:ev.date,startMin:+ev.time.slice(0,2)*60+ +ev.time.slice(3),place:String(ev.place).trim()}}:{}),date:TODAY,sample:false});
     logAudit('auditAnnouncePublished',o.title.trim(),null);
     render();
     toast(t('annPublishedLocal'));
@@ -6590,7 +6691,7 @@ const A={
      generated from it. Audit ref grammar gains 'absence:<id>'. Substitute assign/unassign
      below are untouched and keep their existing 'teacher:<absentTeacherId>' refs. ===== */
   /* ===== §minutes writes (Phase 7). Audit ref grammar gains 'minutes:<id>'.
-     AUTHORING is restricted to مدير مدرسة / مدير مساعد via leaveApprover()'s exact predicate —
+     AUTHORING is restricted to مدير مدرسة / مدير مساعد and the school's administration account (ad1) via leaveApprover()'s exact predicate:
      a رئيس قسم may READ the headmaster's minutes but not rewrite whose record it is. ===== */
   saveMinute(o,editId){
     if(!requireRole('admin'))return {ok:false,reason:'auth'};
@@ -6598,16 +6699,17 @@ const A={
     const title=(o.title||'').trim(); if(!title){ toast(t('mnNeedTitle'),'err'); return {ok:false,reason:'title'}; }
     const date=o.date; if(!date)return {ok:false,reason:'range'};
     const kind=MN_KINDS.some(k=>k[0]===o.kind)?o.kind:'heads';
+    const hm=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(o.time||''), at={startMin:hm?+hm[1]*60+ +hm[2]:null,place:String(o.place||'').trim()}; // 2026-12-25 COVER (DECISIONS-COVER §14, COV-D23): when and where the meeting was, each when given (null and '' otherwise). Was: the day alone
     if(editId){
       const m=Q.minuteById(editId); if(!m)return {ok:false,reason:'notfound'};
-      Object.assign(m,{title,date,kind,attendees:o.attendees||[],body:(o.body||'').trim()});
+      Object.assign(m,{title,date,...at,kind,attendees:o.attendees||[],body:(o.body||'').trim()});
       logAudit('auditMinuteSave',`${title}${DB.lang==='ar'?'، ':' · '}${D(date)}`,'minutes:'+editId); // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264, PO1-D14): « · » in English, «،» in Arabic (a date's digit follows). Was: « — »
       closeModal(); render(); toast(t('savedLocal'));
       return {ok:true,id:editId};
     }
     let id='mn_'+date+'_'+kind, n=2;                    // deterministic; suffixed if the day already has one
     while(Q.minuteById(id)){ id='mn_'+date+'_'+kind+'_'+n; n++; }
-    DB.minutes.unshift({id,title,date,kind,attendees:o.attendees||[],agenda:[],body:(o.body||'').trim(),
+    DB.minutes.unshift({id,title,date,...at,kind,attendees:o.attendees||[],agenda:[],body:(o.body||'').trim(),
       recordedBy:(DB.currentUser||{}).id||null,recordedAt:CLOCK.at(true),sample:false});
     logAudit('auditMinuteSave',`${title}${DB.lang==='ar'?'، ':' · '}${D(date)}`,'minutes:'+id); // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264, PO1-D14): « · » in English, «،» in Arabic (a date's digit follows). Was: « — »
     DB.ui.mnSel=id; closeModal(); render(); toast(t('savedLocal'));
@@ -6667,31 +6769,38 @@ const A={
   /* ===== §duty writes (Phase 6). Audit ref grammar gains 'duty:<id>'. Notifying the assigned
      teacher is the backend's job — honest envelope, existing wording (acxPending/notDelivered),
      no new phrasing invented. ===== */
+  /* 2026-12-25 COVER (DECISIONS-COVER §5, D-3; owner: "Choose the date, the place and the time first, then the teacher … Refuse a clash"): {teacherId, date, place, time};
+     the kind follows the time (COV-D3). Refused: no such place or time (invalid), a day with no lessons (weekend, holiday, term), absent then (absent), another duty then
+     (exists), teaching or covering then (busy). n numbers the assignment, so that his confirmation holds for this one alone; kept: this browser holds it
+     (connectNote), so leaving loses nothing. Was: {teacherId, date, kind}, with no place and no time, one of each kind a day */
   assignDuty(o){
     if(!requireRole('admin'))return {ok:false,reason:'auth'};
+    cnFresh();
     const tid=o&&o.teacherId, tt=Q.tch(tid); if(!tt)return {ok:false,reason:'notfound'};
-    const date=o.date, kind=(o.kind==='supervision')?'supervision':'duty';
+    const date=o.date, T=dutyTimeOf(o.time), P=dutyPlaceOf(o.place);
     if(!date)return {ok:false,reason:'range'};
-    if(covDayIdx(date)>4){ toast(t('dutyWeekend'),'err'); return {ok:false,reason:'weekend'}; } // existing weekend rule
-    if(Q.isAbsentOn(tid,date)){ toast(t('dutyBlockedAbsent',genderOf(tid)),'err'); return {ok:false,reason:'absent'}; }
-    const id='dt_'+tid+'_'+date+'_'+kind;
-    /* one مناوبة AND one إشراف may coexist on a day — only the EXACT duplicate is blocked */
-    if((DB.duty||[]).some(d=>d.id===id)){ toast(t('dutyBlockedAlready',genderOf(tid)),'err'); return {ok:false,reason:'exists'}; }
-    DB.duty.push({id,personRef:{kind:'teacher',id:tid},date,kind,scope:'day',periods:[],
+    if(!T||!P)return {ok:false,reason:'invalid'};
+    const shut=covShut(date); if(shut){ toast(t(DUTY_SHUT[shut]),'err'); return {ok:false,reason:shut}; }
+    const b=covBusyAt(tid,date,T.startMin,T.endMin,true);
+    if(b){ toast(covWhy(b,tid),'err'); return {ok:false,reason:b.reason==='absent'?'absent':b.reason==='duty'?'exists':'busy'}; }
+    const id='dt_'+tid+'_'+date+'_'+T.id, n=connectNext(SAMPLE,cnRows(),tid);
+    DB.staffOff=DB.staffOff.filter(x=>!(x.what==='duty'&&x.date===date&&x.time===T.id&&x.personId===tid));
+    DB.duty.push({id,personRef:{kind:'teacher',id:tid},date,place:P.id,time:T.id,kind:T.kind,n,
       note:(o.note||'').trim(),recordedBy:(DB.currentUser||{}).id||null,
       recordedAt:CLOCK.at(true),sample:false});
-    logAudit('auditDutyAssign',[auditWho('teacher:'+tt.id,tt.name),` · ${t(kind==='duty'?'dutyKindDuty':'dutyKindSup')}${DB.lang==='ar'?'، ':' · '}${D(date)}`],'duty:'+id); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» before the date in a line written in Arabic. Was: « · » // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264): « · » after the teacher. Was: « — »
-    DB.ui.dutyPick=false; render(); toast(t('savedLocal'));
-    return {ok:true,delivered:false,reason:'no-backend'};
+    logAudit('auditDutyAssign',[auditWho('teacher:'+tt.id,tt.name),` · ${dutyLine(DB.duty[DB.duty.length-1])}${DB.lang==='ar'?'، ':' · '}${D(date)}`],'duty:'+id); // 2026-12-25 COVER: the place and the time too. Was: the kind alone // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» before the date in a line written in Arabic. Was: « · »
+    DB.ui.dutyPick=null; DB.ui.dutyWho=null; const kept=connectNote(); render(); toast(t('savedLocal'));
+    return {ok:true,delivered:false,reason:'no-backend',kept};
   },
   removeDuty(id){
     if(!requireRole('admin'))return {ok:false,reason:'auth'};
+    cnFresh();
     const rec=(DB.duty||[]).find(d=>d.id===id); if(!rec)return {ok:false,reason:'notfound'};
-    DB.duty=(DB.duty||[]).filter(d=>d.id!==id);
+    DB.duty=(DB.duty||[]).filter(d=>d.id!==id); dutyOff(rec); // 2026-12-25 COVER (D-4): he is told that it was taken off him. Was: gone, unsaid
     const tt=Q.tch(rec.personRef.id);
-    logAudit('auditDutyRemove',[tt?auditWho('teacher:'+tt.id,tt.name):'—',`${DB.lang==='ar'?'، ':' · '}${D(rec.date)}`],'duty:'+id); // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264, PO1-D14): « · » in English, «،» in Arabic (a date's digit follows; the lone «—» for no teacher stays, §8.1). Was: « — »
-    render(); toast(t('savedLocal'));
-    return {ok:true};
+    logAudit('auditDutyRemove',[tt?auditWho('teacher:'+tt.id,tt.name):'—',` · ${dutyLine(rec)}${DB.lang==='ar'?'، ':' · '}${D(rec.date)}`],'duty:'+id); // 2026-12-25 COVER: what it was, its place and its time. Was: the date alone
+    const kept=connectNote(); render(); toast(t('savedLocal'));
+    return {ok:true,kept};
   },
   /* ===== §leave writes (Phase 4). Audit ref grammar gains 'leave:<id>'.
      APPROVAL IS ATOMIC: it calls recordAbsence and only marks the leave approved if the
@@ -6719,25 +6828,26 @@ const A={
   },
   decideLeave(id,decision,note){
     if(!requireRole('admin'))return {ok:false,reason:'auth'};
+    cnFresh();
     const ap=leaveApprover();
     if(!ap.can){ toast(t('lvNotApprover'),'err'); return {ok:false,reason:'notapprover'}; }
     const lv=Q.leaveById(id); if(!lv)return {ok:false,reason:'notfound'};
     if(lv.status!=='pending')return {ok:false,reason:'decided'};
-    const tt=Q.tch(lv.personRef.id);
+    const tt=Q.tch(lv.personRef.id); let off=0;
     if(decision==='approve'){
       /* ATOMIC — if the absence cannot be created (overlap / weekend-only / bad range),
          the approval does NOT happen and the leave stays pending. recordAbsence has
          already surfaced the reason to the user. */
       const r=A.recordAbsence({teacherId:lv.personRef.id,from:lv.from,to:lv.to,scope:'full',reason:lv.type,note:lv.note});
       if(!r.ok) return {ok:false,reason:r.reason};
-      lv.absenceId=r.absenceId; lv.status='approved';
+      off=r.released; lv.absenceId=r.absenceId; lv.status='approved'; connectNote(); // 2026-12-25 COVER (S-9): the kept absence says which leave it came from
     } else { lv.status='rejected'; }
     lv.decidedBy=(DB.currentUser||{}).id||null;
     lv.decidedAt=CLOCK.at(true);
     lv.decisionNote=(note||'').trim();
     logAudit(decision==='approve'?'auditLeaveApprove':'auditLeaveReject',
       [tt?auditWho('teacher:'+tt.id,tt.name):'—',` · ${kindLabel(lv.type)}${DB.lang==='ar'?'، ':' · '}${D(lv.from)}`],'leave:'+id); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» before the date in a line written in Arabic. Was: « · » // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264): « · » (the lone «—» for no teacher stays, §8.1). Was: « — »
-    render(); toast(t('savedLocal'));
+    render(); if(!off) toast(t('savedLocal')); // 2026-12-25 COVER (S-6): when the approval took covers or duties off him, recordAbsence's own notice, which says how many, stands alone. Was: this one over it
     return {ok:true};
   },
   /* ===== §message reviews write. A REAL local write — the reviewer's own decision, audited.
@@ -6792,6 +6902,7 @@ const A={
   },
   cancelLeave(id){
     if(!requireRole('admin'))return {ok:false,reason:'auth'};
+    cnFresh();
     const ap=leaveApprover();
     if(!ap.can){ toast(t('lvNotApprover'),'err'); return {ok:false,reason:'notapprover'}; }
     const lv=Q.leaveById(id); if(!lv)return {ok:false,reason:'notfound'};
@@ -6806,6 +6917,7 @@ const A={
   },
   recordAbsence(o){
     if(!requireRole('admin'))return {ok:false,reason:'auth'};
+    cnFresh();
     const tid=o&&o.teacherId, tt=Q.tch(tid); if(!tt)return {ok:false,reason:'notfound'};
     const from=o.from, to=o.to||o.from;
     if(!from||!to||to<from)return {ok:false,reason:'range'};
@@ -6814,7 +6926,7 @@ const A={
        day — per-day period selection across a range would be invented UI with no policy. */
     if(scope==='periods'&&from!==to){ toast(t('absPartialSingleOnly'),'err'); return {ok:false,reason:'partialrange'}; }
     const days=absDaysInRange(from,to);
-    if(!days.length){ toast(t('covWeekend'),'err'); return {ok:false,reason:'weekend'}; }
+    if(!days.length||days[0]>kitTermEnd(SAMPLE)){ const shut=covShut(days[0]||from)||'weekend'; toast(t(COV_SHUT[shut]),'err'); return {ok:false,reason:shut}; } // 2026-12-25 COVER (its review): a holiday is called one, and after the school year there is no lesson to miss. Was: «يوم عطلة (الجمعة/السبت)» for both; a day after the year accepted
     const clash=(DB.staffAbsence||[]).find(a=>a.personRef.id===tid&&a.from<=to&&from<=a.to);
     if(clash){ toast(t('covAlready',genderOf(tid)),'err'); return {ok:false,reason:'exists'}; }
     const periods=scope==='periods'?(o.periods||[]).slice().sort((a,b)=>a-b):[];
@@ -6825,17 +6937,19 @@ const A={
     if(Q.absenceById(abs.id)){ toast(t('covAlready',genderOf(tid)),'err'); return {ok:false,reason:'exists'}; }
     DB.staffAbsence.unshift(abs);
     absGenerateCoverage(abs,false);
+    const off=covRelease(abs), kept=connectNote(); // 2026-12-25 COVER (DECISIONS-COVER §4, S-6, COV-D5): what he covers, or watches, while he is absent is taken off him, and he is told. Was: he stayed the substitute of a lesson he misses
     /* NO 'noclasses' failure — an absence exists even when nothing needs covering (the fix). */
     const n=Q.absenceCoverage(abs.id).length;
     /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264, PO1-D14): after the teacher « · » in English, «،» in Arabic (a date's digit follows). Was: « — » */
     logAudit('auditAbsence',[auditWho('teacher:'+tt.id,tt.name),`${DB.lang==='ar'?'، ':' · '}${D(from)}${to!==from?arrowSep()+D(to):''}`],'absence:'+abs.id); // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (b); Q135 (a), every arrow): arrowSep. Was: a fixed ' → '
-    closeModal(); render(); toast(t('savedLocal'));
-    return {ok:true,slots:n,days:days.length,absenceId:abs.id};
+    closeModal(); render(); toast(off?t('savedLocal')+(DB.lang==='ar'?'، ':'. ')+t('covReleased',genderOf(tid)).replace('{n}',()=>N(off)):t('savedLocal'),undefined,off?6000:undefined);
+    return {ok:true,slots:n,days:days.length,absenceId:abs.id,released:off,kept};
   },
   clearAbsenceRecord(absenceId,opt){
     if(!requireRole('admin'))return {ok:false,reason:'auth'};
+    cnFresh();
     const abs=Q.absenceById(absenceId); if(!abs)return {ok:false,reason:'notfound'};
-    absClearCoverage(absenceId);
+    Q.absenceCoverage(absenceId).forEach(covOff); absClearCoverage(absenceId); // 2026-12-25 COVER (S-6): each substitute of it is told. Was: the rows gone, unsaid
     DB.staffAbsence=(DB.staffAbsence||[]).filter(a=>a.id!==absenceId);
     /* REVERSE LINK (§leave): if this absence came from an approved leave, clearing it here
        must also cancel that leave — otherwise leave would read "away" while coverage reads
@@ -6850,8 +6964,8 @@ const A={
     }
     const tt=Q.tch(abs.personRef.id);
     logAudit('auditAbsenceClear',[tt?auditWho('teacher:'+tt.id,tt.name):'—',`${DB.lang==='ar'?'، ':' · '}${D(abs.from)}`],'absence:'+absenceId); // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264, PO1-D14): « · » in English, «،» in Arabic (a date's digit follows; the lone «—» stays, §8.1). Was: « — »
-    DB.ui.covPick=null; render(); toast(t('savedLocal'));
-    return {ok:true};
+    DB.ui.covPick=null; DB.ui.covWho=null; const kept=connectNote(); render(); toast(t('savedLocal'));
+    return {ok:true,kept};
   },
   /* back-compat wrapper — the existing mark-absent card and its reason codes keep working */
   markTeacherAbsent(teacherId,date){
@@ -6859,30 +6973,37 @@ const A={
   },
   assignSubstitute(coverageId,substituteId){
     if(!requireRole('admin'))return {ok:false,reason:'auth'};
+    cnFresh();
     let entry=null; Object.keys(DB.coverage).forEach(dt=>{ const f=DB.coverage[dt].find(e=>e.id===coverageId); if(f)entry=f; });
     if(!entry)return {ok:false,reason:'notfound'};
     // HARD validation: the substitute must be a genuinely-free candidate for that dated slot
     const cand=Q.substituteCandidates(entry.date,entry.day,entry.period,entry.absentTeacherId).find(x=>x.teacher.id===substituteId);
     if(!cand)return {ok:false,reason:'invalid'};
-    if(cand.busy){ toast(t('covClashMsg',genderOf(substituteId)),'err'); return {ok:false,reason:'busy'}; }
-    entry.substituteId=substituteId; entry.sample=false;
+    if(cand.busy){ const away=cand.busy.reason==='absent'; toast(t(away?'dutyBlockedAbsent':'covClashMsg',genderOf(substituteId)),'err'); return {ok:false,reason:away?'invalid':'busy'}; } // 2026-12-25 COVER: an absent one is refused as before (invalid), now with a word
+    /* 2026-12-25 COVER (DECISIONS-COVER §4, S-5, S-6): a lesson that has a substitute may be given to another; the one before loses it and is told. n numbers the
+       assignment; kept: this browser holds it. Was: an assigned lesson had first to be unassigned */
+    const n=connectNext(SAMPLE,cnRows(),substituteId), was=entry.substituteId?Q.tch(entry.substituteId):null; if(entry.substituteId) covOff(entry);
+    if(was) logAudit('auditCoverageUnassign',[auditWho('teacher:'+was.id,was.name),covLogTail(entry)],'teacher:'+entry.absentTeacherId); // the one before leaves it: a row of its own
+    DB.staffOff=DB.staffOff.filter(x=>!(x.what==='cov'&&x.date===entry.date&&x.sectionId===entry.sectionId&&x.period===entry.period&&x.personId===substituteId));
+    entry.substituteId=substituteId; entry.n=n; entry.sample=false;
     const sec=Q.cls(entry.sectionId);
     logAudit('auditCoverageAssign',[auditWho('teacher:'+cand.teacher.id,cand.teacher.name),`${arrowSep()}${sec?clsLabel(sec.name):entry.sectionId} · ${t('period')} ${N(entry.period+1)}${DB.lang==='ar'?'، ':' · '}${D(entry.date)}`],'teacher:'+entry.absentTeacherId); // 2026-12-13 PO2 (DECISIONS-PO2 §5; owner Q298 (a)): «،» between the period's number and the date in a line written in Arabic. Was: « · » // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (b); Q135 (a), every arrow): arrowSep (Arabic unchanged). Was: a fixed ' ← '. 2026-11-28 SC1 (DECISIONS-SC1 §13 SC1-D1; Q135 (a)): the section in the writer's language (clsLabel). Was: sec.name
-    DB.ui.covPick=null; DB.ui.covGrid=null; render(); toast(t('savedLocal'));
+    DB.ui.covPick=null; DB.ui.covWho=null; DB.ui.covGrid=null; const kept=connectNote(); render(); toast(t('savedLocal'));
     /* HONEST STUB: the assignment is a real local commit, but NOTIFYING the substitute and the
        students is the backend's job — same envelope family used across this portal. The wording
        shown to the user is the existing covCascade note; nothing new is invented here. */
-    return {ok:true,delivered:false,reason:'no-backend'};
+    return {ok:true,delivered:false,reason:'no-backend',kept};
   },
   unassignSubstitute(coverageId){
     if(!requireRole('admin'))return {ok:false,reason:'auth'};
+    cnFresh();
     let entry=null; Object.keys(DB.coverage).forEach(dt=>{ const f=DB.coverage[dt].find(e=>e.id===coverageId); if(f)entry=f; });
     if(!entry||!entry.substituteId)return {ok:false,reason:'notfound'};
-    const sub=Q.tch(entry.substituteId);
-    entry.substituteId=null;
-    logAudit('auditCoverageUnassign',[sub?auditWho('teacher:'+sub.id,sub.name):'—',`${DB.lang==='ar'?'، ':' · '}${D(entry.date)}`],'teacher:'+entry.absentTeacherId); // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264, PO1-D14): « · » in English, «،» in Arabic (a date's digit follows; the lone «—» stays, §8.1). Was: « — »
-    render(); toast(t('savedLocal'));
-    return {ok:true};
+    const sub=Q.tch(entry.substituteId); covOff(entry); // 2026-12-25 COVER (S-6): he is told
+    entry.substituteId=null; delete entry.n;
+    logAudit('auditCoverageUnassign',[sub?auditWho('teacher:'+sub.id,sub.name):'—',covLogTail(entry)],'teacher:'+entry.absentTeacherId); // 2026-12-25 COVER (its review; owner's item 7): the row says which lesson (its section and period), as the assignment's does. Was: the day alone. // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, the audit details; Q264, PO1-D14): « · » in English, «،» in Arabic (a date's digit follows; the lone «—» stays, §8.1). Was: « — »
+    const kept=connectNote(); render(); toast(t('savedLocal'));
+    return {ok:true,kept};
   },
   /* ===== شؤون الموظفين writes (Phase 1) — REAL LOCAL writes to DB.staff only.
      They never touch DB.teachers, DB.accounts.staffState, or any permission state: the
@@ -7157,8 +7278,9 @@ let SESSION_CHANGED=false;
 function sesAudit(){ const L=(DB.accounts&&DB.accounts.audit)||[]; return L.length+'|'+(L[0]?L[0].id:''); } // the audit log's newest row: a write's stored change, or a refusal / no change
 const SES_WRITES={ // member → how its success shows (0: the answer is {ok:true}; fp: the audit log before and after differs)
   publishSchoolAnnouncement:0, setTimetableSlot:0, saveMinute:0, addAgendaItem:0, removeAgendaItem:0, distributeMinute:0, saveCalendar:0,
-  assignDuty:0, removeDuty:0, submitLeave:0, decideLeave:0, markMsgReviewed:0, markReportReviewed:0, referReport:0, cancelLeave:0,
-  recordAbsence:0, clearAbsenceRecord:0, markTeacherAbsent:0, assignSubstitute:0, unassignSubstitute:0, saveStaffFile:0, addStaffEntry:0,
+  assignDuty:{ok:cnLoses}, removeDuty:{ok:cnLoses}, submitLeave:0, // 2026-12-25 COVER (S-9): a cover and a duty that this browser keeps are not lost by leaving, as the teacher's register; an absence is (its reason is not kept). Was: 0
+  decideLeave:0, markMsgReviewed:0, markReportReviewed:0, referReport:0, cancelLeave:0,
+  recordAbsence:0, clearAbsenceRecord:{ok:cnLoses}, markTeacherAbsent:0, assignSubstitute:{ok:cnLoses}, unassignSubstitute:{ok:cnLoses}, saveStaffFile:0, addStaffEntry:0,
   removeStaffEntry:0, resetPassword:0, inviteTeacher:0, sendFamilyActivation:0, approveJoinRequest:0, rejectJoinRequest:0, revokeAccess:0,
   generateStudentSlips:0,
   saveUser:{fp:sesAudit}, deleteUser:{fp:sesAudit}, saveClass:{fp:sesAudit}, setClassSubjectTeacher:{fp:sesAudit}, addSubject:{fp:sesAudit},
@@ -7168,11 +7290,11 @@ const SES_WRITES={ // member → how its success shows (0: the answer is {ok:tru
   fePrepareDoc:0, feIssueDoc:0 // 2026-12-23 FE stage 2 (DECISIONS-FE §5.2, §6): prepare and issue a document, each {ok:true} on success; the audit row of a document's opening is no change of the session, as stage 1's
 };
 /* The wrappers are installed one by one through sesWrap, not by a loop over A[k]: the manual's checker (tools/manualqa.mjs) reads static A.x
-   members only (the teacher's P8 review). A member that is not a function is left as it is. sesWrap is the student's and the parent's byte
-   for byte. */
+   members only (the teacher's P8 review). A member that is not a function is left as it is. sesWrap is the student's and the parent's, with
+   the teacher's how.ok (2026-12-25 COVER). Was: theirs byte for byte. */
 function sesWrap(f,how){ if(typeof f!=='function') return f; how=how||{};
   return function(...a){ const was=how.fp?how.fp(a[0]):null, r=f.apply(this,a);
-    if(how.fp?how.fp(a[0])!==was:!!(r&&r.ok===true)){ const first=!SESSION_CHANGED; SESSION_CHANGED=true; if(first) navRearm(); }
+    if(how.fp?how.fp(a[0])!==was:how.ok?how.ok(r):!!(r&&r.ok===true)){ const first=!SESSION_CHANGED; SESSION_CHANGED=true; if(first) navRearm(); }
     return r; }; }
 A.publishSchoolAnnouncement=sesWrap(A.publishSchoolAnnouncement,SES_WRITES.publishSchoolAnnouncement);
 A.setTimetableSlot=sesWrap(A.setTimetableSlot,SES_WRITES.setTimetableSlot);
@@ -7426,6 +7548,8 @@ const CONFIRM={
     const w=abs?(cfSubs(abs.id)?t('lvCancelWithBoth'):t('lvCancelWithAbs')):'';
     return {title:t('lvCancel'),ask:t('lvCancelAsk',genderOf(lv.personRef.id)).replace('{kind}',()=>esc(kindLabel(lv.type))).replace('{name}',()=>nameBdi(tt?personName(tt):'—')).replace('{date}',()=>cfSpan(lv.from,lv.to))+(w?' '+w:''),
       yes:()=>A.cancelLeave(id)}; },
+  /* 2026-12-25 COVER (DECISIONS-COVER §4, S-10): «مسح ما سُجّل»: everything this browser keeps of the demo's connected flow, for every portal (connectDo); the question says so. Was: none */
+  cnClear(){ return connectHeld()?{title:t('cnClear'),ask:esc(t('cnAsk',genderOf(me().id))),yes:connectDo,yesLabel:t('cnClear')}:null; },
   agendaDel(id,i){ const m=Q.minuteById(id), it=m&&Array.isArray(m.agenda)?m.agenda[i]:null; if(!it) return null;
     return {title:t('delete'),ask:t('mnDelItemAsk').replace('{item}',()=>`<bdi>${esc(it.item)}</bdi>`),yes:()=>A.removeAgendaItem(id,i)}; },
   staffEntryDel(id,kind,i){ const rec=Q.staffById(id), e=rec&&Array.isArray(rec[kind])?rec[kind][i]:null, cols=ST_ENTRY_COLS[kind]; if(!e||!cols) return null;
@@ -7499,7 +7623,7 @@ function cfYes(){ const f=MODAL&&MODAL.from; if(!f||f[0]!=='modalConfirm') retur
    composer rule): the composer, the calendar. Sign-out ends every draft. Neither key is in the DB literal: DB.ui.drafts is made by the first
    value typed outside a dialog, DB.ui.dlgDraft when a dialog opens or closes.
    Was: none (every redraw drew the fields empty or as stored). Backend: none — per-device view. */
-const DRAFT_IDS=/^(ann_(title|body|title_en|body_en|type|aud)|inv_(name|civil|phone|sub|sec)|cal_(ys|ye|t1s|t1e|t2s|t2e)|cls_asg_.+|cov_teacher)$/;
+const DRAFT_IDS=/^(ann_(title|body|title_en|body_en|type|aud|ev_date|ev_time|ev_place)|inv_(name|civil|phone|sub|sec)|cal_(ys|ye|t1s|t1e|t2s|t2e)|cls_asg_.+|cov_teacher)$/;
 function draftKey(el){ return el.id||(el.type==='checkbox'&&el.classList.length?el.classList[0]+'='+el.value:null); }
 function draftVal(el){ return el.type==='checkbox'||el.type==='radio'?el.checked:el.value; }
 function draftNote(e){ const el=e.target; if(!el||!el.closest||!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)||!DB.currentUser) return;
@@ -7592,7 +7716,7 @@ function navTo(v){ pairOnce(); const d=drawerSnap(); RENDERED_VIEW=null; setView
 const NAV={ready:false,sid:'',n:0,pid:Math.random().toString(36).slice(2),depth:0,stack:[],cur:null,skip:null,t:0,pos:0,top:0,g:0,ask:false,base:null,deadAt:null,leaving:false,apply:false}; // the parent's NAV, and apply: navApply's own render is under way (navNote adds no entry)
 const NAV_UI=['dirSel','classSel','curSel','repStudent','acctSel','mnSel','lvSel','stSel','wlSel',
   'userTab','classStage','classMatrix','curStage','curTerm','curView','curSub','repSection','repView','repSort','ttMode','ttSection','ttTeacher','covDate',
-  'dutyDate','dutyKind','lvFilter','mrvFilter','mrvRepFilter','acctFilter','acctRecOpen','acctAwaitOpen','acctAuditOpen','stDesig','stDept','stSort',
+  'dutyDate','lvFilter','mrvFilter','mrvRepFilter','acctFilter','acctRecOpen','acctAwaitOpen','acctAuditOpen','stDesig','stDept','stSort',
   'wlSort','attRange','feSel','feDocSec','feDocSel','feDocFrom','feEvalSel','feEvalFrom','feEvalForm']; // 2026-12-24 PO5 (B-29; owner Q453, the parent's rule: history entries never hold text people type): 44, less the searches (qBy, stQ), which keep the text on the page over a back and a forward and are emptied by a sign-out (navReset). Was: // the 46 screen items (plan-SC3 §1: 39; FE stage 1 adds feSel, stage 2 the next three, stage 3 the last three: 2026-12-24, the evaluation open, the page it was opened from and whether its entry form is asked for; what a person types on that form never is one): the 9 selections, then the 30 view keys; qBy {view: text}, the lists' typed searches, is copied (navClone). 2026-12-20 FE stage 1 (DECISIONS-FE §6): + feSel, the student whose file is open (feFile), in the DB literal as null, so a back re-applies it and a sign-out resets it (NAV_OUT). 2026-12-23 FE stage 2 (DECISIONS-FE §5.2, §6): + feDocSec, the section «الوثائق والشهادات» shows, feDocSel, the document open (feDocView), and feDocFrom, the page it was opened from (its back), kept and reset the same way
 function navClone(v){ return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v; }
 function navSnap(){ const o={app:'sch',sid:NAV.sid,view:DB.view,scrollY:Math.round(window.scrollY||0)}; NAV_UI.forEach(k=>{ if(DB.ui[k]!==undefined) o[k]=navClone(DB.ui[k]); }); return o; } // an item never set (qBy before the first search typed) is left out of the snapshot
@@ -7633,7 +7757,7 @@ function navPush(leaving,next){ pairOnce(); const s0=history.state, onG=navOnGua
    reveals, the invite form, the trend tooltip and a minute's print — each only set, so no new DB.ui key is made (all are in the DB literal;
    the draft only when a dialog is open, as setView) */
 function navLayersClose(){ const u=DB.ui; if(MODAL){ MODAL=null; u.dlgDraft=null; } u.sbOpen=false;
-  u.classAssign=null; u.ttCell=null; u.dutyPick=false; u.covPick=null; u.covGrid=null;
+  u.classAssign=null; u.ttCell=null; u.dutyPick=null; u.dutyWho=null; u.covPick=null; u.covWho=null; u.covGrid=null;
   u.dirReveal=null; u.qReveal=null; u.acctReveal=null; u.stReveal=null; u.acctInvite=false; u.trendPt=null; u.mnPrint=null; }
 /* re-apply a snapshot: the screen, its items and its scroll (the entry's own, so «رجوع» and the browser's back land at the same place); the
    layers above close first (navLayersClose); a snapshot taken before the first search was typed holds no qBy, so the searches go back to
@@ -7746,7 +7870,7 @@ function navBack(to){ pairOnce(); const p=NAV.depth>0?NAV.stack[NAV.depth-1]:nul
    the searches (qBy), the pickers' opener (PICK) and a report print under way (REPPRINT, its print container and the body's mark) reset;
    logout clears the drafts itself. The theme (DB.ui.theme), the language (DB.lang) and the «طُبع» marks (DB.ui.repPrinted) stay. No new
    DB.ui key is made (qBy only where it exists, as the drafts). */
-const NAV_OUT=NAV_UI.concat(['stQ','dirReveal','qReveal','acctReveal','stReveal','classAssign','ttCell','dutyPick','covPick','covGrid','acctInvite','absScope','mnPrint','trendPt']);
+const NAV_OUT=NAV_UI.concat(['stQ','dirReveal','qReveal','acctReveal','stReveal','classAssign','ttCell','dutyPick','dutyWho','covPick','covWho','covGrid','acctInvite','absScope','mnPrint','trendPt']);
 const NAV_UI0=navClone(Object.fromEntries(NAV_OUT.map(k=>[k,DB.ui[k]])));
 function navReset(){ MODAL=null; NAV_OUT.forEach(k=>{ DB.ui[k]=navClone(NAV_UI0[k]); }); if(DB.ui.qBy) DB.ui.qBy=null; delete DB.ui.feEv; /* 2026-12-24 FE stage 3: what the principal typed ends with the sign-out */ TREND.fk=null; PICK.fk=null;
   if(REPPRINT.ids){ Object.assign(REPPRINT,{ids:null,cid:null,note:null,asked:false}); const box=document.getElementById('print-cards'); if(box) box.innerHTML=''; document.body.classList.remove('pc-on'); } }
@@ -7902,6 +8026,149 @@ function readLang(){
 function langAddress(now){ try{ const u=new URL(location.href), l=u.searchParams.get('lang'); if(l!==null&&l!==now){ u.searchParams.delete('lang'); history.replaceState(history.state,'',u.href); } }catch(e){} }
 window.addEventListener('popstate',()=>langAddress(document.documentElement.lang));
 function saveLang(l){ try{ localStorage.setItem(LANG_KEY,l); }catch(e){} langAddress(''); }
+/* ===== §connect: what one portal shows of what another recorded, in this same browser =====
+   2026-12-25 the connected flow (DECISIONS-PO5 §11; the owner's answers Q465 (b), Q466 (a), Q467 (b), Q468 (a), Q470 (a), Q472 (a), Q473 (a)),
+   with COVER (DECISIONS-COVER §3). One entry, CONNECT_KEY, holding ids, dates and codes alone, never a name, a reason or a note:
+     {"v":"E3", "att":{"2026-06-14|c5a":{"s1":"a"}}, "staff":{…}, "seen":{…}}
+   v: the sample's version (an entry of another version is no entry). att: by day and section, the pupils whose mark in the teacher's register
+   is not the sample's own, 'p' present, 'l' late or 'a' absent. staff and seen: the school's covers and duties and the teachers'
+   confirmations, read and written by their own block (§connect staff), which the student's, the teacher's and the school's portals hold.
+     connectOn()            the pages come from one site (opened from the disk, the flow is off and every page is as before)
+     connectRead(v,regs,may)the rows [{date, sectionId, studentId, mark}] a page may show: regs = its own registers of the days it draws
+                            ([{date, sectionId, marks}], each pupil's own mark), may = the ids the signed-in person may see. A mark of any other pupil
+                            is left out here, before the page holds it, and so are a day the page does not draw and a word it does not know
+     connectSave(v,rows)    writes the teacher's marks; true when it reads back as written
+     connectPut(v,part,x)   writes one part of the entry and leaves the others as they stand; an entry with nothing in it is taken away
+     connectHeld()          an entry is there · connectWipe() takes the whole of it away (true when it is gone)
+   One byte-identical block in the launcher, the student's, the teacher's, the parent's and the school's portal (tools/blocks.mjs, 'connect').
+   Backend: none, it stands in for the demo alone: on the connected platform every portal reads the school's one record from the
+   server, which returns each person only their own rows. */
+const CONNECT_KEY='madaresna:connect';
+function connectOn(){ return location.protocol!=='file:'; }
+function connectRaw(v){ if(connectOn()) try{ const o=JSON.parse(localStorage.getItem(CONNECT_KEY)); if(o&&o.v===v) return o; }catch(e){} return {}; }
+function connectRead(v,regs,may){ const out=[], has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null, att=connectRaw(v).att;
+  if(!att||typeof att!=='object') return out;
+  for(const r of regs){ const day=has(att,r.date+'|'+r.sectionId); if(!day||typeof day!=='object') continue;
+    for(const id of may){ const own=has(r.marks,id), mark=has(day,id);
+      if(own&&mark!==own&&(mark==='p'||mark==='l'||mark==='a')) out.push({date:r.date,sectionId:r.sectionId,studentId:id,mark}); } }
+  return out; }
+function connectPut(v,part,x){ if(!connectOn()) return false; const o=connectRaw(v), n={v};
+  for(const k of ['att','staff','seen']){ const y=k===part?x:o[k]; if(y&&typeof y==='object'&&Object.keys(y).length) n[k]=y; }
+  const s=Object.keys(n).length>1?JSON.stringify(n):null;
+  try{ if(s===null) localStorage.removeItem(CONNECT_KEY); else localStorage.setItem(CONNECT_KEY,s); return localStorage.getItem(CONNECT_KEY)===s; }catch(e){ return false; } }
+function connectSave(v,rows){ const att={}; for(const r of rows){ const k=r.date+'|'+r.sectionId; (att[k]=att[k]||{})[r.studentId]=r.mark; } return connectPut(v,'att',att); }
+function connectHeld(){ try{ return connectOn()&&localStorage.getItem(CONNECT_KEY)!==null; }catch(e){ return false; } }
+function connectWipe(){ try{ localStorage.removeItem(CONNECT_KEY); return localStorage.getItem(CONNECT_KEY)===null; }catch(e){ return false; } }
+/* ===== §connect end ===== */
+/* ===== §connect staff: the school's covers, duties and absences, for the one person who asks =====
+   2026-12-25 COVER (DECISIONS-COVER §3; owner: "a cover is seen only by the school, the substitute, the absent teacher and that section's
+   students; a duty only by the school and that teacher"). The entry's two parts (§connect), ids, dates and codes alone:
+     "staff":{"abs":[{"t":"t1","from":"2026-06-14","to":"2026-06-14","p":[1,2],"lv":"lv_…"}],   who is absent (p: some lessons of one day; lv: of which leave)
+       "cov":[{"d":"2026-06-14","s":"c5a","p":1,"by":"t5","n":1}],                              every lesson of an absent teacher; by: who takes it
+       "duty":[{"d":"2026-06-14","at":"break","pl":"yard","t":"t1","n":0}],                     who watches where and when
+       "off":[{"k":"cov","d":"2026-06-14","s":"c5a","p":1,"t":"t5","n":1}]}                     what was taken off somebody
+     "seen":{"t5":["cov|2026-06-14|c5a|1|1"]}                                                   what each teacher confirmed
+   n numbers each teacher's own assignments (0: the sample's), so a confirmation holds for one assignment and for no later one of the same lesson.
+     connectStaff(S,who)      {abs, cov, duty, off, kept, moved} for ONE reader: {school:true}, {teacher:'t5'} or {section:'c5a'}. The school's
+                              lists as kept, else the sample's own (kept: they come from this browser; moved: this reader's rows are not the
+                              sample's). Fresh rows, each held to the page's own sample: a school day, a lesson of the timetable whose teacher
+                              is absent then, a teacher of the school who is present and free. A teacher gets the covers he takes, the covers of his
+                              own lessons (without the number), his absences, his duties and what was taken off him; a section its covers alone
+     connectStaffSave(S,rows) writes the school's lists (the same rows); equal to the sample's with nothing taken off, the part is taken away
+     connectAcks(S,who)       the confirmed keys, each of a lesson in the timetable or a duty's time: a teacher his own ['cov|…']; the school all of them ['t5|cov|…']; anybody else none
+     connectAcksSave(S,teacherId,keys)  one teacher's own keys
+     connectNext(S,rows,t)    the number of teacher t's next assignment: above every number of his own rows and confirmations (none left above them: the first free one), so it tells him nothing of another's
+     connectKey(kind,row)     'cov|date|section|period|n', 'duty|date|time|n', and either after 'off|' for what was taken off (its row says `what`: cov or duty)
+   One byte-identical block in the student's, the teacher's and the school's portal (tools/blocks.mjs, 'connectStaff'). The parent's and the
+   district's portals and the launcher do not hold it. Backend: none, as §connect. */
+function connectKey(kind,r){ return kind==='off'?'off|'+connectKey(r.what,r):kind==='cov'?['cov',r.date,r.sectionId,r.period,r.n].join('|'):['duty',r.date,r.time,r.n].join('|'); }
+function connectLists(S,st){
+  const sch=S.meta.demoSchoolId, list=x=>Array.isArray(x)?x.filter(r=>r&&typeof r==='object'):[], num=n=>Number.isInteger(n)&&n>=0&&n<1e6, once=new Set(), first=k=>!once.has(k)&&!!once.add(k);
+  const TCH=new Set(S.teachers.filter(t=>t.schoolId===sch).map(t=>t.id)), SEC=new Set(S.sections.filter(c=>c.schoolId===sch).map(c=>c.id));
+  const PER=S.periods, TIME=kitBy(S.policy.duty.times), PLACE=kitBy(S.policy.duty.places), has=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
+  const iso=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&new Date(d+'T00:00:00Z').getTime()>0&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d, sort=(l,k)=>l.sort((a,b)=>k(a)<k(b)?-1:k(a)>k(b)?1:0);
+  const off=S.calendarEvents.filter(e=>e.type==='holiday'), day=d=>iso(d)&&d<=kitTermEnd(S)&&S.meta.clock.schoolDays.includes(kitWeekday(d))&&!off.some(h=>h.date<=d&&d<=(h.end||h.date));
+  const slot=(d,s,p)=>S.timetableSlots.find(x=>x.sectionId===s&&x.period===p&&x.day===kitWeekday(d))||null, teaches=(t,d,p)=>S.timetableSlots.some(x=>x.teacherId===t&&x.period===p&&x.day===kitWeekday(d));
+  const abs=list(st.abs).filter(r=>TCH.has(r.t)&&iso(r.from)&&iso(r.to)&&r.from<=r.to&&+r.to.slice(0,4)-r.from.slice(0,4)<2&&(r.p===undefined||(r.from===r.to&&Array.isArray(r.p)&&r.p.length&&r.p.every((p,i)=>PER.some(x=>x.ord===p)&&(!i||r.p[i-1]<p))))&&first('abs|'+r.t+'|'+r.from))
+    .map(r=>({teacherId:r.t,from:r.from,to:r.to,periods:r.p?r.p.slice():null,leaveId:typeof r.lv==='string'&&r.lv.startsWith('lv_'+r.t+'_')&&/^lv_t\d+_[\d-]+(_\d+)?$/.test(r.lv)?r.lv:null}));
+  const away=(t,d,p)=>abs.some(a=>a.teacherId===t&&a.from<=d&&d<=a.to&&(!a.periods||p===undefined||a.periods.includes(p)));
+  const cov=list(st.cov).filter(r=>day(r.d)&&SEC.has(r.s)&&num(r.p)&&slot(r.d,r.s,r.p)&&away(slot(r.d,r.s,r.p).teacherId,r.d,r.p)&&first('cov|'+r.d+'|'+r.s+'|'+r.p)).map(r=>{ const x=slot(r.d,r.s,r.p);
+    const by=TCH.has(r.by)&&num(r.n)&&r.by!==x.teacherId&&!away(r.by,r.d,r.p)&&!teaches(r.by,r.d,r.p)&&first('by|'+r.by+'|'+r.d+'|'+r.p);
+    return {date:r.d,day:x.day,sectionId:r.s,period:r.p,subjectId:x.subjectId,absentTeacherId:x.teacherId,substituteId:by?r.by:null,n:by?r.n:null}; });
+  const at=(d,r)=>({date:r.d,time:r.at,place:r.pl,kind:TIME[r.at].kind,personId:r.t,n:r.n}), watch=r=>day(r.d)&&has(TIME,r.at)&&has(PLACE,r.pl)&&TCH.has(r.t)&&num(r.n);
+  const beside=(r,x)=>x.startMin<=TIME[r.at].endMin&&TIME[r.at].startMin<=x.endMin;
+  const duty=list(st.duty).filter(r=>watch(r)&&!abs.some(a=>a.teacherId===r.t&&a.from<=r.d&&r.d<=a.to&&(!a.periods||PER.some(x=>a.periods.includes(x.ord)&&beside(r,x))))&&first('duty|'+r.d+'|'+r.at+'|'+r.t)).map(r=>at(r.d,r));
+  const gone=list(st.off).filter(r=>TCH.has(r.t)&&num(r.n)&&(r.k==='cov'?day(r.d)&&SEC.has(r.s)&&num(r.p)&&!!slot(r.d,r.s,r.p):r.k==='duty'&&watch(r))&&first('off|'+r.k+'|'+r.d+'|'+(r.k==='cov'?r.s+'|'+r.p:r.at)+'|'+r.t+'|'+r.n))
+    .map(r=>r.k==='cov'?{what:'cov',date:r.d,day:kitWeekday(r.d),sectionId:r.s,period:r.p,subjectId:slot(r.d,r.s,r.p).subjectId,absentTeacherId:slot(r.d,r.s,r.p).teacherId,personId:r.t,n:r.n}:{what:'duty',...at(r.d,r)});
+  return {abs:sort(abs,a=>a.from+a.teacherId),cov:sort(cov,c=>c.date+c.period+c.sectionId),duty:sort(duty,d=>d.date+String(TIME[d.time].startMin).padStart(4,'0')+d.personId),off:gone}; }
+function connectOwn(L,who){ const t=who.teacher, s=who.section; if(who.school===true) return L; const mine=x=>x===t;
+  return {abs:t?L.abs.filter(a=>mine(a.teacherId)):[],duty:t?L.duty.filter(d=>mine(d.personId)):[],off:t?L.off.filter(o=>mine(o.personId)):[],
+    cov:L.cov.filter(c=>t?mine(c.substituteId)||mine(c.absentTeacherId):!!s&&c.sectionId===s).map(c=>t&&mine(c.substituteId)?c:{...c,n:null})}; }
+function connectSample(S){ const cov=S.coverageEntries.map(e=>({d:e.date,s:e.sectionId,p:e.period,...(e.substituteId?{by:e.substituteId,n:0}:{})}));
+  return {abs:S.staffAbsences.map(a=>{ const lv=S.leaveRequests.find(l=>l.absenceId===a.id); return {t:a.personId,from:a.from,to:a.to,...(a.scope==='periods'?{p:a.periods}:{}),...(lv?{lv:lv.id}:{})}; }),
+    cov,duty:S.dutyAssignments.map(d=>({d:d.date,at:d.time,pl:d.place,t:d.personId,n:0})),off:[]}; }
+function connectStaff(S,who){ const st=connectRaw(S.meta.version).staff, kept=!!st&&['abs','cov','duty','off'].every(k=>Array.isArray(st[k])), base=connectOwn(connectLists(S,connectSample(S)),who);
+  const own=kept?connectOwn(connectLists(S,st),who):base; return {...own,kept,moved:kept&&JSON.stringify(own)!==JSON.stringify(base)}; }
+function connectStaffSave(S,rows){
+  const st=rows&&{abs:rows.abs.map(a=>({t:a.teacherId,from:a.from,to:a.to,...(a.periods?{p:a.periods}:{}),...(a.leaveId?{lv:a.leaveId}:{})})),
+    cov:rows.cov.map(c=>({d:c.date,s:c.sectionId,p:c.period,...(c.substituteId?{by:c.substituteId,n:c.n}:{})})),duty:rows.duty.map(d=>({d:d.date,at:d.time,pl:d.place,t:d.personId,n:d.n})),
+    off:rows.off.map(o=>o.what==='cov'?{k:'cov',d:o.date,s:o.sectionId,p:o.period,t:o.personId,n:o.n}:{k:'duty',d:o.date,at:o.time,pl:o.place,t:o.personId,n:o.n})};
+  return connectPut(S.meta.version,'staff',st&&JSON.stringify(connectLists(S,st))!==JSON.stringify(connectLists(S,connectSample(S)))?st:null); }
+function connectNext(S,rows,t){ const own=connectOwn({abs:[],cov:rows.cov,duty:rows.duty,off:rows.off},{teacher:t}), used=new Set([0,...own.cov.concat(own.duty,own.off).map(r=>r.n||0),...connectAcks(S,{teacher:t}).map(k=>+k.slice(k.lastIndexOf('|')+1))]), top=1+Math.max(...used);
+  let n=1; while(used.has(n)) n++; return top<1e6?top:n; }
+function connectAcks(S,who){ const seen=connectRaw(S.meta.version).seen, sch=S.meta.demoSchoolId, out=[]; if(!seen||typeof seen!=='object') return out;
+  const real=k=>{ const a=k.replace('off|','').split('|'), d=new Date(a[1]+'T00:00:00Z'); return !isNaN(d)&&d.toISOString().slice(0,10)===a[1]&&(a[0]==='cov'?S.timetableSlots.some(x=>x.sectionId===a[2]&&x.period===+a[3]&&x.day===kitWeekday(a[1])):S.policy.duty.times.some(x=>x.id===a[2])); };
+  for(const t of S.teachers) if(t.schoolId===sch&&(who.school===true||t.id===who.teacher)&&Object.prototype.hasOwnProperty.call(seen,t.id)&&Array.isArray(seen[t.id]))
+    for(const k of seen[t.id]) if(typeof k==='string'&&/^(off\|)?(cov\|20[\d-]{8}\|c\d+[a-z]\|\d|duty\|20[\d-]{8}\|[a-z]+)\|\d{1,6}$/.test(k)&&real(k)) out.push(who.school===true?t.id+'|'+k:k);
+  return out; }
+function connectAcksSave(S,teacherId,keys){ const o=connectRaw(S.meta.version).seen, seen=o&&typeof o==='object'&&!Array.isArray(o)?{...o}:{};
+  if(keys.length) seen[teacherId]=[...new Set(keys)].sort(); else delete seen[teacherId]; return connectPut(S.meta.version,'seen',seen); }
+/* ===== §connect staff end ===== */
+/* ---- the connected flow in the school's portal (§connect, §connect staff; 2026-12-25 COVER, DECISIONS-COVER §3, §4 S-9) ----
+   The school records the covers, the duties and the absences: its lists are the one source of what the substitute, the absent teacher and the section's students see.
+     DB.staffOff    what was taken off a teacher, {what:'cov'|'duty', date, sectionId, period | time, place, personId, n}: his own portal tells him
+     DB.connect     the lists on this page are the ones this browser keeps
+     cnFresh        a write begins with the lists as another school page of this browser left them
+     cnRows         the page's lists in the shared block's form · connectNote writes them after each write (equal to the sample's, nothing is kept): true when it
+                    reads back as written · cnLoses: the write is lost by leaving (SES_WRITES)
+     connectApply   at each sign-in, and when another page of this browser records or clears: the lists from the entry (cnTake), only when the entry is not the one
+                    this page last wrote or read, so what the page alone knows (an absence's reason and note, its recorder) stays while it lives. From the disk nothing is
+                    kept and nothing changes
+     cnTake         a kept absence this page does not know has no reason, no note and no recorder (COV-D9: the page says so); of a leave it has the leave's own; the
+                    sample's rows come back as the sample has them
+     connectFoot    under the lists of both pages while something is kept: the line, and the clearing beside it (CONFIRM.cnClear)
+   Backend: none (this browser's own storage); on the connected platform W-95 to W-97 and R-65 to R-67 (tools/manualqa.mjs reads the manual). */
+DB.staffOff=[]; DB.connect=false;
+const CN={own:JSON.stringify({abs:DB.staffAbsence,cov:DB.coverage,duty:DB.duty,leave:DB.leave}),staff:'',all:''};
+function cnRaw(){ const o=connectRaw(SAMPLE.meta.version); return {staff:JSON.stringify(o.staff)||'',all:JSON.stringify([o.staff,o.seen])}; } // the school's lists and the confirmations alone: the children's marks are not for this page
+function cnFresh(){ if(connectOn()&&cnRaw().staff!==CN.staff) connectApply(); }
+function cnRows(){ const of=a=>{ const l=Q.leaveForAbsence(a.id); return l&&l.status==='approved'?l.id:a.leaveId||null; };
+  return {abs:DB.staffAbsence.map(a=>({teacherId:a.personRef.id,from:a.from,to:a.to,periods:a.scope==='periods'?a.periods.slice():null,leaveId:of(a)})),
+    cov:Object.keys(DB.coverage).flatMap(d=>DB.coverage[d].map(e=>({date:d,sectionId:e.sectionId,period:e.period,substituteId:e.substituteId&&covHeld(e)?e.substituteId:null,n:e.substituteId&&covHeld(e)?e.n||0:null}))), // a lesson that «الجداول» changed in this visit is not kept: the other portals hold the sample's timetable
+    duty:DB.duty.map(d=>({date:d.date,time:d.time,place:d.place,personId:d.personRef.id,n:d.n||0})),off:DB.staffOff.slice()}; }
+function connectNote(){ if(!connectOn()) return false; const ok=connectStaffSave(SAMPLE,cnRows()); if(ok){ DB.connect=connectStaff(SAMPLE,{school:true}).kept; Object.assign(CN,cnRaw()); } return ok; }
+function cnLoses(r){ return !!r&&r.ok===true&&!r.kept; }
+function cnTake(L){ const own=JSON.parse(CN.own), here=DB.staffAbsence, was=DB.duty, same=(x,a)=>x.personRef.id===a.teacherId&&x.from===a.from&&x.to===a.to&&JSON.stringify(x.scope==='periods'?x.periods:null)===JSON.stringify(a.periods);
+  DB.leave=DB.leave.map(l=>{ const a=L.abs.find(x=>x.leaveId===l.id), o=own.leave.find(x=>x.id===l.id), id=a?'abs_'+a.teacherId+'_'+a.from:null, back={...l,status:'pending',absenceId:null,decidedBy:null,decidedAt:null,decisionNote:''};
+    if(a) return l.status==='approved'&&l.absenceId===id?l:o&&o.status==='approved'?o:{...back,status:'approved',absenceId:id};
+    if(l.status==='approved'||((l.status==='cancelled'||l.status==='rejected')&&!L.kept)) return o&&o.status==='approved'?{...o,status:'cancelled',absenceId:null}:o||back;
+    return l; });
+  if(!L.kept){ DB.staffAbsence=own.abs; DB.coverage=own.cov; DB.duty=own.duty; DB.staffOff=[]; return; }
+  DB.staffAbsence=L.abs.map(a=>{ const lv=a.leaveId&&DB.leave.find(l=>l.id===a.leaveId); return here.find(x=>same(x,a))||own.abs.find(x=>same(x,a))||{id:'abs_'+a.teacherId+'_'+a.from,personRef:{kind:'teacher',id:a.teacherId},
+    from:a.from,to:a.to,scope:a.periods?'periods':'full',periods:a.periods||[],reason:lv?lv.type:null,note:lv?lv.note:'',recordedBy:null,recordedAt:null,sample:false,leaveId:a.leaveId}; });
+  DB.coverage={}; L.cov.forEach(c=>{ const ab=DB.staffAbsence.find(a=>a.personRef.id===c.absentTeacherId&&a.from<=c.date&&c.date<=a.to), id=absRowId(ab.id,c.date,c.period,c.sectionId), o=(own.cov[c.date]||[]).find(e=>e.id===id);
+    (DB.coverage[c.date]=DB.coverage[c.date]||[]).push(o&&!c.n&&(o.substituteId||null)===c.substituteId?o:{id,absenceId:ab.id,date:c.date,absentTeacherId:c.absentTeacherId,day:c.day,period:c.period,sectionId:c.sectionId,subjectId:c.subjectId,substituteId:c.substituteId,...(c.n?{n:c.n}:{})}); });
+  DB.duty=L.duty.map(d=>{ const eq=x=>x.personRef.id===d.personId&&x.date===d.date&&x.time===d.time&&x.place===d.place&&(x.n||0)===d.n; return was.find(eq)||own.duty.find(eq)||{id:'dt_'+d.personId+'_'+d.date+'_'+d.time,personRef:{kind:'teacher',id:d.personId},
+    date:d.date,place:d.place,time:d.time,kind:d.kind,n:d.n,note:'',recordedBy:null,recordedAt:null,sample:false}; });
+  DB.staffOff=L.off.map(o=>o.what==='cov'?{what:'cov',date:o.date,sectionId:o.sectionId,period:o.period,personId:o.personId,n:o.n}:{what:'duty',date:o.date,time:o.time,place:o.place,personId:o.personId,n:o.n}); }
+function connectApply(){ if(!connectOn()) return; const now=cnRaw(), L=connectStaff(SAMPLE,{school:true}); if(now.staff!==CN.staff) cnTake(L); DB.connect=L.kept; Object.assign(CN,now); }
+function connectFoot(duty){ if(!DB.connect&&!connectAcks(SAMPLE,{school:true}).length) return '';
+  return `<div class="cn-line"><span>${esc(t(duty?'cnLineDuty':'cnLine',genderOf(me().id)))}</span><button type="button" class="btn btn-ghost btn-sm" data-fk="cn:clear" onclick="modalConfirm('cnClear')">${t('cnClear')}</button></div>`; }
+function connectDo(){ const ok=connectWipe(); if(ok) CN.staff=null; connectApply(); render(); if(ok) toast(t('cnDone'),'info'); return {ok}; }
+function connectBusy(){ return !!MODAL||drawerAbove()||!!DB.ui.sbOpen||writingOn(); }
+function connectSeen(){ if(!connectOn()||!DB.currentUser||cnRaw().all===CN.all) return; connectApply(); if(!connectBusy()) render(); }
+window.addEventListener('storage',e=>{ if(e.key===CONNECT_KEY||e.key===null) connectSeen(); });
+window.addEventListener('pageshow',e=>{ if(e.persisted) connectSeen(); });
 function restoreLang(){ const l=readLang(); if(!l) return;
   DB.lang=l; document.documentElement.lang=l; document.documentElement.dir=(l==='ar'?'rtl':'ltr'); }
 function setLang(l){ DB.lang=l; saveLang(l); document.documentElement.lang=l; document.documentElement.dir=(l==='ar'?'rtl':'ltr'); render(); }
@@ -8570,7 +8837,8 @@ function appShell(body){
   const unread = APP.showNotifs?Q.unreadNotifs(u.id):0;
   const navLink=v=>{
     const ic=(APP.nav.find(n=>n[0]===v)||[])[1];
-    const badge=(v==='notifications'&&unread)?`<span class="pill num">${N(unread)}</span>`:'';
+    /* 2026-12-25 COVER (DECISIONS-COVER §4, S-1): «تغطية اليوم» with how many lessons have no teacher, in the neutral look of a thing to do; its spoken name says of what. Was: the notifications' count alone */
+    const due=v==='coverage'?covDueN():0, badge=(v==='notifications'&&unread)?`<span class="pill num">${N(unread)}</span>`:due?`<span class="vh">${DB.lang==='ar'?'،':','} ${t('covNoTeacherN')}: ${N(due)}</span><span class="pill due num" aria-hidden="true">${N(due)}</span>`:'';
     const active=DB.view===v || (APP.activeMap[v]||[]).includes(DB.view);
     const label=APP.navLabel[v]?t(APP.navLabel[v]):t(v);
     /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-8; Q132 (a)): the lit link says so — aria-current="page" on the current view's link, the
@@ -8792,7 +9060,7 @@ const PICK={fk:null};
 function pickOpeners(){ const u=DB.ui;
   if(DB.view==='classes'&&u.classAssign) return ['cls:miss:','cls:dmiss:','cls:mx:'].map(p=>p+u.classAssign);
   if(DB.view==='schedules'&&u.ttCell) return ['tt:cell:'+u.ttCell];
-  if(DB.view==='duty'&&u.dutyPick) return ['duty:pick'];
+  if(DB.view==='duty'&&u.dutyPick) return ['duty:pick:'+u.dutyPick]; // 2026-12-25 COVER (DECISIONS-COVER §5, D-2): the box's own «إسناد» (dutyPick: 'yard|break'). Was: ['duty:pick']
   if(DB.view==='coverage'&&u.covPick) return ['cov:row:'+u.covPick];
   return []; }
 function pickOpener(){ const L=pickOpeners(); return (L.includes(PICK.fk)?fkEl(PICK.fk):null)||L.map(fkEl).find(Boolean)||null; }
@@ -8800,10 +9068,11 @@ function pickOpener(){ const L=pickOpeners(); return (L.includes(PICK.fk)?fkEl(P
 function pickPanel(op){ if(!op) return null; return [op.nextElementSibling,op.parentElement&&op.parentElement.nextElementSibling].find(x=>x&&x.matches&&x.matches('.cls-pop,.tt-pop'))||null; }
 function pickFrom(el){ PICK.fk=el&&el.getAttribute?el.getAttribute('data-fk'):null; }
 function pickArrive(){ const pop=pickPanel(pickOpener()); if(!pop) return;
-  const f=[...pop.querySelectorAll('button:not([disabled]),select:not([disabled]),input:not([disabled])')].find(drawerVis); if(f) f.focus({preventScroll:true}); }
-function pickShut(){ const u=DB.ui; if(DB.view==='classes') u.classAssign=null; else if(DB.view==='schedules') u.ttCell=null; else if(DB.view==='duty') u.dutyPick=false; else if(DB.view==='coverage') u.covPick=null; }
+  const f=[...pop.querySelectorAll('button:not([disabled]):not([data-pick-x]),select:not([disabled]),input:not([disabled])')].find(drawerVis)||pop.querySelector('[data-pick-x]');/* 2026-12-25 COVER: past the list's own «إلغاء», which stands first. Was: the first control */ if(f) f.focus({preventScroll:true}); }
+function pickShut(){ const u=DB.ui; if(DB.view==='classes') u.classAssign=null; else if(DB.view==='schedules') u.ttCell=null; else if(DB.view==='duty'){ u.dutyPick=null; u.dutyWho=null; } else if(DB.view==='coverage'){ u.covPick=null; u.covWho=null; } }
 function pickClose(){ const op=pickOpener(), k=op&&op.getAttribute('data-fk'); pickShut(); render(); if(k) fkFocus(k); }
 function pickNote(){ return renderFocusKey(pickOpener()); }
+function pickLeave(){ const a=document.activeElement; if(a&&a!==document.body) a.blur(); } // 2026-12-25 COVER (DECISIONS-COVER §4, S-3, S-5): the write's own render finds no focus to hand on, so pickBack returns it to the opener («تغيير البديل», the box's «إسناد»). Was: the next control in the page
 function pickBack(o){ const a=document.activeElement; if(!o||(a&&a!==document.body)) return; renderFocusBack(o); }
 function pickKey(e){ if(e.key!=='Escape'||e.defaultPrevented||e.isComposing||dlgTop()||drawerOwns()) return;
   const op=pickOpener(); if(!op) return; const pop=pickPanel(op), a=document.activeElement;
@@ -8938,7 +9207,7 @@ function admDashboard(){
   const schoolDay=DB.attDays.includes(TODAY)?TODAY:DB.attDays[DB.attDays.length-1];
   const isSchoolToday=schoolDay===TODAY;
   const dayAtt=(()=>{let p=0,tot=0;DB.classes.forEach(c=>{const rec=DB.attendance[schoolDay+'|'+c.id]||{};Object.values(rec).forEach(v=>{tot++;if(v!=='a')p++;});});return tot?100*p/tot:100;})();
-  const insights=Q.schoolInsights();
+  const insights=covDueRows().map(x=>({title:x.title,context:x.context,action:'covAssignBtn',go:`covOpenDay('${x.date}')`})).concat(Q.schoolInsights()); // 2026-12-25 COVER (DECISIONS-COVER §4, S-1; owner): the lessons with no teacher first of all. Was: Q.schoolInsights() alone
   // subject rows: no-grades first (worst), then graded ascending by average
   const subjRows=DB.subjects.map(s=>({s,avg:Q.subjectAvg(null,s.id)}))
     .sort((a,b)=>{if(a.avg==null&&b.avg==null)return 0;if(a.avg==null)return -1;if(b.avg==null)return 1;return a.avg-b.avg;});
@@ -9009,7 +9278,7 @@ function admDashboard(){
       <div class="attn-list">${insights.map((it,i)=>`<div class="attn-row">
         <span class="attn-rank num">${N(String(i+1).padStart(2,'0'))}</span>
         <div class="attn-grow"><div class="attn-title">${esc(it.title)}</div><div class="attn-ctx">${esc(it.context)}</div></div>
-        <button class="btn btn-ghost btn-sm attn-act" aria-label="${esc(actName(it.action,it.title+attnNo[i]))}" onclick="setView('${it.route}')">${t(it.action)}</button>
+        <button class="btn btn-ghost btn-sm attn-act" aria-label="${esc(actName(it.action,it.title+attnNo[i]))}" onclick="${it.go||`setView('${it.route}')`}">${t(it.action)}</button>
       </div>`).join('')||emptyState()}</div>
     </div>
 
@@ -9358,6 +9627,7 @@ function clsDetail(c){
     <div class="cls-stu-list">${stuChips}</div>${stus.length?`<p class="muted small" style="margin:.5rem 0 0">${t('demoRosterNote')}</p>`:''}
     <div class="cls-d-sec">${t('clsSubjectsAssign')}</div>
     ${subRows}
+    <p class="muted small" style="margin:.75rem 0 0">${t('schedStays')}</p>
   </div>`;
 }
 function clsRegister(list){
@@ -9607,7 +9877,7 @@ function curLedger(){
     return `<tr><td class="small">${esc(tx(gs[u.grade]||''))}</td><td>${esc(tx(u.grade))}</td><td><span class="cur-dot subj-mark" style="--c:${s.color};background:${s.color}"></span>${esc(subjectName(s))}</td><td class="small">${esc(tx(u.term))}</td><td><b${ownAt(u.title)}>${esc(u.title)}</b></td><td class="small">${lz}</td><td><button class="btn btn-ghost btn-sm" aria-label="${esc(actName('curEdit',curKeys[ui]+curNo[ui]))}" onclick="modalEditUnit('${u.id}')">${t('curEdit')}</button></td></tr>`; // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): each row's «تعديل» is named by its unit — the title, the subject and the grade, as the row reads them (titles repeat across subjects and grades) — «تعديل — ‹unit› · ‹subject› · ‹grade›» (actName). Was: «تعديل» in every row
   }).join('')||`<tr><td colspan="7"><div class="muted small" style="padding:.8rem 0">${t('curEmptyLedger')}</div></td></tr>`;
   return `<div class="cur-chips cls-chips" style="margin-bottom:.9rem">${subChips}</div>
-    <div class="t-wrap"><table class="cur-ledger"><thead><tr><th>${t('stage')}</th><th>${t('cls')}</th><th>${t('subject')}</th><th>${t('termL')}</th><th>${t('unit')}</th><th>${t('curColLessons')}</th><th><span class="vh">${t('actions')}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="t-wrap"><table class="cur-ledger"><thead><tr><th>${t('stage')}</th><th>${t('cls')}</th><th>${t('subject')}</th><th>${t('termL')}</th><th>${t('unit')}</th><th>${t('curColLessons')}</th><th aria-label="${t('actions')}"></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="cur-foot"><span class="cur-foot-lbl">${t('curSortFooter')}</span></div>`;
 }
 function admCurriculum(){
@@ -9866,7 +10136,7 @@ function repSplit(cls){
 function repMatrix(cls){
   const q=viewQ('reports').trim();
   const subs=Q.classSubjects(cls), studs=Q.classStudents(cls.id).filter(s=>!q||s.name.includes(q)||(personHit(s,q)));
-  const head=`<tr><th class="rep-mx-name">${t('name')}</th>${subs.map(su=>`<th><span class="cls-dot subj-mark" style="--c:${su.color};background:${su.color}"></span> ${esc(subjectName(su))}</th>`).join('')}<th>${t('avgScore')}</th><th>${t('finalGrade')}</th><th class="no-print"><span class="vh">${t('actions')}</span></th></tr>`;
+  const head=`<tr><th class="rep-mx-name">${t('name')}</th>${subs.map(su=>`<th><span class="cls-dot subj-mark" style="--c:${su.color};background:${su.color}"></span> ${esc(subjectName(su))}</th>`).join('')}<th>${t('avgScore')}</th><th>${t('finalGrade')}</th><th class="no-print" aria-label="${t('actions')}"></th></tr>`; // 2026-12-25 PO5 (the pictures of stage B): the last column's empty head is named by aria-label, as the dashboard's table: a hidden word stands outside the table's own scroll box and made the page wider than a phone. Was: <th class="no-print"><span class="vh">…actions…</span></th>
   // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): by the student's place in the stored list
   const mxNo=actNo(studs.map(s=>personName(s)),studs.map(s=>recIx(DB.students,s))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): two students of one name — each print button ends with its number among them («طباعة الكشف — ‹student› (٢)», actNo). Was: «… — ‹student›» on both
   const body=studs.map((s,si)=>{ const cells=subs.map(su=>{ const p=Q.studentSubjectPct(s,su.id);
@@ -10524,7 +10794,7 @@ function absPeriodsFor(abs,date){          // affected periods on one date, hono
    Unique by construction: one teacher can occupy one section-period only once. */
 function absRowId(absenceId,date,period,sectionId){ return 'cov_'+absenceId+'_'+date+'_p'+period+'_'+sectionId; }
 function absGenerateCoverage(abs,isSample){
-  absDaysInRange(abs.from,abs.to).forEach(date=>{
+  absDaysInRange(abs.from,abs.to).filter(d=>!covShut(d)).forEach(date=>{ // 2026-12-25 COVER (DECISIONS-COVER §3): no lesson to cover after the school year's last day, as the shared block refuses one. Was: every school day of the range, to 30 July for a leave that ends there
     const rows=absPeriodsFor(abs,date); if(!rows.length) return; // absence still exists; nothing to cover
     DB.coverage[date]=DB.coverage[date]||[];
     rows.forEach(r=>{
@@ -10571,6 +10841,47 @@ function absReasonLabel(r){ return kindLabel(r); }
 function covDayIdx(date){ return new Date(date+'T12:00:00').getDay(); }
 /* an official holiday (DB.holidays: national or this school's, from the §sample loader) is not a school day — part B2 (Q13) */
 function isHoliday(date){ return (DB.holidays||[]).some(h=>date>=h.date&&date<=(h.end||h.date)); }
+/* 2026-12-25 COVER (DECISIONS-COVER §4, §5): covers and duties by the minutes. Backend: the same rules on the server (R-65, R-197 and the clash rule of W-95)
+     covMin(p)             a lesson's start and end minutes            covOver(date,p)  that lesson is over by the demo's clock
+     dutyTimeOf / dutyPlaceOf(id)  one of the policy's times or places  dutyNm(x)        its name for the reader · dutyLine(d)  «إشراف: الساحة، الفسحة»
+     covShut(date)         a day with no lessons: 'weekend', 'holiday', 'term' (after the school year), else null; COV_SHUT, DUTY_SHUT its words on each page
+     covBusyAt(id,date,a,b,near)  why a teacher cannot take something between two minutes: {reason:'absent'|'class'|'cover'|'duty'|'club', …}, else null; near (a duty): an
+                           absence in the lesson right before or right after it counts (COV-D10)
+     covWhy(b,id,entryId)  the same in the reader's words
+     covRoom(e)            the lesson's room, as the timetable has it
+     covOff(e) / dutyOff(d)  notes what was taken off a teacher, so that his own portal tells him; covRelease(abs) everything an absence takes off the absent one (COV-D5):
+                           how many; covForget(id) the same for a teacher taken off the files */
+function covMin(p){ const x=SAMPLE.periods.find(y=>y.ord===p); return x?[x.startMin,x.endMin]:null; }
+function covOver(date,p){ const m=covMin(p); return date<TODAY||(date===TODAY&&!!m&&m[1]<=NOW_MIN); }
+function dutyTimeOf(id){ return SAMPLE.policy.duty.times.find(x=>x.id===id)||null; }
+function dutyPlaceOf(id){ return SAMPLE.policy.duty.places.find(x=>x.id===id)||null; }
+function dutyNm(x){ return x?(DB.lang==='ar'?x.name:x.nameEn):'—'; }
+function dutyLine(d){ return dutyKindLabel(d.kind)+': '+joinBi([dutyNm(dutyPlaceOf(d.place)),dutyNm(dutyTimeOf(d.time))]); }
+const COV_SHUT={weekend:'covWeekend',holiday:'covHoliday',term:'covTermOver'}, DUTY_SHUT={weekend:'dutyWeekend',holiday:'dutyHoliday',term:'dutyTermOver'};
+function covShut(date){ return covDayIdx(date)>4?'weekend':isHoliday(date)?'holiday':date>kitTermEnd(SAMPLE)?'term':null; }
+function covBusyAt(tid,date,a,b,near){ const meets=x=>x.startMin<b&&a<x.endMin, beside=x=>x.startMin<=b&&a<=x.endMin, day=covDayIdx(date);
+  if(DB.staffAbsence.some(x=>x.personRef.id===tid&&x.from<=date&&date<=x.to&&(x.scope!=='periods'||SAMPLE.periods.some(p=>x.periods.includes(p.ord)&&(near?beside(p):meets(p)))))) return {reason:'absent'};
+  for(const p of SAMPLE.periods.filter(meets)){ const own=Q.slotAvailability(day,p.ord)[tid]; if(own) return {reason:'class',sectionId:own.sectionId,subjectId:own.subjectId};
+    const cv=(DB.coverage[date]||[]).find(e=>e.substituteId===tid&&e.period===p.ord); if(cv) return {reason:'cover',sectionId:cv.sectionId,subjectId:cv.subjectId,entryId:cv.id}; }
+  const du=DB.duty.find(d=>d.personRef.id===tid&&d.date===date&&dutyTimeOf(d.time)&&meets(dutyTimeOf(d.time)));
+  const cl=SAMPLE.activities.some(x=>x.supervisorId===tid&&SAMPLE.activitySessions.some(s=>s.activityId===x.id&&s.day===day&&meets(s)));
+  return du?{reason:'duty',dutyId:du.id}:cl?{reason:'club'}:null; }
+function covWhy(b,tid,entryId){ const g=genderOf(tid), sec=b.sectionId?Q.cls(b.sectionId):null, at=sec?clsLabel(sec.name):'—';
+  return b.reason==='absent'?t('dutyBlockedAbsent',g):b.reason==='duty'?t('dutyBlockedAlready',g):b.reason==='club'?t('covBusyClub',g):b.reason==='cover'?(entryId&&b.entryId===entryId?t('covBusyThis',g):t('covBusyCover',g)+': '+at)
+    :t('schedBusy',g)+': '+at+' · '+subjectName(Q.sub(b.subjectId)); }
+function covSlot(e){ return SAMPLE.timetableSlots.find(y=>y.sectionId===e.sectionId&&y.day===e.day&&y.period===e.period&&y.teacherId===e.absentTeacherId&&y.subjectId===e.subjectId); } // the sample's own lesson; none where «الجداول» changed the cell in this visit
+function covRoom(e){ const x=covSlot(e); return x?bi(kitRoomLabel(SAMPLE,x.roomId)):''; }
+function covLogTail(e){ const sec=Q.cls(e.sectionId); return `${DB.lang==='ar'?'، ':' · '}${sec?clsLabel(sec.name):e.sectionId} · ${t('period')} ${N(e.period+1)}${DB.lang==='ar'?'، ':' · '}${D(e.date)}`; }
+function covOff(e){ if(!e.substituteId) return; DB.staffOff=DB.staffOff.filter(x=>!(x.what==='cov'&&x.date===e.date&&x.sectionId===e.sectionId&&x.period===e.period&&x.personId===e.substituteId))
+    .concat({what:'cov',date:e.date,sectionId:e.sectionId,period:e.period,personId:e.substituteId,n:e.n||0}); }
+function dutyOff(d){ DB.staffOff=DB.staffOff.filter(x=>!(x.what==='duty'&&x.date===d.date&&x.time===d.time&&x.personId===d.personRef.id))
+    .concat({what:'duty',date:d.date,time:d.time,place:d.place,personId:d.personRef.id,n:d.n||0}); }
+function covDrop(tid,cov,duty){ let n=0; Object.values(DB.coverage).forEach(l=>l.forEach(e=>{ if(e.substituteId===tid&&cov(e)){ covOff(e); e.substituteId=null; e.sample=false; delete e.n; n++; } }));
+  const gone=DB.duty.filter(d=>d.personRef.id===tid&&duty(d)); gone.forEach(dutyOff); DB.duty=DB.duty.filter(d=>!gone.includes(d)); return n+gone.length; }
+function covRelease(abs){ const tid=abs.personRef.id, away=(date,m,near)=>{ const b=m?covBusyAt(tid,date,m[0],m[1],near):null; return !!b&&b.reason==='absent'; }, on=d=>abs.from<=d&&d<=abs.to;
+  return covDrop(tid,e=>on(e.date)&&away(e.date,covMin(e.period)),d=>{ const x=dutyTimeOf(d.time); return on(d.date)&&!!x&&away(d.date,[x.startMin,x.endMin],true); }); }
+function covForget(tid){ covDrop(tid,()=>true,()=>true); DB.staffAbsence.filter(a=>a.personRef.id===tid).forEach(a=>{ Q.absenceCoverage(a.id).forEach(covOff); absClearCoverage(a.id); });
+  DB.staffAbsence=DB.staffAbsence.filter(a=>a.personRef.id!==tid); DB.leave=DB.leave.filter(l=>l.personRef.id!==tid); }
 function nextSchoolDay(date){ let d=date; for(let i=0;i<31;i++){ if(covDayIdx(d)<=4&&!isHoliday(d))return d; d=addDays(d,1); } return date; }
 
 /* ===== الجداول الدراسية — master timetable BUILDER (one write → many derived reads) ===== */
@@ -10655,7 +10966,7 @@ function ttTeacherGrid(teacherId){
    VISIBILITY: reuses the EXISTING staffScope() tier — the client's rule maps onto it
    one-to-one (principal/deputy → 'all', رئيس قسم → 'staff' may view; معلّم → 'self' may not).
    No second permission system and no duplicated tier table.
-   AUTHORING: leaveApprover()'s exact predicate (principal/deputy only).
+   AUTHORING: leaveApprover()'s exact predicate (the principal, the deputy, the school's administration account).
    NO performance evaluation anywhere — still blocked pending the official MoE form.
    ============================================================================ */
 function mnSelect(id){ DB.ui.mnSel = DB.ui.mnSel===id ? null : id; render(); }
@@ -10693,7 +11004,7 @@ function mnDetail(id){
     <div class="st-head">
       <div class="st-head-m"><h3 class="tw-own"${ownAt(m.title)}>${esc(m.title)}</h3>
         <div class="st-head-sub"><span class="dir-tag">${esc(mnKindLabel(m.kind))}</span>
-          <span class="muted num">${D(m.date)}</span>${m.sample?acxSample():''}</div></div>
+          <span class="muted num">${D(m.date)}${Number.isFinite(m.startMin)?`${DB.lang==='ar'?'، ':', '}${clockText(m.startMin)}`:''}</span>${m.place?`<span class="muted"><bdi>${esc(m.place)}</bdi></span>`:''}${m.sample?acxSample():''}</div></div>
       ${canEdit?`<button class="btn btn-ghost btn-sm no-print" onclick="modalMinute('${m.id}')">${t('edit')}</button>`:''}
       <button class="btn btn-primary btn-sm no-print" data-fk="mn:print:${m.id}" onclick="mnPrint('${m.id}')">${t('mnPrint')}</button>
     </div>
@@ -10741,6 +11052,8 @@ function modalMinute(editId){
   openModal(editId?t('mnEdit'):t('mnNew'),`
     <div class="field"><label for="mn_title">${t('mnTitleLbl')}</label><input id="mn_title" dir="auto" value="${m?esc(m.title):''}"></div>
     <div class="field"><label for="mn_date">${t('mnDate')}</label><input id="mn_date" type="date" value="${m?esc(m.date):esc(nextSchoolDay(TODAY))}"></div>
+    <div class="field"><label for="mn_time">${t('mnTime')}</label><input id="mn_time" type="time" value="${m&&Number.isFinite(m.startMin)?kitHM(m.startMin).padStart(5,'0'):''}"></div>
+    <div class="field"><label for="mn_place">${t('mnPlace')}</label><input id="mn_place" dir="auto" value="${m&&m.place?esc(m.place):''}"></div>
     <div class="field"><label for="mn_kind">${t('mnKind')}</label><select id="mn_kind">${kOpts}</select></div>
     <fieldset class="field"><legend>${t('mnAttendees')}</legend><div class="mn-cbs">${boxes}</div></fieldset>
     <div class="acx-note"><span>${t('mnAttNote')}</span></div>
@@ -10751,7 +11064,7 @@ function modalMinute(editId){
 function submitMinute(editId){
   const g=x=>((document.getElementById(x)||{}).value||'').trim();
   const att=Array.from(document.querySelectorAll('.mn-att-cb')).filter(c=>c.checked).map(c=>c.value);
-  A.saveMinute({title:g('mn_title'),date:g('mn_date'),kind:g('mn_kind'),attendees:att,body:g('mn_body')},editId||undefined);
+  A.saveMinute({title:g('mn_title'),date:g('mn_date'),time:g('mn_time'),place:g('mn_place'),kind:g('mn_kind'),attendees:att,body:g('mn_body')},editId||undefined);
 }
 function modalMinuteAgenda(id){
   openModal(t('mnAddItem'),`
@@ -10779,8 +11092,8 @@ function admMinutes(){
       <span class="dash-demo">${t('demoData')}</span></div>`;
   /* the rule, stated honestly + resolved live for THIS session. No "preview as teacher"
      toggle — a simulated session would be a fake (the Phase-1 precedent refused one). */
-  const allowed=STAFF_DESIGS.filter(d=>d.tier==='all'||d.tier==='staff').map(d=>esc(desigName(d))).join(' · ');
-  const denied=STAFF_DESIGS.filter(d=>d.tier==='self').map(d=>esc(desigName(d))).join(' · ');
+  const allowed=STAFF_DESIGS.filter(d=>d.tier==='all'||d.tier==='staff').map(d=>esc(desigName(d))).join(midDot()); // 2026-12-25 PO5 (REVIEW-PO5 L-6): a wrapped line does not begin with the dot. Was: ' · '
+  const denied=STAFF_DESIGS.filter(d=>d.tier==='self').map(d=>esc(desigName(d))).join(midDot());
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, admMinutes' access line below; Q264): the session's role in parentheses, «جلستك الحالية تطّلع على المحاضر (‹الصفة›)». Was: « — ‹الصفة›» */
   const band=`<div class="st-tiers${np}"><div class="st-tiers-h">${t('mnViewTitle')}</div>
     <div class="st-tiers-row"><span class="st-tier">${t('mnViewAllowed')}: <b>${allowed}</b></span>
@@ -10818,40 +11131,50 @@ function admMinutes(){
    lightest-first when assigning, and decides. Counts are of ALL RECORDED duties (no week
    boundary exists in the data) with the real date span shown.
    ============================================================================ */
-function dutySetDate(v){ if(!v)return; DB.ui.dutyDate=v; DB.ui.dutyPick=false; render(); }
-function dutySetKind(k){ DB.ui.dutyKind=k; render(); }
-/* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-19; Q159 (a)): «اختيار معلّم» is the teacher's menu-opener form (§pickers): opening moves focus into the list (pickArrive),
-   a choice returns it to «اختيار معلّم» (dutyChoose: pickNote / pickBack). Was: no focus step; a choice called A.assignDuty inline */
-function dutyTogglePick(el){ pickFrom(el); DB.ui.dutyPick=!DB.ui.dutyPick; render(); if(DB.ui.dutyPick&&el) pickArrive(); }
-function dutyChoose(teacherId,date,kind){ const o=pickNote(); A.assignDuty({teacherId,date,kind}); pickBack(o); }
+function dutySetDate(v){ if(!v)return; DB.ui.dutyDate=v; DB.ui.dutyPick=null; DB.ui.dutyWho=null; render(); }
+/* 2026-12-25 COVER (DECISIONS-COVER §5, D-1, D-2; owner: "Choose the date, the place and the time first, then the teacher"): «إسناد» in a box of the day's table is the choice of its place and
+   its time (DB.ui.dutyPick: 'yard|break') and opens the teachers' list, the menu-opener form of §pickers; then the two steps of a cover: dutyChoose chooses (dutyWho), dutyBack the list
+   again, dutySave the write. Was: «اختيار معلّم» for the date and a kind (dutySetKind, dutyTogglePick(el)); a press assigned at once */
+function dutyTogglePick(k,el){ feOnePress(); pickFrom(el); DB.ui.dutyPick=(DB.ui.dutyPick===k?null:k); DB.ui.dutyWho=null; render(); if(DB.ui.dutyPick&&el) pickArrive(); }
+function dutyChoose(teacherId){ feOnePress(); DB.ui.dutyWho=teacherId; render(); fkFocus('duty:save'); }
+function dutyBack(){ feOnePress(); const id=DB.ui.dutyWho; DB.ui.dutyWho=null; render(); fkFocus('duty:opt:'+id); }
+function dutySave(){ feOnePress(); const o=pickNote(), [place,time]=String(DB.ui.dutyPick).split('|'); pickLeave(); const r=A.assignDuty({teacherId:DB.ui.dutyWho,date:DB.ui.dutyDate,place,time}); if(r.ok){ pickBack(o); return; } DB.ui.dutyWho=null; render(); pickArrive(); }
+/* «إزالة»: the focus goes to the box that he leaves. Was: the next control in the page, which at the end of the list is «مسح ما سُجّل» */
+function dutyTake(id){ feOnePress(); const d=DB.duty.find(x=>x.id===id); A.removeDuty(id); if(d) fkFocus('duty:pick:'+d.place+'|'+d.time); }
 function dutyKindLabel(k){ return t(k==='supervision'?'dutyKindSup':'dutyKindDuty'); }
 /* 2026-11-20 P11c (DECISIONS-P11c §1; plan §8 school, Duty): each candidate as shown (personName); the order is Q.dutyCandidates'
    (its name tie-break is personCmp). Was: c.teacher.name */
-function dutyPicker(date,kind){
-  const cands=Q.dutyCandidates(date,kind);
+function dutyPicker(date,place,time){
+  const cands=Q.dutyCandidates(date,time), free=cands.filter(c=>!c.blocked), busy=cands.filter(c=>c.blocked), who=DB.ui.dutyWho&&free.find(c=>c.teacher.id===DB.ui.dutyWho);
+  if(who) return `<div class="tt-pop duty-pop">${covStep('duty',who.teacher.id,dutySay(date,place,time,who.teacher.id),covHow(who.teacher.id,covHeld()),t('dutySave'),'dutySave()')}</div>`;
   /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the duty and load counts after a colon. Was: ${N(c.count)} ${t('dutyCountLbl')}, ${N(c.load)} ${t('schedLoadN')} */
-  const rows=vhNth(cands.map(c=>{
-    if(c.blocked){
-      const why=c.blocked.reason==='absent'?t('dutyBlockedAbsent',genderOf(c.teacher.id)):t('dutyBlockedAlready',genderOf(c.teacher.id));
-      return `<div class="tt-opt off"><span class="tt-opt-m">${esc(personName(c.teacher))}${noLoginMark(c.teacher.id)}</span>
-        <span class="tt-busy">${why}</span></div>`;
-    }
-    return `<button class="tt-opt" onclick="dutyChoose('${c.teacher.id}','${date}','${kind}')">
+  const rows=vhNth(free.map(c=>`<button class="tt-opt" data-fk="duty:opt:${c.teacher.id}" onclick="dutyChoose('${c.teacher.id}')">
       <span class="tt-opt-m">${esc(personName(c.teacher))}${noLoginMark(c.teacher.id)}${c.teacher.sample?' '+acxSample():''}</span>
       <span class="duty-n num">${t('dutyCountLbl')}: ${N(c.count)}</span>
-      <span class="tt-load num">${t('schedLoadN')}: ${N(c.load)}</span></button>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the number after a colon. Was: ${N(c.load)} ${t('schedLoadN')}
-  }),cands.map(c=>recIx(DB.teachers,c.teacher))).join(''); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): two teachers whose options read the same end with their number among them, visually hidden (vhNth, by the stored order, not the picker's sort). Was: alike
-  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, dutyPicker's head; Q264): a colon before the kind. Was: « — ‹النوع›» */
-  return `<div class="tt-pop duty-pop"><div class="tt-pop-h">${t('dutyPickTitle')}: ${esc(dutyKindLabel(kind))}</div>
-    ${rows}<div class="cov-pop-note">${t('dutySortNote')}</div></div>`;
+      <span class="tt-load num">${t('schedLoadN')}: ${N(c.load)}</span></button>`),free.map(c=>recIx(DB.teachers,c.teacher))).join('')||`<div class="tt-opt off"><span class="tt-opt-m muted">${t('covNoFree')}</span></div>`; // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): two teachers whose options read the same end with their number among them, visually hidden (vhNth, by the stored order, not the picker's sort). Was: alike
+  const off=busy.length?`<div class="cov-band">${t('covOffBand')}: <span class="num">${N(busy.length)}</span></div>`+busy.map(c=>`<div class="tt-opt off"><span class="tt-opt-m">${esc(personName(c.teacher))}${noLoginMark(c.teacher.id)}</span>
+        <span class="tt-busy">${esc(covWhy(c.blocked,c.teacher.id))}</span></div>`).join(''):'';
+  /* 2026-12-25 COVER: the head names the box (its place and time); the busy ones stand apart with why. Was: 2026-12-11 PO1, a colon before the kind */
+  return `<div class="tt-pop duty-pop">${covPopHead('duty',t('dutyPickTitle')+': '+esc(joinBi([dutyNm(dutyPlaceOf(place)),dutyNm(dutyTimeOf(time))])))}
+    ${rows}${off}<div class="cov-pop-note">${t('dutySortNote')}</div></div>`;
 }
+/* 2026-12-25 COVER (DECISIONS-COVER §5, D-1; owner: "Show the day as a small table of places and times, so an empty one is seen"): the policy's times down and its places across (SAMPLE.policy.duty), each
+   box with who is there, or «لا أحد», and its «إسناد»; the open box's list stands under its time's row. At 760 px and under each time is a list of its places, the list under its box. Each box is a
+   group named by its place and time. Was: none (a list of names with their kind) */
+function dutyPast(date,x){ return !!x&&(date<TODAY||(date===TODAY&&x.endMin<=NOW_MIN)); } // over by the demo's clock, as a lesson is (covOver)
+function dutyTable(date){ const {places,times}=SAMPLE.policy.duty, L=Q.dutiesOnDate(date);
+  return `<div class="duty-heads" aria-hidden="true"><span>${t('dutyCols')}</span>${places.map(p=>`<span>${esc(dutyNm(p))}</span>`).join('')}</div>
+    ${times.map(x=>`<section class="duty-row" aria-labelledby="duty_${x.id}"><div class="duty-when"><h4 id="duty_${x.id}">${esc(dutyNm(x))}</h4><span class="num">${clockRange(x.startMin,x.endMin)}</span>${dutyPast(date,x)?`<span class="muted tiny">${t('dutyOver')}</span>`:''}<span class="dir-tag">${esc(dutyKindLabel(x.kind))}</span></div>${places.map(p=>{
+      const k=p.id+'|'+x.id, nm=joinBi([dutyNm(p),dutyNm(x)]), on=DB.ui.dutyPick===k, here=L.filter(d=>d.place===p.id&&d.time===x.id);
+      return `<div class="duty-box" role="group" aria-label="${esc(nm)}"><span class="duty-pl">${esc(dutyNm(p))}</span><span class="duty-who${here.length?'':' none'}">${here.map(d=>{ const tt=Q.tch(d.personRef.id); return `<b>${tt?nameBdi(personName(tt)):'—'}</b>`; }).join('')||t('dutyNobody')}</span>
+        <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('dutySave',nm))}" aria-expanded="${on}" data-fk="duty:pick:${k}" onclick="dutyTogglePick('${k}',this)">${t('dutySave')}</button></div>${on?dutyPicker(date,p.id,x.id):''}`; }).join('')}</section>`).join('')}`; }
 /* 2026-11-20 P11c (DECISIONS-P11c §1; plan §8 school, Duty): the tally and the day's duties name each teacher as shown
    (personName); the tally's order is Q.dutyTally's. Was: x.teacher.name, tt.name */
 function admDuty(){
   if(!DB.ui.dutyDate) DB.ui.dutyDate=nextSchoolDay(TODAY); // TODAY, or the next school day if TODAY falls on a weekend or an official holiday
-  const date=DB.ui.dutyDate, d=covDayIdx(date), kind=DB.ui.dutyKind==='supervision'?'supervision':'duty';
-  const head=`<div class="page-head"><div><h1>${t('dutyRoster')}</h1><p class="muted">${t('dutyLead')}</p></div>
-      <span class="dash-demo">${t('demoData')}</span></div>`;
+  const date=DB.ui.dutyDate, d=covDayIdx(date), shut=covShut(date);
+  const head=`<div class="page-head"><div><h1>${t('dutyRoster')}</h1><p class="muted">${t('dutyLead')}</p><p class="cov-cross">${t('dutyToCov')} <button class="cov-detail-link" onclick="navTo('coverage')">${t('coverage')}</button></p></div>
+      <span class="dash-demo">${t('demoData')}</span></div>`; // 2026-12-25 COVER (DECISIONS-COVER §4, S-7): the line that leads to «تغطية اليوم». Was: none
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-20, A-19; Q159 (a)): the date's label is tied to it (for, id duty_date); the kind chips say which is chosen (aria-pressed); «اختيار معلّم» says whether its list is open (aria-expanded). Was: the label not tied; none
   const dateBar=`<div class="cov-bar">
     <label class="cov-date-l" for="duty_date">${t('covDateLbl')}</label>
@@ -10865,38 +11188,31 @@ function admDuty(){
         <span class="duty-t-m">${esc(personName(x.teacher))}</span>
         <span class="muted tiny num">${t('schedLoadN')}: ${N(x.load)}</span></div>`).join('')}
     </div><div class="duty-note muted">${t('dutyTallyNote')}</div></div></div>`;
-  if(d>4) return `${head}${dateBar}<div class="card"><div class="card-pad muted">${t('dutyWeekend')}</div></div>
+  if(shut) return `${head}${dateBar}<div class="card"><div class="card-pad muted">${t(DUTY_SHUT[shut])}</div></div>
     <div style="height:1.1rem"></div>${tally}`;
   const list=Q.dutiesOnDate(date);
   // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 4; the lead, Q159 (a)'s principle): each «إزالة» is named by its teacher («إزالة — ‹teacher›», actName). Was: «إزالة» in every row
   // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a)): … and by the duty's kind, as the row's tag reads it («إزالة — ‹teacher› · مناوبة» / "Remove — ‹teacher› · Duty", dutyKindLabel; a teacher can hold a duty and a supervision on one date), and two rows that still read the same end with their number among them (actNo). Was: «إزالة — ‹teacher›»; plain «إزالة» for a teacher not found
-  const dutyKeys=list.map(x=>{ const tt=Q.tch(x.personRef.id); return (tt?personName(tt):'—')+' · '+dutyKindLabel(x.kind); }), dutyNo=actNo(dutyKeys,list.map(x=>recIx(DB.duty,x))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): by the duty's place in the stored list
+  const foot=connectFoot(true), held=covHeld(), acks=new Set(connectAcks(SAMPLE,{school:true})), dutyKeys=list.map(x=>{ const tt=Q.tch(x.personRef.id); return (tt?personName(tt):'—')+' · '+joinBi([dutyNm(dutyPlaceOf(x.place)),dutyNm(dutyTimeOf(x.time))]); })/* 2026-12-25 COVER: named by its place and time («إزالة: ‹teacher› · الساحة، الفسحة»). Was: by its kind */, dutyNo=actNo(dutyKeys,list.map(x=>recIx(DB.duty,x))); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): by the duty's place in the stored list
   /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-c3): a duty's note keeps its own direction in both languages, in its own span
      (ownSp); the kind, the dot and the note sit in one span, so the line stays one item of .acct-q-ctx's flex row and draws as before. A
      duty with no note is unchanged. Was: ' · '+esc(x.note) as bare text of the row */
-  const rows=list.length?list.map((x,xi)=>{
-    const tt=Q.tch(x.personRef.id);
+  /* 2026-12-25 COVER (DECISIONS-COVER §5, D-1, D-4): the day's table (dutyTable), then who is on duty with his place, time and hours, whether he confirmed, the letter's preview and «إزالة». Was: the names with
+     their kind */
+  const rows=list.map((x,xi)=>{
+    const tt=Q.tch(x.personRef.id), tm=dutyTimeOf(x.time);
     return `<div class="acct-q-row">
-      <div class="acct-q-main"><div class="acct-q-title">${esc(tt?personName(tt):'—')} ${x.sample?acxSample():''}</div>
-        <div class="acct-q-ctx">${x.note?`<span>${esc(dutyKindLabel(x.kind))}${midDot()}${ownSp(x.note)}</span>`:esc(dutyKindLabel(x.kind))}</div></div>
-      <span class="dir-tag">${esc(dutyKindLabel(x.kind))}</span>
-      <div class="acct-q-act">${acxPending()}
-        <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('dutyRemove',dutyKeys[xi]+dutyNo[xi]))}" data-fk="duty:rm:${x.id}" onclick="A.removeDuty('${x.id}')">${t('dutyRemove')}</button></div>
+      <div class="acct-q-main"><div class="acct-q-title">${esc(tt?personName(tt):'—')}${tt?noLoginMark(tt.id):''} ${x.sample?acxSample():''}</div>
+        <div class="acct-q-ctx cov-ctx"><span>${esc(dutyLine(x))}</span><span class="num">${tm?clockRange(tm.startMin,tm.endMin):''}</span>${dutyPast(x.date,tm)?`<span class="muted tiny">${t('dutyOver')}</span>`:''}${x.note?`<span>${ownSp(x.note)}</span>`:''}</div></div>
+      ${tt&&held?covAckTag(acks,x,'duty',tt.id,held):acxPending()}
+      <div class="acct-q-act"><button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covMailBtn',dutyKeys[xi]+dutyNo[xi]))}" data-fk="duty:mail:${x.id}" onclick="modalMail('duty','${x.id}')">${t('covMailBtn')}</button>
+        <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('dutyRemove',dutyKeys[xi]+dutyNo[xi]))}" data-fk="duty:rm:${x.id}" onclick="dutyTake('${x.id}')">${t('dutyRemove')}</button></div>
     </div>`;
-  }).join(''):`<div class="card-pad">${emptyState(t('dutyNone'))}</div>`;
-  const kindSeg=[['duty','dutyKindDuty'],['supervision','dutyKindSup']]
-    .map(([v,k])=>`<button class="cls-chip ${kind===v?'on':''}" aria-pressed="${kind===v}" data-fk="duty:kind:${v}" onclick="dutySetKind('${v}')">${t(k)}</button>`).join('');
-  // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): the date (duty:date), the kind chips (duty:kind:‹v›), «اختيار معلّم» (duty:pick) and each «إزالة» (duty:rm:‹id›; once removed it hands focus on) keep focus across the render they make (data-fk, §focus); the picker's choices close it (back to its opener is SC2 stage 3's pickers). Was: no key
-  const assign=`<div class="card duty-assign"><div class="card-h"><h3>${t('dutyAssignTitle')}</h3></div>
-    <div class="card-pad">
-      <div class="cls-chips">${kindSeg}</div>
-      <div class="duty-assign-row">
-        <button class="btn btn-primary" data-fk="duty:pick" aria-expanded="${!!DB.ui.dutyPick}" onclick="dutyTogglePick(this)">${icon('users',{size:15})} ${t('dutyAssignBtn')}</button>
-        ${DB.ui.dutyPick?dutyPicker(date,kind):''}
-      </div></div></div>`;
-  return `${head}${dateBar}${assign}<div style="height:1.1rem"></div>
-    <div class="card"><div class="card-h"><h3>${t('dutyOnDate')}</h3></div><div class="acct-q-list">${rows}</div></div>
-    <div style="height:1.1rem"></div>${tally}`;
+  }).join('');
+  // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 2; A-11, B-2; Q130 (a)): the date (duty:date), each box's «إسناد» (duty:pick:‹place|time›) and each «إزالة» (duty:rm:‹id›; once removed it hands focus on) keep focus across the render they make (data-fk, §focus); the picker's choices close it (back to its opener is SC2 stage 3's pickers). 2026-12-25 COVER: the boxes. Was: «اختيار معلّم» (duty:pick) and the kind chips
+  return `${head}${dateBar}
+    <div class="card duty-day"><div class="card-h"><h3>${t('dutyOnDate')}</h3></div>${dutyTable(date)}${list.length?`<div class="acct-q-list duty-list">${rows}</div>`:''}</div>
+    ${foot?`<div style="height:1.1rem"></div>${foot}`:''}<div style="height:1.1rem"></div>${tally}`;
 }
 
 /* ============================================================================
@@ -10908,14 +11224,18 @@ function admDuty(){
    ============================================================================ */
 function lvSetFilter(v){ DB.ui.lvFilter=v; DB.ui.lvSel=null; render(); }
 function lvSelect(id){ DB.ui.lvSel = DB.ui.lvSel===id ? null : id; render(); }
-/* Approver authority = the session's LINKED staff designation ∈ {مدير مدرسة، مدير مساعد}.
+/* Approver authority = the session's LINKED staff designation ∈ {مدير مدرسة، مدير مساعد}, or the school's administration account itself (ad1; 2026-12-25 COVER).
    Reuses the Phase-1 linkage that staffScope() already uses — no new permission system, and
    no duplication of the tier logic (tiers govern visibility; this governs one action). */
 function leaveApprover(){
   const cu=DB.currentUser; if(!cu) return {can:false,desig:null,staffId:null};
   const rec=Q.staffAll().find(r=>r.link&&r.link.kind===cu.role&&r.link.id===cu.id);
   const d=rec?desigOf(rec.designation):null;
-  return {can:!!(d&&(d.id==='principal'||d.id==='deputy')),desig:d,staffId:rec?rec.id:null};
+  /* 2026-12-25 COVER (DECISIONS-COVER §8; owner: "let the leave and minutes rules name the administration account itself, so nobody gains or loses anything"): the principal,
+     the deputy principal, or the school's administration account itself (SAMPLE.schoolAdmins: ad1), whose own post is the IT unit's. Was: the designation alone, ad1's
+     file saying «مدير مساعد» so that this rule let it through */
+  const adm=cu.role==='admin'&&SAMPLE.schoolAdmins.some(x=>x.id===cu.id);
+  return {can:adm||!!(d&&(d.id==='principal'||d.id==='deputy')),desig:d,staffId:rec?rec.id:null};
 }
 function lvStatusLabel(s){ return {pending:t('lvStPending'),approved:t('lvStApproved'),
   rejected:t('lvStRejected'),cancelled:t('lvStCancelled')}[s]||s; }
@@ -10938,7 +11258,7 @@ function modalRecordLeave(){
     <div class="field"><label for="lv_type">${t('lvTypeLbl')}</label><select id="lv_type">${kOpts}</select></div>
     <div class="field"><label for="lv_from">${t('stFFrom')}</label><input id="lv_from" type="date" value="${esc(nextSchoolDay(TODAY))}"></div>
     <div class="field"><label for="lv_to">${t('stFTo')}</label><input id="lv_to" type="date" value="${esc(nextSchoolDay(TODAY))}"></div>
-    <div class="field"><label for="lv_note">${t('lvNoteLbl')}</label><input id="lv_note" dir="auto" placeholder="${t('absNotePh')}"></div>
+    <div class="field"><label for="lv_note">${t('lvNoteLbl')}</label><input id="lv_note" autocomplete="off" dir="auto" placeholder="${t('absNotePh')}"></div>
     <div class="acx-note"><span>${t('lvNoBalance')}</span></div>
     <div class="modal-acts"><button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button class="btn btn-primary" onclick="submitRecordLeave()">${t('save')}</button></div>`,null,['modalRecordLeave']); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q128 (a), Q129 (a)): opened with its opener and arguments (from), so render() draws it again (dlgRedraw) and its draft comes back. Was: openModal(title, body)
@@ -11134,7 +11454,7 @@ function admLeave(){
   const chips=[['pending','lvStPending'],['approved','lvStApproved'],['rejected','lvStRejected'],
                ['cancelled','lvStCancelled'],['all','lvStAll']]
     .map(([v,k])=>`<button class="cls-chip ${f===v?'on':''}" aria-pressed="${f===v}" data-fk="lv:flt:${v}" onclick="lvSetFilter('${v}')">${t(k)}${v!=='all'?`: <span class="num">${N(counts[v])}</span>`:''}</button>`).join(''); // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a); the SC1 review): a count beside a noun in a chip, after a colon («قيد المراجعة: ٣», as the accounts chips); «الكل» has no count. Was: ${t(k)} <span class="num">…</span>
-  const who=STAFF_DESIGS.filter(d=>d.id==='principal'||d.id==='deputy').map(d=>esc(desigName(d))).join(' · ');
+  const who=STAFF_DESIGS.filter(d=>d.id==='principal'||d.id==='deputy').map(d=>esc(desigName(d))).concat(esc(t('adminAcct'))).join(midDot()); // 2026-12-25 COVER (DECISIONS-COVER §8): + the administration account
   const band=`<div class="st-tiers"><div class="st-tiers-h">${t('lvApproverTitle')}</div>
     <div class="st-tiers-row"><span class="st-tier">${t('lvApproverWho')}: <b>${who}</b></span></div>
     <div class="st-tiers-now">${ap.can?`${t('lvApproverYes')} (<b>${esc(desigName(ap.desig,staffGender(ap.staffId)))}</b>)`:t('lvApproverNo')}</div></div>`; // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, admLeave's access line; Q264): the session's role in parentheses. Was: « — ‹الصفة›»
@@ -11210,7 +11530,7 @@ function staffVisible(rec,scope){
 }
 function stTierBand(){
   const scope=staffScope();
-  const rows=[['principal','stTierAll'],['deputy','stTierAll'],['head','stTierStaff'],['teacher','stTierSelf']]
+  const rows=[['principal','stTierAll'],['deputy','stTierAll'],['ithead','stTierAll'],['head','stTierStaff'],['teacher','stTierSelf']]/* 2026-12-25 COVER (DECISIONS-COVER §8): + the IT unit's head, whose account sees every file today */
     .map(([d,k])=>`<span class="st-tier"><b>${esc(desigName(desigOf(d)))}</b>: ${t(k)}</span>`).join(''); // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, stTierBand; Q264): «‹الصفة›: ‹الاطلاع›» / "‹role›: ‹access›". Was: « — »
   return `<div class="st-tiers"><div class="st-tiers-h">${t('stTierTitle')}</div>
     <div class="st-tiers-row">${rows}<span class="st-tier muted">${t('stTierNone')}</span></div>
@@ -11351,7 +11671,7 @@ function stDetail(id){
         ${stEntryList(rec,'transfers',ST_ENTRY_COLS.transfers)}</div>
       ${(rec.link&&rec.link.kind==='teacher')?`<div class="st-sec"><div class="st-sec-h">${t('stSecTeaching')}</div>
         <div class="st-kv"><span class="st-k">${t('subject')}</span><span>${p.subjectId?esc(subjectName(Q.sub(p.subjectId))):'—'}</span></div>
-        <div class="st-kv"><span class="st-k">${t('wlSectionsCol')}</span><span>${secs.length?esc(secs.map(c=>clsLabel(c.name)).join(' · ')):`<span class="muted">${t('stNoTeaching')}</span>`}</span></div>
+        <div class="st-kv"><span class="st-k">${t('wlSectionsCol')}</span><span>${secs.length?secs.map(c=>esc(clsLabel(c.name))).join(midDot()):`<span class="muted">${t('stNoTeaching')}</span>`}</span></div>
         <div class="st-kv"><span class="st-k">${t('wlPerWeek')}</span><span class="num">${N(Q.teacherLoad(rec.link.id))}</span></div>
         <div class="muted tiny">${t('stTeachingLink')}</div></div>`:''}
       <div class="st-sec"><div class="st-sec-h">${t('stSecHistory')}</div>
@@ -11548,7 +11868,7 @@ function wlSpread(tid){
 function wlDetail(tid){
   const tt=Q.tch(tid); if(!tt) return '';
   const load=Q.teacherLoad(tid), secs=wlSections(tid), duties=wlCoverDuties(tid), sub=Q.sub(tt.subjectId);
-  const secTxt=secs.length?secs.map(c=>esc(clsLabel(c.name))).join(' · '):`<span class="muted">${t('wlNoAssignTag')}</span>`;
+  const secTxt=secs.length?secs.map(c=>esc(clsLabel(c.name))).join(midDot()):`<span class="muted">${t('wlNoAssignTag')}</span>`;
   const dutyRows=duties.length? duties.map(e=>{
       const sec=Q.cls(e.sectionId), s2=Q.sub(e.subjectId), ab=Q.tch(e.absentTeacherId);
       return `<div class="wl-duty"><span class="wl-duty-d num">${D(e.date)}</span>
@@ -11608,7 +11928,7 @@ function admWorkload(){
       <td>${r.sub?`<span class="cls-dot subj-mark" style="--c:${r.sub.color};background:${r.sub.color}"></span>${esc(subjectName(r.sub))}`:'—'}</td>
       <td class="num wl-strong">${N(r.load)}</td>
       <td class="num">${N(r.unscheduled)}</td>
-      <td>${r.secs.length?`<span class="num">${N(r.secs.length)}</span> <span class="muted tiny">${esc(joinBi(r.secs.map(c=>secLabel(c.name))))}</span>`:`<span class="dir-tag">${t('wlNoAssignTag')}</span>`}</td>
+      <td>${r.secs.length?`<span class="num">${N(r.secs.length)}</span> <span class="muted tiny">${esc(joinBi(r.secs.map(c=>secLabel(c.name).replace(/ /g,'\u00A0'))))}</span>`:`<span class="dir-tag">${t('wlNoAssignTag')}</span>`}</td>
       <td class="num">${N(r.cov)}</td>
     </tr>`;
   }).join('');
@@ -11651,16 +11971,66 @@ function admTimetable(){
     body=`<div class="cls-chips">${tchChips}</div><div class="acx-info">${nameBdi(personName(Q.tch(DB.ui.ttTeacher)))} · ${t('schedLoadN')}: ${N(Q.teacherLoad(DB.ui.ttTeacher))}</div>${ttTeacherGrid(DB.ui.ttTeacher)}`;
   }
   return `<div class="page-head"><div><h1>${t('schedules')}</h1><p class="muted">${t('schedLead')}</p></div><span class="dash-demo">${t('demoData')}</span></div>
-    ${modeToggle}${body}`;
+    ${modeToggle}${body}<p class="muted small" style="margin:.75rem 0 0">${t('schedStays')}</p>`;
 }
 
 /* ===== تغطية اليوم — substitute coverage: a DATED OVERLAY over the master grid ===== */
-function covSetDate(v){ if(!v)return; DB.ui.covDate=v; DB.ui.covPick=null; render(); }
+function covSetDate(v){ if(!v)return; DB.ui.covDate=v; DB.ui.covPick=null; DB.ui.covWho=null; render(); }
 /* 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-19; Q159 (a)): «تعيين بديل» is the teacher's menu-opener form (§pickers): opening moves focus into the picker (pickArrive),
    a choice returns it to the row's action (covChoose: pickNote / pickBack — the row's key is kept by «إلغاء التعيين»). Was: no focus step; a
    choice called A.assignSubstitute inline */
-function covTogglePick(id,el){ pickFrom(el); DB.ui.covPick=(DB.ui.covPick===id?null:id); render(); if(DB.ui.covPick&&el) pickArrive(); }
-function covChoose(entryId,teacherId){ const o=pickNote(); A.assignSubstitute(entryId,teacherId); pickBack(o); }
+function covTogglePick(id,el){ feOnePress(); pickFrom(el); DB.ui.covPick=(DB.ui.covPick===id?null:id); DB.ui.covWho=null; render(); if(DB.ui.covPick&&el) pickArrive(); }
+/* 2026-12-25 COVER (DECISIONS-COVER §4, S-3; owner: "Before saving, one line says exactly what the substitute will get"): two steps. covChoose: a press on a teacher chooses him
+   (DB.ui.covWho) and saves nothing; the list gives way to the line and «تعيين», which takes the focus and is described by it; the second press of a quick pair does
+   nothing (pairOnce). covBack: the list again, the focus on him. covSave: the write; refused, the list again with the reason beside him. covUndo: «إلغاء التعيين», then the
+   focus on the lesson's «تعيين بديل». covOpenDay: «تغطية اليوم» on a day, from the home and «مهامي». Was: a press saved at once. Backend: covSave W-95 */
+function covChoose(entryId,teacherId){ feOnePress(); DB.ui.covWho=teacherId; render(); fkFocus('cov:save'); }
+function covBack(){ feOnePress(); const id=DB.ui.covWho; DB.ui.covWho=null; render(); fkFocus('cov:opt:'+id); }
+function covSave(entryId){ feOnePress(); const o=pickNote(); pickLeave(); const r=A.assignSubstitute(entryId,DB.ui.covWho); if(r.ok){ pickBack(o); return; } DB.ui.covWho=null; render(); pickArrive(); }
+function covUndo(entryId){ feOnePress(); A.unassignSubstitute(entryId); fkFocus('cov:row:'+entryId); }
+function covOpenDay(d){ feOnePress(); const u=DB.ui; u.covDate=d; u.covPick=null; u.covWho=null; navTo('coverage'); }
+/* the lines of the two steps (DECISIONS-COVER §1): covFill puts the values into a line ({r}, a lesson with no room on file, goes with its comma); covSay what a substitute, dutySay
+   what a teacher on duty gets; covHow how it reaches him here: in his portal in this browser (held: the lesson is the sample's own, and the pages come from one site), else not
+   at all; with no active account the line says so. covDay «الثلاثاء ١٦ يونيو». Was: none */
+function covFill(k,v,g){ return t(k,g).replace(v.r===''?/\{r\}[،,] /:/$^/,'').replace(/\{([a-z])\}/g,(m,x)=>v[x]===undefined?m:v[x]); }
+function covDay(iso){ const d=new Date(iso+'T12:00:00'); return `${dayName(d.getDay())} ${N(d.getDate())} ${(DB.lang==='ar'?AR_MONTHS:EN_MONTHS)[d.getMonth()]}`; }
+function covSay(e,tid){ const sec=Q.cls(e.sectionId), m=covMin(e.period), at=Q.tch(e.absentTeacherId), was=e.substituteId&&e.substituteId!==tid?Q.tch(e.substituteId):null;
+  return covFill(noLoginMark(tid)?'covSayCovNo':'covSayCov',{n:nameBdi(personName(Q.tch(tid))),c:esc(sec?clsLabel(sec.name):'—'),s:esc(subjectName(Q.sub(e.subjectId))),r:esc(covRoom(e)),d:D(e.date,true),...covHours(m[0],m[1]),x:nameBdi(at?personName(at):'—')})
+    +(was?' '+covFill('covSayOff',{o:nameBdi(personName(was))}):''); }
+function dutySay(date,place,time,tid){ const x=dutyTimeOf(time); return covFill(noLoginMark(tid)?'covSayDutyNo':'covSayDuty',{n:nameBdi(personName(Q.tch(tid))),k:t(x.kind==='duty'?'covSayDutyK':'covSaySupK'),p:esc(dutyNm(dutyPlaceOf(place))),t:esc(dutyNm(x)),d:D(date,true),...covHours(x.startMin,x.endMin)}); }
+/* a start and an end inside a sentence: morning or evening said once when both share it, as in the rows (clockRange) */
+function covHours(a,b){ return {a:clockParts(a).p===clockParts(b).p?clockParts(a).hm:clockText(a),b:clockText(b)}; }
+function covHeld(e){ return connectOn()&&(!e||!!covSlot(e)); }
+function covHow(tid,held){ const g=genderOf(tid); return noLoginMark(tid)?t('covHowNoAcct',g):held?t('covHowHere',g):t('covHowNone'); }
+/* the last step, one form for a cover and a duty: the line, how it reaches him, «تعيين» / «إسناد» and the way back to the list */
+function covStep(kind,tid,say,how,word,save){ const P=[`<p>${say}</p>`,`<p class="cov-say-how">${esc(how)}</p>`]; if(noLoginMark(tid)) P.reverse(); // no active account: that is said first (S-3)
+  return `<div class="tt-pop-h">${t('covSayTitle')}</div>
+    <div class="cov-say" id="cov_say">${P.join('')}</div>
+    <div class="cov-say-acts"><button class="btn btn-primary btn-sm" data-fk="${kind}:save" aria-describedby="cov_say" onclick="${save}">${word}</button>
+      <button class="btn btn-ghost btn-sm" data-fk="${kind}:list" onclick="${kind}Back()">${t('covBackList')}</button></div>`; }
+function covPopHead(kind,title){ return `<div class="tt-pop-h cov-pop-h"><span>${title}</span><button class="btn btn-ghost btn-sm" data-pick-x data-fk="${kind}:x" onclick="pickClose()">${t('cancel')}</button></div>`; }
+/* whether the teacher confirmed (connectAcks): only where this browser can tell, for one with an active account, from today on */
+function covAckTag(acks,row,kind,tid,held){ if(!held||noLoginMark(tid)||row.date<TODAY) return ''; const ok=acks.has(tid+'|'+connectKey(kind,{...row,n:row.n||0}));
+  return `<span class="cov-ack${ok?' on':''}">${ok?icon('check',{size:14}):''}${t(ok?'covAcked':'covNotAcked',genderOf(tid))}</span>`; }
+/* 2026-12-25 COVER (DECISIONS-COVER §6; owner: "the school can open a preview of that email, marked as not sent by the demo"): the letter a cover or a duty is on the connected
+   platform: the class, the subject, the room, the date and the time (a duty: the place, the date and the time), never a student's name; no address is drawn. The dialog first says that
+   the demo did not send it. A cover or a duty that is gone opens nothing, and an open one shuts at the next draw. Backend: the message of W-95 and of a duty's write */
+function modalMail(kind,id){ const e=kind==='cov'?Object.values(DB.coverage).flat().find(x=>x.id===id&&x.substituteId):null, d=kind==='duty'?DB.duty.find(x=>x.id===id):null, tid=e?e.substituteId:d?d.personRef.id:null, tt=Q.tch(tid);
+  if(!tt){ if(DLG.redraw) MODAL=null; return; }
+  const g=genderOf(tid), x=d?dutyTimeOf(d.time):null, m=e?covMin(e.period):[x.startMin,x.endMin], sec=e?Q.cls(e.sectionId):null, at=e?Q.tch(e.absentTeacherId):null, room=e?covRoom(e):'';
+  const rows=(e?[['mailSec',esc(sec?clsLabel(sec.name):'—')],['subject',esc(subjectName(Q.sub(e.subjectId)))],room?['mailRoom',esc(room)]:null]:[['mailPlace',esc(dutyNm(dutyPlaceOf(d.place)))],['mailWhen',esc(dutyNm(x))]])
+    .concat([['mailDay',D(e?e.date:d.date,true)],['mailTime',covFill('mailFromTo',covHours(m[0],m[1]))],e?['covInPlace',nameBdi(at?personName(at):'—')]:null]).filter(Boolean);
+  openModal(t('mailTitle'),`<div class="acx-note" id="mailNote"><span>${t('mailNote',g)}</span></div>
+    <div class="mail"><dl class="mail-h"><div><dt>${t('mailTo')}</dt><dd>${nameBdi(personName(tt))}</dd></div><div><dt>${t('mailSubj')}</dt><dd>${e?t('mailCovS'):esc(dutyKindLabel(d.kind))}</dd></div></dl>
+      <div class="mail-b"><p>${e?t('mailCovT'):t('mailDutyT')}</p><dl>${rows.map(([k,v])=>`<div><dt>${t(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>${noLoginMark(tid)?'':`<p>${t('mailEnd',g)}</p>`}</div></div>
+    <div class="modal-acts"><button class="btn btn-primary" onclick="closeModal()">${t('mailClose')}</button></div>`,'mailNote',['modalMail',kind,id]); }
+/* 2026-12-25 COVER (DECISIONS-COVER §4, S-1): the lessons with no teacher as rows of the home's «يحتاج انتباهك اليوم» (first of all) and of «مهامي» (first): one for a day, with who is
+   absent, three at most, then one for the other days, which opens the first of them; covDueN: all of them, the menu's count. Was: none of the three said it */
+function covDueN(){ return Q.uncoveredDays().reduce((n,x)=>n+x.rows.length,0); }
+function covDueRows(){ const days=Q.uncoveredDays(), more=days.slice(3);
+  const who=L=>t('covAbsence')+': '+joinBi([...new Set(L.map(e=>e.absentTeacherId))].map(id=>{ const p=Q.tch(id); return p?nameIso(personName(p)):'—'; }));
+  return days.slice(0,3).map(x=>({date:x.date,title:(x.date===TODAY?t('covDueToday'):t('covDueOn').replace('{d}',()=>covDay(x.date)))+': '+N(x.rows.length),context:who(x.rows)}))
+    .concat(more.length?[{date:more[0].date,title:t('covDueMore')+': '+N(more.length),context:t('covNoTeacherN')+': '+N(more.reduce((n,x)=>n+x.rows.length,0))}]:[]); }
 function covMarkAbsent(){ const sel=document.getElementById('cov_teacher'); if(!sel||!sel.value)return;
   A.markTeacherAbsent(sel.value,DB.ui.covDate); }
 /* ===== §absence recording modal — multi-day + partial (explicit periods) + neutral reason.
@@ -11706,7 +12076,7 @@ function modalRecordAbsence(preselectId){
       <fieldset class="field"><legend>${t('absPeriodsLbl')}</legend><div class="abs-periods">${pBoxes}</div></fieldset>
       <div class="acx-note"><span>${t('absPartialSingleOnly')}</span></div></div>
     <div class="field"><label for="abs_reason">${t('absReasonLbl')}</label><select id="abs_reason">${rOpts}</select></div>
-    <div class="field"><label for="abs_note">${t('absNoteLbl')}</label><input id="abs_note" dir="auto" placeholder="${t('absNotePh')}"></div>
+    <div class="field"><label for="abs_note">${t('absNoteLbl')}</label><input id="abs_note" autocomplete="off" dir="auto" placeholder="${t('absNotePh')}"></div>
     <div class="modal-acts"><button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button class="btn btn-primary" onclick="submitRecordAbsence()">${t('save')}</button></div>`,null,['modalRecordAbsence',preselectId]); // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; Q128 (a), Q129 (a)): opened with its opener and arguments (from), so render() draws it again (dlgRedraw) and its draft comes back. Was: openModal(title, body)
 }
@@ -11738,8 +12108,8 @@ function absHistoryCard(){
     return `<div class="acct-q-row">
       <div class="acct-q-main"><div class="acct-q-title">${esc(tt?personName(tt):'—')} ${a.sample?acxSample():''}</div>
         <div class="acct-q-ctx"><span><span class="num">${span}</span>${tail}${a.note?`${DB.lang==='ar'?'، ':midDot()}${ownSp(a.note)}`:''}</span></div></div>
-      <span class="dir-tag">${esc(absReasonLabel(a.reason))}</span>
-      <div class="acct-q-act"><span class="muted tiny">${t('absRecordedBy',genderOf(a.recordedBy))} ${nameBdi(by)}</span>
+      ${a.reason===null?`<span class="muted tiny">${t('covNoReason')}</span>`:`<span class="dir-tag">${esc(absReasonLabel(a.reason))}</span>`}
+      <div class="acct-q-act" style="flex-shrink:1;min-width:0">${a.recordedBy?`<span class="muted tiny">${t('absRecordedBy',genderOf(a.recordedBy))} ${nameBdi(by)}</span>`:''}
         <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covClearAbs',(tt?personName(tt):'—')+(DB.lang==='ar'?'، ':' · ')+span+ahNo[ai]))}" onclick="modalConfirm('absClear','${a.id}')">${t('covClearAbs')}</button></div>
     </div>`; // 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; A-32, Q155 (a)): «إلغاء الغياب» asks first (modalConfirm 'absClear' → A.clearAbsenceRecord). Was: onclick="A.clearAbsenceRecord('${a.id}')"
     // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S1; Q159 (a)'s principle): each record's «إلغاء الغياب» is named by the teacher and the date or range («إلغاء الغياب — ‹teacher› · ‹date›», actName). Was: the same words in every record
@@ -11765,6 +12135,8 @@ function covToggleGrid(id){ DB.ui.covGrid=(DB.ui.covGrid===id?null:id); render()
    (Arabic as before, English the bare nameEn); each candidate as shown; the grid peek names the absent teacher in <bdi> in
    English. Was: a.teacher.name.localeCompare(b.teacher.name,'ar'), c.teacher.name, the absent teacher's name as written */
 // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-19; Q159 (a)): «عرض الجدول» says whether the absent teacher's week is shown (aria-expanded), as a fold. Was: none
+/* 2026-12-25 COVER (DECISIONS-COVER §4, S-3, S-4): the list first says «إلغاء»; a press chooses (covChoose), and the chosen one's line and «تعيين» take the list's place; whoever is not free
+   then stands apart under «غير متاحين في هذا الوقت», each with why (covWhy), the absent ones too. Was: a press assigned at once; «مشغول» for the busy, the absent not shown */
 function covPicker(entry){
   const cands=Q.substituteCandidates(entry.date,entry.day,entry.period,entry.absentTeacherId);
   const same=[],other=[],busy=[];
@@ -11773,17 +12145,16 @@ function covPicker(entry){
     else if(c.teacher.subjectId===entry.subjectId) same.push(c);
     else other.push(c);
   });
+  const who=DB.ui.covWho&&same.concat(other).find(c=>c.teacher.id===DB.ui.covWho);
+  if(who) return `<div class="tt-pop cov-pop">${covStep('cov',who.teacher.id,covSay(entry,who.teacher.id),covHow(who.teacher.id,covHeld(entry)),t('covSave'),`covSave('${entry.id}')`)}</div>`;
   const byLoad=(a,b)=>(a.load-b.load)||personCmp(a.teacher,b.teacher);
   same.sort(byLoad); other.sort(byLoad); busy.sort(byLoad);
-  const freeRow=c=>`<button class="tt-opt" onclick="covChoose('${entry.id}','${c.teacher.id}')">
+  const freeRow=c=>`<button class="tt-opt" data-fk="cov:opt:${c.teacher.id}" onclick="covChoose('${entry.id}','${c.teacher.id}')">
       <span class="tt-opt-m">${esc(personName(c.teacher))}${noLoginMark(c.teacher.id)}${c.teacher.sample?' '+acxSample():''}</span>
       <span class="cov-subj">${esc(subjectName(Q.sub(c.teacher.subjectId)))}</span>
       <span class="tt-load num">${t('schedLoadN')}: ${N(c.load)}</span></button>`; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the number after a colon. Was: ${N(c.load)} ${t('schedLoadN')}
-  const busyRow=c=>{ const sec=Q.cls(c.busy.sectionId);
-    /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, covPicker's busy reasons, this line and the next; Q264): «يغطّي: ‹الشعبة›», «مشغول: ‹الشعبة› · ‹المادة›» / "Covering: ‹section›", "Busy: ‹section› · ‹subject›". Was: « — » after the word */
-    const why=c.busy.coverage?`${t('covBusyCover',genderOf(c.teacher.id))}: ${esc(sec?clsLabel(sec.name):'—')}`
-      :`${t('schedBusy',genderOf(c.teacher.id))}: ${esc(sec?clsLabel(sec.name):'—')} · ${esc(subjectName(Q.sub(c.busy.subjectId)))}`;
-    return `<div class="tt-opt off"><span class="tt-opt-m">${esc(personName(c.teacher))}${noLoginMark(c.teacher.id)}</span><span class="tt-busy">${why}</span></div>`; };
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, covPicker's busy reasons; Q264): «يغطّي: ‹الشعبة›», «مشغول: ‹الشعبة› · ‹المادة›» / "Covering: ‹section›", "Busy: ‹section› · ‹subject›" (covWhy). Was: « — » after the word */
+  const busyRow=c=>`<div class="tt-opt off"><span class="tt-opt-m">${esc(personName(c.teacher))}${noLoginMark(c.teacher.id)}</span><span class="tt-busy">${esc(covWhy(c.busy,c.teacher.id,entry.id))}</span></div>`;
   const band=(lbl,list,fn)=> list.length
     ? `<div class="cov-band">${lbl}: <span class="num">${N(list.length)}</span></div>${list.map(fn).join('')}` : ''; // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a); the SC1 review): the band's count after a colon («مشغول: ٢» / "Busy: 2"). Was: ${lbl} <span class="num">…</span>
   // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review S1): the two free bands' options numbered as one list where two read the same (vhNth, by the stored order), drawn by band. Was: alike
@@ -11793,14 +12164,13 @@ function covPicker(entry){
   const grid=DB.ui.covGrid===entry.id
     ? `<div class="cov-grid-peek"><div class="cov-grid-h">${t('covGridOf')} ${nameBdi(personName(Q.tch(entry.absentTeacherId))||'—')}</div>${ttTeacherGrid(entry.absentTeacherId)}</div>` : '';
   return `<div class="tt-pop cov-pop">
-    <div class="tt-pop-h">${t('covPickSub')}</div>
+    ${covPopHead('cov',t('covPickSub'))}
     ${band(t('covBandSame'),same,freeOf)}
     ${band(t('covBandOther'),other,freeOf)}
-    ${band(t('covBandBusy'),busy,busyRow)}
     ${none}
+    ${band(t('covOffBand'),busy,busyRow)}
     <button class="cov-grid-btn" data-fk="cov:grid:${entry.id}" aria-expanded="${DB.ui.covGrid===entry.id}" onclick="covToggleGrid('${entry.id}')">${t('covShowGrid')}</button>
     ${grid}
-    <div class="cov-pop-note">${t('covCascade')}</div>
   </div>`;
 }
 function admCoverage(){
@@ -11811,10 +12181,13 @@ function admCoverage(){
     <label class="cov-date-l" for="cov_date">${t('covDateLbl')}</label>
     <input type="date" class="cov-date" id="cov_date" value="${esc(date)}" data-fk="cov:date" onchange="covSetDate(this.value)">
     <span class="cov-day num">${dayName(d)}${DB.lang==='ar'?'، ':', '}${D(date)}</span></div>`;
-  if(d>4){
-    return `<div class="page-head"><div><h1>${t('coverage')}</h1><p class="muted">${t('covLead')}</p></div><span class="dash-demo">${t('demoData')}</span></div>
-      ${dateBar}<div class="card"><div class="card-pad muted">${t('covWeekend')}</div></div>`;
-  }
+  /* 2026-12-25 COVER (DECISIONS-COVER §1, §4 S-1, S-7): beside the page's name the schools' own word, «حصص الاحتياط»; one line leads to «المناوبة والإشراف»; under the date, each day from today on
+     with lessons with no teacher, with its count, opens that day; a holiday and a day after the school year say so, as a weekend does. Was: none */
+  const head=`<div class="page-head"><div><h1>${t('coverage')} <span class="cov-alt">${t('covAlt')}</span></h1><p class="muted">${t('covLead')}</p><p class="cov-cross">${t('covToDuty')} <button class="cov-detail-link" onclick="navTo('duty')">${t('dutyRoster')}</button></p></div><span class="dash-demo">${t('demoData')}</span></div>`;
+  const due=Q.uncoveredDays(), dueBar=due.length?`<div class="cls-chips cov-due" role="group" aria-label="${esc(t('covNoTeacherN'))}"><span class="cov-date-l">${t('covNoTeacherN')}</span>${due.map(x=>`<button class="cls-chip ${x.date===date?'on':''}" aria-pressed="${x.date===date}" data-fk="cov:day:${x.date}" onclick="covSetDate('${x.date}')">${x.date===TODAY?t('covToday'):covDay(x.date)}: <span class="num">${N(x.rows.length)}</span></button>`).join('')}</div>`:'';
+  const shut=covShut(date);
+  if(shut) return `${head}
+      ${dateBar}${dueBar}<div class="card"><div class="card-pad muted">${t(COV_SHUT[shut])}</div></div>`;
   const entries=Q.coverageForDate(date);
   /* §absence: the day's absentees come from the ABSENCE RECORDS, so a teacher with no
      scheduled periods still appears here (previously such an absence was impossible). */
@@ -11848,10 +12221,11 @@ function admCoverage(){
   const grpNo=actNo(absToday.map(abs=>{ const tt=Q.tch(abs.personRef.id); return tt?personName(tt):'—'; }),absToday.map(abs=>recIx(DB.staffAbsence,abs)));
   const covK=[]; absToday.forEach(abs=>entries.filter(e=>e.absenceId===abs.id).forEach(e=>covK.push([e.id,(e.substituteId?'u':'a')+'|'+covRowNm(e),recIx(DB.staffAbsence,abs)*1e4+recIx(DB.coverage[date],e)])));
   const covNo=new Map(actNo(covK.map(x=>x[1]),covK.map(x=>x[2])).map((n,i)=>[covK[i][0],n])); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D4, the review N2): the groups and the cover rows numbered among the namesakes only, by the absence's and the entry's place in their stored lists. Was: alike, no number
+  const acks=new Set(connectAcks(SAMPLE,{school:true})); // 2026-12-25 COVER (S-8): what the teachers confirmed in this browser
   const groups=absToday.map((abs,gi)=>{
     const tid=abs.personRef.id;
     const tt=Q.tch(tid); const rows=entries.filter(e=>e.absenceId===abs.id);
-    const pending=rows.filter(e=>!e.substituteId).length;
+    const pending=rows.filter(e=>!e.substituteId&&!covOver(date,e.period)).length; // 2026-12-25 COVER (COV-D4): as the home and the menu count them. Was: the lessons that are over too
     const rowHtml=rows.map(e=>{
       const sub=Q.sub(e.subjectId), sec=Q.cls(e.sectionId), st=e.substituteId?Q.tch(e.substituteId):null;
       /* 2026-11-20 P11c (DECISIONS-P11c §1, §14, the school's English cover tag): «Covered — name» is plain text in an inline-flex
@@ -11860,7 +12234,7 @@ function admCoverage(){
          <bdi>, then an English-only inner span, were tried during the build and replaced: two flex items, then a markup change verify6
          read; review S3). */
       const covNm=st?(DB.lang==='ar'?esc(personName(st)):'\u2068'+esc(personName(st))+'\u2069'):'';
-      const status=st?`<span class="acx-tag acx-tag-on">${t('covCovered')}: ${covNm}</span>${noLoginMark(st.id)}` // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, admCoverage's covered tag; Q264): «مُغطّاة: ‹البديل›» / "Covered: ‹substitute›". Was: « — »
+      const status=st?`<span class="acx-tag acx-tag-on">${t('covCovered')}: ${covNm}</span>${noLoginMark(st.id)}${covAckTag(acks,e,'cov',st.id,covHeld(e))}` // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §6, admCoverage's covered tag; Q264): «مُغطّاة: ‹البديل›» / "Covered: ‹substitute›". Was: « — »
                      :`<span class="acx-tag acx-tag-pend">${t('covPendingSub')}</span>`;
       /* §substitution: the picker is now a 3-band panel with an optional grid peek — far taller
          than the old flat list, so it renders INLINE as a full-width row child instead of an
@@ -11873,14 +12247,20 @@ function admCoverage(){
          item — the period · subject · section the row shows («تعيين بديل — الحصة الأولى · ‹subject› · ‹section›», actName). Was: the same words in
          every row */
       const rowNm=covRowNm(e)+covNo.get(e.id); // 2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q178 (a); SC3-D3): the same words (covRowNm), then the row's number where two cover rows still read the same (covNo). Was: `${t('schedPeriodN')} ${periodOrd(e.period)} · ${subjectName(sub)} · ${sec?clsLabel(sec.name):'—'}`
-      const act=st?`<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covUnassign',rowNm))}" data-fk="cov:row:${e.id}" onclick="A.unassignSubstitute('${e.id}')">${t('covUnassign')}</button>`
-                  :`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('covAssignBtn',rowNm))}" data-fk="cov:row:${e.id}" aria-expanded="${DB.ui.covPick===e.id}" onclick="covTogglePick('${e.id}',this)">${t('covAssignBtn')}</button>`;
-      const picker=(!st&&DB.ui.covPick===e.id)?covPicker(e):'';
+      /* 2026-12-25 COVER (DECISIONS-COVER §4, S-2, S-5): a covered lesson: another substitute (the same list), «إلغاء التعيين» and the letter's preview, beside whether he confirmed; the line
+         under the lesson: its period, start and end, room, the absent teacher, and «انتهت» for one of today that is over. cov:row: the row's own opener in both states. Was: «إلغاء التعيين» alone; the
+         period and its start */
+      const pickOn=DB.ui.covPick===e.id, over=covOver(date,e.period), m=covMin(e.period), room=covRoom(e);
+      const act=(st?`<button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covChange',rowNm))}" data-fk="cov:row:${e.id}" aria-expanded="${pickOn}" onclick="covTogglePick('${e.id}',this)">${t('covChange')}</button>
+          <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covUnassign',rowNm))}" data-fk="cov:un:${e.id}" onclick="covUndo('${e.id}')">${t('covUnassign')}</button>
+          <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covMailBtn',rowNm))}" data-fk="cov:mail:${e.id}" onclick="modalMail('cov','${e.id}')">${t('covMailBtn')}</button>`
+                  :`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('covAssignBtn',rowNm))}" data-fk="cov:row:${e.id}" aria-expanded="${pickOn}" onclick="covTogglePick('${e.id}',this)">${t('covAssignBtn')}</button>`);
+      const picker=pickOn?covPicker(e):'';
       /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): the coverage queue's period time below in the one clock form, «٩:١٠ ص». Was: N(DB.periodTimes[e.period]||'') */
       return `<div class="acct-q-row cov-row">
         <span class="acct-q-glyph num">${N(e.period+1)}</span>
         <div class="acct-q-main"><div class="acct-q-title"><span class="cls-dot${sub?' subj-mark':''}" style="${sub?`--c:${sub.color};`:''}background:${sub?sub.color:'var(--gray)'}"></span> ${esc(subjectName(sub))} · ${esc(sec?clsLabel(sec.name):'—')}${e.sample?' '+acxSample():''}</div>
-          <div class="acct-q-ctx">${t('schedPeriodN')} ${periodOrd(e.period)} <span class="num" dir="ltr">${clockOf(DB.periodTimes[e.period])}</span></div></div>
+          <div class="acct-q-ctx cov-ctx"><span>${t('schedPeriodN')} ${periodOrd(e.period)}</span><span class="num">${m?clockRange(m[0],m[1]):''}</span>${room?`<span>${esc(room)}</span>`:''}<span>${t('covInPlace')} ${nameBdi(tt?personName(tt):'—')}</span>${over?`<span class="muted tiny">${t('covOver')}</span>`:''}</div></div>
         ${status}<div class="acct-q-act">${act}</div>${picker}</div>`;
     }).join('');
     const span=abs.from!==abs.to?`<span class="muted tiny">${rangeBi(D(abs.from),D(abs.to),arrowSep())}</span>`:'';
@@ -11890,12 +12270,12 @@ function admCoverage(){
        rather than hiding it (this case was previously impossible to record at all). */
     const body=rows.length?`<div class="acct-q-list">${rowHtml}</div>`
       :`<div class="card-pad muted">${t('absNoCoverage')}</div>`;
-    /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the count of slots needing cover after a colon. Was: ${N(pending)} ${t('covNeedsN')} */
+    /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 3 (b); A-17, B-7, Q141 (a)): the count after a colon (2026-12-25 COVER: «حصص بلا معلّم», the words of the home, the tasks and the menu. Was: «حصص تحتاج تغطية») */
     /* 2026-12-13 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a); A-c2): the absence's note keeps its own direction in both languages (ownAt) and stays on the page's side (.tw-own: a flex item of .cov-meta). Was: no dir */
     return `<div class="card cov-group"><div class="card-h" style="flex-wrap:wrap;gap:.4rem">
       <div><h3>${esc(tt?personName(tt):'—')} <span class="acx-tag acx-tag-none">${t('covAbsentTag',genderOf(tid))}</span></h3>
-        <div class="tiny muted">${t('covNeedsN')}: ${N(pending)}</div>
-        <div class="cov-meta"><span class="dir-tag">${esc(kindLabel(abs.reason))}</span>${kindConsumesTag(abs.reason)}${scopeTag}${span}
+        <div class="tiny muted">${t('covNoTeacherN')}: ${N(pending)}</div>
+        <div class="cov-meta">${abs.reason===null?`<span class="muted tiny">${t('covNoReason')}</span>`:`<span class="dir-tag">${esc(kindLabel(abs.reason))}</span>${kindConsumesTag(abs.reason)}`}${scopeTag}${span}
           ${abs.reason==='official'?`<span class="muted tiny">${t('lvOfficialNote')}</span>`:''}
           ${abs.note?`<span class="muted tiny tw-own"${ownAt(abs.note)}>${esc(abs.note)}</span>`:''}${abs.sample?acxSample():''}</div></div>
       <button class="btn btn-ghost btn-sm" aria-label="${esc(actName('covClearAbs',(tt?personName(tt):'—')+grpNo[gi]))}" onclick="modalConfirm('absClear','${abs.id}')">${t('covClearAbs')}</button></div>
@@ -11903,9 +12283,11 @@ function admCoverage(){
       // 2026-12-01 SC2 (DECISIONS-SC2 §13, the portal review S1; Q159 (a)'s principle): the group's «إلغاء الغياب» is named by the absent teacher («إلغاء الغياب — ‹teacher›», actName; the view shows one date). Was: the same words in every group
   }).join('<div style="height:1.1rem"></div>');
   const list=absentIds.length?groups:`<div class="card"><div class="card-pad muted">${t('covEmpty')}</div></div>`;
-  const cascade=`<div class="ann-cascade">${icon('swap',{size:15})}<span>${t('covCascade')}</span></div>`;
-  return `<div class="page-head"><div><h1>${t('coverage')}</h1><p class="muted">${t('covLead')}</p></div><span class="dash-demo">${t('demoData')}</span></div>
-    ${dateBar}${markCard}<div style="height:1.1rem"></div>${list}<div style="height:1.1rem"></div>${cascade}
+  /* 2026-12-25 COVER (DECISIONS-COVER §4, S-10, COV-D11): the lessons stand first, then the card that records an absence; while this browser keeps something, its line and the clearing take the
+     place of the note on sending. Was: the recording card first; the note alone */
+  const cascade=connectFoot()||`<div class="ann-cascade">${icon('swap',{size:15})}<span>${t('covCascade')}</span></div>`;
+  return `${head}
+    ${dateBar}${dueBar}${list}<div style="height:1.1rem"></div>${cascade}<div style="height:1.1rem"></div>${markCard}
     <div style="height:1.1rem"></div>${absHistoryCard()}`;
 }
 
@@ -11918,6 +12300,7 @@ function annAudienceLabel(a){
   if(a.scope==='section'){const c=Q.cls(a.ref);return esc(c?clsLabel(c.name):(a.ref||''));}
   return t('annAudAll');
 }
+function annEvShow(){ const b=document.getElementById('ann_ev'), s=document.getElementById('ann_type'); if(b&&s) b.hidden=s.value!=='event'; }
 function submitSchoolAnnouncement(){
   const title=(document.getElementById('ann_title')||{}).value||'';
   const body=(document.getElementById('ann_body')||{}).value||'';
@@ -11930,7 +12313,8 @@ function submitSchoolAnnouncement(){
   /* 2026-11-30 SC2 (DECISIONS-SC2 §1 stage 1; B-6, Q129 (a)): the composer's draft is taken out before the write, so a published announcement
      redraws the composer empty, and put back on a refusal (the fields keep their text). Was: A.publishSchoolAnnouncement(…) alone */
   const dr=draftTake(/^ann_/);
-  const r=A.publishSchoolAnnouncement({title,body,titleEn,bodyEn,type,audience});
+  const g=x=>((document.getElementById(x)||{}).value||'').trim(), event=type==='event'?{date:g('ann_ev_date'),time:g('ann_ev_time'),place:g('ann_ev_place')}:undefined;
+  const r=A.publishSchoolAnnouncement({title,body,titleEn,bodyEn,type,audience,event});
   if(!(r&&r.ok)) draftPut(dr);
 }
 /* 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 2 (g); R-17, B-25, Q138 (a), Q169 (a)) — the composer gains two optional English fields (after the body; left-to-right, as the subject's English
@@ -11942,7 +12326,8 @@ function submitSchoolAnnouncement(){
 // 2026-12-01 SC2 (DECISIONS-SC2 §1 stage 3; A-20; Q159 (a)): the composer's title, body, type and audience labels are tied to their fields (for), as SC1's two English ones. Was: not tied
 function admAnnouncements(){
   const list=Q.schoolAnnouncements(), en=DB.lang!=='ar';
-  const typeSel=`<select id="ann_type"><option value="ann">${t('annTypeAnn')}</option><option value="event">${t('annTypeEvent')}</option></select>`;
+  /* 2026-12-25 COVER (DECISIONS-COVER §14, COV-D22): «فعالية» asks for its day, time and place, in three fields shown for it alone (annEvShow; after a render, by the kept choice). Was: an event of a title and a text */
+  const typeSel=`<select id="ann_type" onchange="annEvShow()"><option value="ann">${t('annTypeAnn')}</option><option value="event">${t('annTypeEvent')}</option></select>`;
   /* 2026-12-02 SC3 (DECISIONS-SC3 §13 SC3-D9; Q178 (a), SC3-D7's rule): the audiences are one list — all, the stages, the sections, each in its stored order — and where two of
      them would read the same (two sections of one name) each ends with its number (optNo over the whole list, by its place). Was: alike */
   const audL=[{v:'all',x:t('annAudAll'),raw:true}].concat(DB.stages.map(st=>({v:'stage:'+st.name,x:tx(st.name)}))).concat(DB.classes.map(c=>({v:'section:'+c.id,x:clsLabel(c.name)}))), audNo=optNo(audL,o=>o.x);
@@ -11958,6 +12343,10 @@ function admAnnouncements(){
         <div class="field"><label for="ann_type">${t('annType')}</label>${typeSel}</div>
         <div class="field"><label for="ann_aud">${t('annAudience')}</label><select id="ann_aud">${audOpts}</select></div>
       </div>
+      <div id="ann_ev"${(DB.ui.drafts||{}).ann_type==='event'?'':' hidden'}><div class="grid g2">
+        <div class="field"><label for="ann_ev_date">${t('annEvDate')}</label><input id="ann_ev_date" type="date" min="${TODAY}"></div>
+        <div class="field"><label for="ann_ev_time">${t('annEvTime')}</label><input id="ann_ev_time" type="time"></div></div>
+        <div class="field"><label for="ann_ev_place">${t('annEvPlace')}</label><input id="ann_ev_place" dir="auto"></div></div>
       <div class="ann-cascade">${icon('inbox',{size:15})}<span>${t('annCascadeNote')}</span></div>
       <div class="modal-acts"><button class="btn btn-primary" data-fk="ann:publish" onclick="submitSchoolAnnouncement()">${t('annPublish')}</button></div>
     </div></div>`;
@@ -11966,6 +12355,7 @@ function admAnnouncements(){
   const rows=list.length?list.map(an=>`<div class="ann-item">
     <div class="ann-item-h">${typeTag(an)}<b class="tw-own"${ownAt(en&&an.titleEn?an.titleEn:an.title)}>${esc(en&&an.titleEn?an.titleEn:an.title)}</b>${an.sample?' '+acxSample():''}</div>
     <div class="ann-item-b small muted tw-own"${ownAt(en&&an.bodyEn?an.bodyEn:an.body)}>${esc(en&&an.bodyEn?an.bodyEn:an.body)}</div>
+    ${an.event?`<div class="ann-item-b small">${D(an.event.date,true)}${DB.lang==='ar'?'، ':', '}<span class="num">${clockText(an.event.startMin)}</span>${DB.lang==='ar'?'، ':', '}<bdi>${esc(an.event.place)}</bdi></div>`:''}
     <div class="ann-item-f tiny muted"><span class="ann-aud">${icon('users',{size:12})} ${t('annForFamilies')} · ${annAudienceLabel(an.audience)}</span><span class="num" dir="ltr">${D(an.date)}</span></div>
   </div>`).join(''):`<div class="card-pad muted">${t('annEmpty')}</div>`;
   const listCard=`<div class="card"><div class="card-h"><h3>${t('annRecent')}</h3><span class="acct-count num">${t('itemsN')}: ${N(list.length)}</span></div><div class="ann-list">${rows}</div></div>`;
@@ -12492,7 +12882,7 @@ function feTasksView(){
   const task=(k,ic,title,line,go)=>`<button class="fe-task" data-fk="fe:task:${k}" onclick="${go||`feGo('feFiles')`}"><span class="fe-task-ic" aria-hidden="true">${icon(ic,{size:18})}</span><span class="fe-task-m"><span class="fe-task-t">${title}</span><span class="fe-task-c">${line}</span></span>${chevronInline()}</button>`;
   return `<div data-fe-page="feTasks">
     <div class="page-head"><div><h1>${t('feTasks')}</h1><p>${esc(feRoleWord())} · ${esc(feSchoolName())}</p></div><span class="dash-demo">${t('demoData')}</span></div>
-    <div class="card"><div class="fe-list">${task('verify','check',t('feTaskVerify'),wait(wR))}${task('approve','pencil',t('feTaskApprove'),wait(wU))}${feCan('feIssueDoc')?task('issue','fileText',t('feTaskIssue'),wait(nP),`feGoDocs('prepared')`):''}${feCan('fePrepareDoc')?task('prepare','clipboard',t('feTaskPrepare'),wait(nN),`feGoDocs('none')`):''}${evTask('feTaskEvalEnter',evE,'feOpenEntry')}${evTask('feTaskEvalApprove',evA,'feOpenEval')}${task('files','idCard',t('feFiles'),`${t('students')}: <span class="num">${N(nS)}</span>`)}${act?'':task('evals','gauge',t('feEvalNav'),`${t('feEvalsN')}: <span class="num">${N(evs.length)}</span>`,`feGo('feEvals')`)+task('noms','award',t('feNomsNav'),`${t('itemsN')}: <span class="num">${N((Q.feNominations().rows||[]).length)}</span>`,`feGo('feNoms')`)}</div></div>
+    <div class="card"><div class="fe-list">${covDueRows().map(x=>task('cov:'+x.date,'swap',esc(x.title),esc(x.context),`covOpenDay('${x.date}')`)).join('')/* 2026-12-25 COVER (DECISIONS-COVER §4, S-1): the lessons with no teacher first. Was: none */}${task('verify','check',t('feTaskVerify'),wait(wR))}${task('approve','pencil',t('feTaskApprove'),wait(wU))}${feCan('feIssueDoc')?task('issue','fileText',t('feTaskIssue'),wait(nP),`feGoDocs('prepared')`):''}${feCan('fePrepareDoc')?task('prepare','clipboard',t('feTaskPrepare'),wait(nN),`feGoDocs('none')`):''}${evTask('feTaskEvalEnter',evE,'feOpenEntry')}${evTask('feTaskEvalApprove',evA,'feOpenEval')}${task('files','idCard',t('feFiles'),`${t('students')}: <span class="num">${N(nS)}</span>`)}${act?'':task('evals','gauge',t('feEvalNav'),`${t('feEvalsN')}: <span class="num">${N(evs.length)}</span>`,`feGo('feEvals')`)+task('noms','award',t('feNomsNav'),`${t('itemsN')}: <span class="num">${N((Q.feNominations().rows||[]).length)}</span>`,`feGo('feNoms')`)}</div></div>
   </div>`; }
 /* one waiting item of the card «بانتظار المدرسة» (S1-4) and of a student's file (S1-5): the document or the update, the student, the
    guardian who sent it, when; «تحقّق» or «اعتماد التحديث», on the list «ملف الطالب» too, each named by its item (feQueueNames), never by

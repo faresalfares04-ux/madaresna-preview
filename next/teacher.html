@@ -1008,7 +1008,7 @@ button.tts-now:hover{border-color:var(--fill)}
 .tts-time{font-size:.92rem;font-weight:800;white-space:nowrap}
 .tts-sub{display:block;font-size:1.15rem;font-weight:800;color:var(--ink);line-height:1.3}
 .tts-now .tts-sub{color:#fff;font-size:1.3rem}
-.tts-meta{font-size:.84rem;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tts-meta{font-size:.84rem;font-weight:600;color:var(--ink-2)} /* 2026-12-25 COVER (its review): the line wraps where its place is narrow; the name of the teacher he stands in for, and the hours, were cut at 761 to 900 px. Was: + white-space:nowrap;overflow:hidden;text-overflow:ellipsis */
 .tts-now .tts-meta{color:#fff;opacity:.94}
 .tts-pill{margin-inline-start:auto;font-size:.72rem;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:.2rem .6rem;white-space:nowrap}
 .tts-bar{display:block;height:4px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:.5rem}
@@ -1135,6 +1135,45 @@ button.ctl:not([aria-disabled="true"]):hover{border-color:var(--brand);color:var
 .att-meta{padding-block:.2rem .6rem;line-height:1.7}
 .att-meta bdi{color:var(--ink-2);font-weight:700}
 .cn-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;border-top:1px solid var(--line-2);color:var(--ink-2);font-size:.86rem;line-height:1.7}.cn-line span{flex:1 1 18rem;min-width:0} /* 2026-12-25 PO5 (DECISIONS-PO5 §11): the connected flow's line under a register and the clearing beside it. Was: none */
+/* 2026-12-25 COVER (DECISIONS-COVER §7): the alert of a cover lesson (.cov-al) and «جدولي» (.wk): a real table; where its place is narrower than 640 px (a phone) one day of it at a time, chosen by .wk-days.
+   No strong hue: the alert stands out by its place, its size and its one filled button. A lesson with a substitute's mark keeps the home card's dashed edge. Was: none */
+.notif.notif-w{border-bottom:0;padding-block-end:.35rem}.notif-ack{padding:0 1.1rem .9rem;padding-inline-start:calc(1.1rem + 40px + .8rem);border-bottom:1px solid var(--line-2)}
+.cov-al{margin-block-end:1rem;border:1.5px solid var(--muted);overflow:hidden}.cov-kept{margin-block-end:1rem}.cov-kept .cn-line{border-top:0}
+.cov-al section+section{border-top:1px solid var(--line)}
+.cov-al h2{display:flex;align-items:center;gap:.5rem;margin:0;padding:1rem 1.2rem 0;font-size:1.12rem;line-height:1.5}.cov-al h2 .lic{flex-shrink:0;color:var(--ink-2)}
+.cov-al ul{list-style:none;margin:0;padding:0 1.2rem}
+.cov-al li{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem;padding-block:.75rem 1rem}.cov-al li+li{border-top:1px solid var(--line-2);padding-block-start:1rem}
+.cov-al-t{flex:1 1 17rem;min-width:0;line-height:1.75}.cov-al-t b,.cov-al-t>span{display:block}.cov-al-t b{font-size:1rem}.cov-al-t>span{font-size:.92rem;color:var(--ink-2)}
+.cov-al-o{margin-inline-start:.4rem;font-size:.82rem;font-weight:700;color:var(--muted)}
+.cov-al-a{display:flex;flex-wrap:wrap;gap:.5rem}
+.wk{container:wkw/inline-size}.wk-days{display:none}
+.wk-t{width:100%;border-collapse:collapse;table-layout:fixed}
+.wk-t :is(th,td){padding:.5rem .55rem;text-align:start;vertical-align:top;border-block-start:1px solid var(--line);border-inline-start:1px solid var(--line-2)}
+.wk-t :is(th,td):first-child{border-inline-start:0}.wk-t thead th{border-block-start:0}
+.wk-t thead th{font-size:.9rem;color:var(--ink)}.wk-t thead th:first-child{width:7.6rem}.wk-t thead th .num{display:block;font-size:.8rem;font-weight:600;color:var(--ink-2)}
+.wk-t thead th small{display:inline-block;font-size:.76rem;font-weight:800;color:var(--ink)}.wk-t thead th.on{box-shadow:inset 0 -3px 0 var(--brand)}
+.wk-t tbody th{font-size:.86rem;color:var(--ink)}.wk-t tbody th small{display:block;font-size:.76rem;font-weight:600;color:var(--ink-2);line-height:1.6}
+.wk-br :is(th,td){background:var(--surface-2)}
+.wk-b{display:grid;justify-items:start;gap:.05rem;font-size:.82rem;line-height:1.6;color:var(--ink-2);overflow-wrap:anywhere}.wk-b b{font-size:.94rem;color:var(--ink)}
+.wk-b+.wk-b{margin-block-start:.4rem}.wk-b .btn{margin-block-start:.35rem;white-space:normal;overflow-wrap:normal}
+.wk-key{display:none}
+@container wkw (min-width:640px) and (max-width:799.98px){.wk-b .btn{padding-inline:.25rem;font-size:.78rem}} /* a day's column is narrow there: a button's word stays whole */
+.wk-cv{border:1.5px dashed var(--muted);border-radius:var(--r-sm);padding:.45rem .5rem;margin:-.1rem -.15rem}
+.wk-tag{font-size:.74rem;font-weight:800;line-height:1.5;padding:.08rem .5rem;border:1px solid var(--muted);border-radius:999px;color:var(--ink-2)}
+.wk-ab b{font-weight:700;color:var(--ink-2)}.wk-free{font-size:.82rem;color:var(--muted)}
+.wk-t td.wk-shut{background:var(--surface-2);color:var(--ink-2);font-weight:700;text-align:center;vertical-align:middle}.wk-shut small{display:block;font-weight:600}
+.wk-note{margin:.8rem .2rem 0;font-size:.86rem;line-height:1.7;color:var(--ink-2)}
+@container wkw (max-width:639.98px){
+  .wk-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin-block-end:.8rem}
+  .wk-day{position:relative;display:grid;justify-items:center;align-content:center;gap:.05rem;min-height:56px;padding:.35rem .1rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink-2);font:inherit;font-size:.82rem;font-weight:700;line-height:1.5;cursor:pointer}
+  .wk-day .num{font-size:.74rem;font-weight:600}.wk-day.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);color:var(--ink)}
+  .wk-dot{position:absolute;inset-block-start:.35rem;inset-inline-end:.35rem;width:7px;height:7px;border-radius:50%;background:var(--ink-2)}
+  .wk-key{display:flex;align-items:center;gap:.45rem;margin:-.35rem .2rem .7rem;font-size:.82rem;line-height:1.6;color:var(--ink-2)}.wk-key .wk-dot{position:static;flex:none}
+  .wk-in[data-day="0"] .wk-c:not(.d0),.wk-in[data-day="1"] .wk-c:not(.d1),.wk-in[data-day="2"] .wk-c:not(.d2),.wk-in[data-day="3"] .wk-c:not(.d3),.wk-in[data-day="4"] .wk-c:not(.d4){display:none}
+  .wk-in[data-day="0"] .wk-cl:not(.k0),.wk-in[data-day="1"] .wk-cl:not(.k1),.wk-in[data-day="2"] .wk-cl:not(.k2),.wk-in[data-day="3"] .wk-cl:not(.k3),.wk-in[data-day="4"] .wk-cl:not(.k4){display:none} /* one day at a time: no empty row of clubs on a day that has none */
+  .wk-b .btn{min-height:44px}
+}
+@media(max-width:860px),(pointer:coarse){.cov-al .btn,.wk-nav .btn,.cov-kept .btn,.wk .cn-line .btn,.notif-ack .btn{min-height:44px}}
 /* 2026-11-10 teacher pass P2 fix (DECISIONS-P2 §4; Q6): the read-only register of an absent day LOOKS read-only — the
    disabled options are dimmed, keep the default cursor and lose the hover/press motion (rules above use :not(:disabled));
    «الباقون حاضرون» and its reason wrap as one unit (.att-rest). Backend: none — per-device view. */
@@ -2443,10 +2482,48 @@ const T = {
   tcovBy:{ar:'التغطية:',en:'Covered by'},
   tcovFor:{ar:'بدلاً من',en:'In place of'},
   tcovPending:{ar:'بانتظار التغطية',en:'Awaiting cover'},
+  tcovNone:{ar:'بلا معلّم',en:'No teacher'}, // 2026-12-25 COVER: a lesson that is over with nobody in it, in the school's own words. Was: none (it went on waiting for cover)
   tcovAbsent:{ar:'غياب مسجَّل',en:'Absence recorded'},
   /* 2026-10-22 session D part D3 (DECISIONS-D3 §2, owner D3 #1): the cover card's marker — always the word, by the
      substitute's (the signed-in teacher's) gender: t5 «بديل», t6 «بديلة». */
   subMark:{ar:'بديل',arF:'بديلة',en:'Substitute'},
+  /* 2026-12-25 COVER (DECISIONS-COVER §1, §7; the owner's message of 2026-12-25): the alert of a cover lesson, what was taken off, «جدولي», the notices of a
+     cover and a duty, and the line of what this browser keeps. «حصة احتياط» stands in the alert; nothing else is renamed. Was: none */
+  myWeek:{ar:'جدولي',en:'My timetable'},
+  covAlOne:{ar:'حصة احتياط لك',en:'A cover lesson for you'},
+  covAlMany:{ar:'حصص احتياط لك',en:'Cover lessons for you'},
+  covOffOne:{ar:'رُفعت عنك حصة احتياط',en:'A cover lesson was taken off you'},
+  covOffMany:{ar:'حصص احتياط رُفعت عنك',en:'Cover lessons taken off you'},
+  covAck:{ar:'اطّلعت',en:'Got it'},
+  covSeeWeek:{ar:'الحصة في جدولي',en:'See it in my timetable'},
+  covFromTo:{ar:'من {a} إلى {b}',en:'{a} to {b}'},
+  covOver:{ar:'انتهت',en:'Over'},
+  covAckKept:{ar:'أُكّد اطّلاعك، ويظهر في بوابة المدرسة على هذا المتصفّح.',en:'Confirmed. The school portal shows it in this browser.'},
+  covAckHere:{ar:'أُكّد اطّلاعك لهذه الجلسة فقط.',en:'Confirmed for this session only.'},
+  covWaits:{ar:'تبقى إشعارات التغطية غير مقروءة حتى تضغط «اطّلعت».',arF:'تبقى إشعارات التغطية غير مقروءة حتى تضغطي «اطّلعت».',en:'Cover notices stay unread until you press “Got it”.'},
+  covNews:{ar:'وصلتك حصة احتياط. تفاصيلها في «الرئيسية».',en:'You have a new cover lesson. The details are on Home.'},
+  covMoved:{ar:'تغيّر جدولك. التفاصيل في «جدولي».',en:'Your timetable has changed. The details are in “My timetable”.'},
+  covKeptLine:{ar:'سُجّل هذا في بوابة المدرسة، في النسخة التجريبية على هذا المتصفّح.',en:'This was recorded in the school portal, in the demo in this browser.'},
+  covAckLine:{ar:'في النسخة التجريبية، يظهر اطّلاعك في بوابة المدرسة على هذا المتصفّح.',en:'In the demo, the school portal shows your confirmation in this browser.'},
+  covBothLine:{ar:'سُجّل هذا في بوابة المدرسة، في النسخة التجريبية على هذا المتصفّح، ويظهر فيها اطّلاعك.',en:'This was recorded in the school portal, in the demo in this browser. Your confirmation shows there too.'},
+  dutyW:{ar:'مناوبة',en:'Duty'}, dutySupW:{ar:'إشراف',en:'Supervision'},
+  dutyOffW:{ar:'رُفعت عنك مناوبة',en:'A duty was taken off you'}, dutyOffSupW:{ar:'رُفع عنك إشراف',en:'A supervision duty was taken off you'},
+  wkWeek:{ar:'الأسبوع',en:'Week'},
+  wkPrev:{ar:'الأسبوع السابق',en:'Previous week'},
+  wkNext:{ar:'الأسبوع التالي',en:'Next week'},
+  wkThis:{ar:'هذا الأسبوع',en:'This week'},
+  wkDays:{ar:'أيام الأسبوع',en:'Days of the week'}, wkKey:{ar:'يوم فيه تغطية أو مناوبة',en:'A day with cover or duty'},
+  wkTime:{ar:'الوقت',en:'Time'},
+  wkToday:{ar:'اليوم',en:'Today'},
+  wkFree:{ar:'فراغ',en:'Free'},
+  wkAbsent:{ar:'غائب',arF:'غائبة',en:'Absent'},
+  wkCaption:{ar:'الحصص والمناوبات والأندية حسب اليوم والوقت',en:'Lessons, duties and clubs by day and time'},
+  wkClubs:{ar:'الأندية',en:'Clubs'},
+  wkCovN:{ar:'حصص احتياط',en:'Cover lessons'}, wkDutyN:{ar:'مناوبة وإشراف',en:'Duties'},
+  wkHoliday:{ar:'عطلة رسمية',en:'Public holiday'},
+  wkTermOver:{ar:'بعد نهاية العام الدراسي',en:'After the end of the school year'},
+  wkOnly:{ar:'حصص الاحتياط والمناوبات لأسبوعها فقط؛ الجدول الدائم لا يتغيّر.',en:'Cover lessons and duties belong to their own week only. The permanent timetable does not change.'},
+  wkThatDay:{ar:'يُفتح سجلّ الحضور والدرس في يوم الحصة.',en:'The register and the lesson open on the day of the lesson.'},
   absReasonAbsence:{ar:'غياب',en:'Absence'},
   lvTypeEmergency:{ar:'إجازة اضطرارية',en:'Emergency leave'},
   lvTypeSick:{ar:'إجازة مرضية',en:'Sick leave'},
@@ -3001,9 +3078,9 @@ const T = {
      while that line stands (cnSaveNote: attSaveNote with the exception named); the end of the line after a refresh (Q472 (a)). Was: none */
   cnLine:{ar:'في النسخة التجريبية، يظهر ما تسجّله ل{n} في بوابة وليّ الأمر على هذا المتصفّح.',arF:'في النسخة التجريبية، يظهر ما تسجّلينه ل{n} في بوابة وليّ الأمر على هذا المتصفّح.',en:'In the demo, what you record for {n} also shows in the parent portal in this browser.'},
   cnClear:{ar:'مسح ما سُجّل',en:'Clear what was recorded'},
-  cnAsk:{ar:'هل تمسح ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ يعود السجلّ كما كان.',arF:'هل تمسحين ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ يعود السجلّ كما كان.',en:'Clear what was recorded in the demo in this browser? The register goes back to what it was.'},
-  cnDone:{ar:'مُسح ما سُجّل، وعاد السجلّ كما كان.',en:'What was recorded is cleared. The register is back to what it was.'},
-  cnStayed:{ar:'وبقي ما سُجّل في الحضور.',en:'What was recorded in the attendance register stayed.'},
+  cnAsk:{ar:'هل تمسح ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ تعود البوابات كما كانت.',arF:'هل تمسحين ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ تعود البوابات كما كانت.',en:'Clear what was recorded in the demo in this browser? The portals go back to how they were.'},
+  cnDone:{ar:'مُسح ما سُجّل، وعادت البوابات كما كانت.',en:'What was recorded is cleared. The portals are back to how they were.'},
+  cnStayed:{ar:'وبقي ما سُجّل على هذا المتصفّح.',en:'What was recorded in this browser stayed.'}, // 2026-12-25 COVER (DECISIONS-COVER §3): all that this browser keeps, not the register alone. Was: «يعود السجلّ كما كان», «وعاد السجلّ كما كان», «وبقي ما سُجّل في الحضور»
   cnSaveNote:{ar:'تحفظ النسخة التجريبية كل اختيار عند اختياره، لهذه الجلسة فقط، ولا تُبلغ أولياء الأمور، عدا ما يذكره السطر تحت السجلّ؛ في المنصة المتصلة يُبلَّغون بالغياب والتأخّر.',en:'The demo keeps each choice as you make it, for this session only, and tells no guardian, except as the line under the register says; on the connected platform guardians are told of absences and lateness.'},
   attNotYet:{ar:'لم يُسجَّل',en:'Not recorded'},
   attSaveNote:{ar:'تحفظ النسخة التجريبية كل اختيار عند اختياره، لهذه الجلسة فقط، ولا تُبلغ أولياء الأمور؛ في المنصة المتصلة يُبلَّغون بالغياب والتأخّر.',en:'The demo keeps each choice as you make it, for this session only, and tells no guardian; on the connected platform guardians are told of absences and lateness.'}, // 2026-11-15 font part (DECISIONS-FONT §1; owner answer 2026-11-15, manual A-18: guardians hear of an absence or lateness only): was «… في المنصة المتصلة يُبلَّغون.» / "… guardians are told."
@@ -3107,6 +3184,10 @@ const T = {
   feNoVisits:{ar:'لا زيارات مسجّلة',en:'No visits recorded'},
   feVisitNew:{ar:'تسجيل زيارة صفّية',en:'Record a classroom visit'},
   feVisitNotes:{ar:'ملاحظات التوجيه',en:'Guidance notes'},
+  /* 2026-12-25 COVER (DECISIONS-COVER §14, COV-D20): the visit's lesson: the choice not made yet, and a lesson at which the head teaches. Was: none (the visit said the day and the section alone) */
+  feVisitPick:{ar:'اختر الحصة',en:'Choose the period'},
+  feVisitOwn:{ar:'لك حصة في هذا الوقت. اختر الحصة التي زرتها.',arF:'لكِ حصة في هذا الوقت. اختاري الحصة التي زرتِها.',en:'You teach at that time. Choose the period you visited.'},
+  feVisitOff:{ar:'أنت مسجَّل غائباً في هذا الوقت. اختر يوم زيارتك وحصتها.',arF:'أنتِ مسجَّلة غائبة في هذا الوقت. اختاري يوم زيارتكِ وحصتها.',en:'You are recorded absent at that time. Choose the day and the period of your visit.'},
   feVisitDemo:{ar:'تحفظ النسخة التجريبية الزيارة في هذه الجلسة فقط.',en:'The demo saves the visit in this session only.'},
   feResults:{ar:'النتائج حسب الشعبة',en:'Results by section'},
   feCompetence:{ar:'كفاءة المعلّمين',en:'Teachers’ competence'},
@@ -3217,10 +3298,10 @@ function D(iso,withDay){
 }
 /* ===== §sample data — written by tools/sample.mjs from data/sample.json; never edit by hand =========
    ONE frozen set of plain sample records, byte-identical in all five portals (gate: tools/blocks.mjs 'sample').
-   part E3 · source md5 49d5f16b · 1681 records · meta.clock.today 2026-06-14 · nowMin 575 */
+   part E3 · source md5 e4b7e38b · 1681 records · meta.clock.today 2026-06-14 · nowMin 575 */
 const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "meta":{"version":"E3","lineage":"seed","clock":{"today":"2026-06-14","nowMin":575,"tz":"Asia/Kuwait","schoolDays":[0,1,2,3,4]},"demoPassword":"1234","demoSchoolId":"sch_fayhaa"},
-"policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2}},
+"policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2},"duty":{"places":[{"id":"gate","name":"البوابة الرئيسية","nameEn":"Main gate"},{"id":"yard","name":"الساحة","nameEn":"Yard"},{"id":"corridors","name":"الممرات","nameEn":"Corridors"},{"id":"canteen","name":"المقصف","nameEn":"Canteen"}],"times":[{"id":"morning","name":"قبل طابور الصباح","nameEn":"Before the morning line","kind":"duty","startMin":430,"endMin":450},{"id":"break","name":"الفسحة","nameEn":"Break","kind":"supervision","startMin":600,"endMin":620},{"id":"dismissal","name":"الانصراف","nameEn":"Dismissal","kind":"duty","startMin":770,"endMin":790}]}},
 "config":{"subjectColors":{"sub_ar":"#047857","sub_math":"#1D4ED8","sub_sci":"#0F766E","sub_en":"#7C3AED","sub_isl":"#B45309","sub_soc":"#BE123C","spare":["#4338CA","#0E7490"]}},
 "districts":[
 {"id":"dst_capital","name":"منطقة الجون التعليمية","nameEn":"Al-Joun Educational District","academicYear":"2025/2026","currentTermId":"trm_2025-26_2"}
@@ -3355,7 +3436,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"stf_t3","personId":"t3","empNo":"EMP-1180","deptSubjectId":"sub_sci","designation":"teacher","joinDate":"2013-09-01","civil":{"h":"28","t":"7"},"emergency":{"name":"حصة المطيري","nameEn":"Hessa Al-Mutairi","relation":"الزوجة"},"quals":[{"degree":"بكالوريوس","spec":"العلوم","year":"2012"}],"ranks":[{"rank":"معلّم","year":"2013"},{"rank":"معلّم أول","year":"2020"}],"transfers":[{"school":"مدرسة الصواري المتوسطة","from":"2013","to":"2018"}],"sample":true},
 {"id":"stf_t4","personId":"t4","empNo":"EMP-1204","deptSubjectId":"sub_en","designation":"head","joinDate":"2015-09-01","civil":{"h":"29","t":"3"},"emergency":{"name":"عبدالله الكندري","nameEn":"Abdullah Al-Kandari","relation":"الزوج"},"quals":[{"degree":"بكالوريوس","spec":"اللغة الإنجليزية","year":"2014"}],"ranks":[{"rank":"معلّم","year":"2015"}],"transfers":[],"sample":true},
 {"id":"stf_t5","personId":"t5","empNo":"EMP-1231","deptSubjectId":"sub_isl","designation":"teacher","joinDate":"2016-09-01","civil":{"h":"28","t":"9"},"emergency":{"name":"نوف الرشيدي","nameEn":"Nouf Al-Rashidi","relation":"الزوجة"},"quals":[{"degree":"بكالوريوس","spec":"الدراسات الإسلامية","year":"2015"}],"ranks":[{"rank":"معلّم","year":"2016"}],"transfers":[],"sample":true},
-{"id":"stf_ad1","personId":"ad1","empNo":"EMP-0907","designation":"deputy","joinDate":"2007-09-01","civil":{"h":"27","t":"2"},"emergency":{"name":"فهد العصفور","nameEn":"Fahad Al-Asfour","relation":"الأخ"},"quals":[{"degree":"بكالوريوس","spec":"نظم المعلومات","year":"2006"}],"ranks":[{"rank":"إداري","year":"2007"}],"transfers":[],"sample":true},
+{"id":"stf_ad1","personId":"ad1","empNo":"EMP-0907","designation":"ithead","joinDate":"2007-09-01","civil":{"h":"27","t":"2"},"emergency":{"name":"فهد العصفور","nameEn":"Fahad Al-Asfour","relation":"الأخ"},"quals":[{"degree":"بكالوريوس","spec":"نظم المعلومات","year":"2006"}],"ranks":[{"rank":"إداري","year":"2007"}],"transfers":[],"sample":true},
 {"id":"stf_emp1","personId":"emp1","empNo":"EMP-0641","designation":"principal","joinDate":"2003-09-01","civil":{"h":"26","t":"5"},"emergency":{"name":"طارق الخالدي","nameEn":"Tareq Al-Khaldi","relation":"الابن"},"quals":[{"degree":"ماجستير","spec":"الإدارة التربوية","year":"2010"},{"degree":"بكالوريوس","spec":"اللغة العربية","year":"2002"}],"ranks":[{"rank":"معلّم","year":"2003"},{"rank":"معلّم أول","year":"2011"},{"rank":"مدير مساعد","year":"2016"},{"rank":"مدير مدرسة","year":"2021"}],"transfers":[{"school":"مدرسة السنبوك الابتدائية","from":"2003","to":"2011"},{"school":"مدرسة البوصلة الابتدائية","from":"2011","to":"2021"}],"sample":true},
 {"id":"stf_emp2","personId":"emp2","empNo":"EMP-0788","designation":"deputy","joinDate":"2008-09-01","civil":{"h":"28","t":"1"},"emergency":{"name":"مشاري العجمي","nameEn":"Meshari Al-Ajmi","relation":"الزوج"},"quals":[{"degree":"بكالوريوس","spec":"العلوم","year":"2007"}],"ranks":[{"rank":"معلّم","year":"2008"},{"rank":"معلّم أول","year":"2015"},{"rank":"مدير مساعد","year":"2019"}],"transfers":[{"school":"مدرسة الأفق الثانوية","from":"2008","to":"2015"}],"sample":true},
 {"id":"stf_emp3","personId":"emp3","empNo":"EMP-1310","designation":"registrar","joinDate":"2017-09-01","civil":{"h":"29","t":"6"},"emergency":{"name":"خالد الدوسري","nameEn":"Khaled Al-Dosari","relation":"الأب"},"quals":[{"degree":"دبلوم","spec":"إدارة مكتبية","year":"2016"}],"ranks":[],"transfers":[],"sample":true},
@@ -4333,13 +4414,13 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"lv_t5_2026-06-15","personId":"t5","type":"sick","from":"2026-06-15","to":"2026-06-15","note":"","status":"rejected","source":"teacher","submittedAt":"2026-06-08T10:30","decidedById":"ad1","decidedAt":"2026-06-09T09:00","decisionNote":"يلزم تقرير طبي","absenceId":null,"sample":true}
 ],
 "dutyAssignments":[
-{"id":"dt_t1_2026-06-14_supervision","personId":"t1","date":"2026-06-14","kind":"supervision","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t1_2026-06-15_duty","personId":"t1","date":"2026-06-15","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t1_2026-06-17_duty","personId":"t1","date":"2026-06-17","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t2_2026-06-14_duty","personId":"t2","date":"2026-06-14","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t2_2026-06-15_supervision","personId":"t2","date":"2026-06-15","kind":"supervision","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t5_2026-06-16_duty","personId":"t5","date":"2026-06-16","kind":"duty","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t4_2026-06-17_supervision","personId":"t4","date":"2026-06-17","kind":"supervision","scope":"day","periods":[],"note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true}
+{"id":"dt_t1_2026-06-14_break","personId":"t1","date":"2026-06-14","place":"yard","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t1_2026-06-15_dismissal","personId":"t1","date":"2026-06-15","place":"gate","time":"dismissal","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t1_2026-06-17_morning","personId":"t1","date":"2026-06-17","place":"gate","time":"morning","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t2_2026-06-14_dismissal","personId":"t2","date":"2026-06-14","place":"gate","time":"dismissal","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t2_2026-06-15_break","personId":"t2","date":"2026-06-15","place":"corridors","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t5_2026-06-16_morning","personId":"t5","date":"2026-06-16","place":"gate","time":"morning","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t4_2026-06-17_break","personId":"t4","date":"2026-06-17","place":"canteen","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true}
 ],
 "meetingMinutes":[
 {"id":"mn_2026-06-08_heads","title":"متابعة خطط الفصل الدراسي الثاني","date":"2026-06-08","kind":"heads","attendeeIds":["stf_emp1","stf_ad1","stf_t1"],"agenda":["مراجعة نسب إنجاز المنهج حتى الأسبوع الثامن","خطة معالجة الضعف في اللغة العربية","جاهزية المختبر للفصل الثاني"],"body":"استُعرضت نسب الإنجاز لكل قسم، واتُّفق على رفع خطة معالجة للغة العربية خلال أسبوع. كُلّف رئيس قسم الرياضيات بمتابعة جدول الحصص الناقصة، وأُقرّ عقد اجتماع متابعة بعد أسبوعين.","recordedById":"ad1","recordedAt":"2026-06-08T13:20","sample":true},
@@ -5963,6 +6044,28 @@ const Q={
     .map(a=>Object.assign(kitClone(a),{rows:(DB.tchCoverage||[]).filter(r=>r.absenceId===a.id).sort(covOrder).map(r=>({...r}))})); },
   myCovers(tid){ return (DB.tchCoverage||[]).filter(r=>r.substituteId===tid&&r.date>=TODAY).sort(covOrder).map(r=>({...r})); },
   coversOn(tid,date){ return (DB.tchCoverage||[]).filter(r=>r.substituteId===tid&&r.date===date).sort(covOrder).map(r=>({...r})); },
+  /* 2026-12-25 COVER (DECISIONS-COVER §7, T-3; owner: "his week, Sunday to Thursday, by period … that week only"): the signed-in teacher's own duties and
+     week; for anybody else [] and null.
+     · myDuties(tid) → [{date, time, place, kind, personId, n, sample?}], by day and time (time and place: ids of policy.duty).
+     · myWeek(tid, sunday) → five days [{date, day, shut: null | 'holiday' | 'term', holiday: {name, nameEn} | null, absent: null | 'full' | 'part',
+       periods: [{period (1-based), start, end, lesson: {sectionId, subjectId, room, absent, substituteId} | null,
+       cover: {id, key, sectionId, subjectId, room, absentTeacherId, acked, over, sample} | null}], duties: [{…myDuties' row, key, acked, start, end}],
+       clubs: [{id, name, nameEn, place, placeEn, start, end}]}]. The permanent timetable is read, never written; a cover and a duty stand on their own date alone; clubs are the
+       sessions of the clubs the teacher supervises, none on a day he is absent all day (the kit's rule, kitActivitySessionDates) (COV-D21).
+     Was: none. Backend: GET /me/week?from=<Sunday> and GET /me/duties, the caller's own only (the manual) */
+  myDuties(tid){ const cu=DB.currentUser; return cu&&cu.id===tid?dutyOwn().map(d=>({...d})):[]; },
+  myWeek(tid,sunday){ const cu=DB.currentUser; if(!cu||cu.id!==tid) return null;
+    const S=SAMPLE, end=kitTermEnd(S), times=kitBy(S.policy.duty.times), clubs=S.activities.filter(a=>a.supervisorId===tid), off=S.calendarEvents.filter(e=>e.type==='holiday'&&(!e.schoolId||e.schoolId===S.meta.demoSchoolId));
+    return S.meta.clock.schoolDays.map(day=>{ const date=addDays(sunday,day), hol=off.find(e=>e.date<=date&&date<=(e.end||e.date))||null, shut=hol?'holiday':date>end?'term':null;
+      const ab=shut?null:Q.absentOn(tid,date), own=shut?[]:Q.teacherToday(tid,day), covs=shut?[]:Q.coversOn(tid,date);
+      return {date,day,shut,holiday:hol?{name:hol.title,nameEn:hol.titleEn}:null,absent:ab?ab.scope:null,
+        periods:S.periods.map(x=>{ const l=own.find(o=>o.period===x.ord+1), c=covs.find(r=>r.period===x.ord), away=!!l&&!!ab&&(ab.scope==='full'||ab.periods.includes(x.ord));
+          const by=away?DB.tchCoverage.find(r=>r.absentTeacherId===tid&&r.date===date&&r.period===x.ord&&r.sectionId===l.cls.id):null;
+          return {period:x.ord+1,start:x.startMin,end:x.endMin,
+            lesson:l?{sectionId:l.cls.id,subjectId:l.sub.id,room:l.room,absent:away,substituteId:by?by.substituteId||null:null}:null,
+            cover:c?{id:c.id,key:covKey(c),sectionId:c.sectionId,subjectId:c.subjectId,room:roomLabel(c.sectionId,c.day,c.period),absentTeacherId:c.absentTeacherId,acked:DB.tchAcks.includes(covKey(c)),over:covOver(c),sample:!!c.sample}:null}; }),
+        duties:Q.myDuties(tid).filter(d=>d.date===date).map(d=>({...d,key:connectKey('duty',d),acked:DB.tchAcks.includes(connectKey('duty',d)),start:times[d.time].startMin,end:times[d.time].endMin})),
+        clubs:shut||(ab&&ab.scope==='full')?[]:clubs.flatMap(a=>S.activitySessions.filter(x=>x.activityId===a.id&&x.day===day).map(x=>({id:a.id,name:a.name,nameEn:a.nameEn,place:a.location,placeEn:a.locationEn,start:x.startMin,end:x.endMin})))}; }); },
   /* 2026-11-10 teacher pass P2 (DECISIONS-P2 §4; T-02, T-21, T-51, T-59, T-74; Q5 A, Q6 as answered, Q23 A) — the attendance
      reads. Fresh objects; the view reads only these (never DB.attendance / DB.attBy itself).
      · attRegister(sectionId,date) → {marks:{sid:'p'|'l'|'a'}, recordedById|null} — that day's register and who last wrote it.
@@ -6119,14 +6222,19 @@ const Q={
       return {g:m==null?null:m, max:e&&e.max!=null?e.max:(task.max==null?null:task.max)}; }
     const g=DB.grades[task.id+'|'+sId]; return {g:g==null?null:g, max:task.max==null?null:task.max};
   },
-  unreadNotifs(uid){ return (DB.notifs[uid]||[]).filter(n=>!n.read).length; },
+  unreadNotifs(uid){ return Q.notifications(uid).filter(n=>!n.read).length; }, // 2026-12-25 COVER (DECISIONS-COVER §7, T-2): the covers and the duties count too. Was: DB.notifs alone
   // FLAG §4 receiving contract: backend delivers cross-portal events here.
   // Shape (2026-10-23 session D part D4, DECISIONS-D4 §3 — the §sample loader's rows, block order, never re-sorted):
   // [{id,read,type:'tosubmit'|'coverage',titleK,title,taskTitle?,studentId? (tosubmit: nBody joins them when drawn),
   //   date ISO,subjectId?,link? (the task),cov? {date,period,sectionId,absentId} (nBody builds the coverage line),route? ('dashboard'),sample?}]
   // 2026-11-19 P11b (DECISIONS-P11b §1; owner Teacher 3): no row stores a body — the person's name is drawn by id in the reader's
   // language. Was: body? (tosubmit: '<task title> — <student name>', Arabic in both languages).
-  notifications(uid){ return DB.notifs[uid]||[]; },
+  /* 2026-12-25 COVER (DECISIONS-COVER §7, T-2; owner: "The same in «الإشعارات» and the bell"; "The teacher sees each duty in «جدولي» and in his
+     notifications"): what the school recorded in this browser first (covNotes, the newest first), then the block's rows as they stand, then the sample's own duties, already read.
+     Two more members: key (the assignment's, connectKey) and open (its date: a press opens «جدولي» on that day); type coverage, coverOff, duty or dutyOff.
+     Was: DB.notifs[uid] alone */
+  notifications(uid){ const L=covNotes(uid), cu=DB.currentUser, own=n=>!n.cov||!STAFF_MOVED||!cu||cu.id!==uid||Q.coversOn(uid,n.cov.date).some(r=>!r.n&&r.sectionId===n.cov.sectionId&&r.period===n.cov.period); // the sample's notice of a cover goes with the cover (COV-D39): the school took it off him, or gave it anew
+    return L.filter(n=>!n.sample).concat((DB.notifs[uid]||[]).filter(own),L.filter(n=>n.sample)); },
   // ===== §4 messaging RECEIVING/AUTHORING contracts — teacher authors DMs + broadcasts here =====
   /* D2 (DECISIONS-D2 §2): newest first by the FULL stamp of the last message (th.last, 'YYYY-MM-DDTHH:MM' — set by the
      §sample loader and by every send from the same CLOCK stamp as the message), the id as the tie-break */
@@ -6406,7 +6514,7 @@ const Q={
      · feDeptSubject() → {ok, subjectId, rows:[{sectionId, teacherId, taught, students:[{studentId, grade}]}]}: every section of the
        school, its students' grade in the department's subject (null: none yet); taught false: the section does not take the subject.
        Backend: GET /departments/me/sections
-     · feClassVisits() → {ok, rows:[{date, teacherId, sectionId, notes, sample}]}: the visits the signed-in head recorded, newest first
+     · feClassVisits() → {ok, rows:[{date, teacherId, sectionId, period (1-based), notes, sample}]}: the visits the signed-in head recorded, newest first
        (sample false: recorded in this session). Backend: GET /departments/me/visits
      · feDeptReport() → {ok, year, text, own, results:[{sectionId, teacherId, students, avg}]}: this year's report: the head's text (own
        true: saved in this session) and each section's results. Backend: GET /departments/me/report?year=
@@ -6437,7 +6545,7 @@ const Q={
     return {ok:true,subjectId:sub,rows:DB.classes.map(c=>{ const a=c.subjects.find(x=>x.subjectId===sub);
       return {sectionId:c.id,teacherId:a?a.teacherId||null:null,taught:!!a,students:a?Q.classStudents(c.id).map(s=>({studentId:s.id,grade:Q.studentSubjectPct(s,sub)})):[]}; })}; },
   feClassVisits(){ if(!feCan('feClassVisits')) return FE_PERM(); const id=me().id;
-    const row=(v,sample)=>({date:v.date,teacherId:v.teacherId,sectionId:v.sectionId,notes:v.notes,sample});
+    const row=(v,sample)=>({date:v.date,teacherId:v.teacherId,sectionId:v.sectionId,period:v.period+1,notes:v.notes,sample}); // 2026-12-25 COVER (COV-D20): the visit's lesson, as the record holds it. Was: not given
     const rows=(DB.feVisitsNew||[]).filter(v=>v.headId===id).reverse().map(v=>row(v,false)).concat(SAMPLE_FE.classVisits.filter(v=>v.headId===id).map(v=>row(v,true)));
     return {ok:true,rows:rows.map((r,i)=>[r,i]).sort((a,b)=>a[0].date<b[0].date?1:a[0].date>b[0].date?-1:a[1]-b[1]).map(x=>x[0])}; },
   feDeptReport(){ if(!feCan('feDeptReport')) return FE_PERM(); const id=me().id, sub=feHeadSub(), year=feYearNow(), mine=(DB.feDeptText||{})[id];
@@ -6472,7 +6580,7 @@ function setSession(role,id,kept){ // 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner
   toast(DB.lang==='ar'?'مرحباً '+u.name:'Welcome \u2068'+personName(u)+'\u2069'); return true;
 }
 
-function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ msgComposeReset(); feSignOut(); DB.ui.msgBcDraft=''; DB.ui.msgFrom=null; DB.currentUser=null; DB.view='dashboard'; DB.ui.sbOpen=false; navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // the drawer never survives a sign-out; 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6; T-07): nor a broadcast draft, nor (§4.7) msgOpenPersonFrom's origin. Backend: none — per-device view. 2026-11-13 teacher pass P7 (DECISIONS-P7 §2; owner: back never leaves the portal): navOut — inside the ⏻ tap the current entry becomes a signed-out guard with the sign-in screen above it (§nav). Backend: none — per-device view. 2026-12-23 FE stage 2: feSignOut: nor what a head typed on the department's pages (§fe)
+function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ msgComposeReset(); feSignOut(); DB.ui.msgBcDraft=''; DB.ui.msgFrom=null; DB.currentUser=null; Object.keys(ACK_HERE).forEach(k=>{ delete ACK_HERE[k]; }); connectApply(); DB.tchRead=[]; NTF.uid=null; NTF.ids=new Set(); Object.assign(DB.ui,{covRow:null,attClass:null,attDate:TODAY,wkSun:null,wkDay:null});/* 2026-12-25 COVER (T-4): his covers, duties and confirmations leave the page, with the marks kept in this browser, which of his notices he has read, and the lesson, the register and the week he had open. Was: none */ DB.view='dashboard'; DB.ui.sbOpen=false; navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // the drawer never survives a sign-out; 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6; T-07): nor a broadcast draft, nor (§4.7) msgOpenPersonFrom's origin. Backend: none — per-device view. 2026-11-13 teacher pass P7 (DECISIONS-P7 §2; owner: back never leaves the portal): navOut — inside the ⏻ tap the current entry becomes a signed-out guard with the sign-in screen above it (§nav). Backend: none — per-device view. 2026-12-23 FE stage 2: feSignOut: nor what a head typed on the department's pages (§fe)
 
 function me(){
   const cu=DB.currentUser; if(!cu)return null;
@@ -8053,9 +8161,9 @@ const A={
      «تعليم الكل كمقروء» always changes the screen — the arrival has already marked the rows read in DB (R8). */
   markAllRead(){
     const cu=DB.currentUser; if(!cu)return;
-    (DB.notifs[cu.id]||[]).forEach(n=>n.read=true);
+    (DB.notifs[cu.id]||[]).forEach(n=>n.read=true); covRead(cu.id); // 2026-12-25 COVER (T-2). Was: DB.notifs alone
     NTF.ids=new Set();
-    render();
+    render(); if(covNotes(cu.id).some(n=>n.wait&&!n.read)) toast(t('covWaits',kitGenderOf(SAMPLE,cu.id)),'info',5000); // 2026-12-25 COVER (COV-D38): what waits for «اطّلعت» stays. Was: every row read
   },
   /* 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.9; T-22) — manual W-row A.markRead: the session is checked first — signed in,
      and uid is the signed-in user — else {ok:false} and nothing is written; then every notification of uid is read
@@ -8063,7 +8171,20 @@ const A={
      Backend (manual W-08): POST /notifications/read — self only; the server marks only the caller's own rows. */
   markRead(uid){
     const cu=DB.currentUser; if(!cu||cu.id!==uid) return {ok:false};
-    (DB.notifs[uid]||[]).forEach(n=>n.read=true); return {ok:true};
+    (DB.notifs[uid]||[]).forEach(n=>n.read=true); covRead(uid); return {ok:true}; // 2026-12-25 COVER (T-2). Was: DB.notifs alone
+  },
+  /* 2026-12-25 COVER (DECISIONS-COVER §7, T-1; owner: "It stays until he presses «اطّلعت»"; "the school sees that he confirmed"): the signed-in teacher
+     confirms one of his own rows: a cover he takes ('cov|…'), one that was taken off him ('off|cov|…'), a duty of his ('duty|…'), by its key. {ok:true, kept}: kept when this browser holds it, so
+     that the school's portal shows it and leaving loses nothing. Refusals: 'role'; 'notfound' (no such row of his). A row confirmed before answers {ok:true, kept:true} and
+     writes nothing. Reading a notice never confirms it. Was: none. Backend: POST /me/covers/:id/ack, POST /me/duties/:id/ack (the manual) */
+  ackAssigned(key){
+    if(!requireRole('teacher')){ toast(t('notAllowed'),'err'); return {ok:false,reason:'role'}; }
+    const id=me().id, all=(DB.tchCoverage||[]).filter(r=>r.substituteId===id).map(covKey).concat(DB.tchOff.filter(o=>o.what==='cov').map(o=>connectKey('off',o)),dutyOwn().map(d=>connectKey('duty',d)));
+    if(!all.includes(key)) return {ok:false,reason:'notfound'};
+    if(DB.tchAcks.includes(key)) return {ok:true,kept:true};
+    const kept=connectOn()&&connectAcksSave(SAMPLE,id,connectAcks(SAMPLE,{teacher:id}).concat(key));
+    if(!kept) (ACK_HERE[id]||(ACK_HERE[id]=[])).push(key);
+    DB.tchAcks=DB.tchAcks.concat(key); return {ok:true,kept};
   },
   /* 2026-11-10 teacher pass P2 (DECISIONS-P2 §2; T-01, T-13, T-34; Q9 A, Q10 A): the mark is PARSED first (parseMark —
      Arabic-Indic digits and «٫» read as numbers). An emptied field clears the mark ({ok:true, cleared:true}); unreadable
@@ -8410,8 +8531,10 @@ const A={
      A head of department's two writes, for this session only. Each asks feCan first: a refusal by the role shows its words, answers
      {ok:false, reason:'perm'} and changes nothing. A refused field answers {ok:false, reason:'invalid', fields} (field → its line's
      key) and changes nothing: the screen shows each line under its field. Both are in SES_WRITES (§session changed).
-     · feAddClassVisit(teacherId, {sectionId, notes, date?}): a visit to another teacher of the head's own department, in a section
-       where that teacher teaches the subject; date: a school day of this school year up to today (none given: today); notes: required.
+     · feAddClassVisit(teacherId, {sectionId, period, notes, date?}): a visit to another teacher of the head's own department, in a section
+       where that teacher teaches the subject; date: a school day of this school year up to today (none given: today); period: the lesson
+       visited (0-based), required, none at which the head teaches, covers a lesson or is recorded absent that day (2026-12-25 COVER, COV-D20: a visit says its lesson. Was: none);
+       notes: required. The lesson against the visited teacher's own timetable is the server's to check: this portal is not given it.
        Kept in DB.feVisitsNew, read back by Q.feClassVisits. Backend: POST /departments/me/visits
      · feSaveDeptReport(text): the head's own text of this year's report, required. Kept in DB.feDeptText[the head], read back by
        Q.feDeptReport. The text already saved, saved again while a notice still stands (a second press of «حفظ»), answers ok and
@@ -8429,9 +8552,12 @@ const A={
     o=o||{}; const date=o.date===undefined?TODAY:o.date, notes=typeof o.notes==='string'?o.notes.trim():'', fields={};
     if(!date) fields.date='feNeed'; else if(typeof date!=='string'||!isSchoolDay(date)||date<feVisitFrom()||date>TODAY) fields.date='feVisitDay';
     if(!feTaught(teacherId,feHeadSub()).includes(o.sectionId)) fields.sectionId='feNeed';
+    if(!SAMPLE.periods.some(x=>x.ord===o.period)) fields.period='feNeed'; else if(!fields.date){ const off=Q.absentOn(me().id,date);
+      if(Q.teacherToday(me().id,kitWeekday(date)).some(l=>l.period===o.period+1)||Q.coversOn(me().id,date).some(r=>r.period===o.period)) fields.period='feVisitOwn'; // a lesson he covers that day too (COVER)
+      else if(off&&(off.scope==='full'||off.periods.includes(o.period))) fields.period='feVisitOff'; }
     if(!notes) fields.notes='feNeed';
     if(Object.keys(fields).length) return {ok:false,reason:'invalid',fields};
-    (DB.feVisitsNew||(DB.feVisitsNew=[])).push({headId:me().id,teacherId,sectionId:o.sectionId,subjectId:feHeadSub(),date,notes,at:CLOCK.at()});
+    (DB.feVisitsNew||(DB.feVisitsNew=[])).push({headId:me().id,teacherId,sectionId:o.sectionId,subjectId:feHeadSub(),date,period:o.period,notes,at:CLOCK.at()});
     DB.ui.feVisit=null; closeModal(); toast(t('feVisitSaved'),'info',6000); return {ok:true};
   },
   feSaveDeptReport(text){
@@ -8478,7 +8604,8 @@ const SES_WRITES={ // member → how its success shows (0: the answer is {ok:tru
   setGrade:0, setExamMark:0, setGradeCategories:0, setAttendance:{ok:r=>!!r&&r.ok===true&&!r.kept}, setAttendanceMany:0, // 2026-12-25 PO5 (DECISIONS-PO5 §11): a mark this browser keeps is not lost by leaving, as the student's club sign-ups (Q13). Was: setAttendance:0
   addAssignment:{own:1}, deleteAssignment:0, addExam:{own:1}, deleteExam:0, addAnnouncementToClasses:0, deleteMaterial:0,
   attachScanRecord:{ok:r=>r!=null}, attachStudyAid:{fp:sesMats}, addMaterial:{fp:sesMats}, renameMaterial:{fp:sesMats},
-  feAddClassVisit:0, feSaveDeptReport:0, feEnterEval:0 // 2026-12-23 FE stage 2, 2026-12-24 stage 3 (§fe writes). Was: the 22 above
+  feAddClassVisit:0, feSaveDeptReport:0, feEnterEval:0, // 2026-12-23 FE stage 2, 2026-12-24 stage 3 (§fe writes). Was: the 22 above
+  ackAssigned:{ok:r=>!!r&&r.ok===true&&!r.kept} // 2026-12-25 COVER (T-1): a confirmation this browser keeps is not lost by leaving; on a page opened from the disk it is. Was: none
 };
 /* 2026-11-13 teacher pass P8 review (DECISIONS-P8 §4, §5, §8) — the wrappers are installed one by one through sesWrap, not by a loop over A[k]: the
    manual's checker (tools/manualqa.mjs) reads static A.x members only. The same 22 members, the same behaviour (a member
@@ -8517,6 +8644,7 @@ A.renameMaterial=sesWrap(A.renameMaterial,SES_WRITES.renameMaterial);
 A.feAddClassVisit=sesWrap(A.feAddClassVisit,SES_WRITES.feAddClassVisit);
 A.feSaveDeptReport=sesWrap(A.feSaveDeptReport,SES_WRITES.feSaveDeptReport);
 A.feEnterEval=sesWrap(A.feEnterEval,SES_WRITES.feEnterEval);
+A.ackAssigned=sesWrap(A.ackAssigned,SES_WRITES.ackAssigned); // 2026-12-25 COVER. Was: none
 /* ===== §session changed end ===== */
 
 /* 2026-11-12 teacher pass P5 (DECISIONS-P5 §1, §5; T-10) — the demo holds no real file, so every download saves a stand-in
@@ -8787,7 +8915,7 @@ function navTo(v){ pairOnce(); const d=drawerSnap(); RENDERED_VIEW=null; DB.ui.m
      P7's walk inside the portal is unchanged: one entry per screen, a back re-applies the screen, layers close.
    Backend: none — per-device view (history entries are UI state on this device; nothing is sent, no Q/A seam, no clock). */
 const NAV={ready:false,sid:'',n:0,pid:Math.random().toString(36).slice(2),depth:0,stack:[],cur:null,back:false,skip:null,t:0,pos:0,top:0,g:0,ask:false,flush:false,base:null,deadAt:null,leaving:false}; // sid = this page life (pid) + the sign-in count, so an entry left from before a reload or an earlier sign-in is never taken for one of this trail. 2026-11-13 teacher pass P8 (DECISIONS-P8 §5): pos = the current entry's place in this page life, top = this page life's last entry, g = this sign-in's guard, ask = show the leave notice once the first screen is back. Backend: none — per-device view.
-const NAV_UI=['openAssignment','openExam','subject','subjectFocus','gbClass','gbSubject','gbBreak','attClass','attDate','repStudent','covRow','annClass','cwTab','cwSec','cwStatus','msgFrom','backTo','dashSec','tdDone','tdFollowAll','feEvalSel']; // 2026-12-24 FE stage 3: feEvalSel, the evaluation a head opened (its id; what is typed never is). Was: the nineteen before it
+const NAV_UI=['openAssignment','openExam','subject','subjectFocus','gbClass','gbSubject','gbBreak','attClass','attDate','repStudent','covRow','annClass','cwTab','cwSec','cwStatus','msgFrom','backTo','dashSec','tdDone','tdFollowAll','feEvalSel','wkSun','wkDay']; // 2026-12-24 FE stage 3: feEvalSel, the evaluation a head opened (its id; what is typed never is). Was: the nineteen before it
 function navClone(v){ return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v; }
 /* 2026-12-23 FE stage 2 (DECISIONS-FE §5.2; Appendix C T2-7, T2-8; the parent's navChanged): what the leave guard protects: a change this
    page made (SESSION_CHANGED), or text a head of department typed and has not saved (feTyped, §fe: a visit's notes, the report's text).
@@ -9108,35 +9236,104 @@ function readLang(){
 function langAddress(now){ try{ const u=new URL(location.href), l=u.searchParams.get('lang'); if(l!==null&&l!==now){ u.searchParams.delete('lang'); history.replaceState(history.state,'',u.href); } }catch(e){} }
 window.addEventListener('popstate',()=>langAddress(document.documentElement.lang));
 function saveLang(l){ try{ localStorage.setItem(LANG_KEY,l); }catch(e){} langAddress(''); }
-/* ===== §connect: a mark recorded in the teacher's register, seen in the parent's portal of this same browser =====
-   2026-12-25 PO5 (DECISIONS-PO5 §11; plans/connect/plan.md; owner 2026-12-25, Q465 to Q473). One entry on this device,
-   'madaresna:connect' = {"v":"E3","att":{"2026-06-14|c5a":{"s1":"a"}}}: a date, a section, a student's number and one letter
-   (p present, l late, a absent). Never a name, a reason, a note or who recorded it. v is the sample's version: an entry of
-   another version is no entry.
-   • connectOn: a page opened from the disk has no flow: nothing read, nothing kept, nothing drawn.
-   • connectRead(v,regs,may): the marks kept for these students alone (may: their numbers). The entry is only ASKED, once for each of
-     the sample's own registers (regs) and each of these students, so a day with no register, another section, another student,
-     another letter and a mark equal to the sample's never come out of it, whatever it holds.
-   • connectSave(v,rows): the entry written anew from these rows alone (none: taken away); true when it reads back as written.
-   • connectHeld: whether there is an entry; connectWipe: takes this entry away and nothing else; true when it is gone.
-   It is the demo's behaviour on one device, not a rule for the connected platform, where the guardian reads the child's register
-   from the server. One byte-identical block in the teacher, the parent, the student and the launcher, gated by tools/blocks.mjs
-   ('connect'). Was: what a teacher recorded was seen in the teacher's page alone, until it was refreshed. */
+/* ===== §connect: what one portal shows of what another recorded, in this same browser =====
+   2026-12-25 the connected flow (DECISIONS-PO5 §11; the owner's answers Q465 (b), Q466 (a), Q467 (b), Q468 (a), Q470 (a), Q472 (a), Q473 (a)),
+   with COVER (DECISIONS-COVER §3). One entry, CONNECT_KEY, holding ids, dates and codes alone, never a name, a reason or a note:
+     {"v":"E3", "att":{"2026-06-14|c5a":{"s1":"a"}}, "staff":{…}, "seen":{…}}
+   v: the sample's version (an entry of another version is no entry). att: by day and section, the pupils whose mark in the teacher's register
+   is not the sample's own, 'p' present, 'l' late or 'a' absent. staff and seen: the school's covers and duties and the teachers'
+   confirmations, read and written by their own block (§connect staff), which the student's, the teacher's and the school's portals hold.
+     connectOn()            the pages come from one site (opened from the disk, the flow is off and every page is as before)
+     connectRead(v,regs,may)the rows [{date, sectionId, studentId, mark}] a page may show: regs = its own registers of the days it draws
+                            ([{date, sectionId, marks}], each pupil's own mark), may = the ids the signed-in person may see. A mark of any other pupil
+                            is left out here, before the page holds it, and so are a day the page does not draw and a word it does not know
+     connectSave(v,rows)    writes the teacher's marks; true when it reads back as written
+     connectPut(v,part,x)   writes one part of the entry and leaves the others as they stand; an entry with nothing in it is taken away
+     connectHeld()          an entry is there · connectWipe() takes the whole of it away (true when it is gone)
+   One byte-identical block in the launcher, the student's, the teacher's, the parent's and the school's portal (tools/blocks.mjs, 'connect').
+   Backend: none, it stands in for the demo alone: on the connected platform every portal reads the school's one record from the
+   server, which returns each person only their own rows. */
 const CONNECT_KEY='madaresna:connect';
 function connectOn(){ return location.protocol!=='file:'; }
-function connectRead(v,regs,may){ const out=[], has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null; let att=null;
-  if(connectOn()) try{ const o=JSON.parse(localStorage.getItem(CONNECT_KEY)); if(o&&o.v===v) att=o.att; }catch(e){}
+function connectRaw(v){ if(connectOn()) try{ const o=JSON.parse(localStorage.getItem(CONNECT_KEY)); if(o&&o.v===v) return o; }catch(e){} return {}; }
+function connectRead(v,regs,may){ const out=[], has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null, att=connectRaw(v).att;
   if(!att||typeof att!=='object') return out;
   for(const r of regs){ const day=has(att,r.date+'|'+r.sectionId); if(!day||typeof day!=='object') continue;
     for(const id of may){ const own=has(r.marks,id), mark=has(day,id);
       if(own&&mark!==own&&(mark==='p'||mark==='l'||mark==='a')) out.push({date:r.date,sectionId:r.sectionId,studentId:id,mark}); } }
   return out; }
-function connectSave(v,rows){ const att={}; for(const r of rows){ const k=r.date+'|'+r.sectionId; (att[k]=att[k]||{})[r.studentId]=r.mark; }
-  const s=rows.length?JSON.stringify({v,att}):null;
+function connectPut(v,part,x){ if(!connectOn()) return false; const o=connectRaw(v), n={v};
+  for(const k of ['att','staff','seen']){ const y=k===part?x:o[k]; if(y&&typeof y==='object'&&Object.keys(y).length) n[k]=y; }
+  const s=Object.keys(n).length>1?JSON.stringify(n):null;
   try{ if(s===null) localStorage.removeItem(CONNECT_KEY); else localStorage.setItem(CONNECT_KEY,s); return localStorage.getItem(CONNECT_KEY)===s; }catch(e){ return false; } }
+function connectSave(v,rows){ const att={}; for(const r of rows){ const k=r.date+'|'+r.sectionId; (att[k]=att[k]||{})[r.studentId]=r.mark; } return connectPut(v,'att',att); }
 function connectHeld(){ try{ return connectOn()&&localStorage.getItem(CONNECT_KEY)!==null; }catch(e){ return false; } }
 function connectWipe(){ try{ localStorage.removeItem(CONNECT_KEY); return localStorage.getItem(CONNECT_KEY)===null; }catch(e){ return false; } }
 /* ===== §connect end ===== */
+/* ===== §connect staff: the school's covers, duties and absences, for the one person who asks =====
+   2026-12-25 COVER (DECISIONS-COVER §3; owner: "a cover is seen only by the school, the substitute, the absent teacher and that section's
+   students; a duty only by the school and that teacher"). The entry's two parts (§connect), ids, dates and codes alone:
+     "staff":{"abs":[{"t":"t1","from":"2026-06-14","to":"2026-06-14","p":[1,2],"lv":"lv_…"}],   who is absent (p: some lessons of one day; lv: of which leave)
+       "cov":[{"d":"2026-06-14","s":"c5a","p":1,"by":"t5","n":1}],                              every lesson of an absent teacher; by: who takes it
+       "duty":[{"d":"2026-06-14","at":"break","pl":"yard","t":"t1","n":0}],                     who watches where and when
+       "off":[{"k":"cov","d":"2026-06-14","s":"c5a","p":1,"t":"t5","n":1}]}                     what was taken off somebody
+     "seen":{"t5":["cov|2026-06-14|c5a|1|1"]}                                                   what each teacher confirmed
+   n numbers each teacher's own assignments (0: the sample's), so a confirmation holds for one assignment and for no later one of the same lesson.
+     connectStaff(S,who)      {abs, cov, duty, off, kept, moved} for ONE reader: {school:true}, {teacher:'t5'} or {section:'c5a'}. The school's
+                              lists as kept, else the sample's own (kept: they come from this browser; moved: this reader's rows are not the
+                              sample's). Fresh rows, each held to the page's own sample: a school day, a lesson of the timetable whose teacher
+                              is absent then, a teacher of the school who is present and free. A teacher gets the covers he takes, the covers of his
+                              own lessons (without the number), his absences, his duties and what was taken off him; a section its covers alone
+     connectStaffSave(S,rows) writes the school's lists (the same rows); equal to the sample's with nothing taken off, the part is taken away
+     connectAcks(S,who)       the confirmed keys, each of a lesson in the timetable or a duty's time: a teacher his own ['cov|…']; the school all of them ['t5|cov|…']; anybody else none
+     connectAcksSave(S,teacherId,keys)  one teacher's own keys
+     connectNext(S,rows,t)    the number of teacher t's next assignment: above every number of his own rows and confirmations (none left above them: the first free one), so it tells him nothing of another's
+     connectKey(kind,row)     'cov|date|section|period|n', 'duty|date|time|n', and either after 'off|' for what was taken off (its row says `what`: cov or duty)
+   One byte-identical block in the student's, the teacher's and the school's portal (tools/blocks.mjs, 'connectStaff'). The parent's and the
+   district's portals and the launcher do not hold it. Backend: none, as §connect. */
+function connectKey(kind,r){ return kind==='off'?'off|'+connectKey(r.what,r):kind==='cov'?['cov',r.date,r.sectionId,r.period,r.n].join('|'):['duty',r.date,r.time,r.n].join('|'); }
+function connectLists(S,st){
+  const sch=S.meta.demoSchoolId, list=x=>Array.isArray(x)?x.filter(r=>r&&typeof r==='object'):[], num=n=>Number.isInteger(n)&&n>=0&&n<1e6, once=new Set(), first=k=>!once.has(k)&&!!once.add(k);
+  const TCH=new Set(S.teachers.filter(t=>t.schoolId===sch).map(t=>t.id)), SEC=new Set(S.sections.filter(c=>c.schoolId===sch).map(c=>c.id));
+  const PER=S.periods, TIME=kitBy(S.policy.duty.times), PLACE=kitBy(S.policy.duty.places), has=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
+  const iso=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&new Date(d+'T00:00:00Z').getTime()>0&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d, sort=(l,k)=>l.sort((a,b)=>k(a)<k(b)?-1:k(a)>k(b)?1:0);
+  const off=S.calendarEvents.filter(e=>e.type==='holiday'), day=d=>iso(d)&&d<=kitTermEnd(S)&&S.meta.clock.schoolDays.includes(kitWeekday(d))&&!off.some(h=>h.date<=d&&d<=(h.end||h.date));
+  const slot=(d,s,p)=>S.timetableSlots.find(x=>x.sectionId===s&&x.period===p&&x.day===kitWeekday(d))||null, teaches=(t,d,p)=>S.timetableSlots.some(x=>x.teacherId===t&&x.period===p&&x.day===kitWeekday(d));
+  const abs=list(st.abs).filter(r=>TCH.has(r.t)&&iso(r.from)&&iso(r.to)&&r.from<=r.to&&+r.to.slice(0,4)-r.from.slice(0,4)<2&&(r.p===undefined||(r.from===r.to&&Array.isArray(r.p)&&r.p.length&&r.p.every((p,i)=>PER.some(x=>x.ord===p)&&(!i||r.p[i-1]<p))))&&first('abs|'+r.t+'|'+r.from))
+    .map(r=>({teacherId:r.t,from:r.from,to:r.to,periods:r.p?r.p.slice():null,leaveId:typeof r.lv==='string'&&r.lv.startsWith('lv_'+r.t+'_')&&/^lv_t\d+_[\d-]+(_\d+)?$/.test(r.lv)?r.lv:null}));
+  const away=(t,d,p)=>abs.some(a=>a.teacherId===t&&a.from<=d&&d<=a.to&&(!a.periods||p===undefined||a.periods.includes(p)));
+  const cov=list(st.cov).filter(r=>day(r.d)&&SEC.has(r.s)&&num(r.p)&&slot(r.d,r.s,r.p)&&away(slot(r.d,r.s,r.p).teacherId,r.d,r.p)&&first('cov|'+r.d+'|'+r.s+'|'+r.p)).map(r=>{ const x=slot(r.d,r.s,r.p);
+    const by=TCH.has(r.by)&&num(r.n)&&r.by!==x.teacherId&&!away(r.by,r.d,r.p)&&!teaches(r.by,r.d,r.p)&&first('by|'+r.by+'|'+r.d+'|'+r.p);
+    return {date:r.d,day:x.day,sectionId:r.s,period:r.p,subjectId:x.subjectId,absentTeacherId:x.teacherId,substituteId:by?r.by:null,n:by?r.n:null}; });
+  const at=(d,r)=>({date:r.d,time:r.at,place:r.pl,kind:TIME[r.at].kind,personId:r.t,n:r.n}), watch=r=>day(r.d)&&has(TIME,r.at)&&has(PLACE,r.pl)&&TCH.has(r.t)&&num(r.n);
+  const beside=(r,x)=>x.startMin<=TIME[r.at].endMin&&TIME[r.at].startMin<=x.endMin;
+  const duty=list(st.duty).filter(r=>watch(r)&&!abs.some(a=>a.teacherId===r.t&&a.from<=r.d&&r.d<=a.to&&(!a.periods||PER.some(x=>a.periods.includes(x.ord)&&beside(r,x))))&&first('duty|'+r.d+'|'+r.at+'|'+r.t)).map(r=>at(r.d,r));
+  const gone=list(st.off).filter(r=>TCH.has(r.t)&&num(r.n)&&(r.k==='cov'?day(r.d)&&SEC.has(r.s)&&num(r.p)&&!!slot(r.d,r.s,r.p):r.k==='duty'&&watch(r))&&first('off|'+r.k+'|'+r.d+'|'+(r.k==='cov'?r.s+'|'+r.p:r.at)+'|'+r.t+'|'+r.n))
+    .map(r=>r.k==='cov'?{what:'cov',date:r.d,day:kitWeekday(r.d),sectionId:r.s,period:r.p,subjectId:slot(r.d,r.s,r.p).subjectId,absentTeacherId:slot(r.d,r.s,r.p).teacherId,personId:r.t,n:r.n}:{what:'duty',...at(r.d,r)});
+  return {abs:sort(abs,a=>a.from+a.teacherId),cov:sort(cov,c=>c.date+c.period+c.sectionId),duty:sort(duty,d=>d.date+String(TIME[d.time].startMin).padStart(4,'0')+d.personId),off:gone}; }
+function connectOwn(L,who){ const t=who.teacher, s=who.section; if(who.school===true) return L; const mine=x=>x===t;
+  return {abs:t?L.abs.filter(a=>mine(a.teacherId)):[],duty:t?L.duty.filter(d=>mine(d.personId)):[],off:t?L.off.filter(o=>mine(o.personId)):[],
+    cov:L.cov.filter(c=>t?mine(c.substituteId)||mine(c.absentTeacherId):!!s&&c.sectionId===s).map(c=>t&&mine(c.substituteId)?c:{...c,n:null})}; }
+function connectSample(S){ const cov=S.coverageEntries.map(e=>({d:e.date,s:e.sectionId,p:e.period,...(e.substituteId?{by:e.substituteId,n:0}:{})}));
+  return {abs:S.staffAbsences.map(a=>{ const lv=S.leaveRequests.find(l=>l.absenceId===a.id); return {t:a.personId,from:a.from,to:a.to,...(a.scope==='periods'?{p:a.periods}:{}),...(lv?{lv:lv.id}:{})}; }),
+    cov,duty:S.dutyAssignments.map(d=>({d:d.date,at:d.time,pl:d.place,t:d.personId,n:0})),off:[]}; }
+function connectStaff(S,who){ const st=connectRaw(S.meta.version).staff, kept=!!st&&['abs','cov','duty','off'].every(k=>Array.isArray(st[k])), base=connectOwn(connectLists(S,connectSample(S)),who);
+  const own=kept?connectOwn(connectLists(S,st),who):base; return {...own,kept,moved:kept&&JSON.stringify(own)!==JSON.stringify(base)}; }
+function connectStaffSave(S,rows){
+  const st=rows&&{abs:rows.abs.map(a=>({t:a.teacherId,from:a.from,to:a.to,...(a.periods?{p:a.periods}:{}),...(a.leaveId?{lv:a.leaveId}:{})})),
+    cov:rows.cov.map(c=>({d:c.date,s:c.sectionId,p:c.period,...(c.substituteId?{by:c.substituteId,n:c.n}:{})})),duty:rows.duty.map(d=>({d:d.date,at:d.time,pl:d.place,t:d.personId,n:d.n})),
+    off:rows.off.map(o=>o.what==='cov'?{k:'cov',d:o.date,s:o.sectionId,p:o.period,t:o.personId,n:o.n}:{k:'duty',d:o.date,at:o.time,pl:o.place,t:o.personId,n:o.n})};
+  return connectPut(S.meta.version,'staff',st&&JSON.stringify(connectLists(S,st))!==JSON.stringify(connectLists(S,connectSample(S)))?st:null); }
+function connectNext(S,rows,t){ const own=connectOwn({abs:[],cov:rows.cov,duty:rows.duty,off:rows.off},{teacher:t}), used=new Set([0,...own.cov.concat(own.duty,own.off).map(r=>r.n||0),...connectAcks(S,{teacher:t}).map(k=>+k.slice(k.lastIndexOf('|')+1))]), top=1+Math.max(...used);
+  let n=1; while(used.has(n)) n++; return top<1e6?top:n; }
+function connectAcks(S,who){ const seen=connectRaw(S.meta.version).seen, sch=S.meta.demoSchoolId, out=[]; if(!seen||typeof seen!=='object') return out;
+  const real=k=>{ const a=k.replace('off|','').split('|'), d=new Date(a[1]+'T00:00:00Z'); return !isNaN(d)&&d.toISOString().slice(0,10)===a[1]&&(a[0]==='cov'?S.timetableSlots.some(x=>x.sectionId===a[2]&&x.period===+a[3]&&x.day===kitWeekday(a[1])):S.policy.duty.times.some(x=>x.id===a[2])); };
+  for(const t of S.teachers) if(t.schoolId===sch&&(who.school===true||t.id===who.teacher)&&Object.prototype.hasOwnProperty.call(seen,t.id)&&Array.isArray(seen[t.id]))
+    for(const k of seen[t.id]) if(typeof k==='string'&&/^(off\|)?(cov\|20[\d-]{8}\|c\d+[a-z]\|\d|duty\|20[\d-]{8}\|[a-z]+)\|\d{1,6}$/.test(k)&&real(k)) out.push(who.school===true?t.id+'|'+k:k);
+  return out; }
+function connectAcksSave(S,teacherId,keys){ const o=connectRaw(S.meta.version).seen, seen=o&&typeof o==='object'&&!Array.isArray(o)?{...o}:{};
+  if(keys.length) seen[teacherId]=[...new Set(keys)].sort(); else delete seen[teacherId]; return connectPut(S.meta.version,'seen',seen); }
+/* ===== §connect staff end ===== */
 /* ---- the connected flow in the teacher's portal (§connect; DECISIONS-PO5 §11) ----
    DB.connect: the marks kept in this browser that differ from the sample, {date, sectionId, studentId, mark, here}; here: recorded on this
    page, so that its register can say who recorded last (the entry never says who).
@@ -9149,8 +9346,34 @@ function connectWipe(){ try{ localStorage.removeItem(CONNECT_KEY); return localS
    • connectFoot: under the register of a section that has one: the line, and the clearing beside it.
    • connectSeen: an open page follows at once, unless a dialog is open or something is being typed: then at its next draw.
    With nothing kept the page is what it was. Backend: none (this browser's own storage); on the connected platform W-14 and W-70 write
-   the register and the guardian reads it from the server (R-75). */
-DB.connect=[];
+   the register and the guardian reads it from the server (R-75).
+   2026-12-25 COVER (DECISIONS-COVER §7, T-4, T-6; owner: "A cover, a duty and a teacher's absence recorded in the school's portal show … through the
+   connected flow's own mechanism … every page exactly as today when nothing is recorded"):
+   • connectMine fills the signed-in teacher's stores from §connect staff, his own rows alone (connectStaff asks for him): DB.tchAbsences and DB.tchCoverage (his absences,
+     the covers he takes, the covers of his own lessons), DB.tchDuty, DB.tchOff (what was taken off him), DB.tchAcks (the keys he confirmed). With nothing kept, or
+     nobody signed in, the first two are the sample's own arrays (STAFF_OWN) and the others are empty (dutyOwn then reads the sample's duties of his). An absence that the sample
+     does not have carries no reason and no note: neither is kept.
+   • A substitute's register: the marks he takes for the covered section on that day are kept as the class's own teacher's are (COV-D7).
+   • connectSeen follows these stores too, and says it when a cover came or the timetable changed.
+   • connectKeptLine: the line of what is kept, and the clearing, under the alert on the home and under «جدولي».
+   Was: the marks alone */
+DB.connect=[]; DB.tchDuty=[]; DB.tchOff=[]; DB.tchAcks=[]; DB.tchRead=[];
+const STAFF_OWN={abs:DB.tchAbsences,cov:DB.tchCoverage}, ACK_HERE={}; let STAFF_MOVED=false; // ACK_HERE: what was confirmed where nothing can be kept (a page from the disk), for this session
+function covKey(r){ return connectKey('cov',{...r,n:r.n||0}); }
+/* a lesson with no substitute: it waits for cover until its end, and then had no teacher (the school's words for it) */
+function covNone(date,period){ return t(covOver({date,period})?'tcovNone':'tcovPending'); }
+function covOver(r){ const m=(DB.periodMin||[])[r.period]; return r.date<TODAY||(r.date===TODAY&&!!m&&m[1]<=NOW_MIN); }
+/* his duties: the sample's own while the school moved nothing of his (the store is empty then, so a page holds the same before a sign-in and after it), else the store's */
+function dutyOwn(){ const u=DB.currentUser?me():null; return !u?[]:STAFF_MOVED?DB.tchDuty:connectOwn(connectLists(SAMPLE,connectSample(SAMPLE)),{teacher:u.id}).duty.map(d=>({...d,sample:true})); }
+function connectMine(){ const u=DB.currentUser?me():null, st=u?connectStaff(SAMPLE,{teacher:u.id}):null, on=(a,d,p)=>a.from<=d&&d<=a.to&&(a.scope!=='periods'||a.periods.includes(p));
+  STAFF_MOVED=!!st&&st.moved; DB.tchAbsences=STAFF_OWN.abs; DB.tchCoverage=STAFF_OWN.cov;
+  DB.tchDuty=STAFF_MOVED?st.duty.map(d=>d.n?{...d}:{...d,sample:true}):[]; DB.tchOff=st?st.off:[]; DB.tchAcks=u?[...new Set(connectAcks(SAMPLE,{teacher:u.id}).concat(ACK_HERE[u.id]||[]))]:[];
+  if(!st||!st.kept) return;
+  DB.tchAbsences=st.abs.map(a=>STAFF_OWN.abs.find(x=>x.personId===a.teacherId&&x.from===a.from&&x.to===a.to&&(x.scope==='periods'?x.periods.join():'')===(a.periods||[]).join())
+    ||{id:'abs_'+a.teacherId+'_'+a.from,personId:a.teacherId,from:a.from,to:a.to,scope:a.periods?'periods':'full',periods:a.periods||[],reason:'',note:''});
+  DB.tchCoverage=st.cov.map(c=>{ const own=STAFF_OWN.cov.find(x=>x.date===c.date&&x.sectionId===c.sectionId&&x.period===c.period), ab=DB.tchAbsences.find(a=>a.personId===c.absentTeacherId&&on(a,c.date,c.period));
+    const o={id:own?own.id:'cov_'+c.date+'_'+c.sectionId+'_'+c.period,absenceId:ab?ab.id:null,date:c.date,absentTeacherId:c.absentTeacherId,day:c.day,period:c.period,sectionId:c.sectionId,subjectId:c.subjectId,substituteId:c.substituteId};
+    if(c.n) o.n=c.n; else if(own&&own.sample&&own.substituteId===c.substituteId) o.sample=true; return o; }); }
 const CN_REGS=SAMPLE.attendanceRegisters.filter(r=>r.date<=TODAY&&DB.attendance[r.date+'|'+r.sectionId]);
 function connectPupils(){ const S=SAMPLE, may=new Set(S.guardianships.filter(g=>{ const p=S.guardians.find(x=>x.id===g.guardianId);
     return !!(p&&p.username&&S.accounts.some(a=>a.personId===p.id&&a.state==='active')); }).map(g=>g.studentId));
@@ -9158,7 +9381,9 @@ function connectPupils(){ const S=SAMPLE, may=new Set(S.guardianships.filter(g=>
 function connectSame(a,b){ return a.date===b.date&&a.sectionId===b.sectionId&&a.studentId===b.studentId; }
 function connectApply(){ const was=DB.connect, own=r=>CN_REGS.find(x=>x.date===r.date&&x.sectionId===r.sectionId).marks[r.studentId], put=(r,m)=>{ DB.attendance[r.date+'|'+r.sectionId][r.studentId]=m; };
   was.forEach(r=>put(r,own(r)));
-  const mine=DB.currentUser?Q.teacherClasses(me().id).map(c=>c.id):[]; DB.connect=connectRead(SAMPLE.meta.version,CN_REGS,connectPupils()).filter(r=>mine.includes(r.sectionId));
+  connectMine(); // 2026-12-25 COVER (T-4). Was: none
+  const mine=DB.currentUser?Q.teacherClasses(me().id).map(c=>c.id):[]; DB.connect=connectRead(SAMPLE.meta.version,CN_REGS,connectPupils())
+    .filter(r=>mine.includes(r.sectionId)||(!!DB.currentUser&&Q.coversOn(me().id,r.date).some(c=>c.sectionId===r.sectionId))); // 2026-12-25 COVER (T-6): the section he covers on that day too. Was: his own sections alone
   DB.connect.forEach(r=>{ put(r,r.mark); r.here=was.some(x=>x.here&&connectSame(x,r)&&x.mark===r.mark); }); }
 function connectNote(date,sectionId,ids,mark){ const all=connectPupils(), reg=CN_REGS.find(r=>r.date===date&&r.sectionId===sectionId), mine=reg?ids.filter(id=>all.includes(id)&&reg.marks[id]):[];
   if(!connectOn()||!mine.length) return false;
@@ -9170,9 +9395,20 @@ function connectFoot(sec){ if(!DB.connect.some(r=>r.sectionId===sec.id)) return 
   const g=kitGenderOf(SAMPLE,me().id), ar=DB.lang==='ar', who=connectPupils().map(id=>Q.stu(id)).filter(s=>s.classId===sec.id).map(s=>ar?personName(s):'\u2068'+personName(s)+'\u2069').join(ar?' ول':' and ');
   return `<div class="card-pad cn-line"><span>${esc(t('cnLine',g).replace('{n}',()=>who))}</span><button type="button" class="btn btn-ghost btn-sm" data-fk="cn:clear" onclick="connectAsk()">${t('cnClear')}</button></div>`; }
 function connectAsk(){ openModal(t('cnClear'),`<p id="cnAskP">${esc(t('cnAsk',kitGenderOf(SAMPLE,me().id)))}</p><div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button><button class="btn btn-danger" onclick="connectDo()">${t('cnClear')}</button></div>`,'cnAskP'); }
-function connectDo(){ const ok=connectWipe(); connectApply(); closeModal(); if(ok) toast(t('cnDone'),'info'); }
+/* keptAcks: what this browser keeps of his confirmations, never one that stands for the session alone (nothing can be kept). w: what one week of «جدولي» holds of the two (wkKept): its line speaks
+   of that week alone, never of a confirmation, or a record, of another one */
+function keptAcks(){ return connectOn()&&DB.currentUser?connectAcks(SAMPLE,{teacher:me().id}):[]; }
+function connectKeptLine(w){ const {moved,acked}=w||{moved:STAFF_MOVED,acked:!!keptAcks().length}; if(!moved&&!acked) return '';
+  return `<div class="cn-line"><span>${esc(t(!acked?'covKeptLine':moved?'covBothLine':'covAckLine'))}</span><button type="button" class="btn btn-ghost btn-sm" data-fk="cn:clear" onclick="connectAsk()">${t('cnClear')}</button></div>`; }
+function connectDo(){ const ok=connectWipe(); if(ok) Object.keys(ACK_HERE).forEach(k=>{ delete ACK_HERE[k]; }); connectApply(); closeModal(); if(ok) toast(t('cnDone'),'info'); } // 2026-12-25 COVER: the session's confirmations go too. Was: the entry alone
 function connectBusy(){ return !!MODAL||drawerAbove()||!!DB.ui.sbOpen||!!DB.ui.acctMenu||writingOn(); }
-function connectSeen(){ if(!connectOn()||!DB.currentUser) return; const was=JSON.stringify(DB.connect); connectApply(); if(JSON.stringify(DB.connect)!==was&&!connectBusy()) render(); }
+function connectState(){ return JSON.stringify([STAFF_MOVED,DB.connect,DB.tchAbsences,DB.tchCoverage,DB.tchDuty,DB.tchOff,DB.tchAcks]); }
+/* what the week of the signed-in teacher holds, in one order: his absences, the lessons he gives or takes, his duties. The others' rows are left out: they leave the page with the first record kept
+   for anybody, and nothing of his has moved then (COVER's strict review) */
+function connectWeek(){ const u=me().id; return JSON.stringify([DB.tchAbsences.filter(a=>a.personId===u).map(a=>[a.from,a.to,a.scope==='periods'?a.periods.join():''].join('|')).sort(),
+  DB.tchCoverage.filter(r=>r.absentTeacherId===u||r.substituteId===u).map(r=>[r.date,r.sectionId,r.period,r.absentTeacherId,r.substituteId,r.n||0].join('|')).sort(),dutyOwn().map(d=>[d.date,d.time,d.place,d.n||0].join('|')).sort()]); }
+function connectSeen(){ if(!connectOn()||!DB.currentUser) return; const was=connectState(), had=covDue().map(covKey), week=connectWeek(); connectApply(); if(connectState()===was) return;
+  if(!connectBusy()) render(); const news=covDue().some(r=>!had.includes(covKey(r))); if(news||connectWeek()!==week) toast(t(news?'covNews':'covMoved'),'info',6000); } // 2026-12-25 COVER (T-1, T-4). Was: the marks alone, and nothing said
 window.addEventListener('storage',e=>{ if(e.key===CONNECT_KEY||e.key===null) connectSeen(); });
 window.addEventListener('pageshow',e=>{ if(e.persisted) connectSeen(); });
 function restoreLang(){ const l=readLang(); if(!l) return;
@@ -9291,6 +9527,7 @@ const ICONS={
      gradebook's current-weight toggle, which drew U+25B4 and U+25BE. Was: none */
   plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
   chevronDown:'<path d="m6 9 6 6 6-6"/>',
+  eye:'<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>', // 2026-12-25 COVER: a duty's notice, the school menu's own icon of «المناوبة والإشراف». Was: none
   /* 2026-12-23 FE stage 2 (the stage 1 image review): info is the parent's Lucide "info" (parent.html ICONS, byte for byte), drawn by the
      refusal page alone (feRefused). Was: none (icon('info') fell back to the warning triangle; no other call named it) */
   info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
@@ -10150,7 +10387,7 @@ function messagesView(role,u){
 function notifPriority(n){
   if(n.type==='due') return n.date<TODAY?'urgent':'important';
   if(n.type==='tosubmit') return 'urgent';
-  if(n.type==='ann'||n.type==='assign'||n.type==='unassign'||n.type==='coverage') return 'important';
+  if(n.type==='ann'||n.type==='assign'||n.type==='unassign'||n.type==='coverage'||n.type==='coverOff'||n.type==='duty'||n.type==='dutyOff') return 'important'; // 2026-12-25 COVER (T-2): the three after coverage. Was: up to coverage
   return 'info'; // grade, comment, roster
 }
 
@@ -10187,9 +10424,9 @@ function ntfAfterDraw(){
 function notificationsView(u){
   const list=Q.notifications(u.id);
   ntfArrive(u,list);
-  const isNew=n=>NTF.ids.has(n.id);
+  const isNew=n=>n.wait?!n.read:NTF.ids.has(n.id); // 2026-12-25 COVER (COV-D38): a cover waits for «اطّلعت», on this page too. Was: NTF.ids alone
   const allSmp=smpAll(list); // 2026-11-13 teacher pass P8 coordinator (DECISIONS-P8 §4; owner: a heading chip only for a list whose rows are ALL sample). Backend: none — per-device view.
-  const nIcon={due:icon('clock',{size:15}),grade:icon('percent',{size:15}),comment:icon('message',{size:15}),ann:icon('megaphone',{size:15}),tosubmit:icon('pencil',{size:15}),assign:icon('building',{size:15}),unassign:icon('building',{size:15}),roster:icon('users',{size:15}),coverage:icon('swap',{size:15})};
+  const nIcon={due:icon('clock',{size:15}),grade:icon('percent',{size:15}),comment:icon('message',{size:15}),ann:icon('megaphone',{size:15}),tosubmit:icon('pencil',{size:15}),assign:icon('building',{size:15}),unassign:icon('building',{size:15}),roster:icon('users',{size:15}),coverage:icon('swap',{size:15}),coverOff:icon('swap',{size:15}),duty:icon('eye',{size:15}),dutyOff:icon('eye',{size:15})}; // 2026-12-25 COVER (T-2): the last three. Was: up to coverage
   const groups={urgent:[],important:[],info:[]};
   list.forEach(n=>groups[notifPriority(n)].push(n));
   /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-31) — the priority heads copy student.html's: an icon and the word, no
@@ -10211,17 +10448,17 @@ function notificationsView(u){
     /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-08) — a row that opens something is a keyboard button: role=button,
        tabindex 0, Enter and Space do what a tap does (its own click), and a chevron after its text says it leads on. A row that
        opens nothing stays plain text. Backend: none — per-device view. */
-    const go=!!(n.link||n.cov||n.route), btn=go?` role="button" tabindex="0" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}"`:'';
+    const go=!!(n.link||n.cov||n.route||n.open), btn=go?` role="button" tabindex="0" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}"`:'';
     /* 2026-11-13 teacher pass P9 (DECISIONS-P9 §7.3; REPORT-P8 §10) — an unread row is spoken as unread: a visually hidden
        «غير مقروء» (ntfUnread) beside the dot, outside the title (b), the chips and the small lines, so the card's text
        is unchanged. Backend: none — presentational. */
-    return `<div class="notif ${isNew(n)?'unread':''}"${btn} ${n.link?`onclick="openAssignment('${n.link}')" style="cursor:pointer"`:n.cov?`onclick="ntfCoverOpen('${n.cov.sectionId}',${n.cov.period},'${n.cov.date}')" style="cursor:pointer"`:n.route?`onclick="setView('${n.route}')" style="cursor:pointer"`:''}>
+    return `<div class="notif ${isNew(n)?'unread':''}${n.wait&&!n.read?' notif-w':''}"${btn} ${n.link?`onclick="openAssignment('${n.link}')" style="cursor:pointer"`:n.cov?`onclick="ntfCoverOpen('${n.cov.sectionId}',${n.cov.period},'${n.cov.date}')" style="cursor:pointer"`:n.route?`onclick="setView('${n.route}')" style="cursor:pointer"`:n.open?`onclick="wkOpen('${n.open}','wkc_${n.key.replace(/\|/g,'_')}')" style="cursor:pointer"`:''}>
       <span class="ni">${nIcon[n.type]}</span>
       <div style="flex:1;min-width:0"><b style="font-size:.92rem">${esc(nTitle(n))}</b>
         ${sub?`<span class="chip subj-ink subj-ink-t" style="--c:${sub.color};background:color-mix(in srgb,${sub.color} 13%,var(--surface));color:${sub.color};font-size:.66rem;margin-inline-start:.3rem">${esc(subjectName(sub))}</span>`:''}
         ${!allSmp&&n.sample?`<span class="chip mchip-sample" style="margin-inline-start:.3rem">${DB.lang==='ar'?'بيانات تجريبية':'Sample'}</span>`:''}
-        <div class="small muted">${n.cov||(n.type==='tosubmit'&&n.studentId!=null)?nBody(n,true):esc(nBody(n))}</div><div class="tiny faint num">${D(n.date)}</div></div>
-      ${isNew(n)?`<span class="unread-dot"></span><span class="vh">${t('ntfUnread')}</span>`:''}${go?`<span class="notif-go" aria-hidden="true">${chevronInline()}</span>`:''}</div>`;
+        <div class="small muted">${n.open?covNoteBody(n):n.cov||(n.type==='tosubmit'&&n.studentId!=null)?nBody(n,true):esc(nBody(n))}</div><div class="tiny faint num">${D(n.date)}</div></div>
+      ${isNew(n)?`<span class="unread-dot"></span><span class="vh">${t('ntfUnread')}</span>`:''}${go?`<span class="notif-go" aria-hidden="true">${chevronInline()}</span>`:''}</div>${n.wait&&!n.read?`<div class="notif-ack"><button type="button" class="btn btn-primary btn-sm" data-fk="ack:${n.key}" aria-label="${esc(t('covAck'))}: ${esc(covName(n.row))}" onclick="covAckPress('${n.key}')">${t('covAck')}</button></div>`:''}`;
   };
   const section=(key)=>{
     const g=groups[key]; if(!g.length)return '';
@@ -10239,13 +10476,13 @@ function notificationsView(u){
      ', and ', and it shows when the list holds at least one of them; «school’s» takes the file's typographic apostrophe.
      2026-11-14 teacher pass P10 (DECISIONS-P10 §1): the last sentence says what the connected platform does (was «لا يصل شيء مباشرةً قبل ربط المنصة
      …» / "Nothing arrives live until the platform is connected …"). */
-  const lk=new Set(list.map(n=>n.type)), leadAr=[lk.has('tosubmit')&&'تسليمات الطلبة التي تنتظر تصحيحك',lk.has('coverage')&&'تكليفك بتغطية حصة'].filter(Boolean),
-    leadEn=[lk.has('tosubmit')&&'student work waiting for your marking',lk.has('coverage')&&'lessons you have been asked to cover'].filter(Boolean);
+  const lk=new Set(list.map(n=>n.type)), leadAr=[lk.has('tosubmit')&&'تسليمات الطلبة التي تنتظر تصحيحك',(lk.has('coverage')||lk.has('coverOff'))&&'تكليفك بتغطية حصة',(lk.has('duty')||lk.has('dutyOff'))&&'مناوبتك وإشرافك'].filter(Boolean), // 2026-12-25 COVER (T-2): what was taken off, and the duties. Was: the first two kinds
+    leadEn=[lk.has('tosubmit')&&'student work waiting for your marking',(lk.has('coverage')||lk.has('coverOff'))&&'lessons you have been asked to cover',(lk.has('duty')||lk.has('dutyOff'))&&'your duties'].filter(Boolean);
   const head=`<div class="page-head" style="display:flex;align-items:flex-end;justify-content:space-between"><div><h1>${t('notifications')}</h1>
       <p class="muted">${DB.lang==='ar'?'مرتّبة حسب الأولوية':'Sorted by priority'}</p></div>
     ${list.length?`<div class="head-actions ntf-head-act">${allSmp?smpChip():''}<button class="btn btn-ghost btn-sm" data-fk="ntf:all" onclick="A.markAllRead()">${t('markAllRead')}</button></div>`:''}</div>
     ${leadAr.length?`<p class="tiny muted" style="margin:-.5rem 0 1rem;line-height:1.6">${DB.lang==='ar'?`تُبنى هذه الإشعارات من سجلات المدرسة التجريبية: ${leadAr.join('، و')}. في المنصة المتصلة تصلك هنا إشعاراتك الفعلية.`:`These notifications come from the school’s sample records: ${leadEn.join(', and ')}. On the connected platform your real notifications arrive here.`}</p>`:''}
-    ${list.length?`${section('urgent')}${section('important')}${section('info')}`:`<div class="card"><div class="empty"><span class="ic">${icon('bell',{size:34})}</span>${t('noNotifications')}</div></div>`}`;
+    ${list.length?`${section('urgent')}${section('important')}${section('info')}`:`<div class="card"><div class="empty"><span class="ic">${icon('bell',{size:34})}</span>${t('noNotifications')}</div></div>`}${list.some(n=>n.n||n.type==='coverOff'||n.type==='dutyOff')?`<div class="card cov-kept">${connectKeptLine().replace('cn-line','cn-line card-pad')}</div>`:''}`; // 2026-12-25 COVER: where a row was recorded in this browser, what was taken off him too (the sample's own has the number 0), the line that says so. Was: none
   return head;
 }
 
@@ -10758,13 +10995,13 @@ const APP={
   get heroSub(){ return t('heroSub'); },
   get loginLead(){ return t('heroLead'); },
   get points(){ return [[icon('pencil',{size:18}),t('heroPt1')],[icon('calendar',{size:18}),t('heroPt2')],[icon('chart',{size:18}),t('heroPt3')]]; },
-  nav:[['dashboard','dashboard'],['myClasses','building'],['subjects','book'],['coursework','clipboard'],['takeAtt','calendar'],['messages','message'],['notifications','bell'],['reports','chart']],
+  nav:[['dashboard','dashboard'],['myWeek','clock'],['myClasses','building'],['subjects','book'],['coursework','clipboard'],['takeAtt','calendar'],['messages','message'],['notifications','bell'],['reports','chart']],
   navGroups:[
-    {label:'navTeaching',items:['dashboard','takeAtt','coursework']},
+    {label:'navTeaching',items:['dashboard','myWeek','takeAtt','coursework']}, // 2026-12-25 COVER (DECISIONS-COVER §7, T-3; owner: a new page «جدولي» in the menu). Was: without myWeek, here, in nav and in navLabel
     {label:'navClasses',items:['myClasses','subjects','reports']},
     {label:'navComms',items:['messages','notifications']},
   ],
-  navLabel:{dashboard:'home',myClasses:'myClasses',subjects:'curriculumMaterials',coursework:'courseworkGrading',takeAtt:'takeAtt',messages:'messages',notifications:'notifications',reports:'reports',studentsOverview:'studentSheet',
+  navLabel:{dashboard:'home',myWeek:'myWeek',myClasses:'myClasses',subjects:'curriculumMaterials',coursework:'courseworkGrading',takeAtt:'takeAtt',messages:'messages',notifications:'notifications',reports:'reports',studentsOverview:'studentSheet',
     feDept:'feNavMine',feDeptSubject:'feNavSubject',feDeptVisits:'feNavVisits',feDeptReport:'feNavReport', // 2026-12-23 FE stage 2 (Appendix C §2.2): a head's four pages, named in the menu, the tab's title and «العودة إلى …». Was: the nine above
     feEvalEnter:'feEvalNav',feMyEval:'feEvalNav'}, // 2026-12-24 FE stage 3: an evaluation a head opens, and every teacher's own
   // 2026-11-12 teacher pass P4 (DECISIONS-P4 §5.3): navLabel.studentsOverview names the student sheet in every «العودة إلى …» (the gradebook and Messages opened from it) — not a sidebar entry. Backend: none — per-device view.
@@ -10895,6 +11132,99 @@ function tchNowStrip(tt,q){
   }
   return `<div class="tts${next?'':' tts-solo'}">${now}${next}</div>`;
 }
+/* ---- 2026-12-25 COVER (DECISIONS-COVER §7; the owner's message of 2026-12-25): the substitute's alert, the notices of covers and duties, «جدولي» ----
+   • covDue: the covers he takes from today on that he has not confirmed, by day and period. The sample's own cover of a lesson that is over raises no alert (it was
+     given); one that the school records in the demo does, over or not: the owner's "It stays until he presses «اطّلعت»". covGone: what was taken off him, unconfirmed.
+   • covFacts: one cover or one taken off, in words: the class and the subject; the date and the hours; the room and in whose place. One form for the alert, the notices and a
+     button's spoken name (covName).
+   • covNotes: the notices of what stands from today on (Q.notifications). A cover, or one taken off, waits: it is unread, and the bell counts it, until he presses «اطّلعت» (wait; COV-D38; the
+     owner: "It stays until he presses «اطّلعت». The same in «الإشعارات» and the bell"). A duty is read when the notifications page was opened since (DB.tchRead), when he confirmed it, or when it is
+     the sample's own: no count of the sample moves. The rows carry no name, only ids; covNoteBody builds the line when it is drawn.
+   • covAckPress: «اطّلعت»: the focus goes to the next row's button, else to the page's heading (in «جدولي»: to the lesson's box).
+   Was: none. Backend: the covers and duties of the caller (GET /me/week, GET /me/duties); the alert is this portal's own drawing of them */
+function covDue(){ const u=me(); return u?Q.myCovers(u.id).filter(r=>!DB.tchAcks.includes(covKey(r))&&(!!r.n||!covOver(r))):[]; }
+function covGone(){ return DB.tchOff.filter(o=>o.what==='cov'&&o.date>=TODAY&&!DB.tchAcks.includes(connectKey('off',o))).sort(covOrder); }
+function covHours(a,b){ return t('covFromTo').replace('{a}',()=>clockParts(a).p===clockParts(b).p?clockParts(a).hm:clockText(a)).replace('{b}',()=>clockText(b)); } // morning or evening said once when both share it, as in the rows (clockRange)
+function covFacts(r){ const m=(DB.periodMin||[])[r.period]||[0,0], ab=Q.tch(r.absentTeacherId), sep=DB.lang==='ar'?'، ':' · ';
+  return {what:`${esc(clsLabel((Q.cls(r.sectionId)||{}).name))} · ${esc(subjectName(Q.sub(r.subjectId)))}`,
+    when:`<span class="num">${D(r.date,true)}</span>${DB.lang==='ar'?'، ':', '}<span class="num">${covHours(m[0],m[1])}</span>`,
+    where:`${esc(roomLabel(r.sectionId,r.day,r.period))}${sep}${t('tcovFor')} <bdi>${esc(ab?personName(ab):'—')}</bdi>`}; }
+function covName(r){ return joinBi([secShort(Q.cls(r.sectionId)),subjectName(Q.sub(r.subjectId)),D(r.date,true),`${t('tdPeriod')} ${N(r.period+1)}`]); }
+function dutyWords(d){ const P=SAMPLE.policy.duty, nm=x=>x?(DB.lang==='ar'?x.name:x.nameEn):'—', x=P.times.find(y=>y.id===d.time);
+  return {place:nm(P.places.find(y=>y.id===d.place)),time:nm(x),kind:t(d.kind==='duty'?'dutyW':'dutySupW'),a:x.startMin,b:x.endMin}; }
+function covNotes(uid){ const cu=DB.currentUser; if(!cu||cu.id!==uid) return []; const read=k=>DB.tchRead.includes(uid+'|'+k)||DB.tchAcks.includes(k);
+  const at=id=>{ const d=SAMPLE.dutyAssignments.find(x=>x.id===id); return d?d.recordedAt.slice(0,10):TODAY; };
+  const row=(type,key,x,o)=>Object.assign({id:key,key,read:read(key),type,date:TODAY,open:x.date,row:x,n:x.n||0},o);
+  const waits=k=>({wait:true,read:DB.tchAcks.includes(k)});
+  const mine=Q.myCovers(uid).filter(r=>r.n).map(r=>row('coverage',covKey(r),r,{titleK:'covAlOne',...waits(covKey(r))}))
+    .concat(DB.tchOff.filter(o=>o.date>=TODAY).map(o=>o.what==='cov'?row('coverOff',connectKey('off',o),o,{titleK:'covOffOne',...waits(connectKey('off',o))}):row('dutyOff',connectKey('off',o),o,{titleK:o.kind==='duty'?'dutyOffW':'dutyOffSupW'})),
+      Q.myDuties(uid).filter(d=>d.n&&d.date>=TODAY).map(d=>row('duty',connectKey('duty',d),d,{titleK:d.kind==='duty'?'dutyW':'dutySupW'}))).sort((a,b)=>b.n-a.n);
+  return mine.concat(Q.myDuties(uid).filter(d=>!d.n&&d.date>=TODAY).map(d=>row('duty',connectKey('duty',d),d,{titleK:d.kind==='duty'?'dutyW':'dutySupW',read:true,sample:true,date:at('dt_'+uid+'_'+d.date+'_'+d.time)}))); }
+function covRead(uid){ DB.tchRead=[...new Set(DB.tchRead.concat(covNotes(uid).map(n=>uid+'|'+n.key)))]; }
+function covNoteBody(n){ if(n.type==='coverage'||n.type==='coverOff'){ const f=covFacts(n.row); return `${f.what}<br>${f.when}<br>${f.where}`; }
+  const w=dutyWords(n.row); return `${esc(w.place)}${midDot()}${esc(w.time)}<br><span class="num">${D(n.row.date,true)}</span>${DB.lang==='ar'?'، ':', '}<span class="num">${covHours(w.a,w.b)}</span>`; }
+function covAckPress(key){ const next=()=>{ const f=[...document.querySelectorAll('.cov-al [data-fk^="ack:"],.notif-ack [data-fk^="ack:"]')].find(drawerVis); if(f) f.focus({preventScroll:true}); else drawerArrive(); }, home=DB.view!=='myWeek';
+  const r=A.ackAssigned(key); if(!r.ok) return; render(); if(home) next(); else wkFocus('wkc_'+key.replace(/\|/g,'_')); toast(t(connectOn()&&r.kept?'covAckKept':'covAckHere'),'info',4500); }
+function covAlert(){ const due=covDue(), gone=covGone(); if(!due.length&&!gone.length) return '';
+  const li=(r,key,off)=>{ const f=covFacts(r), nm=esc(covName(r)); return `<li><div class="cov-al-t"><b>${f.what}</b><span>${f.when}${!off&&covOver(r)?` <span class="cov-al-o">${t('covOver')}</span>`:''}</span><span>${f.where}</span></div>
+      <div class="cov-al-a"><button type="button" class="btn ${off?'btn-ghost':'btn-primary'}" data-fk="ack:${key}" aria-label="${esc(t('covAck'))}: ${nm}" onclick="covAckPress('${key}')">${icon('check',{size:15})} ${t('covAck')}</button>${off?''
+        :`<button type="button" class="btn btn-ghost" data-fk="week:${key}" aria-label="${esc(t('covSeeWeek'))}: ${nm}" onclick="wkOpen('${r.date}','wkc_${key.replace(/\|/g,'_')}')">${t('covSeeWeek')} ${chevronInline()}</button>`}</div></li>`; };
+  const part=(id,L,one,many,key,off)=>L.length?`<section aria-labelledby="${id}"><h2 id="${id}">${icon('swap',{size:18})} <span>${L.length>1?`${t(many)}: <span class="num">${N(L.length)}</span>`:t(one)}</span></h2><ul>${L.map(r=>li(r,key(r),off)).join('')}</ul></section>`:'';
+  return `<div class="card cov-al">${part('covAlH',due,'covAlOne','covAlMany',covKey,false)}${part('covOffH',gone,'covOffOne','covOffMany',o=>connectKey('off',o),true)}${connectKeptLine().replace('cn-line','cn-line card-pad')}</div>`; }
+/* ---- «جدولي» (T-3): one table for everybody, by day and period; where the page is narrow (a phone) the same table shows one day at a time, chosen by five buttons, so a screen
+   reader and the keyboard meet one form. The week shown and the day chosen are DB.ui.wkSun and DB.ui.wkDay (in the history entry, NAV_UI): a tap on the menu opens this week, the browser's
+   back the week that was left; wkOpen opens a day from the alert or a notice (WK_DEEP), with the focus on its box. The weeks are the school year's own (wkBounds).
+   The register and the lesson of a cover open from its box on the lesson's day alone, by the same two functions as its card on the home. Backend: GET /me/week (Q.myWeek) */
+let WK_DEEP=false;
+function wkSun(date){ return addDays(date,-kitWeekday(date)); }
+function wkBounds(){ const S=SAMPLE, y=S.terms.find(x=>x.id===S.districts[0].currentTermId).academicYear, a=S.terms.filter(x=>x.academicYear===y&&x.start).map(x=>x.start).sort()[0]; return [wkSun(a),wkSun(kitTermEnd(S))]; }
+function wkNow(){ const [a,b]=wkBounds(), s=wkSun(kitWeekday(TODAY)>4?addDays(TODAY,2):TODAY); return s<a?a:s>b?b:s; } // on a Friday or a Saturday the week that comes
+function wkGo(n){ const [a,b]=wkBounds(), s=n?addDays(DB.ui.wkSun,7*n):wkNow(); if(s<a||s>b) return; DB.ui.wkSun=s; DB.ui.wkDay=null; render(); msgSay(wkRange(s)); }
+function wkPick(d){ DB.ui.wkDay=d; render(); }
+function wkFocus(id){ const e=document.getElementById(id); if(!e||!drawerVis(e)) return false; e.setAttribute('tabindex','-1'); e.addEventListener('blur',()=>e.removeAttribute('tabindex'),{once:true}); e.focus({preventScroll:true}); e.scrollIntoView({block:'center'}); return true; }
+function wkOpen(date,id){ pairOnce(); DB.ui.wkSun=wkSun(date); DB.ui.wkDay=date; WK_DEEP=true; setView('myWeek'); window.scrollTo(0,0); if(id) wkFocus(id); }
+function wkRange(s){ const e=addDays(s,4), d=x=>N(+x.slice(8,10)); return `${t('wkWeek')}: ${s.slice(0,7)===e.slice(0,7)?rangeBi(d(s),D(e)):s.slice(0,4)===e.slice(0,4)?rangeBi(`${d(s)} ${(DB.lang==='ar'?AR_MONTHS:EN_MONTHS)[+s.slice(5,7)-1]}`,D(e)):rangeBi(D(s),D(e))}`; }
+/* what stands in this week that the school recorded in this browser, or that he confirmed: the line about the school's portal is drawn there alone. Was: under every week once anything was recorded */
+function wkKept(a,b){ const u=me().id, on=x=>x.date>=a&&x.date<=b, own=(A,C)=>JSON.stringify([A.filter(x=>x.personId===u&&x.from<=b&&a<=x.to).map(x=>[x.from,x.to,x.scope==='periods'?x.periods.join():''].join('|')).sort(),
+  C.filter(r=>on(r)&&(r.absentTeacherId===u||r.substituteId===u)).map(r=>[r.date,r.sectionId,r.period,r.absentTeacherId,r.substituteId||'',r.n||0].join('|')).sort()]);
+  return {moved:own(STAFF_OWN.abs,STAFF_OWN.cov)!==own(DB.tchAbsences,DB.tchCoverage)||DB.tchOff.some(on)||dutyOwn().some(d=>d.n&&on(d)),acked:keptAcks().some(k=>on({date:k.replace(/^off\|/,'').split('|')[1]}))}; }
+function wkBox(d,p){ const g=kitGenderOf(SAMPLE,me().id), c=p.cover, l=p.lesson, sec=x=>`<b>${esc(secShort(Q.cls(x.sectionId)))}</b><span>${esc(subjectName(Q.sub(x.subjectId)))}</span>`;
+  let h='';
+  if(c){ const r=Q.coversOn(me().id,d.date).find(x=>x.id===c.id), nm=esc(covName(r)), ab=Q.tch(c.absentTeacherId), k=coverPlanWeek(r), L=k&&d.date===TODAY?Q.lesson(k.w.unitId,k.w.li):null;
+    h+=`<div class="wk-b wk-cv" id="wkc_${c.key.replace(/\|/g,'_')}" role="group" aria-label="${esc(t('subMark',g))}: ${nm}"><span class="wk-tag">${t('subMark',g)}</span>${sec(c)}<span>${esc(c.room)}</span><span>${t('tcovFor')} <bdi>${esc(ab?personName(ab):'—')}</bdi></span>
+      ${c.acked||(d.date<TODAY)?'':`<button type="button" class="btn btn-primary btn-sm" data-fk="ack:${c.key}" aria-label="${esc(t('covAck'))}: ${nm}" onclick="covAckPress('${c.key}')">${t('covAck')}</button>`}${d.date===TODAY?`<button type="button" class="btn btn-ghost btn-sm" data-fk="wk:att:${c.key}" aria-label="${esc(attLinkLbl(c.sectionId))}: ${nm}" onclick="attOpen('${c.sectionId}')">${attLinkLbl(c.sectionId)}</button>${L?`<button type="button" class="btn btn-ghost btn-sm" data-fk="wk:les:${c.key}" aria-label="${esc(t('tdOpenLesson'))}: ${nm}" onclick="${L.cover?`covOpen('${c.id}')`:`goDeepLesson('${c.subjectId}','${L.unitId}',${L.li})`}">${t('tdOpenLesson')}</button>`:''}`:''}</div>`; }
+  if(l){ const by=l.substituteId?Q.tch(l.substituteId):null; h+=l.absent?`<div class="wk-b wk-ab"><span class="wk-tag">${t('wkAbsent',g)}</span>${sec(l)}<span>${by?`${t('tcovBy')} <bdi>${esc(personName(by))}</bdi>`:covNone(d.date,p.period-1)}</span></div>`
+    :`<div class="wk-b">${sec(l)}<span>${esc(l.room)}</span></div>`; }
+  return h||`<span class="wk-free">${t('wkFree')}</span>`; }
+function tchWeek(tt){
+  if(RENDERED_VIEW!=='myWeek'&&!NAV.back&&!WK_DEEP){ DB.ui.wkSun=null; DB.ui.wkDay=null; } WK_DEEP=false;
+  const [first,last]=wkBounds(), sun=DB.ui.wkSun&&DB.ui.wkSun>=first&&DB.ui.wkSun<=last?DB.ui.wkSun:wkNow(), W=Q.myWeek(tt.id,sun), ar=DB.lang==='ar'; DB.ui.wkSun=sun;
+  const day=(W.find(d=>d.date===DB.ui.wkDay)||W.find(d=>d.date===TODAY)||W.find(d=>!d.shut)||W[0]).day, dn=ar?AR_DAYS:EN_DAYS, mn=ar?AR_MONTHS:EN_MONTHS;
+  const nCov=d=>d.periods.filter(p=>p.cover).length, short=d=>`${N(+d.date.slice(8,10))} ${mn[+d.date.slice(5,7)-1]}`;
+  const btn=d=>{ const c=nCov(d), u=d.duties.length, more=[c?`${t('wkCovN')}: ${N(c)}`:'',u?`${t('wkDutyN')}: ${N(u)}`:''].filter(Boolean);
+    return `<button type="button" class="wk-day${d.day===day?' on':''}" aria-pressed="${d.day===day}" data-fk="wk:day:${d.day}" onclick="wkPick('${d.date}')"><span>${dn[d.day]}</span><span class="num">${N(+d.date.slice(8,10))}${d.date===TODAY?`${ar?'، ':', '}${t('wkToday')}`:''}</span>${more.length?`<i class="wk-dot" aria-hidden="true"></i><span class="vh">${more.join(ar?'، ':', ')}</span>`:''}</button>`; };
+  const P=SAMPLE.policy.duty.times, at=id=>P.find(x=>x.id===id), duty=(d,id)=>d.duties.filter(x=>x.time===id).map(x=>{ const w=dutyWords(x), nm=esc(joinBi([w.place,w.time,D(x.date,true)]));
+    return `<div class="wk-b wk-dt" id="wkc_${x.key.replace(/\|/g,'_')}" role="group" aria-label="${w.kind}: ${nm}"><span class="wk-tag">${w.kind}</span><b>${esc(w.place)}</b>${x.acked||x.date<TODAY?'':`<button type="button" class="btn btn-ghost btn-sm" data-fk="ack:${x.key}" aria-label="${esc(t('covAck'))}: ${nm}" onclick="covAckPress('${x.key}')">${t('covAck')}</button>`}</div>`; }).join('');
+  const times=['morning','dismissal'].filter(id=>W.some(d=>d.duties.some(x=>x.time===id)));
+  const th=(l,a,b)=>`<th scope="row">${l}<small class="num">${clockRange(a,b)}</small></th>`, wT=id=>ar?at(id).name:at(id).nameEn;
+  const rows=[]; if(times.includes('morning')) rows.push({c:'wk-br',h:th(esc(wT('morning')),at('morning').startMin,at('morning').endMin),b:d=>duty(d,'morning')});
+  SAMPLE.periods.forEach((x,i)=>{ rows.push({c:'',h:th(`${t('tdPeriod')} <span class="num">${N(x.ord+1)}</span>`,x.startMin,x.endMin),b:d=>wkBox(d,d.periods[i])});
+    if(x.endMin===at('break').startMin) rows.push({c:'wk-br',h:th(esc(wT('break')),at('break').startMin,at('break').endMin),b:d=>duty(d,'break')}); });
+  if(times.includes('dismissal')) rows.push({c:'wk-br',h:th(esc(wT('dismissal')),at('dismissal').startMin,at('dismissal').endMin),b:d=>duty(d,'dismissal')});
+  if(W.some(d=>d.clubs.length)) rows.push({c:`wk-br wk-cl ${W.filter(d=>d.clubs.length).map(d=>'k'+d.day).join(' ')}`,h:`<th scope="row">${t('wkClubs')}</th>`,b:d=>d.clubs.map(x=>`<div class="wk-b"><b>${esc(ar?x.name:x.nameEn||x.name)}</b><span>${esc(ar?x.place:x.placeEn||x.place)}</span><span class="num">${clockRange(x.start,x.end)}</span></div>`).join('')}); // the clubs he supervises, after the lessons, each with its own hours (COV-D21). Was: none
+  const shut=d=>`<td class="wk-c d${d.day} wk-shut" rowspan="${rows.length}">${d.shut==='holiday'?`${t('wkHoliday')}<small>${esc(ar?d.holiday.name:d.holiday.nameEn||d.holiday.name)}</small>`:t('wkTermOver')}</td>`;
+  const step=(n,k,ic,off)=>`<button type="button" class="btn btn-ghost btn-sm" data-fk="wk:${k}"${off?' disabled':''} onclick="wkGo(${n})">${n<0?`${backInline()} `:''}${t(ic)}${n>0?` ${chevronInline()}`:''}</button>`;
+  const some=W.some(d=>nCov(d)||d.duties.length), later=W.some(d=>d.date>TODAY&&nCov(d)), kept=connectKeptLine(wkKept(sun,addDays(sun,4)));
+  return `<div class="page-head"><div><h1>${t('myWeek')}</h1><p class="muted"><span class="num">${wkRange(sun)}</span></p></div>
+    <div class="head-actions wk-nav" role="group" aria-label="${esc(t('wkWeek'))}">${step(-1,'prev','wkPrev',addDays(sun,-7)<first)}${sun!==wkNow()?step(0,'this','wkThis'):''}${step(1,'next','wkNext',addDays(sun,7)>last)}</div></div>
+  <div class="wk"><div class="wk-in" data-day="${day}">
+    <div class="wk-days" role="group" aria-label="${esc(t('wkDays'))}">${W.map(btn).join('')}</div>${some?`<p class="wk-key" aria-hidden="true"><i class="wk-dot"></i>${t('wkKey')}</p>`:''}
+    <div class="card"><table class="wk-t"><caption class="vh">${t('wkCaption')}</caption>
+      <thead><tr><th scope="col">${t('wkTime')}</th>${W.map(d=>`<th scope="col" class="wk-c d${d.day}${d.date===TODAY?' on':''}">${dn[d.day]} <span class="num">${short(d)}</span>${d.date===TODAY?`<small>${t('wkToday')}</small>`:''}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map((r,i)=>`<tr${r.c?` class="${r.c}"`:''}>${r.h}${W.map(d=>d.shut?(i?'':shut(d)):`<td class="wk-c d${d.day}">${r.b(d)}</td>`).join('')}</tr>`).join('')}</tbody></table>${kept?kept.replace('cn-line','cn-line card-pad'):''}</div>
+    ${some||later?`<p class="wk-note">${some?t('wkOnly'):''}${later?` ${t('wkThatDay')}`:''}</p>`:''}
+  </div></div>`;
+}
 /* 2026-11-11 teacher pass P3 (DECISIONS-P3 §3, §7; T-14, T-71) — the «للتصحيح» figure, shared by the «اليوم» strip and the
    marking lists' header: «واجبات: ‹n›، امتحانات: ‹m›» ('Homework: n · Exams: m'), each count an unbreakable phrase (.nw), so
    a narrow line breaks only between the two. Backend: none — per-device view. */
@@ -10987,7 +11317,7 @@ function tchDashboard(tt){
   const absToday=isPreview?[]:Q.myAbsences(tt.id).filter(a=>a.from<=TODAY&&TODAY<=a.to);
   const absLine=x=>{ const p=x.period-1, ab=absToday.find(a=>a.scope!=='periods'||(a.periods||[]).includes(p)); if(!ab) return '';
     const r=ab.rows.find(r=>r.date===TODAY&&r.sectionId===x.cls.id&&r.period===p);
-    return `<div class="td-note">${t('tcovAbsent')} · ${r&&r.substituteId?`${t('tcovBy')} <bdi>${esc(tName(r.substituteId))}</bdi>`:t('tcovPending')}</div>`; };
+    return `<div class="td-note">${t('tcovAbsent')} · ${r&&r.substituteId?`${t('tcovBy')} <bdi>${esc(tName(r.substituteId))}</bdi>`:covNone(TODAY,p)}</div>`; };
   /* P3: the state of a card against the app clock — Q.teacherDayNow's cur → 'now', next → 'next', a lesson already over →
      'done' (folded), else 'later' (no chip); a lesson in a recorded absence's periods is never cur / next */
   const curK=q.cur?q.cur.sectionId+'|'+q.cur.period:'', nxtK=q.next?q.next.sectionId+'|'+q.next.period:'';
@@ -11094,7 +11424,7 @@ function tchDashboard(tt){
   const absFull=q.state==='absent';
   const absCard=()=>{ const ab=absToday.find(a=>a.scope!=='periods')||null, rows=ab?ab.rows.filter(r=>r.date===TODAY):[], sep=DB.lang==='ar'?'، ':' · '; // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): no em dash; 2026-12-11 PO1 (DECISIONS-PO1 §17 PO1-D14 widened; T-71 with Q264): «،» in Arabic, where a digit touches the separator; « · » in English. Was: DB.lang==='ar'?' — ':' · '
     const li=today.map(x=>{ const r=rows.find(r=>r.sectionId===x.cls.id&&r.period===x.period-1);
-      return `<li><span class="td-abs-p"><span class="num">${t('tdPeriod')} ${N(x.period)}</span>${sep}${esc(secShort(x.cls))}:</span> ${r&&r.substituteId?`<bdi>${esc(tName(r.substituteId))}</bdi>`:`<span class="td-chip td-st">${t('tcovPending')}</span>`}</li>`; }).join('');
+      return `<li><span class="td-abs-p"><span class="num">${t('tdPeriod')} ${N(x.period)}</span>${sep}${esc(secShort(x.cls))}:</span> ${r&&r.substituteId?`<bdi>${esc(tName(r.substituteId))}</bdi>`:`<span class="td-chip td-st">${covNone(TODAY,x.period-1)}</span>`}</li>`; }).join('');
     return `<article class="td-card td-abs" aria-labelledby="tdAbsH">
       <div class="td-card-h"><span class="sic" aria-hidden="true">${icon('calendar',{size:18})}</span>
         <div style="flex:1;min-width:0"><b id="tdAbsH">${t('tdAbsentFull')}</b></div>${(ab&&ab.sample)||rows.some(r=>r.sample)?sampleChip:''}</div>
@@ -11123,10 +11453,10 @@ function tchDashboard(tt){
   const covWhen=r=>`<span class="tcov-when num"><b>${t('tdPeriod')} ${N(r.period+1)}</b><small>${clockOf(DB.periodTimes[r.period])}</small></span>`; // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a), PO1-D1): Was: N(DB.periodTimes[r.period])
   const covWhat=(r,small)=>`<span class="tcov-what"><b>${esc(secShort(Q.cls(r.sectionId)))} · ${esc(subjectName(Q.sub(r.subjectId)))}</b>${small?`<small class="num">${small}</small>`:''}</span>`;
   /* a one-day absence states its date once, in its own heading; a longer one dates each period */
-  const absRow=(r,multi)=>`<li class="tcov-row">${covWhen(r)}${covWhat(r,multi?D(r.date,true):'')}<span class="tcov-st">${r.substituteId?`${t('tcovBy')} <bdi>${esc(tName(r.substituteId))}</bdi>`:`<span class="chip tcov-chip">${t('tcovPending')}</span>`}</span></li>`;
+  const absRow=(r,multi)=>`<li class="tcov-row">${covWhen(r)}${covWhat(r,multi?D(r.date,true):'')}<span class="tcov-st">${r.substituteId?`${t('tcovBy')} <bdi>${esc(tName(r.substituteId))}</bdi>`:`<span class="chip tcov-chip">${covNone(r.date,r.period)}</span>`}</span></li>`;
   const covRow=r=>`<li class="tcov-row">${covWhen(r)}${covWhat(r,`${D(r.date,true)}${DB.lang==='ar'?'، ':' · '}${esc(roomLabel(r.sectionId,r.day,r.period))}`)}<span class="tcov-st">${t('tcovFor')} <bdi>${esc(tName(r.absentTeacherId))}</bdi></span></li>`; // 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): no em dash; 2026-12-11 PO1 (DECISIONS-PO1 §17 PO1-D14 widened; T-71 with Q264): «،» in Arabic, where a digit touches the separator; « · » in English. Was: DB.lang==='ar'?' — ':' · '
   const absItem=a=>`<li class="tcov-ab"><div class="tcov-ab-h"><b class="num">${covRange(a.from,a.to)}</b>
-      <span class="chip tcov-chip">${t(RSN[a.reason]||'absReasonOther')}</span>
+      ${a.reason===''?'':`<span class="chip tcov-chip">${t(RSN[a.reason]||'absReasonOther')}</span>`}
       <span class="chip tcov-chip">${a.scope==='periods'?`${t('absScopePeriods')} (${joinBi((a.periods||[]).map(p=>N(p+1)))})`:t('absScopeFull')}</span>
       ${a.note?`<span class="small muted"><bdi>${esc(a.note)}</bdi></span>`:''}</div>
     ${a.rows.length?`<ul class="tcov-rows">${a.rows.map(r=>absRow(r,a.from!==a.to)).join('')}</ul>`:''}</li>`;
@@ -11165,19 +11495,23 @@ function tchDashboard(tt){
   /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-24; owner Q358 (a), PO4-D3 point 2): the head's full-size newAssignment button draws
      icon('plus') at size 15 before its words, the school's full-size form and the size of the icon on the button beside it. Was:
      the text glyph U+FF0B */
+  /* 2026-12-25 COVER (DECISIONS-COVER §7, T-1, T-4; owner: "A full alert at the top of his home page"): covAlert stands first under the greeting, and while it stands «اطّلعت» is the home's main
+     action (the head's button gives its fill away); with no alert, the line of what this browser keeps stands under the lessons. With nothing recorded the home is what it was. Was: neither */
+  const covAl=covAlert(), covLine=connectKeptLine();
   return `
   <div class="page-head">
     <div><h1>${greeting()}${DB.lang==='ar'?'، ':', '}${esc(firstName(personName(tt)))}</h1>
       <p class="muted">${D(TODAY,true)}${DB.lang==='ar'?'، ':' · '}${esc(subjectName(Q.sub(tt.subjectId)))} · ${esc(tx(DB.currentTerm))}</p></div>
     <div class="head-actions">
-      <button class="btn btn-primary" onclick="modalNewAssignment()">${icon('plus',{size:15})} ${t('newAssignment')}</button>
+      <button class="btn ${covAl?'btn-ghost':'btn-primary'}" onclick="modalNewAssignment()">${icon('plus',{size:15})} ${t('newAssignment')}</button>
       <button class="btn btn-ghost" onclick="modalNewAnnouncement()">${icon('megaphone',{size:15})} ${t('newAnnouncement')}</button>
     </div>
   </div>
+  ${covAl}
   ${absFull?`<div class="td-wrap">${absCard()}</div>`:tchNowStrip(tt,q)}
   ${tchTodayStrip(tt)}
   ${isPreview&&!absFull?`<div class="td-empty">${t('tdNoToday')} · ${todayLbl} · ${t('tdNextPreview')} ${dayName(0)}</div>`:''}
-  ${lessons}
+  ${lessons}${!covAl&&covLine?`<div class="card cov-kept">${covLine.replace('cn-line','cn-line card-pad')}</div>`:''}
   ${tchFollowBlock(tt)}
   <div class="card card-pad" style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem">
     <h3 style="margin:0">${t('tdGradingSec')}</h3>
@@ -13134,6 +13468,7 @@ const FE_DLG={
         <div class="date-echo" id="fe_v_date_echo" aria-live="polite">${dateEchoTxt(v.date)}</div>`,'fe_v_date_echo')
       +feField('fe_v_teacher',t('teacher'),'',()=>`<select id="fe_v_teacher" onchange="feVisitTeacher(this.value)">${feDeptOthers().map(x=>opt(x.id,x.id===v.teacherId,personName(x))).join('')}</select>`)
       +feField('fe_v_section',t('attSection'),e.sectionId,a=>`<select id="fe_v_section"${a} onchange="feVisitIn('sectionId',this.value)">${secs.map(id=>opt(id,id===v.sectionId,clsLabel(Q.cls(id).name))).join('')}</select>`)
+      +feField('fe_v_period',t('tdPeriod'),e.period,a=>`<select id="fe_v_period"${a} onchange="feVisitIn('period',this.value)">${opt('',v.period==='',t('feVisitPick'))}${SAMPLE.periods.map(x=>opt(x.ord,String(x.ord)===v.period,feVisitWhen(x.ord+1))).join('')}</select>`)
       +feField('fe_v_notes',t('feVisitNotes'),e.notes,a=>`<textarea id="fe_v_notes" dir="auto"${a} oninput="feVisitIn('notes',this.value)">${esc(v.notes)}</textarea>`)}; },
   /* 2026-12-24 FE stage 3 (Appendix C §2.8 evalSend, T3-2): the evaluation sent: what the demo records, and the step it goes to */
   evalSend:id=>{ const e=Q.feEval(id).eval, g=x=>kitGenderOf(SAMPLE,x);
@@ -13158,8 +13493,10 @@ function feDlgBody(c){ const btns=`<button class="btn btn-ghost" onclick="closeM
    own block: the last press's time, place, control and whether it was on one of these, and when a finger last left the screen. Backend: none: per-device view.
    2026-12-24 FE stage 3 (the fresh review, W4): a key too. Enter or the space bar held down, or pressed again within half a second of the press
    that opened a question or a page, falls on what that press drew (the question's «إلغاء» shut it unread, and a held key opened and shut it
-   again and again), so it does nothing; any other key, or a later press, ends it. Was: every key's press went through */
-function feOwn(e){ return !!(e&&e.closest&&(e.closest('[data-fe-page],[data-fe-refused],.fe-note')||(MODAL&&MODAL.fe&&e.closest('.modal-bg')))); }
+   again and again), so it does nothing; any other key, or a later press, ends it. Was: every key's press went through
+   2026-12-25 COVER (DECISIONS-COVER COV-D37; the fresh reading of the teacher's pages, 5): «اطّلعت» is one of these. Its press takes its row away, so the next cover's «اطّلعت» stood under the same finger, and had the focus:
+   a double tap confirmed two covers and a held Enter all of them, unread. Was: not one of these */
+function feOwn(e){ return !!(e&&e.closest&&(e.closest('[data-fe-page],[data-fe-refused],.fe-note,[data-fk^="ack:"]')||(MODAL&&MODAL.fe&&e.closest('.modal-bg')))); }
 { let last=null, lifted=null, key=null, down=null;
   window.addEventListener('touchend',e=>{ lifted=e.timeStamp; },{capture:true,passive:true});
   window.addEventListener('keydown',e=>{ const k=key;
@@ -13180,7 +13517,7 @@ function feDlgOff(kind){ if(kind==='visitNew'&&DB.ui.feVisit) DB.ui.feVisit=null
 /* a form's field: its label, its control (ctl is given the refused state's attributes) and, when refused, the line under it */
 function feField(id,label,err,ctl,desc){ const by=[desc,err?id+'_err':''].filter(Boolean).join(' ');
   return `<div class="field"><label for="${id}">${label}</label>${ctl((by?` aria-describedby="${by}"`:'')+(err?' aria-invalid="true"':''))}${err?feErr(id,err):''}</div>`; }
-function feErr(id,k){ return `<p class="fe-err" id="${id}_err">${icon('alert',{size:14})}<span>${t(k).replace('{s}',D(feVisitFrom())).replace('{e}',D(TODAY))}</span></p>`; }
+function feErr(id,k){ return `<p class="fe-err" id="${id}_err">${icon('alert',{size:14})}<span>${t(k,kitGenderOf(SAMPLE,me().id)).replace('{s}',D(feVisitFrom())).replace('{e}',D(TODAY))}</span></p>`; }
 
 /* ---- T2-4 «قسمي»: the department's tasks (its other three pages) and its other teachers, each with their sections and the head's visits.
    2026-12-24 FE stage 3 (T3-5): and with the step their evaluation is at and the button that enters it, or opens it once entered ---- */
@@ -13220,7 +13557,7 @@ function feSubjectPage(){
 }
 function feGrade(v){ return v!=null?`<span class="chip chip-gray num">${pct2(v)}</span> <span class="chip chip-gray">${Q.gradeWord(v)}</span>`:feSym(); }
 
-/* ---- T2-6 «الزيارات الصفّية»: the head's recorded visits, newest first: the teacher, the day, the section and the notes; a sample visit and one
+/* ---- T2-6 «الزيارات الصفّية»: the head's recorded visits, newest first: the teacher, the day, the section, the lesson (COV-D20) and the notes; a sample visit and one
    recorded in this session each carry the portal's own marker. T2-7: its form (FE_DLG.visitNew) ---- */
 function feVisitsPage(){
   if(!feCan('feDeptVisits')) return feRefused('feDeptVisits');
@@ -13229,20 +13566,21 @@ function feVisitsPage(){
     ${pageHead(t('feNavVisits'),null,any?`<button class="btn btn-primary" data-fk="fe:visit:new" onclick="feVisitOpen()">${icon('plus',{size:16})} ${t('feVisitNew')}</button>`:'')}
     ${any?'':`<p class="fe-line fe-note-top">${t('feDeptAlone')}</p>`}
     <div class="card fe-card">${rows.length?`<div class="fe-list">${rows.map(v=>`<div class="fe-row">${feWho(v.teacherId)}<div class="fe-row-m"><div class="fe-row-h"><h2 class="fe-row-t"><bdi>${esc(personName(Q.tch(v.teacherId)))}</bdi></h2>${v.sample?smpChip():`<span class="chip mchip-sample">${t('bcNotSent')}</span>`}</div>
-          <span class="fe-row-s"><span>${D(v.date,true)}</span><span>${esc(clsLabel(Q.cls(v.sectionId).name))}</span></span>
+          <span class="fe-row-s"><span>${D(v.date,true)}</span><span>${esc(clsLabel(Q.cls(v.sectionId).name))}</span><span class="num">${feVisitWhen(v.period)}</span></span>
           <p class="fe-row-n tw-own"${ownAt(v.notes)}>${esc(v.notes)}</p></div></div>`).join('')}</div>`
       :emptyState(t('feNoVisits'),icon('clipboard',{size:34}))}</div></div>`;
 }
 /* the form's draft (DB.ui.feVisit: this sign-in's, never in a history entry): today, the department's first other teacher and their first
    section; a draft kept by a back is opened again as it was */
 function feVisitOpen(){ if(!feCan('feDeptVisits')||!feDeptOthers().length) return; const d=DB.ui.feVisit;
-  if(!d||d.sess!==NAV.sid){ const tid=feDeptOthers()[0].id; DB.ui.feVisit={sess:NAV.sid,v:{date:TODAY,teacherId:tid,sectionId:feTaught(tid,feHeadSub())[0]||'',notes:''},err:null}; } else d.err=null;
+  if(!d||d.sess!==NAV.sid){ const tid=feDeptOthers()[0].id; DB.ui.feVisit={sess:NAV.sid,v:{date:TODAY,teacherId:tid,sectionId:feTaught(tid,feHeadSub())[0]||'',period:'',notes:''},err:null}; } else d.err=null;
   feDlg('visitNew'); }
 function feVisitIn(k,val){ const d=DB.ui.feVisit; if(d) d.v[k]=val; }
+function feVisitWhen(p){ const x=SAMPLE.periods.find(y=>y.ord===p-1); return `${t('tdPeriod')} ${N(p)}${DB.lang==='ar'?'، ':', '}${x?clockRange(x.startMin,x.endMin):''}`; } // «الحصة ٢، ٨:٢٠ – ٩:١٠ ص» (COV-D20)
 function feVisitTeacher(id){ const d=DB.ui.feVisit; if(!d) return; const L=feTaught(id,feHeadSub()); d.v.teacherId=id; if(!L.includes(d.v.sectionId)) d.v.sectionId=L[0]||''; render(); }
-function feVisitSave(){ const d=DB.ui.feVisit; if(!d) return; const r=A.feAddClassVisit(d.v.teacherId,{date:d.v.date,sectionId:d.v.sectionId,notes:d.v.notes});
+function feVisitSave(){ const d=DB.ui.feVisit; if(!d) return; const r=A.feAddClassVisit(d.v.teacherId,{date:d.v.date,sectionId:d.v.sectionId,period:d.v.period===''?null:+d.v.period,notes:d.v.notes});
   if(!r||r.reason!=='invalid') return; d.err=r.fields; render();
-  const el=document.getElementById({date:'fe_v_date',sectionId:'fe_v_section',notes:'fe_v_notes'}[['date','sectionId','notes'].find(k=>r.fields[k])]); if(el) el.focus(); }
+  const el=document.getElementById({date:'fe_v_date',sectionId:'fe_v_section',period:'fe_v_period',notes:'fe_v_notes'}[['date','sectionId','period','notes'].find(k=>r.fields[k])]); if(el) el.focus(); }
 
 /* ---- T2-8 «التقرير السنوي للقسم»: the year's results by section (the figures of the portal's own reads), the teachers' competence (2026-12-24 FE stage 3, T3-6:
    each one's approved grade, or the step the evaluation is at; feCompetence), and the head's opinion, one text saved in this session. The typed text is DB.ui.feRep only while it differs
@@ -13381,6 +13719,7 @@ function teacherPortal(){
     case 'notifications':return notificationsView(tt);
     case 'announcements':return tchAnnouncements(tt);
     case 'assignment':return tchAssignment(tt);
+    case 'myWeek':return tchWeek(tt); // 2026-12-25 COVER (T-3): «جدولي». Was: none
     case 'coverLesson':return tchCoverLesson(tt); // 2026-11-12 teacher pass P6 (DECISIONS-P6 §3; owner): the cover lesson page (covOpen). Backend: none — per-device view.
     /* 2026-12-23 FE stage 2 (Appendix C T2-4 to T2-8): a head of department's pages (§fe; each refuses anyone else). Was: none */
     case 'feDept':return feDeptPage();
