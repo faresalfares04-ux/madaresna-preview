@@ -175,7 +175,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .sb-user .x:hover{background:var(--gray-soft);color:var(--ink)}
 .main{display:flex;flex-direction:column;min-width:0}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:.8rem;padding:.85rem 1.6rem;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.burger{display:none;font-size:1.3rem;width:40px;height:40px;border-radius:10px}
+.burger{display:none;width:40px;height:40px;border-radius:10px}
 .topbar-title{flex:1;font-weight:800;font-family:var(--dis);font-size:1.05rem}
 .topbar-actions{display:flex;align-items:center;gap:.5rem;margin-inline-start:auto}
 .acct{position:relative}
@@ -215,7 +215,6 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 /* 2026-10-22 session D part D3 (DECISIONS-D3 §2 + §6): the quieter sample tag on a chip (the «مراجعة البلاغات» rows) — the
    .sampleband recipe at the chip's own size, 4.76:1 light / 6.92:1 dark */
 .chip-sample{background:var(--surface);color:var(--muted);border:0;font-weight:600}
-.chip-red{background:var(--red-soft);color:var(--red)}
 .stat{display:flex;align-items:center;gap:.9rem;padding:1.1rem 1.2rem}
 .stat .si{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex-shrink:0}
 .stat .sv{font-family:var(--dis);font-size:1.6rem;font-weight:800;line-height:1}
@@ -621,7 +620,7 @@ button.dan-row:hover{background:var(--surface-2)}
 .shell:has(.chatx) .content{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .chatx{flex:1 1 auto;min-height:0;height:auto}
 /* flex/grid items default to min-height:auto — without these, overflow-y:auto never scrolls */
-.chatx>*,.chatx .chat,.chatx .msg-col{min-height:0}
+.chatx>*,.chatx .chat{min-height:0}
 .chatx .chat-body{min-height:0;overscroll-behavior:contain}
 .cv-empty{margin:auto;font-size:.86rem}
 /* persistent honesty notices — neutral dashed, NOT navy, NOT alarm */
@@ -699,7 +698,6 @@ html[dir="ltr"] .tw-own{text-align:left}
 :is(input,textarea)[dir="auto"]{direction:inherit;unicode-bidi:plaintext}
 html[dir="rtl"] :is(input,textarea)[dir="auto"]{text-align:right}
 html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
-.cvx-dot{flex-shrink:0;min-width:1.3rem;height:1.3rem;padding:0 .35rem;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:var(--on-brand);border-radius:999px;font-size:.72rem;font-weight:700} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand. Was: color:#fff */
 /* thread head: always-visible back + recipient + role + which-school chip */
 .cvx-head{flex-wrap:wrap;gap:.55rem .7rem}
 /* .cvx-back was EMITTED twice (the standalone thread + the mobile pane back) but never
@@ -1044,7 +1042,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 @media(max-width:760px){
   .shell:has(.chatx-open) .topbar{display:none}
   .shell:has(.chatx-open) .content{padding:0}
-  .shell:has(.chatx-open) .page-head,.shell:has(.chatx-open) .crumbs{display:none}
+  .shell:has(.chatx-open) .page-head{display:none}
   .shell.has-btab:has(.chatx-open) .btab{display:none}
   .shell:has(.chatx-open) .content>.cv-notice{margin:0;border-radius:0;border-inline-width:0}
   /* at full bleed a banner's rounded corners hang off the screen edge, so the top
@@ -1748,7 +1746,7 @@ const T = {
   dByType:{ar:'الأداء بحسب نوع المدرسة',en:'Performance by school type'},
   dTrend:{ar:'اتجاه أداء المنطقة',en:'District performance trend'},
   /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); A-30; §13 DI2-D5): a line chart's name — its card's heading, then its first and last points
-     (the figure as pct2 draws it, the month as the axis names it): «اتجاه أداء المنطقة: من ٧٤٫٠٠٪ في يناير إلى ٧٨٫٠٠٪ في يونيو». Was: none
+     (the figure as pct2 draws it, the month as the axis names it): «اتجاه أداء المنطقة: من ٧٣٫٦٨٪ في يناير إلى ٧٦٫٤١٪ في يونيو». Was: none
      (role="img" with no name). */
   dChartName:{ar:'{t}: من {a} في {la} إلى {b} في {lb}',en:'{t}: from {a} in {la} to {b} in {lb}'},
   dSubjects:{ar:'أداء المواد على مستوى المنطقة',en:'District-wide subject performance'},
@@ -1763,7 +1761,6 @@ const T = {
   /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.4; Q266 (a), PO1-D10): dOfSchools removed (freed: the weakest-subject insight's line draws
      countNoun(w,'ofSchools'), DI-3). Was: «من المدارس» / 'schools' */
   dAvg:{ar:'المتوسط',en:'Average'}, // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §8.2; Q267 (a)): the label before a colon («المتوسط: ٧٠٫٤٤٪» / "Average: 70.44%"), DI1's Q202 (a) form beside it. Was: {ar:'متوسط',en:'avg'}, the figure after a space
-  dReview:{ar:'مراجعة',en:'Review'},
   dMagOf:{ar:'من',en:'of'},
   dMagSchools:{ar:'المدارس',en:'schools'}, // 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.4; Q266 (a), PO1-D10): DI-2, the tile's label written as a heading under «‹w› من ‹y›» (DI1's stat cards' form); English kept. Was: ar 'مدارس'
   dMagBelowAvg:{ar:'دون المتوسط',en:'below avg'},
@@ -1798,7 +1795,6 @@ const T = {
   dConcernAttn:{ar:'حضور دون عتبة المتابعة',en:'Attendance below follow-up threshold'},
   dConcernPerf:{ar:'أداء دون عتبة المتابعة',en:'Performance below follow-up threshold'},
   dNoSchools:{ar:'لا توجد مدارس مطابقة لهذه التصفية.',en:'No schools match this filter.'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (g); owner Q205 (a); A-13): the demonstrative agrees with «التصفية». Was: «لهذا التصفية» (en unchanged)
-  dRank:{ar:'الترتيب',en:'Rank'},
   dOfN:{ar:'من',en:'of'},
 
   /* analysis (التحليل) */
@@ -1932,7 +1928,6 @@ const T = {
   msgGrpSchools:{ar:'إدارات المدارس',en:'School administrations'},
   msgGrpDistrict:{ar:'حسابات المنطقة التعليمية',en:'District accounts'},
   msgGrpEmpty:{ar:'لا حسابات أخرى في هذه النسخة التجريبية.',en:'No other accounts in this demo.'},
-  msgTeacherOf:{ar:'معلّم',en:'Teacher of'},
   /* 2026-11-09 session F part F5 (DECISIONS-F5 §3.4): the reason a recipient is not messageable yet — the student's wording */
   /* 2026-12-11 PO1 (DECISIONS-PO1 §4; later-yet §2.2 row 24, §2.3; Q265 (a)): the owner's words, byte-identical in the five portals; the
      notice msgNoLoginNotice reads «‹الاسم› · لم يُفعَّل الحساب» / "‹name› · Account not activated". Was: «لم يُفعَّل الحساب بعد» / "Account
@@ -1941,7 +1936,6 @@ const T = {
   /* 2026-10-22 session D part D3 (DECISIONS-D3 §6, the D1 gender rule): the feminine role word — drvRole(role, g) on
      «مراجعة البلاغات» reads «معلّمة» for a woman contact (ct1, ct3); t(k, g) falls back to ar for a man or no gender */
   msgRoleTeacher:{ar:'معلّم',arF:'معلّمة',en:'Teacher'},
-  msgStartWith:{ar:'ابدأ محادثة مع',en:'Start a conversation with'},
   newMessage:{ar:'رسالة جديدة',en:'New message'},
   msgActions:{ar:'خيارات الرسالة',en:'Message options'},
   msgEdit:{ar:'تعديل',en:'Edit'},
@@ -2061,7 +2055,6 @@ const T = {
   drvNone:{ar:'لا توجد بلاغات',en:'No reports'},
   rpRoleStudent:{ar:'طالب',en:'Student'},
   rpRoleParent:{ar:'ولي أمر',en:'Guardian'},
-  dcNoConv:{ar:'لا محادثات',en:'No conversations'},
   dcBack:{ar:'رجوع',en:'Back'},
   dcSend:{ar:'إرسال',en:'Send'},
   dcTypeMessage:{ar:'اكتب رسالة رسمية…',en:'Write an official message…'},
@@ -2087,7 +2080,6 @@ const T = {
   dcStageAll:{ar:'كل المراحل',en:'All stages'},
   dcConvsN:{ar:'المحادثات',en:'Conversations'}, // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 5 (b), §13 DI1-D2; owner Q200 (a), "with the drafts as written"; B-9): a label before the number («المحادثات: ٣» / "Conversations: 3"). Was: «محادثة» / "conversations" after it
   dcGroupBySchool:{ar:'حسب المدرسة',en:'By school'},
-  dcGroupFeed:{ar:'التدفّق الزمني',en:'Recent feed'},
   dcSelectConv:{ar:'اختر محادثة من القائمة لعرضها',en:'Select a conversation from the list to view it'},
   dcNoConvs:{ar:'لا محادثات مطابقة',en:'No matching conversations'},
   /* circulars & correspondence (التعميمات والمراسلات) */
@@ -2108,7 +2100,6 @@ const T = {
   dcScopePrimary:{ar:'جميع المدارس الابتدائية',en:'All primary schools'},
   dcScopeIntermediate:{ar:'جميع المدارس المتوسطة',en:'All intermediate schools'},
   dcScopeSecondary:{ar:'جميع المدارس الثانوية',en:'All secondary schools'},
-  dcTargets:{ar:'المستهدفون',en:'Targets'},
   dcNoDirectives:{ar:'لا تعميمات صادرة',en:'No issued circulars'},
   dcCompose:{ar:'إصدار تعميم / نشر إشعار',en:'Issue a circular / publish a notice'},
   dcTitleL:{ar:'العنوان',en:'Title'}, // 2026-12-24 PO5 (A-26): the field's visible label. Was: dcTitlePh, its placeholder
@@ -2404,9 +2395,10 @@ const T = {
   feCpActs:{ar:'الإجراءات',en:'Actions'},
   feCpSes:{ar:'هذه الجلسة فقط',en:'This session only'},
   feCpAdd:{ar:'إضافة الرأي الفني',en:'Add the technical opinion'},
-  feCpAddAsk:{ar:'إضافة رأيك الفني إلى تقييم {n}؟ تُسجّله النسخة التجريبية في هذه الجلسة فقط؛ الخطوة التالية: {s}.',en:'Add your technical opinion to {n}’s evaluation? The demo records it in this session only; next step: {s}.'},
+  /* 2026-12-25 (DECISIONS-PRINCIPAL PR-S13; owner, 2026-12-25 «ولا يمكن تعديله بعد الإرسال»): the question before an opinion or an evaluation is sent says that it cannot be changed after. Was: the two lines without it */
+  feCpAddAsk:{ar:'إضافة رأيك الفني إلى تقييم {n}؟ تُسجّله النسخة التجريبية في هذه الجلسة فقط، ولا يمكن تعديله بعد الإرسال. الخطوة التالية: {s}.',en:'Add your technical opinion to {n}’s evaluation? The demo records it in this session only. It cannot be changed after it is sent. Next step: {s}.'},
   feCpAdded:{ar:'تمت إضافة الرأي الفني في هذه الجلسة فقط؛ في المنصة المتصلة يصل التقييم إلى {s}.',en:'Technical opinion added in this session only; on the connected platform the evaluation goes on to {s}.'},
-  feCpSendAsk:{ar:'إرسال تقييم {n}؟ تُسجّله النسخة التجريبية مُدخلًا في هذه الجلسة فقط؛ الاعتماد خطوة منفصلة.',en:'Send {n}’s evaluation? The demo records it as entered, in this session only; approving is a separate step.'},
+  feCpSendAsk:{ar:'إرسال تقييم {n}؟ تُسجّله النسخة التجريبية مُدخلًا في هذه الجلسة فقط، ولا يمكن تعديله بعد الإرسال. الاعتماد خطوة منفصلة.',en:'Send {n}’s evaluation? The demo records it as entered, in this session only. It cannot be changed after it is sent. Approving is a separate step.'},
   feCpOk:{ar:'اعتماد التقييم',en:'Approve the evaluation'},
   feCpOkAsk:{ar:'اعتماد تقدير {n} لهذا العام ({g})؟ تُسجّله النسخة التجريبية معتمدًا ونهائيًا، في هذه الجلسة فقط.',en:'Approve {n}’s grade for this year ({g})? The demo records it as approved and final, in this session only.'},
   feCpOkDone:{ar:'تم اعتماد تقييم {n} في هذه الجلسة فقط؛ في المنصة المتصلة يظهر التقدير النهائي في حساب {n}.',en:'{n}’s evaluation approved in this session only; on the connected platform the final grade shows in {n}’s account.'},
@@ -2488,10 +2480,10 @@ function D(iso,withDay){
 }
 /* ===== §sample data — written by tools/sample.mjs from data/sample.json; never edit by hand =========
    ONE frozen set of plain sample records, byte-identical in all five portals (gate: tools/blocks.mjs 'sample').
-   part E3 · source md5 e4b7e38b · 1681 records · meta.clock.today 2026-06-14 · nowMin 575 */
+   part E3 · source md5 2e406c3a · 1681 records · meta.clock.today 2026-06-14 · nowMin 575 */
 const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "meta":{"version":"E3","lineage":"seed","clock":{"today":"2026-06-14","nowMin":575,"tz":"Asia/Kuwait","schoolDays":[0,1,2,3,4]},"demoPassword":"1234","demoSchoolId":"sch_fayhaa"},
-"policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2},"duty":{"places":[{"id":"gate","name":"البوابة الرئيسية","nameEn":"Main gate"},{"id":"yard","name":"الساحة","nameEn":"Yard"},{"id":"corridors","name":"الممرات","nameEn":"Corridors"},{"id":"canteen","name":"المقصف","nameEn":"Canteen"}],"times":[{"id":"morning","name":"قبل طابور الصباح","nameEn":"Before the morning line","kind":"duty","startMin":430,"endMin":450},{"id":"break","name":"الفسحة","nameEn":"Break","kind":"supervision","startMin":600,"endMin":620},{"id":"dismissal","name":"الانصراف","nameEn":"Dismissal","kind":"duty","startMin":770,"endMin":790}]}},
+"policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2},"duty":{"places":[{"id":"gate","name":"البوابة الرئيسية","nameEn":"Main gate"},{"id":"yard","name":"الساحة","nameEn":"Yard"},{"id":"corridors","name":"الممرات","nameEn":"Corridors"},{"id":"canteen","name":"المقصف","nameEn":"Canteen"}],"more":[{"id":"prayer","name":"المصلّى","nameEn":"Prayer hall"},{"id":"theatre","name":"المسرح","nameEn":"Theatre"},{"id":"labs","name":"المختبرات","nameEn":"Laboratories"},{"id":"library","name":"المكتبة","nameEn":"Library"},{"id":"field","name":"الملعب","nameEn":"Sports field"},{"id":"buses","name":"مواقف الحافلات","nameEn":"Bus parking"}],"times":[{"id":"morning","name":"قبل طابور الصباح","nameEn":"Before the morning line","startMin":430,"endMin":450},{"id":"break","name":"الفرصة","nameEn":"Break","startMin":600,"endMin":620},{"id":"dismissal","name":"الانصراف","nameEn":"Dismissal","startMin":770,"endMin":790}]}},
 "config":{"subjectColors":{"sub_ar":"#047857","sub_math":"#1D4ED8","sub_sci":"#0F766E","sub_en":"#7C3AED","sub_isl":"#B45309","sub_soc":"#BE123C","spare":["#4338CA","#0E7490"]}},
 "districts":[
 {"id":"dst_capital","name":"منطقة الجون التعليمية","nameEn":"Al-Joun Educational District","academicYear":"2025/2026","currentTermId":"trm_2025-26_2"}
@@ -3604,18 +3596,18 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"lv_t5_2026-06-15","personId":"t5","type":"sick","from":"2026-06-15","to":"2026-06-15","note":"","status":"rejected","source":"teacher","submittedAt":"2026-06-08T10:30","decidedById":"ad1","decidedAt":"2026-06-09T09:00","decisionNote":"يلزم تقرير طبي","absenceId":null,"sample":true}
 ],
 "dutyAssignments":[
-{"id":"dt_t1_2026-06-14_break","personId":"t1","date":"2026-06-14","place":"yard","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t1_2026-06-15_dismissal","personId":"t1","date":"2026-06-15","place":"gate","time":"dismissal","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t1_2026-06-17_morning","personId":"t1","date":"2026-06-17","place":"gate","time":"morning","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t2_2026-06-14_dismissal","personId":"t2","date":"2026-06-14","place":"gate","time":"dismissal","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t2_2026-06-15_break","personId":"t2","date":"2026-06-15","place":"corridors","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t5_2026-06-16_morning","personId":"t5","date":"2026-06-16","place":"gate","time":"morning","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t4_2026-06-17_break","personId":"t4","date":"2026-06-17","place":"canteen","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true}
+{"id":"dt_t1_2026-06-14_break","personId":"t1","date":"2026-06-14","place":"yard","time":"break","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t1_2026-06-15_dismissal","personId":"t1","date":"2026-06-15","place":"gate","time":"dismissal","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t1_2026-06-17_morning","personId":"t1","date":"2026-06-17","place":"gate","time":"morning","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t2_2026-06-14_dismissal","personId":"t2","date":"2026-06-14","place":"gate","time":"dismissal","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t2_2026-06-15_break","personId":"t2","date":"2026-06-15","place":"corridors","time":"break","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t5_2026-06-16_morning","personId":"t5","date":"2026-06-16","place":"gate","time":"morning","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t4_2026-06-17_break","personId":"t4","date":"2026-06-17","place":"canteen","time":"break","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true}
 ],
 "meetingMinutes":[
 {"id":"mn_2026-06-08_heads","title":"متابعة خطط الفصل الدراسي الثاني","date":"2026-06-08","kind":"heads","attendeeIds":["stf_emp1","stf_ad1","stf_t1"],"agenda":["مراجعة نسب إنجاز المنهج حتى الأسبوع الثامن","خطة معالجة الضعف في اللغة العربية","جاهزية المختبر للفصل الثاني"],"body":"استُعرضت نسب الإنجاز لكل قسم، واتُّفق على رفع خطة معالجة للغة العربية خلال أسبوع. كُلّف رئيس قسم الرياضيات بمتابعة جدول الحصص الناقصة، وأُقرّ عقد اجتماع متابعة بعد أسبوعين.","recordedById":"ad1","recordedAt":"2026-06-08T13:20","sample":true},
-{"id":"mn_2026-06-10_teachers","title":"الاستعداد للاختبارات النهائية","date":"2026-06-10","kind":"teachers","attendeeIds":["stf_emp1","stf_ad1","stf_t1","stf_t2","stf_t3","stf_t4","stf_t5"],"agenda":["تسليم جداول المراجعة النهائية","ضوابط رصد الدرجات في الموعد","تنظيم المناوبة أثناء فترة الاختبارات"],"body":"ذُكّر المعلّمون بمواعيد رصد الدرجات، وطُلب تسليم جداول المراجعة قبل نهاية الأسبوع. نوقشت تغطية الحصص أثناء الاختبارات وأُحيلت إلى جدول المناوبة.","recordedById":"ad1","recordedAt":"2026-06-10T12:05","sample":true},
-{"id":"mn_2026-06-11_heads","title":"مراجعة التغطية والمناوبة","date":"2026-06-11","kind":"heads","attendeeIds":["stf_ad1","stf_t1"],"agenda":["توزيع المناوبة للأسبوع القادم","حالات الغياب وتغطيتها"],"body":"روجع توزيع المناوبة وطُلب مراعاة تخفيف العبء على من تكرّرت مناوبته. اتُّفق على إسناد التغطية لمعلّم المادة نفسها كلّما توفّر.","recordedById":"ad1","recordedAt":"2026-06-11T11:40","sample":true}
+{"id":"mn_2026-06-10_teachers","title":"الاستعداد للاختبارات النهائية","date":"2026-06-10","kind":"teachers","attendeeIds":["stf_emp1","stf_ad1","stf_t1","stf_t2","stf_t3","stf_t4","stf_t5"],"agenda":["تسليم جداول المراجعة النهائية","ضوابط رصد الدرجات في الموعد","تنظيم الإشراف أثناء فترة الاختبارات"],"body":"ذُكّر المعلّمون بمواعيد رصد الدرجات، وطُلب تسليم جداول المراجعة قبل نهاية الأسبوع. نوقشت تغطية الحصص أثناء الاختبارات وأُحيلت إلى جدول الإشراف.","recordedById":"ad1","recordedAt":"2026-06-10T12:05","sample":true},
+{"id":"mn_2026-06-11_heads","title":"مراجعة التغطية والإشراف","date":"2026-06-11","kind":"heads","attendeeIds":["stf_ad1","stf_t1"],"agenda":["توزيع الإشراف للأسبوع القادم","حالات الغياب وتغطيتها"],"body":"روجع توزيع الإشراف وطُلب مراعاة تخفيف العبء على من تكرّر إشرافه. اتُّفق على إسناد التغطية لمعلّم المادة نفسها كلّما توفّر.","recordedById":"ad1","recordedAt":"2026-06-11T11:40","sample":true}
 ],
 "classAnnouncements":[
 {"id":"an1","sectionId":"c5a","teacherId":"t1","title":"موعد الاختبار القصير","body":"سيُعقد الاختبار القصير في المحيط والمساحة يوم الإثنين القادم. الرجاء مراجعة الفصل الثاني عشر كاملًا.","date":"2026-06-10"},
@@ -3902,7 +3894,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"m95","conversationId":"cv_t5_s5","senderId":"t5","body":"وعليكم السلام، تفضّل بسؤالك.","sentAt":"2026-06-11T09:25","delivery":"delivered"},
 {"id":"m96","conversationId":"cv_t3_s11","senderId":"t3","body":"ممتاز يا سلمان، اكتب أمثلة من بيتك لتحوّل الطاقة الكهربائية إلى حرارية.","sentAt":"2026-06-11T09:26","delivery":"delivered"},
 {"id":"m97","conversationId":"cv_t5_s6","senderId":"t5","body":"سورة القلم، ونبدأ بها بعد إتمام تسميع سورة الملك.","sentAt":"2026-06-11T09:26","delivery":"delivered","mentions":[{"kind":"unit","ref":"u5","value":"سورة الملك"}]},
-{"id":"m98","conversationId":"cv_t2_s4","senderId":"t2","body":"موعد التسميع كما هو، ويمكنك أن تتدرّب عليه معي في الفسحة.","sentAt":"2026-06-11T09:27","delivery":"delivered"},
+{"id":"m98","conversationId":"cv_t2_s4","senderId":"t2","body":"موعد التسميع كما هو، ويمكنك أن تتدرّب عليه معي في الفرصة.","sentAt":"2026-06-11T09:27","delivery":"delivered"},
 {"id":"m99","conversationId":"cv_t2_s9","senderId":"s9","body":"أستاذة، هل نكتب الإملاء بالقلم الرصاص أم بالقلم الأزرق؟","sentAt":"2026-06-11T09:27","delivery":"delivered"},
 {"id":"m100","conversationId":"cv_t2_s3","senderId":"t2","body":"وعليكم السلام، تفضّل بسؤالك.","sentAt":"2026-06-11T09:30","delivery":"delivered"},
 {"id":"m101","conversationId":"cv_t1_s12","senderId":"s12","body":"أستاذ، هل يمكن تمديد موعد واجب الهندسة: مراجعة الفصل؟","sentAt":"2026-06-11T09:34","delivery":"delivered","mentions":[{"kind":"due","ref":"a38","date":"2026-06-17","value":"واجب الهندسة: مراجعة الفصل"}]},
@@ -3962,7 +3954,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 ],
 "schoolAnnouncements":[
 {"id":"sa1","schoolId":"sch_fayhaa","type":"ann","title":"تعليق الدوام يوم الخميس لأعمال الصيانة","titleEn":"Thursday classes suspended for maintenance","body":"يُعلَّق الدوام يوم الخميس ٢٠٢٦/٣/١٢ لإجراء أعمال صيانة طارئة في المبنى. تُستأنف الدراسة يوم الأحد بإذن الله.","audienceScope":"all","date":"2026-03-10","sample":true},
-{"id":"sa2","schoolId":"sch_fayhaa","type":"event","title":"معرض العلوم السنوي الأسبوع القادم","titleEn":"Annual science fair next week","body":"يُقام معرض العلوم السنوي الأسبوع القادم في القاعة الكبرى. الدعوة عامة لأولياء الأمور لزيارة مشاريع الطلبة.","audienceScope":"all","date":"2026-06-10","sample":true},
+{"id":"sa2","schoolId":"sch_fayhaa","type":"event","title":"معرض العلوم السنوي","titleEn":"Annual science fair","body":"يُقام معرض العلوم السنوي يوم الأحد ٢٠٢٦/٦/١٤، من ٥:٠٠ إلى ٧:٠٠ م، في القاعة الكبرى. الدعوة عامة لأولياء الأمور لزيارة مشاريع الطلبة.","audienceScope":"all","date":"2026-06-10","event":{"date":"2026-06-14","startMin":1020,"endMin":1140,"place":"القاعة الكبرى","placeEn":"Main hall"},"sample":true},
 {"id":"sa3","schoolId":"sch_fayhaa","type":"ann","title":"اجتماع أولياء أمور الصف التاسع","body":"يُعقد اجتماع أولياء أمور الصف التاسع يوم الثلاثاء القادم لمناقشة الاستعداد للاختبارات النهائية.","audienceScope":"stage","audienceRefId":"st2","date":"2026-06-08","sample":true}
 ],
 "circulars":[
@@ -4269,10 +4261,10 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"ev7","ownerKind":"district","districtId":"dst_capital","type":"inspection","date":"2026-06-21","schoolId":"sch_amal","title":"زيارة تفتيشية: مدرسة الأمل المتوسطة","titleEn":"Inspection visit: Al-Amal Intermediate","desc":"زيارة تفتيشية لمتابعة خطة تحسين الأداء في اللغة العربية.","descEn":"Inspection visit to follow up the Arabic performance improvement plan."},
 {"id":"ev8","ownerKind":"district","districtId":"dst_capital","type":"exam","date":"2026-06-24","end":"2026-07-01","title":"فترة الاختبارات النهائية","titleEn":"Final examinations period","desc":"فترة الاختبارات النهائية للفصل الدراسي الثاني على مستوى المنطقة.","descEn":"District-wide final examinations period for the second term."},
 {"id":"ev9","ownerKind":"district","districtId":"dst_capital","type":"event","date":"2026-06-28","title":"معرض المشاريع العلمية للمنطقة","titleEn":"District science projects fair","desc":"معرض يبرز أفضل المشاريع العلمية من مدارس المنطقة.","descEn":"A fair showcasing the best science projects from district schools."},
-{"id":"ev10","ownerKind":"activity","type":"event","date":"2026-06-20","activityId":"act_robotics","title":"مسابقة الروبوت الإقليمية","titleEn":"Regional robotics contest"},
-{"id":"ev11","ownerKind":"activity","type":"event","date":"2026-06-18","activityId":"act_football","title":"مباراة ودية مع مدرسة البوصلة","titleEn":"Friendly match vs Al-Bousala School"},
-{"id":"ev12","ownerKind":"activity","type":"event","date":"2026-06-27","activityId":"act_football","title":"بطولة المدارس","titleEn":"Schools tournament"},
-{"id":"ev13","ownerKind":"school","type":"trip","date":"2026-06-23","schoolId":"sch_fayhaa","title":"رحلة مدرسية إلى المركز العلمي","titleEn":"School trip to the Science Center"},
+{"id":"ev10","ownerKind":"activity","type":"event","date":"2026-06-20","activityId":"act_robotics","title":"مسابقة الروبوت الإقليمية","titleEn":"Regional robotics contest","meetMin":510,"meetPlace":"البوابة الرئيسية","meetPlaceEn":"Main gate"},
+{"id":"ev11","ownerKind":"activity","type":"event","date":"2026-06-18","activityId":"act_football","title":"مباراة ودية مع مدرسة البوصلة","titleEn":"Friendly match vs Al-Bousala School","meetMin":795,"meetPlace":"الملعب الخارجي","meetPlaceEn":"Outdoor Field"},
+{"id":"ev12","ownerKind":"activity","type":"event","date":"2026-06-20","activityId":"act_football","title":"بطولة المدارس","titleEn":"Schools tournament","meetMin":990,"meetPlace":"البوابة الرئيسية","meetPlaceEn":"Main gate"},
+{"id":"ev13","ownerKind":"school","type":"trip","date":"2026-06-22","schoolId":"sch_fayhaa","title":"رحلة مدرسية إلى المركز العلمي","titleEn":"School trip to the Science Center","supervisorId":"t3","sectionIds":["c5a","c5b"],"meetMin":900,"meetPlace":"البوابة الرئيسية","meetPlaceEn":"Main gate"},
 {"id":"ev14","ownerKind":"school","type":"report","date":"2026-07-02","schoolId":"sch_fayhaa","title":"موعد إصدار تقرير الفصل","titleEn":"Term report release"},
 {"id":"ev15","ownerKind":"national","type":"holiday","date":"2026-02-25","title":"العيد الوطني","titleEn":"National Day"},
 {"id":"ev16","ownerKind":"national","type":"holiday","date":"2026-02-26","title":"عيد التحرير","titleEn":"Liberation Day"},
@@ -4597,7 +4589,7 @@ function kitNameHay(S,p){
 /* ===== §sample kit end ===== */
 /* ===== §sample fe — district.html ONLY: FE's restricted families for this portal; written by tools/sample.mjs =====
    The families DECISIONS-FE §3.1 gives district.html and no other portal's rows (data/sample.schema.mjs: each family's fe, FE_SLICES,
-   FE_TRANSFORMS, FE_DERIVED); the shared §sample data block holds none of them. 311 records: studentPersonal 13, studentDocs 50, studentContacts 13, termResults 65, yearComments 112, amendments 2, issuedDocs 17, evaluations 10, staffing 9, transfers 3, actingAssignments 2, supervisionVisits 4, registrationOverview 10, nominations 1.
+   FE_TRANSFORMS, FE_DERIVED); the shared §sample data block holds none of them. 312 records: studentPersonal 13, studentDocs 50, studentContacts 13, termResults 65, yearComments 112, amendments 2, issuedDocs 17, evaluations 10, staffing 9, transfers 3, actingAssignments 2, supervisionVisits 5, registrationOverview 10, nominations 1.
    (gate: tools/blocks.mjs 'sampleFeDistrict') */
 const SAMPLE_FE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "studentPersonal":[
@@ -4922,7 +4914,8 @@ const SAMPLE_FE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){O
 {"id":"svis1","supervisorId":"d2","schoolId":"sch_fayhaa","teacherId":"t2","subjectId":"sub_ar","date":"2026-05-12","notes":"زيارة فنية لحصة قراءة في الصف الخامس؛ أداء متمكّن، ويُنصح بتنويع مصادر القراءة.","sample":true},
 {"id":"svis2","supervisorId":"d2","schoolId":"sch_amal","teacherId":"ct1","subjectId":"sub_ar","date":"2026-04-21","notes":"متابعة خطة الإملاء في المرحلة المتوسطة؛ تقدّم واضح في دقة الكتابة.","sample":true},
 {"id":"svis3","supervisorId":"d3","schoolId":"sch_fayhaa","teacherId":"t1","subjectId":"sub_math","date":"2026-05-19","notes":"حضور حصة في الكسور العشرية للصف الخامس؛ تخطيط جيد واستخدام موفّق للوسائل.","sample":true},
-{"id":"svis4","supervisorId":"d3","schoolId":"sch_khaleej","teacherId":"ct2","subjectId":"sub_math","date":"2026-06-04","notes":"متابعة منهج الجبر للصف الثامن؛ يُنصح بزيادة التدريب على حل المعادلات.","sample":true}
+{"id":"svis4","supervisorId":"d3","schoolId":"sch_khaleej","teacherId":"ct2","subjectId":"sub_math","date":"2026-06-04","notes":"متابعة منهج الجبر للصف الثامن؛ يُنصح بزيادة التدريب على حل المعادلات.","sample":true},
+{"id":"svis5","supervisorId":"d3","schoolId":"sch_fayhaa","teacherId":"t1","subjectId":"sub_math","date":"2026-06-10","notes":"حضور حصة في مسائل المحيط والمساحة للصف الخامس؛ عرض منظّم ومتابعة جيدة لأعمال الطلبة. يُنصح بوقت أطول للحلّ الفردي.","sample":true}
 ],
 "registrationOverview":[
 {"id":"reg_sch_noor_st1","schoolId":"sch_noor","stageId":"st1","academicYear":"2026/2027","places":120,"registered":131,"placed":120,"sample":true},
@@ -5087,8 +5080,9 @@ function personName(p){ return !p ? '' : DB.lang==='ar' ? (p.name||'') : kitPers
 /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5, PO5-D11; owner Q454 (a)): in English a family name keeps to one line at its hyphen ("Al-Hajri"), wherever a page draws it. One rule where the page's
    HTML is written, so no page and no new page can miss it: in the text between the tags each "Al-…" word stands in an element of its own (n-w) that does not break, and the text it stands in keeps to one
    element (n-n), so a flex or grid box still counts one item. No letter is added: what is copied, searched or heard is the name as stored. Attributes, drawings (svg), lists of a select and text fields
-   are left as they are; in Arabic the HTML is not touched. Was: "Abdulaziz Al-" / "Hajri" on a phone. Backend: none. */
-const NAME_SPLIT=/<!--[^]*?-->|<(\/?)(svg|select|textarea|title|style|script)\b(?:"[^"]*"|'[^']*'|[^>"'])*>|<(?:"[^"]*"|'[^']*'|[^>"'])*>|[^<]+/g;
+   are left as they are; in Arabic the HTML is not touched. Was: "Abdulaziz Al-" / "Hajri" on a phone. Backend: none.
+   2026-12-26 (DECISIONS-LAST LA-D11): the two marks of a comment are written with a backslash. The expression is the same; as written before, a reader of the file took them for a comment inside the script. */
+const NAME_SPLIT=/<\!--[^]*?--\>|<(\/?)(svg|select|textarea|title|style|script)\b(?:"[^"]*"|'[^']*'|[^>"'])*>|<(?:"[^"]*"|'[^']*'|[^>"'])*>|[^<]+/g;
 function namesWhole(html){ if(DB.lang==='ar'||!html.includes('Al-')) return html; let off=0;
   return html.replace(NAME_SPLIT,(m,end,tag)=>{ if(tag) off+=end?-1:1; return m[0]==='<'||off||!/\bAl-[A-Z]/.test(m)?m:'<n-n>'+m.replace(/\bAl-[A-Z][A-Za-z]*/g,'<n-w>$&</n-w>')+'</n-n>'; }); }
 const AV_COLORS=['#1E3A5F','#2D5A8C','#3F8F6E','#6E63C0','#8A5BA6','#B07A3C'];
@@ -7683,7 +7677,7 @@ function msgAsgPick(ref){
    msgAttHTML(row, tab) — drawn before the text. Every attachment is a button (D2, owner: nothing clickable may
    do nothing). Photos: fixed boxes (one 4:3 up to 240px; two or more a 2-column grid of squares) — a photo this
    browser holds opens the viewer; a photo with no stored image (a sample) is a neutral placeholder, its glyph
-   and its name, that opens the attachment panel. Files: a row with the name and «PDF · ٢٤٠ ك.ب» that opens the
+   and its name, that opens the attachment panel. Files: a row with the name and «PDF، ٢٤٠ ك.ب» that opens the
    panel. Assignments: a card that opens the assignment through the portal's msgAssignmentGo(ref), or a static
    card if it no longer resolves (unchanged). Only the conversation's current message keeps its attachment
    buttons in the tab order (tab), so the conversation stays one tab stop. */
@@ -9538,8 +9532,7 @@ function districtCompare(){
 /* ---------- التقويم — district calendar (agenda-first + month grid + inline day detail).
    Mirrors the PARENT family-calendar STRUCTURE (agenda القادمة → scannable month grid → day detail)
    and its visual language (.fcal-* classes, strong TODAY marker, +N overflow). District specifics:
-   TYPE = icon + label + neutral tint (icon shape carries the distinction); exam = red (established
-   convention); RANGES (exam period) shown honestly as spans (covered on every day + "start – end");
+   TYPE = icon + label + neutral tint (icon shape carries the distinction); RANGES (exam period) shown honestly as spans (covered on every day + "start – end");
    past vs upcoming by weight/depth. ALL dates anchored to TODAY (no real clock). Reads via
    Q.districtEvents only (views never touch storage). */
 const DCAL_TYPES=[
@@ -9549,7 +9542,6 @@ const DCAL_TYPES=[
   {key:'event',      ic:'users',     lbl:'dcalEvent'},
 ];
 function dcalType(k){ return DCAL_TYPES.find(x=>x.key===k)||DCAL_TYPES[0]; }
-/* exam = red (convention); everything else neutral — the icon shape carries the type meaning. */
 function dcalColor(e){ return 'var(--muted)'; } /* §sweep: exam was the only red-coded type — neutralized; exams read by icon + bold weight + «اختبارات» label, not colour */
 /* does an event cover an ISO day? ranges (with end) span start..end inclusive; else single day. */
 function eventCovers(e,iso){ return e.end ? (iso>=e.date && iso<=e.end) : iso===e.date; }
@@ -9992,8 +9984,7 @@ function districtReports(){
 
 /* ---------- الإعدادات (settings) — mirrors the parent's polished settings, navy accent.
    Reuses the EXISTING working handlers (setLang/setTheme/logout) — no new state, no data layer.
-   Logout is NEUTRAL (reversible action; red stays reserved for exams). Roadmap items are honest
-   "قريباً" cards for backend-bound features (no dead-looking active controls). ---------- */
+   Logout is NEUTRAL (reversible action; red stays reserved for exams). ---------- */
 function districtSettings(){
   const cfg=DB.config; const districtName=DB.lang==='ar'?cfg.districtName:cfg.districtNameEn;
   /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); Q222 (a)): seg takes the key's head (k), so each choice is keyed data-fk="‹k›:‹v›"
@@ -11301,7 +11292,6 @@ function districtPortal(){
 const APP={
   role:'district',
   artBg:'linear-gradient(150deg,#1E3A5F 0%,#152C49 55%,#2D5A8C 130%)',
-  iconMode:'svg',
   nav:[['overview','dashboard'],['schools','building'],['analysis','chart'],['compare','scale'],['calendar','calendar'],['communication','message'],['circulars','megaphone'],['reportreview','shield'],['settings','settings']],
   navGroups:[
     {label:'navOversight', items:['overview','schools','analysis','compare','calendar']},

@@ -12,8 +12,11 @@
 <style>
 /* ============ DESIGN TOKENS ============ */
 :root{
-  --brand:#0F8B8D; --brand-d:#0B6E70; --brand-soft:#E6F5F5;
-  /* sent bubble: white on the DARKER accent — #0F8B8D with white is 4.12:1, under AA. */
+  --brand:#0E8385; --brand-d:#0B6E70; --brand-soft:#E6F5F5; /* 2026-12-25 (DECISIONS-LAST CO-1; owner, 25 December, A5): one step darker, so that white on it, and it on white, read 4.56:1. Was: #0F8B8D (4.12) */
+  /* 2026-12-25 (CO-2; owner A5): the brand's colour as TEXT, and the icon beside that text, where the ground is not white: 4.59:1 on --brand-soft, 4.80 on --bg, 5.00 on --surface-2 (--brand there:
+     4.07, 4.26, 4.44). On white, and for a fill, an edge, a ring or an icon alone, --brand. Was: none (--brand everywhere: 3.68, 3.85, 4.01) */
+  --brand-ink:#0D7A7B;
+  /* sent bubble: white on the DARKER accent: #0F8B8D, the accent until 2026-12-25, with white is 4.12:1, under AA. */
   --bubble-bg:var(--brand-d); --bubble-ink:#FFFFFF;
   --accent:#0EA5A4;
   --bg:#F6F7FB; --surface:#FFFFFF; --surface-2:#FBFCFE; --elevated:#FFFFFF;
@@ -45,7 +48,7 @@
   /* sent bubble: the accent STAYS the fill in dark (white on it is 2.3-3.2:1);
      the text flips to ink instead, so the accent reads stronger, not weaker. */
   --bubble-bg:var(--brand); --bubble-ink:#0B0F1A;
-  --brand:#3DBBB6; --brand-d:#2C9D9A; --brand-soft:#123030; /* §sweep: was leaked indigo #818CF8 → student's own TEAL identity in dark */
+  --brand:#3DBBB6; --brand-ink:var(--brand); --brand-d:#2C9D9A; --brand-soft:#123030; /* §sweep: was leaked indigo #818CF8 → student's own TEAL identity in dark */
   --accent:#2DD4BF;
   --bg:#0B0F1A; --surface:#121826; --surface-2:#0F1521; --elevated:#161D2E;
   --ink:#F1F5F9; --ink-2:#CBD5E1; --muted:#94A3B8; --faint:#64748B;
@@ -96,8 +99,6 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes pop{0%{transform:scale(.96);opacity:0}60%{transform:scale(1.01)}100%{transform:scale(1);opacity:1}}
-@keyframes pulseSoft{0%,100%{opacity:1}50%{opacity:.55}}
-@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
 @keyframes checkPop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 @keyframes slideIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
 
@@ -137,8 +138,6 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 2px var(--brand),0 0 0 6px var(--brand-soft)}
 .inp:not(:focus){border-color:var(--field-edge)}
 .inp::placeholder{color:var(--muted);opacity:1}
-.inp-ic{position:relative}.inp-ic .ic{position:absolute;inset-inline-start:.8rem;top:50%;transform:translateY(-50%);color:var(--faint);font-size:1.05rem}
-.inp-ic .inp{padding-inline-start:2.5rem}
 .row-between{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 /* 2026-11-21 ST (DECISIONS-ST §1.1; Q12) — «تذكّرني» is gone (it was ticked and connected to nothing), and with it its .check rules; «نسيت كلمة
    المرور؟» keeps its place at the row's end (.au-forgot), as the teacher's P8 form. Was: .check (a flex label, 17 px box) inside .row-between.
@@ -153,12 +152,11 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .au-note-acts{display:flex;flex-wrap:wrap;gap:.5rem}
 .au-note+.au-forgot{display:none}
 @media(max-width:760px){.au-note-acts .btn{min-height:44px}}
-.link{color:var(--brand);font-weight:600;font-size:.88rem;background:none;border:0;cursor:pointer}
+.link{color:var(--brand-ink);font-weight:600;font-size:.88rem;background:none;border:0;cursor:pointer} /* 2026-12-25 (CO-2): the ink, on the page's grey (the sign-in page alone draws it). Was: var(--brand) */
 @media(max-width:860px),(pointer:coarse){#au_home{display:inline-flex;align-items:center;justify-content:center;min-height:44px}} /* 2026-12-24 PO5 (DECISIONS-PO5 §4 B-3; owner Q461 (a)): the link to the demo's first page, 44 px on a phone as in the three other portals (.auth .link) */
 .link:hover{text-decoration:underline}
 
 .auth-logo .app-tag{margin-inline-start:auto;font-size:.7rem;font-weight:800;color:#fff;background:var(--c);padding:.2rem .6rem;border-radius:999px}
-.app-badge{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;font-size:.8rem;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));padding:.3rem .7rem;border-radius:999px;margin-bottom:1rem}
 .demo-tray{margin-top:1.6rem;border-top:1px dashed var(--line);padding-top:1.2rem}
 .demo-tray .dt-h{font-size:.78rem;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem}
 .demo-chips{display:flex;gap:.5rem;flex-wrap:wrap}
@@ -169,7 +167,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 @media(max-width:480px){.act-step .lb{white-space:normal}} /* 2026-12-24 PO5 (A-4; owner Q371): the step labels wrap on a phone, the parent's line. Was: one line, cut */
 .act-step .bar{height:4px;border-radius:99px;background:var(--field-edge);margin-top:auto} /* 2026-12-24 PO5 (A-4): the bars stand on one line, whatever the words over them take. Was: each right under its own words */
 .act-step.done{color:var(--ink-2)} .act-step.done .bar{background:var(--brand-d)}
-.act-step.cur{color:var(--brand)} .act-step.cur .bar{background:var(--brand)}
+.act-step.cur{color:var(--brand-ink)} .act-step.cur .bar{background:var(--brand)} /* 2026-12-25 (CO-2): the ink, on the page's grey. Was: var(--brand) */
 /* 2026-11-21 ST (DECISIONS-ST §1.1; Q6) — the note's ink is --ink-2, as the teacher's P6 (T-26): --muted on --gray-soft was 4.20:1. It carries the
    sign-in notice and the activation's pending line. Was: color:var(--muted). Backend: none — presentational. */
 .act-note{background:var(--gray-soft);border:1px dashed var(--line);border-radius:var(--r-sm);padding:.7rem .85rem;font-size:.82rem;color:var(--ink-2);line-height:1.7;margin:0 0 1rem}
@@ -204,16 +202,13 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .btn-block{width:100%}
 .btn-primary{background:var(--brand);color:var(--on-brand);box-shadow:var(--sh-brand)}
 .btn-primary:hover{background:var(--brand-d)}
-.btn-teal{background:var(--accent);color:#fff}
-.btn-teal:hover{filter:brightness(.95)}
 .btn-ghost{background:var(--surface);color:var(--ink-2);border:1.5px solid var(--line)}
-.btn-ghost:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-ink);background:var(--brand-soft)} /* 2026-12-25 (CO-2): the ink, on the soft fill. Was: var(--brand) */
 .btn-subtle{background:var(--gray-soft);color:var(--ink-2)}
 .btn-subtle:hover{background:var(--line)}
 .btn-danger{background:var(--red-soft);color:var(--red-ink)}
 .btn-danger:hover{background:var(--red);color:var(--on-brand)}
 .btn-sm{padding:.42rem .7rem;font-size:.82rem;border-radius:9px}
-.btn-icon{width:40px;height:40px;padding:0;border-radius:11px;position:relative}
 
 /* ============ APP SHELL ============ */
 .shell{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
@@ -233,9 +228,9 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 /* §nav (pass 1): the ACTIVE item is a light brand TINT with brand text/icon — parent.html's pattern (was a
    solid teal fill with white text and a teal shadow). Teal marks only "where I am"; the red unread pill
    keeps its own colour on the active row, so the white-pill inversion that used to follow is gone. */
-.sb-link.on{background:var(--brand-soft);color:var(--brand);font-weight:700}
-.sb-link.on:hover{background:var(--brand-soft);color:var(--brand)}
-.sb-link.on .ic{color:var(--brand)}
+.sb-link.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:700}
+.sb-link.on:hover{background:var(--brand-soft);color:var(--brand-ink)}
+.sb-link.on .ic{color:var(--brand-ink)} /* 2026-12-25 (CO-2): the ink, on the soft fill, the word and its icon (three rules). Was: var(--brand) */
 .sb-link .pill{margin-inline-start:auto;background:var(--red);color:var(--on-brand);font-size:.68rem;font-weight:800;
    min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 2px var(--surface)}
 .sb-foot{padding:.8rem;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:.35rem}
@@ -249,7 +244,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .main{display:flex;flex-direction:column;min-width:0}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:.8rem;padding:.85rem 1.6rem;
    background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.burger{display:none;width:40px;height:40px;border-radius:11px;background:var(--gray-soft);font-size:1.2rem}
+.burger{display:none;width:40px;height:40px;border-radius:11px;background:var(--gray-soft)}
 .topbar h2{font-size:1.15rem}
 .searchbar{flex:1;max-width:440px;position:relative}
 .searchbar .ic{position:absolute;inset-inline-start:.85rem;top:50%;transform:translateY(-50%);color:var(--brand)} /* §visibility: brand-tinted search icon (was faint) */
@@ -261,7 +256,6 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .icon-btn{width:40px;height:40px;border-radius:11px;background:var(--surface);border:1.5px solid var(--line);
    display:grid;place-items:center;font-size:1.1rem;position:relative;transition:all var(--t)}
 .icon-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
-.icon-btn .dot{position:absolute;top:7px;inset-inline-end:8px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--surface)}
 .icon-btn .cnt{position:absolute;top:-5px;inset-inline-end:-4px;background:var(--red);color:var(--on-brand);font-size:.62rem;font-weight:800;line-height:1;
    min-width:17px;height:17px;border-radius:999px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--surface)} /* 2026-12-24 PO5 (A-2; owner Q372 (a)): line-height 1, so the digit stands in the badge's middle. Was: the page's own, and the digit cut at its foot */
 .content{padding:1.8rem 1.6rem;max-width:1240px;width:100%;margin:0 auto;animation:fadeUp .3s ease}
@@ -269,7 +263,6 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
    running animation made .content a stacking context, so for 0.3 s the picker lay under the phone's menu bar at each redraw. Was: the fade replayed. Backend: none. */
 .content:has(.mpick-bg){animation:none}
 .page-head{margin-bottom:1.5rem}
-.page-head .eyebrow{color:var(--brand);font-weight:700;font-size:.82rem;margin-bottom:.2rem}
 .page-head p{color:var(--ink-2)}
 .content>p.muted{color:var(--ink-2)}
 
@@ -279,13 +272,9 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:1.1rem 1.3rem;border-bottom:1px solid var(--line-2)}
 .card-h h3{font-size:1rem}
 .grid{display:grid;gap:1.1rem}
-.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
 .chip{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
-.chip-brand{background:var(--brand-soft);color:var(--brand)}
-.chip-green{background:var(--green-soft);color:var(--green)} .chip-red{background:var(--red-soft);color:var(--red)}
-.chip-amber{background:var(--amber-soft);color:var(--amber)} .chip-blue{background:var(--blue-soft);color:var(--blue)}
-.chip-gray{background:var(--gray-soft);color:var(--ink-2)} .chip-navy{background:var(--gray-soft);color:var(--ink-2)}
-.chip-teal{background:var(--green-soft);color:var(--accent)}
+.chip-gray{background:var(--gray-soft);color:var(--ink-2)}
 .subj-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
 /* §subject ink (session B part B2, C7b + O1) — subject-coloured TEXT. The colour value comes only from the data (inline
    --c and color = DB.subjects[].color = SAMPLE.config.subjectColors, the one palette); this CSS holds only the derivation,
@@ -338,7 +327,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .hero{background:linear-gradient(135deg,var(--brand) 0%,#6D28D9 100%);color:#fff;border-radius:var(--r-lg);
    padding:1.5rem 1.6rem;margin-bottom:1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;box-shadow:var(--sh-brand);position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none}
-.hero h2{color:#fff;font-size:1.5rem} .hero p{opacity:.9}
+.hero h2{color:#fff;font-size:1.5rem} [data-theme="dark"] .hero p{opacity:.9} /* 2026-12-25 (DECISIONS-LAST CO-3; owner A5): in light the line reads at full strength, 4.56:1 where the banner is lightest. Was: .9 in both themes (3.64) */
 [data-theme="dark"] .hero{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 62%,#000) 0%,#6D28D9 100%)}
 /* BUILD 6 (pass 2) — the home below the banner. .dash-top = the calendar | «حصص اليوم»; .dash-cards = المهام ·
    الإعلانات · النشاط الأخير. Wide: the two top cards share one height — the calendar's day rows take any extra height
@@ -386,7 +375,6 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 }
 
 /* ============ CALENDAR ============ */
-.cal-toolbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .seg{display:inline-flex;background:var(--gray-soft);border-radius:11px;padding:3px}
 .seg button{padding:.4rem .8rem;border-radius:8px;font-size:.83rem;font-weight:700;color:var(--ink-2);transition:all var(--t)}
 .seg button.on{background:var(--surface);color:var(--brand);box-shadow:var(--sh-1)}
@@ -411,7 +399,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
    give it their side room there. A window between a phone's width and a tablet's lying down may still part the longest words. Backend: none (layout) */
 @media(max-width:1099px){.cal-2w .cal-chip{padding-inline:.36rem} .cal-2w .cal-day{padding-inline:.3rem}}
 .cal-more{margin-top:auto;align-self:flex-start;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.68rem;font-weight:700;cursor:pointer;padding:.12rem .3rem;border-radius:6px}
-.cal-more:hover{color:var(--brand);background:var(--brand-soft)}
+.cal-more:hover{color:var(--brand-ink);background:var(--brand-soft)} /* 2026-12-25 (CO-2): the ink, on the soft fill. Was: var(--brand) */
 .cal-range{font-weight:600;font-size:.78rem;color:var(--muted)}
 .cal-chip{display:flex;align-items:center;gap:.3rem;width:100%;text-align:start;border:0;cursor:pointer;font:inherit;font-size:.66rem;font-weight:700;
    padding:.2rem .38rem;border-radius:7px;background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--c);
@@ -419,12 +407,6 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .cal-chip .subj-dot{width:7px;height:7px;background:var(--c)}
 .cal-chip:hover{filter:brightness(.94)}
 .cal-chip.done{opacity:.5;text-decoration:line-through}
-/* timetable */
-.tt{width:100%;border-collapse:separate;border-spacing:5px;padding:0 1.2rem 1.2rem}
-.tt th{font-size:.76rem;color:var(--faint);font-weight:700;padding:.4rem}
-.tt td{background:var(--surface-2);border-radius:10px;padding:.5rem;text-align:center;font-size:.76rem;font-weight:600;border:1px solid var(--line-2)}
-.tt td .subj-dot{margin:0 auto .2rem}
-.tt .time{color:var(--faint);font-weight:700;font-size:.72rem;background:transparent;border:0}
 
 /* ============ TASK / LIST ROWS ============ */
 .task{display:flex;align-items:center;gap:.7rem;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:13px;
@@ -451,7 +433,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .attach-btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 .attach-btn:has(input:focus-visible){outline:2.5px solid var(--brand);outline-offset:2px} /* 2026-12-24 PO5 (B-8): the file button shows the focus its own field takes (the field is see-through). Was: no ring */
 .attach-list:not(:empty){margin-top:.55rem}
-.att-chip{display:inline-flex;align-items:center;gap:.4rem;background:var(--brand-soft);color:var(--brand);border:1px solid color-mix(in srgb,var(--brand) 25%,transparent);border-radius:999px;padding:.3rem .65rem;font-size:.85rem;max-width:100%}
+.att-chip{display:inline-flex;align-items:center;gap:.4rem;background:var(--brand-soft);color:var(--brand-ink);border:1px solid color-mix(in srgb,var(--brand) 25%,transparent);border-radius:999px;padding:.3rem .65rem;font-size:.85rem;max-width:100%} /* 2026-12-25 (CO-2): the ink, on the soft fill. Was: var(--brand) */
 .att-chip>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .att-x{border:0;background:transparent;color:inherit;cursor:pointer;font-size:.85rem;line-height:1;padding:0 .15rem;border-radius:4px}
 .att-x:hover{opacity:.65}
@@ -467,16 +449,11 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .timeline-item .ti-dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1rem;flex-shrink:0}
 
 /* ============ TABLES ============ */
-.t-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 thead th{text-align:start;padding:.7rem 1rem;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--line)}
 tbody td{padding:.8rem 1rem;border-bottom:1px solid var(--line-2)}
 tbody tr{transition:background var(--t)}
 tbody tr:hover{background:var(--surface-2)}
-.g-input{width:62px;padding:.4rem;border:1.5px solid var(--line);border-radius:9px;text-align:center;background:var(--surface)}
-.g-input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
-.link-btn{border:0;background:none;cursor:pointer;font:inherit;color:var(--ink);text-align:start;font-weight:600}
-.link-btn:hover{color:var(--brand);text-decoration:underline}
 
 /* ============ MESSAGES ============ */
 .msg-layout{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
@@ -522,7 +499,7 @@ tbody tr:hover{background:var(--surface-2)}
 .shell:has(.chatx) .content{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .chatx{flex:1 1 auto;min-height:0;height:auto}
 /* flex/grid items default to min-height:auto — without these, overflow-y:auto never scrolls */
-.chatx>*,.chatx .chat,.chatx .msg-col{min-height:0}
+.chatx>*,.chatx .chat{min-height:0}
 .chatx .chat-body{min-height:0;overscroll-behavior:contain}
 /* phone back control — on a laptop the list sits beside the chat, so it only shows on a phone */
 .chat-back{display:none;align-items:center;gap:.2rem;font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.42rem .8rem;min-height:40px;cursor:pointer;flex-shrink:0}
@@ -558,8 +535,6 @@ tbody tr:hover{background:var(--surface-2)}
 .empty{text-align:center;padding:2.5rem 1rem;color:var(--muted)}
 .content>.empty{color:var(--ink-2)}
 .empty .ic{font-size:2.5rem;opacity:.5;display:block;margin-bottom:.5rem}
-.skel{background:linear-gradient(90deg,var(--gray-soft) 25%,var(--line) 37%,var(--gray-soft) 63%);background-size:800px 100%;
-   animation:shimmer 1.4s infinite linear;border-radius:8px}
 
 /* ============ MODAL ============ */
 .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:100;padding:1rem;animation:fadeIn .2s ease}
@@ -600,7 +575,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 
 /* ============ RESPONSIVE ============ */
 @media(max-width:1080px){
-  .g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(2,1fr)}
+   .g3{grid-template-columns:repeat(2,1fr)}
   .auth{grid-template-columns:1fr} .auth-art{display:none}
 }
 /* §one navigation per width (2026-10-07): at 860px and below the sidebar becomes the drawer behind the menu button —
@@ -626,7 +601,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 }
 @media(max-width:760px){
   .searchbar{display:none}
-  .g4,.g3,.g2{grid-template-columns:1fr}
+  .g3,.g2{grid-template-columns:1fr}
   .msg-layout{grid-template-columns:1fr} .thread-list.hide-m{display:none}
   .content{padding:1.2rem 1rem}
 }
@@ -641,47 +616,22 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 /* ---------- redesign v3: productivity dashboards & shared rows ---------- */
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
 .page-head h1{font-size:1.6rem}
-.head-actions{display:flex;gap:.6rem;flex-wrap:wrap}
-.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.6rem}
-.kpi{display:flex;flex-direction:column;gap:.2rem;align-items:flex-start;text-align:start;padding:1.1rem 1.2rem;
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1);cursor:pointer;
-  transition:transform var(--t),box-shadow var(--t),border-color var(--t);border-inline-start:4px solid var(--line)}
-.kpi:hover{transform:translateY(-2px);box-shadow:var(--sh-2,0 6px 16px rgba(15,23,42,.08))}
-.kpi-val{font-size:1.9rem;font-weight:800;font-family:var(--dis);line-height:1}
-.kpi-lbl{font-size:.86rem;color:var(--muted);font-weight:600}
-.kpi-amber{border-inline-start-color:var(--amber)}.kpi-amber .kpi-val{color:var(--amber)}
-.kpi-red{border-inline-start-color:var(--red)}.kpi-red .kpi-val{color:var(--red)}
-.kpi-ok{border-inline-start-color:var(--green)}.kpi-ok .kpi-val{color:var(--green)}
-.kpi-navy{border-inline-start-color:var(--brand)}.kpi-navy .kpi-val{color:var(--brand)}
-.split-2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start}
 .list{display:flex;flex-direction:column}
-.row-item{display:flex;align-items:center;gap:.7rem;width:100%;text-align:start;font:inherit;color:var(--ink);
-  background:none;border:0;border-bottom:1px solid var(--line);padding:.8rem 1.1rem;cursor:pointer;transition:background var(--t)}
-.row-item:last-child{border-bottom:0}
-.row-item:hover{background:var(--surface-2)}
-.row-item .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
-.row-item .grow small{color:var(--muted);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row-item .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.seg-group{display:inline-flex;background:var(--gray-soft);border-radius:11px;padding:3px;gap:2px}
-.seg-group .seg{padding:.4rem .9rem;border-radius:8px;font-size:.83rem;font-weight:700;color:var(--muted);background:none;border:0;cursor:pointer;transition:all var(--t)}
-.seg-group .seg.on{background:var(--surface);color:var(--brand);box-shadow:var(--sh-1)}
-.set-h{font-size:1rem;margin-bottom:.4rem}
-.set-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
-.set-row:last-child{border-bottom:0}
-@media(max-width:900px){.kpi-row{grid-template-columns:repeat(2,1fr)}.split-2{grid-template-columns:1fr}}
-@media(max-width:560px){.kpi-row{grid-template-columns:1fr 1fr}}
 /* ===== feedback round 3: breadcrumbs, subject cards, attendance cal, timetable, notif priority, mobile ===== */
 .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem;font-size:.84rem;margin-bottom:.5rem}
 .crumb{background:none;border:0;color:var(--ink-2);cursor:pointer;font:inherit;font-weight:600;padding:.1rem .2rem;border-radius:6px}
-.crumb:hover{color:var(--brand)}
+.crumb:hover{color:var(--brand-ink)} /* 2026-12-25 (CO-2): the ink, on the page's grey. Was: var(--brand) */
 .crumb-sep{color:var(--muted);opacity:1}
 .crumb-cur{color:var(--ink);font-weight:800;padding-inline:.2rem} /* 2026-12-24 PO5 (A-30): the gap after its arrow, as the others have, on both sides: a title of the other language turns its own start round. Was: none */
 .subj-back{margin-bottom:.7rem}
 .hero{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.hero-cta{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;
-  padding:.55rem 1rem;font-weight:700;cursor:pointer;backdrop-filter:blur(4px);transition:background var(--t);white-space:nowrap}
-.hero-cta:hover{background:rgba(255,255,255,.28)}
-.cal-nav button{min-width:34px}
+/* 2026-12-25 (DECISIONS-LAST CO-4; owner A5): the banner's button is white with a dark teal word, in both themes: 6.04:1 at rest, 5.38 hovered, 4.92 pressed. It stands above the banner's pale circle (.hero::after),
+   which would pale the word (4.90, 4.42, 4.08); its keyboard ring is white, as on the parent's board (the general ring is --brand, which the banner begins with). Was: white on a thin white fill (3.12 in light, 3.82
+   in dark; 2.75 and 3.26 under the circle), hovered a thicker one, the ring --brand */
+.hero-cta{position:relative;z-index:1;background:#fff;color:#0B6E70;border:1px solid #fff;border-radius:12px;
+  padding:.55rem 1rem;font-weight:700;cursor:pointer;transition:background var(--t);white-space:nowrap}
+.hero-cta:hover{background:color-mix(in srgb,#0B6E70 8%,#fff)} .hero-cta:active{background:color-mix(in srgb,#0B6E70 14%,#fff)}
+.hero-cta:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* --- grades: subject cards --- */
 .subj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem}
 .subj-card{display:flex;flex-direction:column;gap:.85rem;text-align:start;cursor:pointer;font:inherit;color:var(--ink);
@@ -740,7 +690,6 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .mlesson-h{display:flex;align-items:center;gap:.7rem;margin-bottom:.75rem}
 .mlesson-no{flex-shrink:0;font-family:var(--dis);font-weight:800;font-size:.92rem;color:var(--c,var(--brand));background:color-mix(in srgb,var(--c,var(--brand)) 12%,var(--surface));border-radius:10px;padding:.34rem .82rem;white-space:nowrap}
 .mlesson-t{font-weight:700;font-size:1rem;min-width:0}
-.mlesson-new{flex-shrink:0;font-size:.7rem;font-weight:800;color:var(--amber);background:var(--amber-soft);border-radius:999px;padding:.16rem .55rem}
 .mfiles{display:flex;flex-direction:column;gap:.6rem}
 .mfile{display:flex;align-items:center;justify-content:space-between;gap:1rem;border:1px solid var(--line);border-radius:var(--r);padding:.7rem .8rem;background:var(--surface);transition:border-color var(--t),box-shadow var(--t)}
 .mfile:hover{border-color:color-mix(in srgb,var(--c,var(--brand)) 40%,var(--line));box-shadow:var(--sh-1)}
@@ -827,7 +776,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 /* day header */
 .tt-dayhead{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
 .tt-dayhead h2{font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:.6rem}
-.tt-today-badge{font-size:.72rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:.2rem .6rem}
+.tt-today-badge{font-size:.72rem;font-weight:700;color:var(--brand-ink);background:var(--brand-soft);border-radius:999px;padding:.2rem .6rem} /* 2026-12-25 (CO-2): the ink, on the soft fill. Was: var(--brand) */
 .tt-count{font-size:.82rem;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;box-shadow:var(--sh-1)}
 /* ===== «الآن» strip — الآن (filled) · التالية · ثم, in reading order. Proportions measured off the mockup
    (≈49 / 37 / 14 % of the width → 7fr 5fr 2fr); the three stack on phones (media block below).
@@ -860,7 +809,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
    transparent + #fff (white on the fill 6.04:1 light / 5.5 dark, I-sub). The strip itself carries no sample tag any more
    (the page head does), so today this rule matches nothing; it keeps the recipe should a tag land on the card. */
 .tts-now .chip,.tts-now .act-sample-chip{background:transparent;color:#fff}
-.tts-pill{margin-inline-start:auto;font-size:.72rem;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:.2rem .6rem;white-space:nowrap}
+.tts-pill{margin-inline-start:auto;font-size:.72rem;font-weight:800;color:var(--brand-ink);background:var(--brand-soft);border-radius:999px;padding:.2rem .6rem;white-space:nowrap} /* 2026-12-25 (CO-2): the ink, on the soft fill. Was: var(--brand) */
 .tts-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:.5rem}
 .tts-bar span{display:block;height:100%;border-radius:99px;background:#fff}
 .tts-then .tts-sub{font-size:.98rem;padding-inline-start:calc(9px + .4rem);text-indent:calc(-9px - .4rem)} /* 2026-12-24 PO5 (A-9): a second line starts under the word, not under the dot. Was: no indent */
@@ -930,7 +879,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .td-for bdi{white-space:nowrap}
 .tt-subnote{font-size:.74rem;color:var(--ink-2);line-height:1.7;margin:.6rem .2rem 0}
 .tt-weekbtn{width:100%;margin-top:.4rem;padding:.9rem;border:1px dashed var(--line-2);background:var(--surface);border-radius:var(--r-lg);font-weight:700;color:var(--brand);cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:.5rem}
-.tt-weekbtn:hover{background:var(--surface-2)}
+.tt-weekbtn:hover{background:var(--surface-2);color:var(--brand-ink)} /* 2026-12-25 (CO-2): the ink while its ground is the tint. Was: the fill alone (--brand on it, 4.01:1) */
 /* week proportional grid */
 .wk-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .wk-grid{display:flex;gap:8px;min-width:640px;position:relative;--wk-gutter:72px} /* relative: the break row is placed against it */
@@ -944,8 +893,8 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .wk-colh small{font-size:.68rem;font-weight:700;color:var(--muted)}
 .wk-colh .tt-today-badge{font-size:.66rem;font-weight:800;line-height:1.3;padding:.12rem .6rem;margin-top:.15rem;background:var(--brand-d);color:#fff}
 [data-theme="dark"] .wk-colh .tt-today-badge{background:color-mix(in srgb,var(--brand) 62%,#000)}
-.wk-col.today .wk-colh{color:var(--brand);background:var(--brand-soft)}
-.wk-col.today .wk-colh small{color:var(--brand)}
+.wk-col.today .wk-colh{color:var(--brand-ink);background:var(--brand-soft)}
+.wk-col.today .wk-colh small{color:var(--brand-ink)} /* 2026-12-25 (CO-2): the ink, on the soft fill (two rules). Was: var(--brand) */
 .wk-track{position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:0 0 10px 10px;padding:0 4px}
 .wk-col.today .wk-track{background:color-mix(in srgb,var(--brand) 5%,var(--surface));border-color:color-mix(in srgb,var(--brand) 25%,transparent)}
 .wk-axis .wk-track{background:transparent;border:0}
@@ -997,7 +946,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .act-title-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .act-name{font-size:1.05rem;font-weight:800;color:var(--ink)}
 .act-cat{display:inline-block;margin-top:.25rem;font-size:.74rem;font-weight:700;color:var(--ink-2);background:var(--gray-soft);border-radius:999px;padding:.15rem .6rem}
-.act-badge{font-size:.7rem;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:.15rem .6rem}
+.act-badge{font-size:.7rem;font-weight:800;color:var(--brand-ink);background:var(--brand-soft);border-radius:999px;padding:.15rem .6rem} /* 2026-12-25 (CO-2): the ink, on the soft fill. Was: var(--brand) */
 .act-meta{display:flex;flex-direction:column;gap:.4rem;font-size:.84rem;color:var(--muted)}
 .act-meta span{display:flex;align-items:center;gap:.45rem}
 .act-meta .lic{color:var(--faint);flex:none}
@@ -1035,7 +984,6 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
   .content{padding:1rem .9rem}
   .page-head h1{font-size:1.35rem}
   .hero{padding:1.1rem 1.2rem}.hero h2{font-size:1.25rem}
-  .kpi-row{grid-template-columns:1fr 1fr;gap:.7rem}
   .att-summary{gap:.6rem}.att-stat{padding:.9rem}.att-stat .dis{font-size:1.5rem}
   .subj-grid{grid-template-columns:1fr}
   /* timetable: now/next stack; day timeline rail narrows; week grid scrolls horizontally */
@@ -1054,7 +1002,6 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
   .detail-head{flex-wrap:wrap}.detail-meta{gap:.7rem;font-size:.82rem}
 }
 @media(max-width:480px){
-  .kpi-row{grid-template-columns:1fr}
   .att-summary{grid-template-columns:1fr}
   .acal-day{font-size:.8rem;border-radius:8px}
   .crumbs{font-size:.78rem}
@@ -1068,93 +1015,8 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
    instead of replacing it. Was: in the student, the teacher, the parent and the district one rule keyed on the sign-out
    handler's exact text, mirrored by transform (P10 §4d); in the school none. Backend: none (presentational). */
 html[dir="rtl"] svg.lic-flip{scale:-1 1}
-/* page head */
-.ahead{margin-bottom:1.4rem}
-.ahead-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.ahead-title{display:flex;align-items:center;gap:.6rem;min-width:0}
-.ahead-title h1{font-size:1.5rem;font-weight:800;font-family:var(--dis)}
-.ahead-ic{color:var(--brand);display:inline-flex}
-.ahead-sub{color:var(--muted);margin-top:.3rem;font-size:.9rem}
-.ahead-actions{display:flex;gap:.5rem;flex-wrap:wrap}
-.icon-back{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:var(--t)}
-.icon-back:hover{border-color:var(--brand);color:var(--brand)}
-/* compact tappable KPIs */
-.akpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.3rem}
-.akpi-row-3{grid-template-columns:repeat(3,1fr)}
-.akpi{display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);cursor:pointer;text-align:start;transition:transform var(--t),box-shadow var(--t),border-color var(--t);width:100%}
-.akpi:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--sh-2);border-color:color-mix(in srgb,var(--brand) 30%,var(--line))}
-.akpi:disabled{cursor:default}
-.akpi-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
-.akpi-brand{background:var(--brand-soft);color:var(--brand)}
-.akpi-violet{background:#F1ECFB;color:#6D28D9}
-.akpi-amber{background:var(--amber-soft);color:var(--amber)}
-.akpi-green{background:var(--green-soft);color:var(--green)}
-[data-theme=dark] .akpi-violet{background:#241a3a}
-.akpi-body{display:flex;flex-direction:column;min-width:0;flex:1}
-.akpi-val{font-size:1.5rem;font-weight:800;font-family:var(--dis);line-height:1.1}
-.akpi-lbl{font-size:.8rem;color:var(--muted);font-weight:600}
-.akpi-go{color:var(--muted);opacity:.5;flex-shrink:0}
-.akpi:hover:not(:disabled) .akpi-go{opacity:1;color:var(--brand)}
-/* subject chip (token map; color+label always paired) */
-.subj-chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:700;padding:.25rem .6rem;border-radius:999px;white-space:nowrap}
-.subj-chip-lg{font-size:.92rem;padding:.4rem .85rem}
-[data-theme=dark] .subj-chip{background:color-mix(in srgb,var(--c) 22%,#0c111b)!important}
-/* chart horizontal scroll */
-.chart-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:.3rem}
-.chart-scroll svg{display:block}
-/* ===== users: responsive row-grid table + virtualization ===== */
-.utoolbar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.9rem 1rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.seg-tabs button{display:inline-flex;align-items:center;gap:.4rem}
-.utools-right{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
-.search-inp{display:flex;align-items:center;gap:.4rem;border:1.5px solid var(--line);border-radius:10px;padding:.4rem .7rem;background:var(--surface);color:var(--muted)}
-.search-inp input{border:0;background:none;outline:none;color:var(--ink);font:inherit;min-width:120px}
-.ufilter,.bulk-sel{padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
-.urow-wrap{display:flex;flex-direction:column}
-.urow{display:grid;align-items:center;gap:.8rem;padding:.6rem 1rem;border-bottom:1px solid var(--line);box-sizing:border-box}
-.urow-students{grid-template-columns:2.4fr 1.6fr 1fr 1fr 96px}
-.urow-teachers{grid-template-columns:2.4fr 1.4fr 2fr 96px}
-.urow-head{grid-template-columns:2.4fr 1.6fr 1fr 1fr 96px;font-size:.76rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;background:var(--surface-2);position:sticky;top:0;z-index:1}
-.urow-wrap .urow-head + .vl .urow-teachers,.urow-wrap:has(.urow-teachers) .urow-head{grid-template-columns:2.4fr 1.4fr 2fr 96px}
-.ucell-name{display:flex;align-items:center;gap:.55rem;min-width:0}
-.ucell-name .avatar{width:34px;height:34px;font-size:.8rem;border-radius:10px;flex-shrink:0}
-.uname{min-width:0;display:flex;flex-direction:column}
-.uname b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.uname small{color:var(--muted);font-size:.74rem}
-.ucell-act{display:flex;gap:.3rem;justify-content:flex-end}
-.iconbtn{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:var(--t)}
-.iconbtn:hover{border-color:var(--brand);color:var(--brand)}
-.iconbtn.danger:hover{border-color:var(--red);color:var(--red)}
-.utable-foot{padding:.7rem 1rem;border-top:1px solid var(--line)}
-.vl{scrollbar-width:thin}
-.pager{display:flex;align-items:center;justify-content:center;gap:1rem;padding:.8rem}
-.pager .btn[disabled]{opacity:.4;cursor:default}
 /* ===== classes ===== */
 .roster{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
-.roster-chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
-.roster-chip .dot2{width:8px;height:8px;border-radius:50%}
-.roster-more{display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:0;border-radius:999px;padding:.28rem .7rem;cursor:pointer}
-.roster-more:hover{filter:brightness(.96)}
-.csub-list{display:flex;flex-direction:column}
-.csub-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.55rem 1rem;border-top:1px solid var(--line)}
-.tsel{padding:.45rem .7rem;border:1.5px solid var(--line);border-radius:9px;max-width:230px;background:var(--surface);color:var(--ink);font:inherit}
-/* ===== curriculum ===== */
-.stage-h{font-family:var(--dis);color:var(--brand);display:flex;align-items:center;gap:.4rem}
-.unit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem}
-.unit-card{border:1px solid var(--line);border-inline-start:4px solid var(--c);border-radius:var(--r);padding:.9rem}
-.unit-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;margin-bottom:.3rem}
-.unit-top b{font-size:.95rem}
-.unit-lessons{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
-.lesson-chip{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:.2rem .5rem;color:var(--ink-2)}
-/* ===== settings ===== */
-.sset-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
-.sset-tab{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .9rem;border:1px solid var(--line);background:var(--surface);border-radius:11px;font-weight:700;font-size:.85rem;color:var(--muted);cursor:pointer;transition:var(--t)}
-.sset-tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.set-inp{padding:.45rem .7rem;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;max-width:220px}
-.scale-list{display:flex;flex-direction:column;gap:.5rem}
-.scale-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
-.scale-row:last-child{border-bottom:0}
-.roles-tbl th,.roles-tbl td{text-align:start;padding:.6rem .8rem}
-.roles-tbl th{font-size:.8rem;color:var(--muted)}
 /* ===== topbar title + account menu ===== */
 .topbar-title{flex:1;font-weight:800;font-family:var(--dis);font-size:1.05rem}
 /* ===== §hierarchy: phone LARGE TITLE (parent.html's pattern). The laptop keeps the search box; once the sidebar
@@ -1190,21 +1052,8 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
 .ubadge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);color:var(--on-brand);font-size:.68rem;font-weight:800;line-height:1}
 .btab-ic{position:relative;display:inline-flex}
 .btab-badge{position:absolute;top:-4px;inset-inline-end:-8px;min-width:16px;height:16px;padding:0 4px;font-size:.71rem;box-shadow:0 0 0 2px var(--surface)}
-/* ===== bulk print ===== */
-.page-break{height:0}
-@media print{.page-break{break-after:page}.bulk-reports .report-card{break-inside:avoid;margin-bottom:1rem}}
 /* ===== responsive: user rows → cards, bottom tabs, etc. ===== */
 @media(max-width:860px){
-  .akpi-row,.akpi-row-3{grid-template-columns:repeat(2,1fr)}
-  .urow-head{display:none}
-  .urow,.urow-students,.urow-teachers{grid-template-columns:1fr;gap:.4rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:var(--r);margin:.5rem .8rem;box-shadow:var(--sh-1)}
-  .urow span[data-label]{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem}
-  .urow span[data-label]::before{content:attr(data-label);color:var(--muted);font-weight:600;font-size:.78rem}
-  .ucell-act{justify-content:flex-start;margin-top:.3rem}
-  /* virtualization off on mobile (cards are variable height): show natural flow */
-  .vl{height:auto!important;overflow:visible!important}
-  .vl-sizer{height:auto!important}
-  .vl-win{position:static!important;transform:none!important}
   /* bottom tabs visible, hide desktop sidebar to drawer */
   .shell.has-btab .btab{display:flex;position:fixed;inset-inline:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
   .shell.has-btab .content{padding-bottom:5rem}
@@ -1213,7 +1062,6 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
      is open the §attachments rule (the top edge) applies instead. Was: the notice over the bar. Backend: none (per-device view) */
   body:has(.shell.has-btab):not(:has(.mpick-bg)) .toast-wrap{bottom:calc(max(54px + env(safe-area-inset-bottom),var(--btab-h,0px)) + .8rem)}
 }
-@media(max-width:520px){.akpi-row,.akpi-row-3{grid-template-columns:1fr}}
 /* ===== phone: an open conversation is the whole screen =====
    The conversation header is the ONLY header — the app bar, the page heading and the
    breadcrumb step aside, and the tab bar comes back the moment you go back to the list.
@@ -1224,14 +1072,13 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
   .shell:has(.chatx-open) .content{padding:0}
   .shell:has(.chatx-open) .page-head,.shell:has(.chatx-open) .crumbs{display:none}
   .shell.has-btab:has(.chatx-open) .btab{display:none}
-  .shell:has(.chatx-open) .content>.cv-notice{margin:0;border-radius:0;border-inline-width:0}
   /* at full bleed a banner's rounded corners hang off the screen edge, so the top
      advisory becomes a band too. !important because parent's banner is inline-styled. */
   .shell:has(.chatx-open) .content>:first-child{border-radius:0!important;border-inline-width:0!important;margin-inline:0!important}
   .chatx-open{border:0;border-radius:0}
   .chat-back{display:inline-flex}
 }
-@media print{.sidebar,.topbar,.no-print{display:none!important}.content{padding:0;max-width:none}.card{box-shadow:none}}
+@media print{.sidebar,.topbar{display:none!important}.content{padding:0;max-width:none}.card{box-shadow:none}}
 /* §edit/delete — declared at the END of the sheet on purpose: `.bubble-msg.gone` and
    `.bubble-msg.editing` are the same specificity as `.bubble-msg.me`, so source order is what
    decides, and anything placed earlier would silently lose. Borders use currentColor so the same
@@ -1396,6 +1243,12 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
 .cal-chip.done .cc-title{opacity:.62}
 .cal-tick{display:inline-flex;flex:none;color:var(--green);margin-top:.15em}
 .cal-ex{color:inherit} /* 2026-12-24 PO5 (B-9): an exam's mark on the calendar, in the chip's own ink; a done task's tick stays green */
+/* 2026-12-25 LAST (DECISIONS-LAST §3 EV-3): an event on the calendar: its hour over its title in the two weeks and in the month */
+.cal-chip.cal-ev .cc-full{flex-direction:column;align-items:stretch;gap:.1rem}
+.cal-ev .cc-sub{font-size:.66rem;font-weight:800;line-height:1.25}
+.cal-chip.cal-ev .cc-title{display:block;-webkit-line-clamp:none;overflow:visible} /* whole in the month too: an event has no page of its own to read its title on */
+.day-sheet-row .ds-ic.ev-ic{background:var(--surface-2);color:var(--ink-2)}
+div.day-sheet-row{cursor:default}
 .cal-chip.xl{display:none}
 /* chip text = the subject's own hue, darkened in light / lightened in dark, so it meets AA at chip size (the plain
    subject colour on its tint measured 4.49:1 in light and 2.41:1 in dark before pass 2; now ≥6.15:1 in both) */
@@ -1725,32 +1578,18 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 /* ---------- i18n ---------- */
 const T = {
   appName:{ar:'مدارسنا',en:'Madaresna'},
-  appSub:{ar:'نظام إدارة المدارس — دولة الكويت',en:'School Management — Kuwait'},
-  term:{ar:'الفصل الدراسي الثاني — العام الدراسي ٢٠٢٥/٢٠٢٦',en:'Term 2 — Academic Year 2025/2026'},
-  login:{ar:'تسجيل الدخول',en:'Sign in'},
-  loginHint:{ar:'اختر البوابة ثم اضغط على أحد الحسابات التجريبية للدخول.',en:'Choose a portal, then tap a demo account to sign in.'},
   student:{ar:'الطالب',en:'Student'}, teacher:{ar:'المعلّم',en:'Teacher'}, admin:{ar:'الإدارة',en:'Admin'},
   studentPortal:{ar:'بوابة الطالب',en:'Student Portal'},
-  teacherPortal:{ar:'بوابة المعلّم',en:'Teacher Portal'},
-  adminPortal:{ar:'بوابة الإدارة وتقنية المعلومات',en:'Admin / IT Portal'},
   logout:{ar:'تسجيل الخروج',en:'Sign out'},
   dashboard:{ar:'لوحة المتابعة',en:'Dashboard'},
   subjects:{ar:'المواد والدروس',en:'Subjects & Lessons'},
-  homework:{ar:'الواجبات',en:'Homework'},
   grades:{ar:'الدرجات',en:'Grades'},
   attendance:{ar:'الحضور والغياب',en:'Attendance'},
-  progress:{ar:'تقدّمي الدراسي',en:'My Progress'},
-  myClasses:{ar:'صفوفي',en:'My Classes'},
   coursework:{ar:'الواجبات والمواد',en:'Coursework'},
-  gradebook:{ar:'سجل الدرجات',en:'Gradebook'},
-  takeAtt:{ar:'تسجيل الحضور',en:'Take Attendance'},
-  studentsOverview:{ar:'متابعة الطلبة',en:'Students Overview'},
   announcements:{ar:'الإعلانات',en:'Announcements'},
   users:{ar:'إدارة المستخدمين',en:'User Management'},
-  classes:{ar:'الصفوف والشُعب',en:'Classes'},
   curriculum:{ar:'المنهج الدراسي',en:'Curriculum'},
   reports:{ar:'كشوف الدرجات',en:'Report Cards'},
-  analytics:{ar:'الإحصاءات والتحليلات',en:'Analytics'},
   welcome:{ar:'مرحباً',en:'Welcome'},
   calendar:{ar:'التقويم',en:'Calendar'},
   tasks:{ar:'المهام',en:'Tasks'},
@@ -1764,15 +1603,12 @@ const T = {
   description:{ar:'الوصف والتعليمات',en:'Description & instructions'},
   attachments:{ar:'المرفقات',en:'Attachments'},
   submissionArea:{ar:'منطقة التسليم',en:'Submission area'},
-  submissionStatus:{ar:'حالة التسليم',en:'Submission status'},
   yourNote:{ar:'ملاحظتك للمعلّم (اختياري)',arF:'ملاحظتك للمعلّمة (اختياري)',en:'Note to teacher (optional)'},
-  fileName:{ar:'اسم ملف الإجابة (اختياري)',en:'Answer file name (optional)'},
   attachFile:{ar:'إرفاق ملف',en:'Attach file'},
   orTypeFileName:{ar:'أو اكتب اسم الملف',en:'or type a file name'},
   /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §1; owner: the demo is «النسخة التجريبية») — was the label «عرض توضيحي:» / "Demo:". */
   attachDemoNote:{ar:'في النسخة التجريبية يُسجَّل اسم الملف دون رفع فعلي',en:'In the demo, the file name is recorded without an actual upload'},
   removeFile:{ar:'إزالة',en:'Remove'},
-  submittedOnTime:{ar:'سُلِّم في الموعد',en:'Submitted on time'},
   submittedLate:{ar:'سُلِّم متأخراً',en:'Submitted late'},
   awaiting:{ar:'بانتظار التسليم',en:'Awaiting submission'},
   submittedAt:{ar:'تاريخ التسليم',en:'Submitted on'},
@@ -1782,40 +1618,11 @@ const T = {
      its name. Was: «لم تُرصد الدرجة بعد» / "Not graded yet". */
   notGradedYet:{ar:'لم تُرصد الدرجة',en:'Not graded'},
   submissions:{ar:'التسليمات',en:'Submissions'},
-  lateAllowed:{ar:'يُقبل التسليم المتأخر مع وسمه «متأخر».',en:'Late submissions are accepted and flagged as late.'},
   upcoming:{ar:'الواجبات القادمة',en:'Upcoming homework'},
-  latestGrades:{ar:'آخر الدرجات',en:'Latest grades'},
   attRate:{ar:'نسبة الحضور',en:'Attendance rate'},
   avgScore:{ar:'المعدّل الحالي',en:'Current average'}, /* §grades: was «المعدّل العام» — it averages what has been marked so far */
   /* ---- admin upgrade ---- */
-  manageUsers:{ar:'إدارة المستخدمين',en:'User management'},
-  manageClasses:{ar:'الصفوف والشُّعب',en:'Classes & sections'},
-  academics:{ar:'الشؤون الأكاديمية',en:'Academics'},
-  /* 2026-11-21 ST (DECISIONS-ST §1.5; Q49) — «بعد» / "yet" dropped (defined, not drawn). Was: «لا توجد بيانات بعد» / "No data yet". */
-  noDataYet:{ar:'لا توجد بيانات',en:'No data'},
-  notGraded:{ar:'لم تُرصد درجات',en:'Not graded'},
-  viewList:{ar:'عرض القائمة',en:'View list'},
-  allGrades:{ar:'كل الصفوف',en:'All grades'},
-  allSubjects:{ar:'كل المواد',en:'All subjects'},
-  filterBy:{ar:'تصفية',en:'Filter'},
-  showing:{ar:'عرض',en:'Showing'},
-  ofTotal:{ar:'من',en:'of'},
   page:{ar:'صفحة',en:'Page'},
-  prev:{ar:'السابق',en:'Prev'},
-  next:{ar:'التالي',en:'Next'},
-  studentsN:{ar:'طالب',en:'students'},
-  academicYearMgmt:{ar:'إدارة العام الدراسي',en:'Academic year'},
-  semesterMgmt:{ar:'الفصل الدراسي',en:'Semester'},
-  letterhead:{ar:'ترويسة الكشوف',en:'Report letterhead'},
-  rolesPerms:{ar:'الأدوار والصلاحيات',en:'Roles & permissions'},
-  bulkPrint:{ar:'طباعة كشوف الصف',en:'Print class reports'},
-  printByClass:{ar:'طباعة حسب الصف',en:'Print by class'},
-  configured:{ar:'يُضبط هنا',en:'Configured here'},
-  schoolName2:{ar:'اسم المدرسة',en:'School name'},
-  save:{ar:'حفظ',en:'Save'},
-  generalSettings:{ar:'إعدادات عامة',en:'General'},
-  enrolledSubjects:{ar:'المواد المسجّلة',en:'Enrolled subjects'},
-  pendingHw:{ar:'واجبات لم تُسلَّم',en:'Pending homework'},
   due:{ar:'موعد التسليم',en:'Due'},
   submit:{ar:'تسليم الواجب',en:'Submit'},
   submitted:{ar:'تم التسليم',en:'Submitted'},
@@ -1834,7 +1641,6 @@ const T = {
   absent:{ar:'غائب',en:'Absent'},
   download:{ar:'تنزيل',en:'Download'},
   open:{ar:'فتح',en:'Open'},
-  save:{ar:'حفظ',en:'Save'},
   cancel:{ar:'إلغاء',en:'Cancel'},
   /* 2026-11-21 ST (DECISIONS-ST §1, stage 4; Q16) — the leave notice a back from the first screen shows when this page changed something
      (navAsk, §nav): the teacher's three keys byte for byte (teacher pass P8; leaveBody as P9 worded it). «إلغاء» is t('cancel') above;
@@ -1843,7 +1649,6 @@ const T = {
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): byte-identical with the other portals' copies; «؛» / ";" for the em dash. Was: «إذا غادرت الآن فستضيع التغييرات التي أُجريت في هذه الجلسة — النسخة التجريبية تحتفظ بها في هذه الصفحة فقط.» / "If you leave now, the changes made in this session will be lost — the demo keeps them on this page only.". */
   leaveBody:{ar:'إذا غادرت الآن فستضيع التغييرات التي أُجريت في هذه الجلسة؛ النسخة التجريبية تحتفظ بها في هذه الصفحة فقط.',en:'If you leave now, the changes made in this session will be lost; the demo keeps them on this page only.'},
   leaveGo:{ar:'مغادرة',en:'Leave'},
-  add:{ar:'إضافة',en:'Add'},
   edit:{ar:'تعديل',en:'Edit'},
   delete:{ar:'حذف',en:'Delete'},
   search:{ar:'بحث…',en:'Search…'},
@@ -1853,10 +1658,8 @@ const T = {
      it too (APP.navLabel's search:'search', drawn by .tb-page on the search view); only the heading moved to searchHead. Was: "search removed (freed: its one
      reader was this heading). Was: search:{ar:'بحث…',en:'Search…'}", and no search line. */
   searchHead:{ar:'نتائج البحث عن «{q}»',en:'Results for “{q}”'},
-  cls:{ar:'الصف',en:'Class'},
   subject:{ar:'المادة',en:'Subject'},
   stage:{ar:'المرحلة',en:'Stage'},
-  termL:{ar:'الفصل الدراسي',en:'Term'},
   unit:{ar:'الوحدة',en:'Unit'},
   /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-6, the subject card's units as a label («الوحدات: ‹n›» / "Units: ‹n›"). Was: none (the card drew «‹n› الوحدة» with unit). */
   unitsN:{ar:'الوحدات',en:'Units'},
@@ -1886,24 +1689,11 @@ const T = {
   pCoverageNote:{ar:'يشمل المواد التي رُصدت درجاتها حتى الآن',en:'Includes subjects with marks recorded so far'},
   /* 2026-11-21 ST (DECISIONS-ST §1.5; Q49) — «بعد» / "yet" dropped. The key keeps its name. Was: «لا توجد مواد بعد» / "No materials yet". */
   noMaterialsYet:{ar:'لا توجد مواد',en:'No materials'},
-  saved:{ar:'تم الحفظ بنجاح',en:'Saved successfully'},
   date:{ar:'التاريخ',en:'Date'},
   status:{ar:'الحالة',en:'Status'},
   name:{ar:'الاسم',en:'Name'},
-  actions:{ar:'إجراءات',en:'Actions'},
-  newAssignment:{ar:'واجب / مادة جديدة',en:'New assignment'},
-  newAnnouncement:{ar:'إعلان جديد',en:'New announcement'},
-  postedBy:{ar:'بواسطة',en:'By'},
   students:{ar:'الطلبة',en:'Students'},
   teachers:{ar:'المعلّمون',en:'Teachers'},
-  totalStudents:{ar:'إجمالي الطلبة',en:'Total students'},
-  totalTeachers:{ar:'إجمالي المعلّمين',en:'Total teachers'},
-  totalClasses:{ar:'عدد الصفوف',en:'Total classes'},
-  /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §4; Q267 (a); the lead's integration, item 6): the typographic apostrophe (U+2019), as the other three copies (Appendix D: the four copies agree; this one has no reader). Was: «حضور المدرسة اليوم» / "Today's attendance". */
-  schoolAtt:{ar:'حضور المدرسة اليوم',en:'Today’s attendance'},
-  printReport:{ar:'طباعة الكشف',en:'Print report'},
-  reportCard:{ar:'كشف الدرجات',en:'Report card'},
-  finalGrade:{ar:'التقدير',en:'Grade'},
   percent:{ar:'النسبة المئوية',en:'Percentage'},
   password:{ar:'كلمة المرور (تجريبية): {n}',en:'Demo password: {n}'},
   /* 2026-11-21 ST (DECISIONS-ST §1.1; Q12) — pwdWrong is gone: a wrong or empty password shows the sign-in notice (noAcctNotice), never a toast.
@@ -1945,15 +1735,9 @@ const T = {
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): a comma for the em dash (read by the downloaded demo file's first line). Was: «وزارة التربية — دولة الكويت» / "Ministry of Education — State of Kuwait".
      2026-12-11 PO1 (DECISIONS-PO1 §17 PO1-D17; po1-review-words-1 S2): corrected: the student's, the teacher's and the school's copies are byte-identical; the parent's copy, read by no parent code, keeps its em dash (Q264 case (10)) and PO5 removes it. Was: "byte-identical with the other portals' copies". */
   ministry:{ar:'وزارة التربية، دولة الكويت',en:'Ministry of Education, State of Kuwait'},
-  completion:{ar:'نسبة الإنجاز',en:'Completion'},
-  weekPlan:{ar:'خطة الأسبوع الدراسي',en:'This week’s plan'},
-  perfBySubject:{ar:'متوسط الأداء حسب المادة',en:'Average performance by subject'},
-  enrollByClass:{ar:'أعداد الطلبة حسب الصف',en:'Enrollment by class'},
-  selectStudent:{ar:'اختر الطالب',en:'Select student'},
   assignTeacher:{ar:'معلّم المادة',arF:'معلّمة المادة',en:'Subject teacher'},
   materials:{ar:'المرفقات',en:'Materials'},
   // --- redesign additions ---
-  signIn:{ar:'تسجيل الدخول',en:'Sign in'},
   email:{ar:'البريد الإلكتروني',en:'Email'},
   pwd:{ar:'كلمة المرور',en:'Password'},
   /* 2026-11-21 ST (DECISIONS-ST §1.1; Q12) — rememberMe is gone with its checkbox (it stored nothing). Was: rememberMe «تذكّرني» / "Remember me". */
@@ -1966,7 +1750,6 @@ const T = {
   noAcctBtn:{ar:'فعّل حسابك',en:'Activate your account'},
   signInBtn:{ar:'دخول',en:'Sign in'},
   welcomeBack:{ar:'أهلاً بعودتك',en:'Welcome back'},
-  loginLead:{ar:'سجّل دخولك لمتابعة يومك الدراسي.',en:'Sign in to continue your school day.'},
   quickSignIn:{ar:'دخول سريع بحساب تجريبي',en:'Quick demo sign-in'},
   /* 2026-12-24 PO5 (DECISIONS-PO5 §6; owner Q460 (b), Q461 (a)): the line after a refresh that kept the sign-in, and the link to the launcher. Was: none */
   signinKept:{ar:'بدأت النسخة التجريبية من جديد، ولم يُحفظ ما غيّرته قبل ذلك، عدا تسجيلك في الأنشطة.',en:'The demo started afresh, and what you changed before was not saved, except your club sign-ups.'},
@@ -1986,29 +1769,23 @@ const T = {
   notifications:{ar:'الإشعارات',en:'Notifications'},
   profile:{ar:'الملف الشخصي',en:'Profile'},
   grading:{ar:'التصحيح',en:'Grading'},
-  settings:{ar:'الإعدادات',en:'Settings'},
   todaySchedule:{ar:'حصص اليوم',en:'Today’s schedule'},
   timeline:{ar:'النشاط الأخير',en:'Recent activity'},
   /* 2026-11-21 ST (DECISIONS-ST §1.5; Q49) — the home's two empty cards drop «بعد» / "yet". Was: «لا توجد إعلانات بعد» / "No announcements yet"
      and «لا يوجد نشاط بعد» / "No recent activity yet". */
   noAnnouncements:{ar:'لا توجد إعلانات',en:'No announcements'},
   noRecentActivity:{ar:'لا يوجد نشاط',en:'No recent activity'},
-  monthView:{ar:'شهري',en:'Month'},
-  weekView:{ar:'أسبوعي',en:'Timetable'},
-  listView:{ar:'قائمة',en:'List'},
   searchAll:{ar:'ابحث في الواجبات والمواد والإعلانات…',en:'Search assignments, subjects, announcements…'},
   noResults:{ar:'لا نتائج',en:'No results'},
   dueSoon:{ar:'يقترب موعده',en:'Due soon'},
   rubric:{ar:'سلّم التقييم',en:'Rubric'},
   teacherComments:{ar:'ملاحظات المعلّم',arF:'ملاحظات المعلّمة',en:'Teacher comments'},
-  submissionHistory:{ar:'سجل التسليم',en:'Submission history'},
   progressStatus:{ar:'حالة التقدّم',en:'Progress status'},
   /* 2026-11-21 ST (DECISIONS-ST §1.5; Q49) — «بعد» / "yet" dropped (the assignment page's teacher comments). Was: «لا توجد ملاحظات بعد» / "No
      comments yet". */
   noComments:{ar:'لا توجد ملاحظات',en:'No comments'},
   gradeTrend:{ar:'تطوّر الدرجات',en:'Grade trend'},
   assessmentHistory:{ar:'سجل التقييمات',en:'Assessment history'},
-  feedback:{ar:'التغذية الراجعة',en:'Feedback'},
   noNotifications:{ar:'لا إشعارات جديدة',en:'No new notifications'},
   markAllRead:{ar:'تعليم الكل كمقروء',en:'Mark all read'},
   newMessage:{ar:'رسالة جديدة',en:'New message'},
@@ -2040,14 +1817,12 @@ const T = {
   msgGrpTeachers:{ar:'المعلّمون',en:'Teachers'},
   msgGrpStudents:{ar:'الطلبة',en:'Students'},
   msgGrpGuardians:{ar:'أولياء الأمور',en:'Guardians'},
-  msgGrpSchools:{ar:'إدارات المدارس',en:'School administrations'},
   msgGrpDistrict:{ar:'حسابات المنطقة التعليمية',en:'District accounts'},
   msgGrpEmpty:{ar:'لا حسابات أخرى في هذه النسخة التجريبية.',en:'No other accounts in this demo.'},
   msgTeacherOf:{ar:'معلّم',arF:'معلّمة',en:'Teacher of'},
   /* session D part D2 (owner Q2): the reason a recipient is not messageable yet — the school portal's own wording */
   /* 2026-12-11 PO1 (DECISIONS-PO1 §4; later-yet §2.2 row 1; Q265 (a)): «بعد» / "yet" dropped, every other word kept; the owner's words, byte-identical in the five portals (the picker's greyed rows and msgNoLoginNotice draw it). Was: «لم يُفعَّل الحساب بعد» / "Account not activated yet". */
   noLoginTag:{ar:'لم يُفعَّل الحساب',en:'Account not activated'},
-  msgRoleTeacher:{ar:'معلّم',en:'Teacher'},
   msgStartWith:{ar:'ابدأ محادثة مع',en:'Start a conversation with'},
   msgActions:{ar:'خيارات الرسالة',en:'Message options'},
   msgEdit:{ar:'تعديل',en:'Edit'},
@@ -2135,18 +1910,8 @@ const T = {
   /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §11; Q271 (a), PO1-D11 (1), PO1-D16): the gated attachI18n run above changes one value, byte-identical in
      the four conversation portals: msgAttAsgNone states the picker's real window (Q.msgAssignables, R-109), «يوماً» as countNoun writes it.
      Was: «لا توجد واجبات يمكن إرفاقها هنا» / "No assignments to attach here". */
-  missingSub:{ar:'تسليمات ناقصة',en:'Missing submissions'},
-  lateSub:{ar:'تسليمات متأخرة',en:'Late submissions'},
-  recentlySubmitted:{ar:'سُلِّم حديثاً',en:'Recently submitted'},
-  quickActions:{ar:'إجراءات سريعة',en:'Quick actions'},
-  gradeNow:{ar:'صحّح الآن',en:'Grade now'},
-  reviewSubmissions:{ar:'مراجعة التسليمات',en:'Review submissions'},
   academicYear:{ar:'العام الدراسي',en:'Academic year'},
-  systemSettings:{ar:'إعدادات النظام',en:'System settings'},
   general:{ar:'عام',en:'General'},
-  appearance:{ar:'المظهر',en:'Appearance'},
-  darkMode:{ar:'الوضع الداكن',en:'Dark mode'},
-  lightMode:{ar:'الوضع الفاتح',en:'Light mode'},
   /* §substitution — neutral «بديل» marker. NO warning hue: colour identifies, never judges,
      and the two protected state grids (attendance, gradebook) are not extended here. */
   ttSubTag:{ar:'بديل',arF:'بديلة',en:'Substitute'},
@@ -2168,7 +1933,6 @@ const T = {
   completedA:{ar:'واجبات مكتملة',en:'Completed'},
   pendingA:{ar:'واجبات معلّقة',en:'Pending'},
   upcomingD:{ar:'مواعيد قادمة',en:'Upcoming'},
-  viewAll:{ar:'عرض الكل',en:'View all'},
   greetMorning:{ar:'صباح الخير',en:'Good morning'},
   greetAfternoon:{ar:'مساء الخير',en:'Good afternoon'},
   greetEvening:{ar:'مساء الخير',en:'Good evening'},
@@ -2210,18 +1974,14 @@ const T = {
   navConnect:{ar:'التواصل',en:'Connect'},
   timetable:{ar:'الجدول الدراسي',en:'Timetable'},
   backTo:{ar:'العودة إلى',en:'Back to'},
-  backHome:{ar:'العودة إلى الرئيسية',en:'Back to Home'},
-  systemTheme:{ar:'حسب النظام',en:'System'},
   priorityUrgent:{ar:'عاجل',en:'Urgent'},
   priorityImportant:{ar:'مهم',en:'Important'},
   priorityInfo:{ar:'للعلم',en:'Informational'},
-  currentGrade:{ar:'التقدير الحالي',en:'Current grade'},
   trendUp:{ar:'في تحسّن',en:'Improving'},
   trendDown:{ar:'في تراجع',en:'Declining'},
   trendFlat:{ar:'مستقر',en:'Steady'},
   completedOf:{ar:'الواجبات المنجزة',en:'Completed'},
   viewDetails:{ar:'عرض التفاصيل',en:'View details'},
-  subjectOverview:{ar:'نظرة عامة',en:'Overview'},
   attSummary:{ar:'ملخّص الحضور',en:'Attendance summary'},
   daysPresent:{ar:'أيام الحضور',en:'Days present'},
   daysLate:{ar:'أيام التأخّر',en:'Days late'},
@@ -2255,9 +2015,6 @@ const T = {
   lastAbsence:{ar:'آخر غياب مسجّل',en:'Last recorded absence'},
   noAbsence:{ar:'لا يوجد غياب',en:'No absences'},
   holidayDay:{ar:'عطلة رسمية',en:'Public holiday'},
-  thisMonth:{ar:'هذا الشهر',en:'This month'},
-  draftUploaded:{ar:'مسودّة محفوظة',en:'Draft uploaded'},
-  nextClass:{ar:'الحصة القادمة',en:'Next class'},
   ttDay:{ar:'يومي',en:'Day'},
   ttWeek:{ar:'أسبوعي',en:'Week'},
   ttNow:{ar:'الآن',en:'Now'},
@@ -2270,13 +2027,11 @@ const T = {
   ttEndsIn:{ar:'تنتهي بعد',en:'Ends in'},
   ttMinShort:{ar:'د',en:'min'},
   ttStartsIn:{ar:'بعد',en:'In'},
-  ttAfterBreak:{ar:'بعد الفسحة',en:'After the break'},
-  ttBreakNow:{ar:'الفسحة',en:'Break'},
+  ttAfterBreak:{ar:'بعد {b}',en:'After the break'}, // 2026-12-25 (DECISIONS-PRINCIPAL §1, §6; owner, the principal's answer): {b}, the break's name, breakName. Was: «الفسحة», written here; and two keys more, ttBreakNow and breakN
   ttBeforeFirst:{ar:'تبدأ الحصة الأولى بعد',en:'First lesson starts in'},
   ttDayDone:{ar:'انتهى الدوام لليوم',en:'School is over for today'},
   ttWeekendNext:{ar:'لا حصص اليوم · الحصة الأولى',en:'No lessons today · first lesson'},
   todayPill:{ar:'اليوم',en:'Today'},
-  breakN:{ar:'فسحة',en:'Break'},
   /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): breakMinutes removed (freed: the break row draws through countNoun(…,'minute',true), ST-9). Was:
      breakMinutes:{ar:'دقيقة',en:'min'}. */
   viewFullWeek:{ar:'عرض الأسبوع كاملاً',en:'View full week'},
@@ -2300,8 +2055,6 @@ const T = {
   actNoneYet:{ar:'لم تنضمّ إلى أيّ نشاط',en:'You haven’t joined any activity'},
   actSupervisor:{ar:'المشرف',en:'Supervisor'},
   actLocation:{ar:'المكان',en:'Location'},
-  /* 2026-12-11 PO1 fix 3 (DECISIONS-PO1 §6, §17 PO1-D17's scope note; po1-review-words-2 S1): the parent's words (small-items §6.5, S2-36: the block names the category and the seats), so the copies byte-identical on main 30a2527 stay together; no student code reads it. Was: «الفئة» / "Category". */
-  actCategory:{ar:'الفئة والمقاعد',en:'Category and seats'},
   actSchedule:{ar:'المواعيد',en:'Schedule'},
   actTasks:{ar:'مهام النشاط',en:'Activity tasks'},
   /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §1; Q267 (a), PO1-D11 (8)): a club task whose date has passed reads «انتهى موعده» / "Due date passed" on the club's
@@ -2326,11 +2079,6 @@ const T = {
   actGirlsOnly:{ar:'للبنات فقط',en:'Girls only'},
   weeklyTimetable:{ar:'الجدول الأسبوعي',en:'Weekly timetable'},
   /* ── system text that used to be hardcoded Arabic ── */
-  ntfReassign:{ar:'تغيّر معلّم المادة',en:'Subject teacher changed'},
-  /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §1) — ntfReassignBody and ntfRosterBody: no future delivery (no code reads these two today). */
-  ntfReassignBody:{ar:'أُسند معلّم جديد لمادة الرياضيات لشعبتك — مثال تجريبي لإشعار يصلك في المنصة المتصلة',en:'A new teacher has been assigned to Mathematics for your section — a sample of a notice that reaches you on the connected platform'},
-  ntfRoster:{ar:'تحديث بيانات الشعبة',en:'Section record updated'},
-  ntfRosterBody:{ar:'في المنصة المتصلة تظهر هنا تحديثات سجلّك أو شعبتك من إدارة المدرسة — مثال تجريبي',en:'On the connected platform, updates to your record or your section from the school office appear here — a sample'},
   catFinal:{ar:'الاختبار النهائي',en:'Final exam'},
   catCont:{ar:'أعمال السنة',en:'Continuous assessment'},
   rubAccuracy:{ar:'صحة الإجابة',en:'Answer accuracy'},
@@ -2378,6 +2126,11 @@ const T = {
   calNext2w:{ar:'الأسبوعان القادمان',en:'Next two weeks'},
   calMore:{ar:'المزيد',en:'more'},
   calDayEmpty:{ar:'لا مهام مستحقة في هذا اليوم',en:'Nothing due on this day'},
+  /* 2026-12-25 LAST (DECISIONS-LAST §3 EV-3): a club's event and the school's trip on the home calendar and on the club's page */
+  evClub:{ar:'نشاط',en:'Activity'},
+  evTrip:{ar:'رحلة',en:'Trip'},
+  evMeet:{ar:'اللقاء {t}، {p}',en:'Meet at {t}, {p}'},
+  actUpcomingEvents:{ar:'الأحداث القادمة',en:'Upcoming events'}, // the guardian's words on the same club's page
   sampleChip:{ar:'بيانات تجريبية',en:'Sample'},
   /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §10; Q267 (a), PO1-D11 (6)): the student's literals moved into keys, every word unchanged (sampleChip and welcome
      reused). Was: inline literals in matExt, matKind, the materials' download button, the notifications' lead and note, the exams'
@@ -2491,10 +2244,10 @@ function dayMonth(iso){ const d=new Date(iso+'T12:00:00'); return `${N(d.getDate
 function dueWordHtml(iso){ const w=dueWord(iso); return w.today?`<b class="due-today">${esc(w.text)}</b>`:`<span class="num">${esc(w.text)}</span>`; }
 /* ===== §sample data — written by tools/sample.mjs from data/sample.json; never edit by hand =========
    ONE frozen set of plain sample records, byte-identical in all five portals (gate: tools/blocks.mjs 'sample').
-   part E3 · source md5 e4b7e38b · 1681 records · meta.clock.today 2026-06-14 · nowMin 575 */
+   part E3 · source md5 2e406c3a · 1681 records · meta.clock.today 2026-06-14 · nowMin 575 */
 const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(f);Object.freeze(x);}return x;})({
 "meta":{"version":"E3","lineage":"seed","clock":{"today":"2026-06-14","nowMin":575,"tz":"Asia/Kuwait","schoolDays":[0,1,2,3,4]},"demoPassword":"1234","demoSchoolId":"sch_fayhaa"},
-"policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2},"duty":{"places":[{"id":"gate","name":"البوابة الرئيسية","nameEn":"Main gate"},{"id":"yard","name":"الساحة","nameEn":"Yard"},{"id":"corridors","name":"الممرات","nameEn":"Corridors"},{"id":"canteen","name":"المقصف","nameEn":"Canteen"}],"times":[{"id":"morning","name":"قبل طابور الصباح","nameEn":"Before the morning line","kind":"duty","startMin":430,"endMin":450},{"id":"break","name":"الفسحة","nameEn":"Break","kind":"supervision","startMin":600,"endMin":620},{"id":"dismissal","name":"الانصراف","nameEn":"Dismissal","kind":"duty","startMin":770,"endMin":790}]}},
+"policy":{"district":{"attnConcern":90,"perfConcern":70},"attendance":{"requiredRate":85,"maxAbsences":12,"dailyWatch":90},"grading":{"bands":[{"min":90,"key":"pVerdictExcellent","name":"ممتاز","nameEn":"Excellent"},{"min":75,"key":"pVerdictVeryGood","name":"جيد جداً","nameEn":"Very Good"},{"min":60,"key":"pVerdictGood","name":"جيد","nameEn":"Good"},{"min":50,"key":"pVerdictFair","name":"مقبول","nameEn":"Fair"},{"min":0,"key":"pVerdictWeak","name":"يحتاج إلى دعم","nameEn":"Needs support"}],"passMark":50,"masteryLine":70,"subjectTermMax":100,"nationalGradeScheme":[{"key":"final","name":"الاختبار النهائي","nameEn":"Final exam","weight":60},{"key":"cont","name":"أعمال السنة","nameEn":"Continuous assessment","weight":40}]},"coursework":{"dueSoonDays":2,"upcomingWindowDays":7},"activities":{"maxPerStudent":2},"duty":{"places":[{"id":"gate","name":"البوابة الرئيسية","nameEn":"Main gate"},{"id":"yard","name":"الساحة","nameEn":"Yard"},{"id":"corridors","name":"الممرات","nameEn":"Corridors"},{"id":"canteen","name":"المقصف","nameEn":"Canteen"}],"more":[{"id":"prayer","name":"المصلّى","nameEn":"Prayer hall"},{"id":"theatre","name":"المسرح","nameEn":"Theatre"},{"id":"labs","name":"المختبرات","nameEn":"Laboratories"},{"id":"library","name":"المكتبة","nameEn":"Library"},{"id":"field","name":"الملعب","nameEn":"Sports field"},{"id":"buses","name":"مواقف الحافلات","nameEn":"Bus parking"}],"times":[{"id":"morning","name":"قبل طابور الصباح","nameEn":"Before the morning line","startMin":430,"endMin":450},{"id":"break","name":"الفرصة","nameEn":"Break","startMin":600,"endMin":620},{"id":"dismissal","name":"الانصراف","nameEn":"Dismissal","startMin":770,"endMin":790}]}},
 "config":{"subjectColors":{"sub_ar":"#047857","sub_math":"#1D4ED8","sub_sci":"#0F766E","sub_en":"#7C3AED","sub_isl":"#B45309","sub_soc":"#BE123C","spare":["#4338CA","#0E7490"]}},
 "districts":[
 {"id":"dst_capital","name":"منطقة الجون التعليمية","nameEn":"Al-Joun Educational District","academicYear":"2025/2026","currentTermId":"trm_2025-26_2"}
@@ -3607,18 +3360,18 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"lv_t5_2026-06-15","personId":"t5","type":"sick","from":"2026-06-15","to":"2026-06-15","note":"","status":"rejected","source":"teacher","submittedAt":"2026-06-08T10:30","decidedById":"ad1","decidedAt":"2026-06-09T09:00","decisionNote":"يلزم تقرير طبي","absenceId":null,"sample":true}
 ],
 "dutyAssignments":[
-{"id":"dt_t1_2026-06-14_break","personId":"t1","date":"2026-06-14","place":"yard","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t1_2026-06-15_dismissal","personId":"t1","date":"2026-06-15","place":"gate","time":"dismissal","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t1_2026-06-17_morning","personId":"t1","date":"2026-06-17","place":"gate","time":"morning","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t2_2026-06-14_dismissal","personId":"t2","date":"2026-06-14","place":"gate","time":"dismissal","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t2_2026-06-15_break","personId":"t2","date":"2026-06-15","place":"corridors","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t5_2026-06-16_morning","personId":"t5","date":"2026-06-16","place":"gate","time":"morning","kind":"duty","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
-{"id":"dt_t4_2026-06-17_break","personId":"t4","date":"2026-06-17","place":"canteen","time":"break","kind":"supervision","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true}
+{"id":"dt_t1_2026-06-14_break","personId":"t1","date":"2026-06-14","place":"yard","time":"break","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t1_2026-06-15_dismissal","personId":"t1","date":"2026-06-15","place":"gate","time":"dismissal","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t1_2026-06-17_morning","personId":"t1","date":"2026-06-17","place":"gate","time":"morning","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t2_2026-06-14_dismissal","personId":"t2","date":"2026-06-14","place":"gate","time":"dismissal","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t2_2026-06-15_break","personId":"t2","date":"2026-06-15","place":"corridors","time":"break","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t5_2026-06-16_morning","personId":"t5","date":"2026-06-16","place":"gate","time":"morning","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true},
+{"id":"dt_t4_2026-06-17_break","personId":"t4","date":"2026-06-17","place":"canteen","time":"break","note":"","recordedById":"ad1","recordedAt":"2026-06-14T07:15","sample":true}
 ],
 "meetingMinutes":[
 {"id":"mn_2026-06-08_heads","title":"متابعة خطط الفصل الدراسي الثاني","date":"2026-06-08","kind":"heads","attendeeIds":["stf_emp1","stf_ad1","stf_t1"],"agenda":["مراجعة نسب إنجاز المنهج حتى الأسبوع الثامن","خطة معالجة الضعف في اللغة العربية","جاهزية المختبر للفصل الثاني"],"body":"استُعرضت نسب الإنجاز لكل قسم، واتُّفق على رفع خطة معالجة للغة العربية خلال أسبوع. كُلّف رئيس قسم الرياضيات بمتابعة جدول الحصص الناقصة، وأُقرّ عقد اجتماع متابعة بعد أسبوعين.","recordedById":"ad1","recordedAt":"2026-06-08T13:20","sample":true},
-{"id":"mn_2026-06-10_teachers","title":"الاستعداد للاختبارات النهائية","date":"2026-06-10","kind":"teachers","attendeeIds":["stf_emp1","stf_ad1","stf_t1","stf_t2","stf_t3","stf_t4","stf_t5"],"agenda":["تسليم جداول المراجعة النهائية","ضوابط رصد الدرجات في الموعد","تنظيم المناوبة أثناء فترة الاختبارات"],"body":"ذُكّر المعلّمون بمواعيد رصد الدرجات، وطُلب تسليم جداول المراجعة قبل نهاية الأسبوع. نوقشت تغطية الحصص أثناء الاختبارات وأُحيلت إلى جدول المناوبة.","recordedById":"ad1","recordedAt":"2026-06-10T12:05","sample":true},
-{"id":"mn_2026-06-11_heads","title":"مراجعة التغطية والمناوبة","date":"2026-06-11","kind":"heads","attendeeIds":["stf_ad1","stf_t1"],"agenda":["توزيع المناوبة للأسبوع القادم","حالات الغياب وتغطيتها"],"body":"روجع توزيع المناوبة وطُلب مراعاة تخفيف العبء على من تكرّرت مناوبته. اتُّفق على إسناد التغطية لمعلّم المادة نفسها كلّما توفّر.","recordedById":"ad1","recordedAt":"2026-06-11T11:40","sample":true}
+{"id":"mn_2026-06-10_teachers","title":"الاستعداد للاختبارات النهائية","date":"2026-06-10","kind":"teachers","attendeeIds":["stf_emp1","stf_ad1","stf_t1","stf_t2","stf_t3","stf_t4","stf_t5"],"agenda":["تسليم جداول المراجعة النهائية","ضوابط رصد الدرجات في الموعد","تنظيم الإشراف أثناء فترة الاختبارات"],"body":"ذُكّر المعلّمون بمواعيد رصد الدرجات، وطُلب تسليم جداول المراجعة قبل نهاية الأسبوع. نوقشت تغطية الحصص أثناء الاختبارات وأُحيلت إلى جدول الإشراف.","recordedById":"ad1","recordedAt":"2026-06-10T12:05","sample":true},
+{"id":"mn_2026-06-11_heads","title":"مراجعة التغطية والإشراف","date":"2026-06-11","kind":"heads","attendeeIds":["stf_ad1","stf_t1"],"agenda":["توزيع الإشراف للأسبوع القادم","حالات الغياب وتغطيتها"],"body":"روجع توزيع الإشراف وطُلب مراعاة تخفيف العبء على من تكرّر إشرافه. اتُّفق على إسناد التغطية لمعلّم المادة نفسها كلّما توفّر.","recordedById":"ad1","recordedAt":"2026-06-11T11:40","sample":true}
 ],
 "classAnnouncements":[
 {"id":"an1","sectionId":"c5a","teacherId":"t1","title":"موعد الاختبار القصير","body":"سيُعقد الاختبار القصير في المحيط والمساحة يوم الإثنين القادم. الرجاء مراجعة الفصل الثاني عشر كاملًا.","date":"2026-06-10"},
@@ -3905,7 +3658,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"m95","conversationId":"cv_t5_s5","senderId":"t5","body":"وعليكم السلام، تفضّل بسؤالك.","sentAt":"2026-06-11T09:25","delivery":"delivered"},
 {"id":"m96","conversationId":"cv_t3_s11","senderId":"t3","body":"ممتاز يا سلمان، اكتب أمثلة من بيتك لتحوّل الطاقة الكهربائية إلى حرارية.","sentAt":"2026-06-11T09:26","delivery":"delivered"},
 {"id":"m97","conversationId":"cv_t5_s6","senderId":"t5","body":"سورة القلم، ونبدأ بها بعد إتمام تسميع سورة الملك.","sentAt":"2026-06-11T09:26","delivery":"delivered","mentions":[{"kind":"unit","ref":"u5","value":"سورة الملك"}]},
-{"id":"m98","conversationId":"cv_t2_s4","senderId":"t2","body":"موعد التسميع كما هو، ويمكنك أن تتدرّب عليه معي في الفسحة.","sentAt":"2026-06-11T09:27","delivery":"delivered"},
+{"id":"m98","conversationId":"cv_t2_s4","senderId":"t2","body":"موعد التسميع كما هو، ويمكنك أن تتدرّب عليه معي في الفرصة.","sentAt":"2026-06-11T09:27","delivery":"delivered"},
 {"id":"m99","conversationId":"cv_t2_s9","senderId":"s9","body":"أستاذة، هل نكتب الإملاء بالقلم الرصاص أم بالقلم الأزرق؟","sentAt":"2026-06-11T09:27","delivery":"delivered"},
 {"id":"m100","conversationId":"cv_t2_s3","senderId":"t2","body":"وعليكم السلام، تفضّل بسؤالك.","sentAt":"2026-06-11T09:30","delivery":"delivered"},
 {"id":"m101","conversationId":"cv_t1_s12","senderId":"s12","body":"أستاذ، هل يمكن تمديد موعد واجب الهندسة: مراجعة الفصل؟","sentAt":"2026-06-11T09:34","delivery":"delivered","mentions":[{"kind":"due","ref":"a38","date":"2026-06-17","value":"واجب الهندسة: مراجعة الفصل"}]},
@@ -3965,7 +3718,7 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 ],
 "schoolAnnouncements":[
 {"id":"sa1","schoolId":"sch_fayhaa","type":"ann","title":"تعليق الدوام يوم الخميس لأعمال الصيانة","titleEn":"Thursday classes suspended for maintenance","body":"يُعلَّق الدوام يوم الخميس ٢٠٢٦/٣/١٢ لإجراء أعمال صيانة طارئة في المبنى. تُستأنف الدراسة يوم الأحد بإذن الله.","audienceScope":"all","date":"2026-03-10","sample":true},
-{"id":"sa2","schoolId":"sch_fayhaa","type":"event","title":"معرض العلوم السنوي الأسبوع القادم","titleEn":"Annual science fair next week","body":"يُقام معرض العلوم السنوي الأسبوع القادم في القاعة الكبرى. الدعوة عامة لأولياء الأمور لزيارة مشاريع الطلبة.","audienceScope":"all","date":"2026-06-10","sample":true},
+{"id":"sa2","schoolId":"sch_fayhaa","type":"event","title":"معرض العلوم السنوي","titleEn":"Annual science fair","body":"يُقام معرض العلوم السنوي يوم الأحد ٢٠٢٦/٦/١٤، من ٥:٠٠ إلى ٧:٠٠ م، في القاعة الكبرى. الدعوة عامة لأولياء الأمور لزيارة مشاريع الطلبة.","audienceScope":"all","date":"2026-06-10","event":{"date":"2026-06-14","startMin":1020,"endMin":1140,"place":"القاعة الكبرى","placeEn":"Main hall"},"sample":true},
 {"id":"sa3","schoolId":"sch_fayhaa","type":"ann","title":"اجتماع أولياء أمور الصف التاسع","body":"يُعقد اجتماع أولياء أمور الصف التاسع يوم الثلاثاء القادم لمناقشة الاستعداد للاختبارات النهائية.","audienceScope":"stage","audienceRefId":"st2","date":"2026-06-08","sample":true}
 ],
 "circulars":[
@@ -4272,10 +4025,10 @@ const SAMPLE=(function f(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Obje
 {"id":"ev7","ownerKind":"district","districtId":"dst_capital","type":"inspection","date":"2026-06-21","schoolId":"sch_amal","title":"زيارة تفتيشية: مدرسة الأمل المتوسطة","titleEn":"Inspection visit: Al-Amal Intermediate","desc":"زيارة تفتيشية لمتابعة خطة تحسين الأداء في اللغة العربية.","descEn":"Inspection visit to follow up the Arabic performance improvement plan."},
 {"id":"ev8","ownerKind":"district","districtId":"dst_capital","type":"exam","date":"2026-06-24","end":"2026-07-01","title":"فترة الاختبارات النهائية","titleEn":"Final examinations period","desc":"فترة الاختبارات النهائية للفصل الدراسي الثاني على مستوى المنطقة.","descEn":"District-wide final examinations period for the second term."},
 {"id":"ev9","ownerKind":"district","districtId":"dst_capital","type":"event","date":"2026-06-28","title":"معرض المشاريع العلمية للمنطقة","titleEn":"District science projects fair","desc":"معرض يبرز أفضل المشاريع العلمية من مدارس المنطقة.","descEn":"A fair showcasing the best science projects from district schools."},
-{"id":"ev10","ownerKind":"activity","type":"event","date":"2026-06-20","activityId":"act_robotics","title":"مسابقة الروبوت الإقليمية","titleEn":"Regional robotics contest"},
-{"id":"ev11","ownerKind":"activity","type":"event","date":"2026-06-18","activityId":"act_football","title":"مباراة ودية مع مدرسة البوصلة","titleEn":"Friendly match vs Al-Bousala School"},
-{"id":"ev12","ownerKind":"activity","type":"event","date":"2026-06-27","activityId":"act_football","title":"بطولة المدارس","titleEn":"Schools tournament"},
-{"id":"ev13","ownerKind":"school","type":"trip","date":"2026-06-23","schoolId":"sch_fayhaa","title":"رحلة مدرسية إلى المركز العلمي","titleEn":"School trip to the Science Center"},
+{"id":"ev10","ownerKind":"activity","type":"event","date":"2026-06-20","activityId":"act_robotics","title":"مسابقة الروبوت الإقليمية","titleEn":"Regional robotics contest","meetMin":510,"meetPlace":"البوابة الرئيسية","meetPlaceEn":"Main gate"},
+{"id":"ev11","ownerKind":"activity","type":"event","date":"2026-06-18","activityId":"act_football","title":"مباراة ودية مع مدرسة البوصلة","titleEn":"Friendly match vs Al-Bousala School","meetMin":795,"meetPlace":"الملعب الخارجي","meetPlaceEn":"Outdoor Field"},
+{"id":"ev12","ownerKind":"activity","type":"event","date":"2026-06-20","activityId":"act_football","title":"بطولة المدارس","titleEn":"Schools tournament","meetMin":990,"meetPlace":"البوابة الرئيسية","meetPlaceEn":"Main gate"},
+{"id":"ev13","ownerKind":"school","type":"trip","date":"2026-06-22","schoolId":"sch_fayhaa","title":"رحلة مدرسية إلى المركز العلمي","titleEn":"School trip to the Science Center","supervisorId":"t3","sectionIds":["c5a","c5b"],"meetMin":900,"meetPlace":"البوابة الرئيسية","meetPlaceEn":"Main gate"},
 {"id":"ev14","ownerKind":"school","type":"report","date":"2026-07-02","schoolId":"sch_fayhaa","title":"موعد إصدار تقرير الفصل","titleEn":"Term report release"},
 {"id":"ev15","ownerKind":"national","type":"holiday","date":"2026-02-25","title":"العيد الوطني","titleEn":"National Day"},
 {"id":"ev16","ownerKind":"national","type":"holiday","date":"2026-02-26","title":"عيد التحرير","titleEn":"Liberation Day"},
@@ -4753,7 +4506,6 @@ function pct2(n){ if(n==null) return null;
    gone (session C part C2a); DB.config itself was removed in F2.) GRADE_BANDS is declared further down; both readers run at render time. */
 function passMark(){ const b=GRADE_BANDS.find(x=>x.key==='pVerdictFair'); return b?b.min:50; }
 function passMarkLabel(){ return `${t('passMark')} ${pct(passMark())}`; }
-function uid(p){return p+'_'+Math.random().toString(36).slice(2,8);}
 /* Avatar initials — first letter of the FIRST name + first letter of the FAMILY name (the last word).
    Honorifics «أ.» «د.» «م.» (stacked, the dot is required — a dot-optional strip would eat real first names
    such as محمد / دانة / أحمد) and a leading «ال» on the family name are dropped, so
@@ -4980,7 +4732,7 @@ const DB={
      id = the block's nf_ id, read = the block's flag; sample:true exactly when the SOURCE record carries sample:true
      (F.10: the broadcasts and a16's due + late rows — a16 is a sample task). Fresh objects: A.markRead /
      A.markAllRead and the view (_wasUnread) write into them, never into SAMPLE. The 'reassign' and 'roster' types (no
-     record behind either since session B part B3, owner Q27 a) stay receivable: group, icon, T keys. */
+     record behind either since session B part B3, owner Q27 a) stay receivable: group and icon. */
   const nAsg=kitBy(S.assignments), nGrd=kitBy(S.grades), nFb=kitBy(S.feedbackComments), nAnn=kitBy(S.classAnnouncements),
     nBc=kitBy(S.broadcasts), myTask=kitBy(DB.assignments), myAnn=kitBy(DB.announcements), mySec=kitBy(DB.classes);
   DB.notifs={};
@@ -5077,7 +4829,6 @@ const Q={
   classAssignments:(cid,subId)=>DB.assignments.filter(a=>a.classId===cid&&(!subId||a.subjectId===subId)),
   studentAssignments:s=>DB.assignments.filter(a=>a.classId===s.classId),
   grade:(aId,sId)=>DB.grades[aId+'|'+sId],
-  submitted:(aId,sId)=>!!DB.submissions[aId+'|'+sId],
   subm:(aId,sId)=>DB.submissions[aId+'|'+sId]||null,
   /* §tasks — Q.taskStatus(task, sId) → the ONE status every task surface reads: the home tasks card, the
      calendar and its day list, الواجبات, the assignment page, the grade-subject rows, search and the activity
@@ -5297,7 +5048,6 @@ const Q={
     if(th.withRole==='admin')return {id:OFFICE_ID,role:'admin',name:t('msgGrpAdmin'),sub:t('schoolName')};
     const tt=Q.tch(th.withRole?th.withId:th.teacherId);
     return tt?{id:tt.id,role:'teacher',name:personName(tt),sub:subjectName(Q.sub(tt.subjectId))}:null; },   // 2026-11-19 P11b (DECISIONS-P11b §1): the shown name. Was: name:tt.name
-  teacherClasses:tid=>{const tt=Q.tch(tid);return DB.classes.filter(c=>tt.classIds.includes(c.id)&&c.subjects.some(x=>x.teacherId===tid));},
   /* Q.subjectAvg, Q.studentSubjectPct and Q.studentAvg (the assignment-only engines, unused here) are gone — session C
      part C2a: every grade figure goes through Q.stuSubjectGrade / Q.stuOverall below, the one engine. */
   /* ===== §grades: the TWO functions every grade figure in this portal goes through. One engine —
@@ -5339,13 +5089,20 @@ const Q={
     const tot=p+l+a;
     return{p,l,a,tot,rate:tot?100*(p+l)/tot:100};
   },
-  classSubjects:c=>c.subjects.map(x=>({...Q.sub(x.subjectId),teacher:Q.tch(x.teacherId)})),
   // ----- activities read API (seed reconciled with any saved roster state) -----
   /* session F part F5 (owner F5 answer 5a): each club WITHOUT its roster — no other student's id leaves the data layer — with
      enrolled and seatsLeft (actRow); myActivities answers for the signed-in student only (another id → []): his own enrolment */
   activities(){ return (DB.activities||[]).map(actRow); },
   activity(id){ const a=actRec(id); return a?actRow(a):null; },
   myActivities(studentId){ const cu=DB.currentUser; return cu&&cu.id===studentId?Q.activities().filter(a=>a.enrolled):[]; },
+  /* 2026-12-25 LAST (DECISIONS-LAST §3 EV-3, LA-D5; owner, A3, 9): the signed-in student's own events and nobody else's (another id: []): those of the clubs he is in,
+     his sign-ups on this device with them, and the trip his section goes on, each with its day and when and where to meet. No supervisor, no member, no other club. Was: no such
+     read, a student saw no event. Backend: GET /me/events → the same rows, the club and the school checked on the server. */
+  myEvents(studentId){ const cu=DB.currentUser, s=cu&&cu.id===studentId?SAMPLE.students.find(x=>x.id===cu.id):null; if(!s) return [];
+    const mine=new Set(Q.myActivities(s.id).map(a=>a.id));
+    return SAMPLE.calendarEvents.filter(e=>e.ownerKind==='activity'?mine.has(e.activityId):e.type==='trip'&&(e.sectionIds||[]).includes(s.sectionId)) // 2026-12-25 (DECISIONS-PRINCIPAL §6, PR-D5): a trip is in the calendar of who goes, by its sections. Was: of every student of the school
+      .map(e=>({id:e.id,kind:e.type==='trip'?'trip':'club',title:{ar:e.title,en:e.titleEn},date:e.date,meetMin:e.meetMin,meetPlace:{ar:e.meetPlace,en:e.meetPlaceEn},activityId:e.activityId||null}))
+      .sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.meetMin-b.meetMin); },
   /* seats: capacity − the enrolled students − otherMembers (the members the sample holds no record of; session E part E1) */
   activitySeatsLeft(id){ const a=actRec(id); return a?Math.max(0,a.capacity-a.roster.length-(a.otherMembers||0)):0; },
   activityFill(id){ const a=actRec(id); return a?{taken:a.roster.length+(a.otherMembers||0),capacity:a.capacity}:{taken:0,capacity:0}; }, // seats taken/total — the block's values only (taken = enrolments + otherMembers; capacity per club)
@@ -5387,7 +5144,7 @@ function setSession(role,id,kept){ // 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner
   toast(DB.lang==='ar'?t('welcome')+' '+u.name:t('welcome')+' \u2068'+personName(u)+'\u2069'); return true; // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §10): the word is welcome's. Was: 'مرحباً ' / 'Welcome '
 }
 
-function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ msgComposeReset(); noticesEnd(); DB.ui.q=''; DB.ui.openThread=null;/* 2026-12-25 PO5 (the fresh review of stage B): nor a notice, a searched word or an open conversation. Was: all three stayed */ DB.currentUser=null; connectApply(); DB.view='dashboard'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // the drawer and the account menu never survive a sign-out. 2026-11-21 ST (DECISIONS-ST §1, stage 4): navOut — inside the sign-out tap (the sidebar's or the account menu's) the current entry becomes a signed-out guard and the sign-in screen goes above it, as the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step (a back took one press per old entry, and a later sign-in's forward walked the earlier person's trail). Backend: none — per-device view.
+function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ msgComposeReset(); noticesEnd(); DB.ui.q=''; DB.ui.openThread=null;/* 2026-12-25 PO5 (the fresh review of stage B): nor a notice, a searched word or an open conversation. Was: all three stayed */ DB.currentUser=null; NTF.uid=null; NTF.ids=new Set();/* 2026-12-25 (DECISIONS-PRINCIPAL PR-D16): who opened the notices last goes too, as in the teacher's. Was: it stayed */ connectApply(); DB.view='dashboard'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // the drawer and the account menu never survive a sign-out. 2026-11-21 ST (DECISIONS-ST §1, stage 4): navOut — inside the sign-out tap (the sidebar's or the account menu's) the current entry becomes a signed-out guard and the sign-in screen goes above it, as the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step (a back took one press per old entry, and a later sign-in's forward walked the earlier person's trail). Backend: none — per-device view.
 
 function me(){
   const cu=DB.currentUser; if(!cu)return null;
@@ -5397,11 +5154,6 @@ function me(){
 }
 
 function requireRole(role){ return DB.currentUser && DB.currentUser.role===role; }
-
-function teacherOwns(tid,classId,subjectId){
-  const c=Q.cls(classId); if(!c)return false;
-  return c.subjects.some(x=>x.teacherId===tid&&(!subjectId||x.subjectId===subjectId));
-}
 
 /* ===== §language filter — sample word list + matcher ==========================================
    The list below is SAMPLE DATA, exactly like every other seeded table in this demo. The real
@@ -6425,7 +6177,7 @@ function msgAsgPick(ref){
    msgAttHTML(row, tab) — drawn before the text. Every attachment is a button (D2, owner: nothing clickable may
    do nothing). Photos: fixed boxes (one 4:3 up to 240px; two or more a 2-column grid of squares) — a photo this
    browser holds opens the viewer; a photo with no stored image (a sample) is a neutral placeholder, its glyph
-   and its name, that opens the attachment panel. Files: a row with the name and «PDF · ٢٤٠ ك.ب» that opens the
+   and its name, that opens the attachment panel. Files: a row with the name and «PDF، ٢٤٠ ك.ب» that opens the
    panel. Assignments: a card that opens the assignment through the portal's msgAssignmentGo(ref), or a static
    card if it no longer resolves (unchanged). Only the conversation's current message keeps its attachment
    buttons in the tab order (tab), so the conversation stays one tab stop. */
@@ -6929,92 +6681,6 @@ const A={
     const list=DB.msgs[threadId]; if(!list)return;
     DB.msgSeen=DB.msgSeen||{}; DB.msgSeen[threadId]=list.length;
   },
-  setGrade(aId,sId,val){
-    if(!requireRole('teacher')&&!requireRole('admin'))return;
-    const a=DB.assignments.find(x=>x.id===aId); if(!a)return;
-    if(requireRole('teacher')&&!teacherOwns(DB.currentUser.id,a.classId,a.subjectId)){toast('غير مصرّح','err');return;}
-    if(val===''||val==null){ delete DB.grades[aId+'|'+sId]; }
-    else{
-      let n=Number(val); if(isNaN(n))return;
-      n=Math.max(0,Math.min(a.max,n));
-      DB.grades[aId+'|'+sId]=n;
-    }
-  },
-  setAttendance(date,classId,sId,v){
-    if(!requireRole('teacher')&&!requireRole('admin'))return;
-    if(requireRole('teacher')&&!teacherOwns(DB.currentUser.id,classId))return;
-    const k=date+'|'+classId;
-    if(!DB.attendance[k])DB.attendance[k]={};
-    DB.attendance[k][sId]=v;
-    if(!DB.attDays.includes(date)){DB.attDays.push(date);DB.attDays.sort();}
-    render();
-  },
-  addAssignment(o){
-    if(!requireRole('teacher'))return;
-    if(!teacherOwns(DB.currentUser.id,o.classId,o.subjectId)){toast('غير مصرّح','err');return;}
-    DB.assignments.push({id:uid('a'),materials:o.matName?[{name:o.matName}]:[],...o});
-    closeModal(); toast(t('saved'));
-  },
-  deleteAssignment(aId){
-    if(!requireRole('teacher'))return;
-    const a=DB.assignments.find(x=>x.id===aId);
-    if(!a||!teacherOwns(DB.currentUser.id,a.classId,a.subjectId))return;
-    DB.assignments=DB.assignments.filter(x=>x.id!==aId);
-    Object.keys(DB.grades).forEach(k=>{if(k.startsWith(aId+'|'))delete DB.grades[k];});
-    Object.keys(DB.submissions).forEach(k=>{if(k.startsWith(aId+'|'))delete DB.submissions[k];});
-    toast(t('saved')); render();
-  },
-  saveUser(role,o,editId){
-    if(!requireRole('admin'))return;
-    const list=role==='student'?DB.students:DB.teachers;
-    if(editId){ const u=list.find(x=>x.id===editId); Object.assign(u,o); }
-    else{
-      const nu={id:uid(role==='student'?'s':'t'),...o};
-      if(role==='teacher')nu.classIds=o.classIds||[];
-      list.push(nu);
-    }
-    closeModal(); toast(t('saved'));
-  },
-  deleteUser(role,id){
-    if(!requireRole('admin'))return;
-    if(role==='student'){
-      DB.students=DB.students.filter(s=>s.id!==id);
-      Object.keys(DB.grades).forEach(k=>{if(k.endsWith('|'+id))delete DB.grades[k];});
-      Object.keys(DB.submissions).forEach(k=>{if(k.endsWith('|'+id))delete DB.submissions[k];});
-      Object.values(DB.attendance).forEach(rec=>delete rec[id]);
-    }else{
-      DB.teachers=DB.teachers.filter(s=>s.id!==id);
-      DB.classes.forEach(c=>c.subjects=c.subjects.filter(x=>x.teacherId!==id));
-    }
-    toast(t('saved')); render();
-  },
-  saveClass(o,editId){
-    if(!requireRole('admin'))return;
-    if(editId){ Object.assign(Q.cls(editId),o); }
-    else DB.classes.push({id:uid('c'),subjects:[],...o});
-    closeModal(); toast(t('saved'));
-  },
-  setClassSubjectTeacher(classId,subjectId,teacherId){
-    if(!requireRole('admin'))return;
-    const c=Q.cls(classId);
-    c.subjects=c.subjects.filter(x=>x.subjectId!==subjectId);
-    if(teacherId){
-      c.subjects.push({subjectId,teacherId});
-      const tt=Q.tch(teacherId);
-      if(tt&&!tt.classIds.includes(classId))tt.classIds.push(classId);
-    }
-    render(); toast(t('saved'));
-  },
-  addSubject(name,en){
-    if(!requireRole('admin'))return;
-    DB.subjects.push({id:uid('sub'),name,en:en||name,icon:'📘',ic:'curriculum',color:kitNextSubjectColor(SAMPLE,DB.subjects)});
-    closeModal(); toast(t('saved'));
-  },
-  addUnit(o){
-    if(!requireRole('admin'))return;
-    DB.units.push({id:uid('u'),lessons:[],...o});
-    closeModal(); toast(t('saved'));
-  },
   // ----- activities write API (mutates roster + persists; returns a result object).
   // Async-safe shape: simple args in, data out. The view re-reads via Q.* after the write.
   // Session F part F5 (DECISIONS-F5 §3.1 item 5): only for oneself (auth), and a club not open to him is refused 'closed' with
@@ -7333,15 +6999,21 @@ function openModal(title,bodyHtml,cls,desc){ pairOnce(); MODAL={title,bodyHtml,c
    instead — calDayList). Its rows print Q.taskStatus like every other task list. */
 function openDaySheet(iso){
   const s=me(); if(!s) return;
-  const {exams,tasks:items}=calDayItems(s,iso);
+  const {exams,events,tasks:items}=calDayItems(s,iso);
   /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site S-m; owner Q269 (a), Q294 (a)): a task's title keeps its own direction on the
      page's side (ownAt, .tw-own: a block). Was: <b style="display:block" dir="auto"> with no page-side rule */
   /* 2026-12-24 PO5 (B-9; Q452): the day's exams first, each with its kind. Was: tasks alone */
-  const body=items.length||exams.length?`<div class="day-sheet">${exams.map(e=>{ const sub=Q.sub(e.subjectId);
+  /* 2026-12-25 LAST (EV-3): then the student's events of the day, all there is to know of each: the club's opens the club, the trip is read here. Was: none */
+  const evRow=v=>{ const club=v.kind==='club', tag=club?'button':'div';
+    return `<${tag} class="day-sheet-row" style="--c:var(--muted)" data-event="${v.id}"${club?` onclick="closeModal();openActivity('${v.activityId}')"`:''}>
+        <span class="ds-ic ev-ic">${icon(EV_ICON[v.kind],{size:18})}</span>
+        <span style="flex:1;min-width:0;text-align:start"><b style="display:block" class="tw-own"${ownAt(bi(v.title))}>${esc(bi(v.title))}</b><span class="small muted">${esc(evMeetText(v))}</span></span>
+        <span class="chip chip-gray">${evKind(v)}</span></${tag}>`; };
+  const body=items.length||exams.length||events.length?`<div class="day-sheet">${exams.map(e=>{ const sub=Q.sub(e.subjectId);
       return `<button class="day-sheet-row" style="--c:${sub.color}" onclick="closeModal();setView('exams')">
         <span class="ds-ic" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface))">${sub.icon}</span>
         <span style="flex:1;min-width:0;text-align:start"><b style="display:block" class="tw-own"${ownAt(e.title)}>${esc(e.title)}</b><span class="small muted">${esc(subjectName(sub))}</span></span>
-        <span class="chip chip-gray">${examTypeLbl(e.type)}</span></button>`; }).join('')}${items.map(a=>{
+        <span class="chip chip-gray">${examTypeLbl(e.type)}</span></button>`; }).join('')}${events.map(evRow).join('')}${items.map(a=>{
       const sub=Q.sub(a.subjectId), ts=Q.taskStatus(a,s.id);
       return `<button class="day-sheet-row" style="--c:${sub.color}" onclick="closeModal();openAssignment('${a.id}')">
         <span class="ds-ic" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface))">${sub.icon}</span>
@@ -7751,10 +7423,10 @@ function saveLang(l){ try{ localStorage.setItem(LANG_KEY,l); }catch(e){} langAdd
 /* ===== §connect: what one portal shows of what another recorded, in this same browser =====
    2026-12-25 the connected flow (DECISIONS-PO5 §11; the owner's answers Q465 (b), Q466 (a), Q467 (b), Q468 (a), Q470 (a), Q472 (a), Q473 (a)),
    with COVER (DECISIONS-COVER §3). One entry, CONNECT_KEY, holding ids, dates and codes alone, never a name, a reason or a note:
-     {"v":"E3", "att":{"2026-06-14|c5a":{"s1":"a"}}, "staff":{…}, "seen":{…}}
+     {"v":"E3", "att":{"2026-06-14|c5a":{"s1":"a"}}, "staff":{…}, "seen":{…}, "signed":{…}}
    v: the sample's version (an entry of another version is no entry). att: by day and section, the pupils whose mark in the teacher's register
-   is not the sample's own, 'p' present, 'l' late or 'a' absent. staff and seen: the school's covers and duties and the teachers'
-   confirmations, read and written by their own block (§connect staff), which the student's, the teacher's and the school's portals hold.
+   is not the sample's own, 'p' present, 'l' late or 'a' absent. staff, seen and signed: the school's covers and duties, the teachers'
+   confirmations and what they signed (2026-12-25, DECISIONS-PRINCIPAL §3), read and written by their own block (§connect staff), which the student's, the teacher's and the school's portals hold.
      connectOn()            the pages come from one site (opened from the disk, the flow is off and every page is as before)
      connectRead(v,regs,may)the rows [{date, sectionId, studentId, mark}] a page may show: regs = its own registers of the days it draws
                             ([{date, sectionId, marks}], each pupil's own mark), may = the ids the signed-in person may see. A mark of any other pupil
@@ -7775,7 +7447,7 @@ function connectRead(v,regs,may){ const out=[], has=(o,k)=>Object.prototype.hasO
       if(own&&mark!==own&&(mark==='p'||mark==='l'||mark==='a')) out.push({date:r.date,sectionId:r.sectionId,studentId:id,mark}); } }
   return out; }
 function connectPut(v,part,x){ if(!connectOn()) return false; const o=connectRaw(v), n={v};
-  for(const k of ['att','staff','seen']){ const y=k===part?x:o[k]; if(y&&typeof y==='object'&&Object.keys(y).length) n[k]=y; }
+  for(const k of ['att','staff','seen','signed']){ const y=k===part?x:o[k]; if(y&&typeof y==='object'&&Object.keys(y).length) n[k]=y; }
   const s=Object.keys(n).length>1?JSON.stringify(n):null;
   try{ if(s===null) localStorage.removeItem(CONNECT_KEY); else localStorage.setItem(CONNECT_KEY,s); return localStorage.getItem(CONNECT_KEY)===s; }catch(e){ return false; } }
 function connectSave(v,rows){ const att={}; for(const r of rows){ const k=r.date+'|'+r.sectionId; (att[k]=att[k]||{})[r.studentId]=r.mark; } return connectPut(v,'att',att); }
@@ -7789,17 +7461,27 @@ function connectWipe(){ try{ localStorage.removeItem(CONNECT_KEY); return localS
        "cov":[{"d":"2026-06-14","s":"c5a","p":1,"by":"t5","n":1}],                              every lesson of an absent teacher; by: who takes it
        "duty":[{"d":"2026-06-14","at":"break","pl":"yard","t":"t1","n":0}],                     who watches where and when
        "off":[{"k":"cov","d":"2026-06-14","s":"c5a","p":1,"t":"t5","n":1}]}                     what was taken off somebody
-     "seen":{"t5":["cov|2026-06-14|c5a|1|1"]}                                                   what each teacher confirmed
+     "seen":{"t5":["cov|2026-06-14|c5a|1|1"]}                                                    what each teacher confirmed
+   2026-12-25 (DECISIONS-PRINCIPAL §3; owner, the principal's answers 1, 4 and 6: "what is kept in the browser stays numbers, dates and codes"):
+     a cover assigned here also holds "as" (who assigned it), "ag" (the head it was agreed with) and "sk" (why the turn was skipped, a code);
+     staff."log":[{"k":"new","at":"2026-06-14T09:35","as":"emp2","d":"2026-06-14","s":"c5a","p":1,"by":"t5"}]   each assignment, change and cancellation (was: who had it before);
+     staff."places":{"add":["theatre","own1"],"named":["yard"],"off":["canteen"]}                               the school's own list: added (own1: in its own words, which are not kept), renamed, stopped;
+     "signed":{"t5":{"cov|2026-06-14|c9a|0|0":"2026-06-14T09:35"},"t1":{"visit|v7":"2026-06-14T09:35"}}}      what each teacher signed, and when
    n numbers each teacher's own assignments (0: the sample's), so a confirmation holds for one assignment and for no later one of the same lesson.
      connectStaff(S,who)      {abs, cov, duty, off, kept, moved} for ONE reader: {school:true}, {teacher:'t5'} or {section:'c5a'}. The school's
                               lists as kept, else the sample's own (kept: they come from this browser; moved: this reader's rows are not the
                               sample's). Fresh rows, each held to the page's own sample: a school day, a lesson of the timetable whose teacher
                               is absent then, a teacher of the school who is present and free. A teacher gets the covers he takes, the covers of his
-                              own lessons (without the number), his absences, his duties and what was taken off him; a section its covers alone
+                              own lessons (without the number), his absences, his duties and what was taken off him; a section its covers alone.
+                              + who assigned it, to the one who takes it; `dept`: the covers of the department he heads (by the posts; [] for anybody else), the lesson, who is absent and who
+                              covers, nothing else, and `deptMoved`; a duty's `placeNote` ('added' in the school's own words, 'renamed', null). The school alone: the head agreed with, the reason, `log`, `places`
      connectStaffSave(S,rows) writes the school's lists (the same rows); equal to the sample's with nothing taken off, the part is taken away
      connectAcks(S,who)       the confirmed keys, each of a lesson in the timetable or a duty's time: a teacher his own ['cov|…']; the school all of them ['t5|cov|…']; anybody else none
      connectAcksSave(S,teacherId,keys)  one teacher's own keys
      connectNext(S,rows,t)    the number of teacher t's next assignment: above every number of his own rows and confirmations (none left above them: the first free one), so it tells him nothing of another's
+     connectSigned(S,who,V)   [{personId, key, at}]: the school all; a teacher his own and those of the visits he wrote; anybody else none. V: the page's visits [{id, teacherId, writerId}]. A signature
+                              stands for a cover he takes whose lesson was over, or for a visit to him
+     connectSignedSave(S,teacherId,key,at)  one signature, once: one that stands is never written over
      connectKey(kind,row)     'cov|date|section|period|n', 'duty|date|time|n', and either after 'off|' for what was taken off (its row says `what`: cov or duty)
    One byte-identical block in the student's, the teacher's and the school's portal (tools/blocks.mjs, 'connectStaff'). The parent's and the
    district's portals and the launcher do not hold it. Backend: none, as §connect. */
@@ -7808,6 +7490,10 @@ function connectLists(S,st){
   const sch=S.meta.demoSchoolId, list=x=>Array.isArray(x)?x.filter(r=>r&&typeof r==='object'):[], num=n=>Number.isInteger(n)&&n>=0&&n<1e6, once=new Set(), first=k=>!once.has(k)&&!!once.add(k);
   const TCH=new Set(S.teachers.filter(t=>t.schoolId===sch).map(t=>t.id)), SEC=new Set(S.sections.filter(c=>c.schoolId===sch).map(c=>c.id));
   const PER=S.periods, TIME=kitBy(S.policy.duty.times), PLACE=kitBy(S.policy.duty.places), has=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
+  const post=p=>S.posts.filter(x=>x.schoolId===sch&&p.includes(x.post)), MAY=post(['deputy','principal']).map(x=>x.personId), WHO=MAY.concat(S.schoolAdmins.filter(a=>a.schoolId===sch).map(a=>a.id)), one=(l,x)=>l.includes(x)?x:null;
+  const headOf=x=>{ const h=post(['head']).find(p=>p.subjectId===x.subjectId); return h&&h.personId!==x.teacherId?h.personId:null; }, WHY=['declined','task','section','subject'];
+  const pl=st.places&&typeof st.places==='object'?st.places:{}, codes=(l,ok)=>[...new Set(Array.isArray(l)?l.filter(c=>typeof c==='string'&&ok(c)):[])], MORE=kitBy(S.policy.duty.more), typed=c=>/^own[1-9]\d?$/.test(c);
+  const add=codes(pl.add,c=>has(MORE,c)||typed(c)), known=c=>has(PLACE,c)||add.includes(c), named=codes(pl.named,c=>known(c)&&!typed(c)), note=c=>typed(c)?'added':named.includes(c)?'renamed':null;
   const iso=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&new Date(d+'T00:00:00Z').getTime()>0&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d, sort=(l,k)=>l.sort((a,b)=>k(a)<k(b)?-1:k(a)>k(b)?1:0);
   const off=S.calendarEvents.filter(e=>e.type==='holiday'), day=d=>iso(d)&&d<=kitTermEnd(S)&&S.meta.clock.schoolDays.includes(kitWeekday(d))&&!off.some(h=>h.date<=d&&d<=(h.end||h.date));
   const slot=(d,s,p)=>S.timetableSlots.find(x=>x.sectionId===s&&x.period===p&&x.day===kitWeekday(d))||null, teaches=(t,d,p)=>S.timetableSlots.some(x=>x.teacherId===t&&x.period===p&&x.day===kitWeekday(d));
@@ -7816,27 +7502,36 @@ function connectLists(S,st){
   const away=(t,d,p)=>abs.some(a=>a.teacherId===t&&a.from<=d&&d<=a.to&&(!a.periods||p===undefined||a.periods.includes(p)));
   const cov=list(st.cov).filter(r=>day(r.d)&&SEC.has(r.s)&&num(r.p)&&slot(r.d,r.s,r.p)&&away(slot(r.d,r.s,r.p).teacherId,r.d,r.p)&&first('cov|'+r.d+'|'+r.s+'|'+r.p)).map(r=>{ const x=slot(r.d,r.s,r.p);
     const by=TCH.has(r.by)&&num(r.n)&&r.by!==x.teacherId&&!away(r.by,r.d,r.p)&&!teaches(r.by,r.d,r.p)&&first('by|'+r.by+'|'+r.d+'|'+r.p);
-    return {date:r.d,day:x.day,sectionId:r.s,period:r.p,subjectId:x.subjectId,absentTeacherId:x.teacherId,substituteId:by?r.by:null,n:by?r.n:null}; });
-  const at=(d,r)=>({date:r.d,time:r.at,place:r.pl,kind:TIME[r.at].kind,personId:r.t,n:r.n}), watch=r=>day(r.d)&&has(TIME,r.at)&&has(PLACE,r.pl)&&TCH.has(r.t)&&num(r.n);
+    return {date:r.d,day:x.day,sectionId:r.s,period:r.p,subjectId:x.subjectId,absentTeacherId:x.teacherId,substituteId:by?r.by:null,n:by?r.n:null,assignedById:by?one(MAY,r.as):null,agreedWithId:by&&r.ag&&r.ag===headOf(x)?r.ag:null,skip:by?one(WHY,r.sk):null}; });
+  const at=(d,r)=>({date:r.d,time:r.at,place:r.pl,placeNote:note(r.pl),personId:r.t,n:r.n}), watch=r=>day(r.d)&&has(TIME,r.at)&&typeof r.pl==='string'&&known(r.pl)&&TCH.has(r.t)&&num(r.n);
+  const log=list(st.log).filter(r=>['new','change','cancel'].includes(r.k)&&connectStamp(S,r.at)&&WHO.includes(r.as)&&(r.k==='cancel'||MAY.includes(r.as))&&day(r.d)&&SEC.has(r.s)&&num(r.p)&&slot(r.d,r.s,r.p)&&(r.k==='cancel'||TCH.has(r.by))&&(r.k==='new'||TCH.has(r.was)))
+    .map(r=>{ const x=slot(r.d,r.s,r.p), on=r.k!=='cancel'; return {what:r.k,at:r.at,byId:r.as,date:r.d,day:x.day,sectionId:r.s,period:r.p,subjectId:x.subjectId,absentTeacherId:x.teacherId,substituteId:on?r.by:null,beforeId:r.k==='new'?null:r.was,agreedWithId:on&&r.ag&&r.ag===headOf(x)?r.ag:null,skip:on?one(WHY,r.sk):null}; });
   const beside=(r,x)=>x.startMin<=TIME[r.at].endMin&&TIME[r.at].startMin<=x.endMin;
   const duty=list(st.duty).filter(r=>watch(r)&&!abs.some(a=>a.teacherId===r.t&&a.from<=r.d&&r.d<=a.to&&(!a.periods||PER.some(x=>a.periods.includes(x.ord)&&beside(r,x))))&&first('duty|'+r.d+'|'+r.at+'|'+r.t)).map(r=>at(r.d,r));
   const gone=list(st.off).filter(r=>TCH.has(r.t)&&num(r.n)&&(r.k==='cov'?day(r.d)&&SEC.has(r.s)&&num(r.p)&&!!slot(r.d,r.s,r.p):r.k==='duty'&&watch(r))&&first('off|'+r.k+'|'+r.d+'|'+(r.k==='cov'?r.s+'|'+r.p:r.at)+'|'+r.t+'|'+r.n))
     .map(r=>r.k==='cov'?{what:'cov',date:r.d,day:kitWeekday(r.d),sectionId:r.s,period:r.p,subjectId:slot(r.d,r.s,r.p).subjectId,absentTeacherId:slot(r.d,r.s,r.p).teacherId,personId:r.t,n:r.n}:{what:'duty',...at(r.d,r)});
-  return {abs:sort(abs,a=>a.from+a.teacherId),cov:sort(cov,c=>c.date+c.period+c.sectionId),duty:sort(duty,d=>d.date+String(TIME[d.time].startMin).padStart(4,'0')+d.personId),off:gone}; }
-function connectOwn(L,who){ const t=who.teacher, s=who.section; if(who.school===true) return L; const mine=x=>x===t;
+  return {abs:sort(abs,a=>a.from+a.teacherId),cov:sort(cov,c=>c.date+c.period+c.sectionId),duty:sort(duty,d=>d.date+String(TIME[d.time].startMin).padStart(4,'0')+d.personId),off:gone,log,places:{add,named,off:codes(pl.off,known)}}; }
+function connectStamp(S,at){ const c=S.meta.clock, m=typeof at==='string'&&/^(20\d\d-\d\d-\d\d)T([01]\d|2[0-3]):([0-5]\d)$/.exec(at), d=m&&new Date(m[1]+'T00:00:00Z');   // a day and an hour that have come, by the demo's clock
+  return !!m&&!isNaN(d)&&d.toISOString().slice(0,10)===m[1]&&(m[1]<c.today||(m[1]===c.today&&+m[2]*60+ +m[3]<=c.nowMin)); }
+function connectOwn(S,L,who){ const t=who.teacher, s=who.section; if(who.school===true) return L; const mine=x=>x===t, head=t?S.posts.find(p=>p.personId===t&&p.post==='head'&&p.schoolId===S.meta.demoSchoolId):null;
+  const lesson=c=>({date:c.date,day:c.day,sectionId:c.sectionId,period:c.period,subjectId:c.subjectId,absentTeacherId:c.absentTeacherId,substituteId:c.substituteId});
   return {abs:t?L.abs.filter(a=>mine(a.teacherId)):[],duty:t?L.duty.filter(d=>mine(d.personId)):[],off:t?L.off.filter(o=>mine(o.personId)):[],
-    cov:L.cov.filter(c=>t?mine(c.substituteId)||mine(c.absentTeacherId):!!s&&c.sectionId===s).map(c=>t&&mine(c.substituteId)?c:{...c,n:null})}; }
+    cov:L.cov.filter(c=>t?mine(c.substituteId)||mine(c.absentTeacherId):!!s&&c.sectionId===s).map(c=>t&&mine(c.substituteId)?{...lesson(c),n:c.n,assignedById:c.assignedById}:{...lesson(c),n:null}),
+    ...(head?{dept:L.cov.filter(c=>c.subjectId===head.subjectId).map(lesson)}:{})}; }
 function connectSample(S){ const cov=S.coverageEntries.map(e=>({d:e.date,s:e.sectionId,p:e.period,...(e.substituteId?{by:e.substituteId,n:0}:{})}));
   return {abs:S.staffAbsences.map(a=>{ const lv=S.leaveRequests.find(l=>l.absenceId===a.id); return {t:a.personId,from:a.from,to:a.to,...(a.scope==='periods'?{p:a.periods}:{}),...(lv?{lv:lv.id}:{})}; }),
     cov,duty:S.dutyAssignments.map(d=>({d:d.date,at:d.time,pl:d.place,t:d.personId,n:0})),off:[]}; }
-function connectStaff(S,who){ const st=connectRaw(S.meta.version).staff, kept=!!st&&['abs','cov','duty','off'].every(k=>Array.isArray(st[k])), base=connectOwn(connectLists(S,connectSample(S)),who);
-  const own=kept?connectOwn(connectLists(S,st),who):base; return {...own,kept,moved:kept&&JSON.stringify(own)!==JSON.stringify(base)}; }
+function connectStaff(S,who){ const st=connectRaw(S.meta.version).staff, kept=!!st&&['abs','cov','duty','off'].every(k=>Array.isArray(st[k])), base=connectOwn(S,connectLists(S,connectSample(S)),who);
+  const own=kept?connectOwn(S,connectLists(S,st),who):base, same=(a,b)=>JSON.stringify(a)===JSON.stringify(b), {dept=[],...rest}=own, {dept:dept0=[],...rest0}=base;
+  return {...rest,...(who.teacher?{dept,deptMoved:kept&&!same(dept,dept0)}:{}),kept,moved:kept&&!same(rest,rest0)}; }
 function connectStaffSave(S,rows){
   const st=rows&&{abs:rows.abs.map(a=>({t:a.teacherId,from:a.from,to:a.to,...(a.periods?{p:a.periods}:{}),...(a.leaveId?{lv:a.leaveId}:{})})),
-    cov:rows.cov.map(c=>({d:c.date,s:c.sectionId,p:c.period,...(c.substituteId?{by:c.substituteId,n:c.n}:{})})),duty:rows.duty.map(d=>({d:d.date,at:d.time,pl:d.place,t:d.personId,n:d.n})),
-    off:rows.off.map(o=>o.what==='cov'?{k:'cov',d:o.date,s:o.sectionId,p:o.period,t:o.personId,n:o.n}:{k:'duty',d:o.date,at:o.time,pl:o.place,t:o.personId,n:o.n})};
+    cov:rows.cov.map(c=>({d:c.date,s:c.sectionId,p:c.period,...(c.substituteId?{by:c.substituteId,n:c.n,...(c.assignedById?{as:c.assignedById}:{}),...(c.agreedWithId?{ag:c.agreedWithId}:{}),...(c.skip?{sk:c.skip}:{})}:{})})),duty:rows.duty.map(d=>({d:d.date,at:d.time,pl:d.place,t:d.personId,n:d.n})),
+    off:rows.off.map(o=>o.what==='cov'?{k:'cov',d:o.date,s:o.sectionId,p:o.period,t:o.personId,n:o.n}:{k:'duty',d:o.date,at:o.time,pl:o.place,t:o.personId,n:o.n}),
+    ...((rows.log||[]).length?{log:rows.log.map(r=>({k:r.what,at:r.at,as:r.byId,d:r.date,s:r.sectionId,p:r.period,...(r.substituteId?{by:r.substituteId}:{}),...(r.beforeId?{was:r.beforeId}:{}),...(r.agreedWithId?{ag:r.agreedWithId}:{}),...(r.skip?{sk:r.skip}:{})}))}:{}),
+    ...(rows.places&&['add','named','off'].some(k=>rows.places[k].length)?{places:{add:rows.places.add,named:rows.places.named,off:rows.places.off}}:{})};
   return connectPut(S.meta.version,'staff',st&&JSON.stringify(connectLists(S,st))!==JSON.stringify(connectLists(S,connectSample(S)))?st:null); }
-function connectNext(S,rows,t){ const own=connectOwn({abs:[],cov:rows.cov,duty:rows.duty,off:rows.off},{teacher:t}), used=new Set([0,...own.cov.concat(own.duty,own.off).map(r=>r.n||0),...connectAcks(S,{teacher:t}).map(k=>+k.slice(k.lastIndexOf('|')+1))]), top=1+Math.max(...used);
+function connectNext(S,rows,t){ const own=connectOwn(S,{abs:[],cov:rows.cov,duty:rows.duty,off:rows.off},{teacher:t}), used=new Set([0,...own.cov.concat(own.duty,own.off).map(r=>r.n||0),...connectAcks(S,{teacher:t}).map(k=>+k.slice(k.lastIndexOf('|')+1))]), top=1+Math.max(...used);
   let n=1; while(used.has(n)) n++; return top<1e6?top:n; }
 function connectAcks(S,who){ const seen=connectRaw(S.meta.version).seen, sch=S.meta.demoSchoolId, out=[]; if(!seen||typeof seen!=='object') return out;
   const real=k=>{ const a=k.replace('off|','').split('|'), d=new Date(a[1]+'T00:00:00Z'); return !isNaN(d)&&d.toISOString().slice(0,10)===a[1]&&(a[0]==='cov'?S.timetableSlots.some(x=>x.sectionId===a[2]&&x.period===+a[3]&&x.day===kitWeekday(a[1])):S.policy.duty.times.some(x=>x.id===a[2])); };
@@ -7845,6 +7540,14 @@ function connectAcks(S,who){ const seen=connectRaw(S.meta.version).seen, sch=S.m
   return out; }
 function connectAcksSave(S,teacherId,keys){ const o=connectRaw(S.meta.version).seen, seen=o&&typeof o==='object'&&!Array.isArray(o)?{...o}:{};
   if(keys.length) seen[teacherId]=[...new Set(keys)].sort(); else delete seen[teacherId]; return connectPut(S.meta.version,'seen',seen); }
+function connectSigned(S,who,V){ const kept=connectRaw(S.meta.version).signed, out=[], vis=Array.isArray(V)?V:[]; if(!kept||typeof kept!=='object'||!(who.school===true||who.teacher)) return out;
+  const over=(k,at)=>{ const a=k.split('|'), p=S.periods.find(x=>x.ord===+a[3]), m=+at.slice(11,13)*60+ +at.slice(14); return !!p&&(a[1]<at.slice(0,10)||(a[1]===at.slice(0,10)&&p.endMin<=m)); };
+  for(const t of S.teachers) if(t.schoolId===S.meta.demoSchoolId&&Object.prototype.hasOwnProperty.call(kept,t.id)&&kept[t.id]&&typeof kept[t.id]==='object'){ const his=new Set(connectStaff(S,{teacher:t.id}).cov.filter(c=>c.substituteId===t.id).map(c=>connectKey('cov',c)));
+    for(const [k,at] of Object.entries(kept[t.id])) if(connectStamp(S,at)){ const v=k.startsWith('visit|')?vis.find(x=>'visit|'+x.id===k&&x.teacherId===t.id):null;
+      if((v||(his.has(k)&&over(k,at)))&&(who.school===true||who.teacher===t.id||(!!v&&v.writerId===who.teacher))) out.push({personId:t.id,key:k,at}); } }
+  return out; }
+function connectSignedSave(S,teacherId,key,at){ const o=connectRaw(S.meta.version).signed, all=o&&typeof o==='object'&&!Array.isArray(o)?{...o}:{}, his=all[teacherId]&&typeof all[teacherId]==='object'?all[teacherId]:{};
+  if(Object.prototype.hasOwnProperty.call(his,key)) return false; all[teacherId]={...his,[key]:at}; return connectPut(S.meta.version,'signed',all); }
 /* ===== §connect staff end ===== */
 /* ---- the connected flow in the student's portal (§connect; DECISIONS-PO5 §11; Q467 (b)) ----
    DB.connect: the marks kept in this browser for the SIGNED-IN student alone, put into DB.attendance over the sample's own while that
@@ -7913,13 +7616,6 @@ function progressBar(p,color){
 
 function emptyState(msg,ic){return `<div class="empty"><span class="ic">${ic||icon('clipboard',{size:24})}</span>${esc(msg||t('noData'))}</div>`;}
 
-function attChip(v){
-  if(v==='p')return `<span class="chip chip-green">${t('present')}</span>`;
-  if(v==='l')return `<span class="chip chip-amber">${t('late')}</span>`;
-  if(v==='a')return `<span class="chip chip-red">${t('absent')}</span>`;
-  return `<span class="chip chip-gray">—</span>`;
-}
-
 function subjectName(s){return DB.lang==='ar'?s.name:(s.en||s.name);}
 /* 2026-11-19 P11b (DECISIONS-P11b §1; plan §2.3, §8 student, Helpers): a person's name as this screen shows it, the model of
    subjectName. Arabic: the name as written. English: the English title (from the Arabic title and the person's gender,
@@ -7930,8 +7626,9 @@ function personName(p){ return !p ? '' : DB.lang==='ar' ? (p.name||'') : kitPers
 /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5, PO5-D11; owner Q454 (a)): in English a family name keeps to one line at its hyphen ("Al-Hajri"), wherever a page draws it. One rule where the page's
    HTML is written, so no page and no new page can miss it: in the text between the tags each "Al-…" word stands in an element of its own (n-w) that does not break, and the text it stands in keeps to one
    element (n-n), so a flex or grid box still counts one item. No letter is added: what is copied, searched or heard is the name as stored. Attributes, drawings (svg), lists of a select and text fields
-   are left as they are; in Arabic the HTML is not touched. Was: "Abdulaziz Al-" / "Hajri" on a phone. Backend: none. */
-const NAME_SPLIT=/<!--[^]*?-->|<(\/?)(svg|select|textarea|title|style|script)\b(?:"[^"]*"|'[^']*'|[^>"'])*>|<(?:"[^"]*"|'[^']*'|[^>"'])*>|[^<]+/g;
+   are left as they are; in Arabic the HTML is not touched. Was: "Abdulaziz Al-" / "Hajri" on a phone. Backend: none.
+   2026-12-26 (DECISIONS-LAST LA-D11): the two marks of a comment are written with a backslash. The expression is the same; as written before, a reader of the file took them for a comment inside the script. */
+const NAME_SPLIT=/<\!--[^]*?--\>|<(\/?)(svg|select|textarea|title|style|script)\b(?:"[^"]*"|'[^']*'|[^>"'])*>|<(?:"[^"]*"|'[^']*'|[^>"'])*>|[^<]+/g;
 function namesWhole(html){ if(DB.lang==='ar'||!html.includes('Al-')) return html; let off=0;
   return html.replace(NAME_SPLIT,(m,end,tag)=>{ if(tag) off+=end?-1:1; return m[0]==='<'||off||!/\bAl-[A-Z]/.test(m)?m:'<n-n>'+m.replace(/\bAl-[A-Z][A-Za-z]*/g,'<n-w>$&</n-w>')+'</n-n>'; }); }
 /* the subject's SHORT name (the phone calendar's tag) — falls back to the full name for a subject without one */
@@ -8479,38 +8176,6 @@ window.DB=DB; window.Q=Q; window.A=A;
 const _debTimers={};
 function debounce(key,fn,ms){ clearTimeout(_debTimers[key]); _debTimers[key]=setTimeout(fn,ms||300); }
 
-/* manual list virtualization: render only visible rows on scroll (no framework). */
-const _vl={};
-function vlist(id,opts){ // opts:{items, rowH, height, row(item,i), header}
-  _vl[id]=opts;
-  const total=opts.items.length*opts.rowH;
-  const win=opts.height||520;
-  // initial slice
-  const slice=_vlSlice(opts,0,win);
-  return `<div class="vl" id="${id}" style="height:${win}px;overflow:auto;position:relative" onscroll="vlScroll('${id}')">
-    <div class="vl-sizer" style="height:${total}px;position:relative">
-      <div class="vl-win" style="position:absolute;inset-inline:0;top:0;transform:translateY(${slice.offset}px)">${slice.html}</div>
-    </div></div>`;
-}
-function _vlSlice(opts,scrollTop,height){
-  const over=6;
-  const start=Math.max(0,Math.floor(scrollTop/opts.rowH)-over);
-  const end=Math.min(opts.items.length,Math.ceil((scrollTop+height)/opts.rowH)+over);
-  let html='';
-  for(let i=start;i<end;i++) html+=opts.row(opts.items[i],i);
-  return {html,offset:start*opts.rowH,start,end};
-}
-function vlScroll(id){
-  const o=_vl[id]; if(!o)return;
-  const el=document.getElementById(id); if(!el)return;
-  const slice=_vlSlice(o,el.scrollTop,el.clientHeight||o.height||520);
-  const win=el.querySelector('.vl-win');
-  if(win){ win.style.transform=`translateY(${slice.offset}px)`; win.innerHTML=namesWhole(slice.html); }
-}
-/* lazy-render an off-screen section: show skeleton, swap to real content when scrolled in */
-function lazySection(id,skeletonHtml,builderName){
-  return `<div class="lazy" id="${id}" data-builder="${builderName}">${skeletonHtml}</div>`;
-}
 function initLazy(){
   if(!('IntersectionObserver' in window)){ // no IO (e.g. tests): render immediately
     document.querySelectorAll('.lazy[data-builder]').forEach(el=>{ try{el.innerHTML=namesWhole(window[el.dataset.builder]());el.removeAttribute('data-builder');}catch(e){} });
@@ -8685,7 +8350,7 @@ function appShell(body){
     const badge=bc?`<span class="pill num">${badgeCap(bc)}</span>`:'';
     const active=DB.view===v || (APP.activeMap[v]||[]).includes(DB.view);
     const label=APP.navLabel[v]?t(APP.navLabel[v]):t(v);
-    const iconHtml=APP.iconMode==='svg'?icon(ic,{size:18}):`<span class="ic">${ic}</span>`;
+    const iconHtml=icon(ic,{size:18});
     return `<button class="sb-link ${active?'on':''}"${DB.view===v?' aria-current="page"':active?' aria-current="true"':''} onclick="navTo('${v}')">${iconHtml}<span class="lbl">${label}</span>${badge}</button>`;
   };
   const nav=APP.navGroups
@@ -8693,8 +8358,7 @@ function appShell(body){
     : APP.nav.map(([v])=>navLink(v)).join('');
   const footLink=(APP.navGroups&&APP.navFoot)?APP.navFoot.map(navLink).join(''):'';
   const themeNext=nextTheme(DB.ui.theme,systemDark()); // 2026-12-24 PO5 (B-1; owner Q286 (a)): the account menu's theme item goes round light, dark and the device's, drawn and named by what a press does. Was: between light and dark
-  const themeIcon=APP.iconMode==='svg'?icon(DB.ui.theme==='light'?'sun':DB.ui.theme==='dark'?'moon':'monitor',{size:18}):(DB.ui.theme==='light'?'☀️':DB.ui.theme==='dark'?'🌙':'🖥️');
-  // account menu (used when topbar toggles are hidden)
+  // account menu
   // 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 student, Shell): the account button's and the sidebar's avatar letters and
   // the name beside them are the name as shown (personName): «عبدالعزيز الهاجري» «عه» in Arabic, "Abdulaziz Al-Hajri" "AH" in
   // English. The colour stays the id's. Was: the Arabic name and its letters in both languages.
@@ -8706,13 +8370,13 @@ function appShell(body){
     <div class="acct">
       <button class="acct-btn" onclick="acctToggle()" aria-haspopup="true" aria-expanded="${DB.ui.acctMenu?'true':'false'}" aria-label="${esc(t('acctMenuA11y')+': '+personName(u))}">
         <span class="av" style="${avStyle(u.id)}">${esc(initials(personName(u)))}</span>
-        ${APP.iconMode==='svg'?icon('chevronDown',{size:14}):'▾'}
+        ${icon('chevronDown',{size:14})}
       </button>
       ${DB.ui.acctMenu?`<div class="acct-pop" role="menu">
         <div class="acct-id"><b>${esc(personName(u))}</b><small>${esc(APP.sub(u))}</small></div>
         <button class="acct-item" role="menuitem" onclick="toggleTheme()">${icon({light:'sun',dark:'moon',system:'monitor'}[themeNext],{size:18})}<span>${t({light:'switchLight',dark:'switchDark',system:'themeActionSystem'}[themeNext])}</span></button>
-        <button class="acct-item" role="menuitem" onclick="toggleLang()">${APP.iconMode==='svg'?icon('globe',{size:18}):'🌐'}<span>${DB.lang==='ar'?'English':'العربية'}</span></button>
-        <button class="acct-item danger" role="menuitem" onclick="logout()">${APP.iconMode==='svg'?icon('logout',{size:18}):'⏻'}<span>${t('logout')}</span></button>
+        <button class="acct-item" role="menuitem" onclick="toggleLang()">${icon('globe',{size:18})}<span>${DB.lang==='ar'?'English':'العربية'}</span></button>
+        <button class="acct-item danger" role="menuitem" onclick="logout()">${icon('logout',{size:18})}<span>${t('logout')}</span></button>
       </div>`:''}
     </div>`:'';
   // bottom tab bar (mobile)
@@ -8738,13 +8402,13 @@ function appShell(body){
       <div class="sb-foot">${footLink}<div class="sb-user">
         <span class="av" style="${avStyle(u.id)}">${esc(initials(personName(u)))}</span>
         <div style="flex:1;min-width:0"><b>${esc(personName(u))}</b><small>${esc(APP.sub(u))}</small></div>
-        <button class="x" title="${t('logout')}" aria-label="${t('logout')}" onclick="logout()">${APP.iconMode==='svg'?icon('logout',{size:16}):'⏻'}</button>
+        <button class="x" title="${t('logout')}" aria-label="${t('logout')}" onclick="logout()">${icon('logout',{size:16})}</button>
       </div></div>
     </aside>
     <div class="main">
       <header class="topbar">
         <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="drawerToggle()">${icon('menu',{size:20})}</button>
-        ${APP.showSearch?`<div class="searchbar"><span class="ic">${APP.iconMode==='svg'?icon('search',{size:16}):'🔍'}</span>
+        ${APP.showSearch?`<div class="searchbar"><span class="ic">${icon('search',{size:16})}</span>
           <input id="globalSearch" dir="auto" placeholder="${t('searchAll')}" value="${esc(DB.ui.q)}"
             oninput="DB.ui.q=this.value;stuLiveSearch()" onkeydown="if(event.key==='Enter'){runSearch()}"></div>`:''}
         <div class="topbar-title tb-slot ${APP.showSearch?'tb-phone':''}">
@@ -8752,9 +8416,7 @@ function appShell(body){
           <span class="tb-page">${esc(APP.pageTitle?APP.pageTitle():t(APP.navLabel[DB.view]||DB.view))}</span>
         </div>
         <div class="topbar-actions">
-          ${APP.hideTopbarToggles?'':`<button class="icon-btn" title="${DB.ui.theme==='light'?t('lightMode'):DB.ui.theme==='dark'?t('darkMode'):t('systemTheme')}" onclick="toggleTheme()">${themeIcon}</button>`}
-          ${APP.showNotifs?`<button class="icon-btn" title="${t('notifications')}" onclick="setView('notifications')">${APP.iconMode==='svg'?icon('bell',{size:18}):'🔔'}${unread?`<span class="cnt num">${badgeCap(unread)}</span>`:''}</button>`:''}
-          ${APP.hideTopbarToggles?'':`<button class="icon-btn" title="${t('langBtn')}" onclick="toggleLang()" style="font-size:.8rem;font-weight:800">${DB.lang==='ar'?'EN':'ع'}</button>`}
+          ${APP.showNotifs?`<button class="icon-btn" title="${t('notifications')}" onclick="setView('notifications')">${icon('bell',{size:18})}${unread?`<span class="cnt num">${badgeCap(unread)}</span>`:''}</button>`:''}
           ${acctMenu}
         </div>
       </header>
@@ -8834,9 +8496,9 @@ function boot(){ restoreLang(); DB.ui.theme=readTheme(); { const m=window.matchM
 
 /* ===== STUDENT APPLICATION ===== */
 const APP={
-  role:'student', get roleWord(){ return t('student'); }, accent:'#0F8B8D', artBg:'linear-gradient(150deg,#0F8B8D 0%,#0B6E70 60%,#0A5557 100%)',
+  role:'student', get roleWord(){ return t('student'); }, accent:'#0E8385', artBg:'linear-gradient(150deg,#0E8385 0%,#0B6E70 60%,#0A5557 100%)',
   badgeIc:icon('student',{size:14}),
-  iconMode:'svg', hideTopbarToggles:true, accountMenu:true,
+  accountMenu:true,
   /* §lang: GETTERS, not values — `const APP={…}` is evaluated once at load, so a
      plain string here freezes at the boot language and the login screen stays
      Arabic forever. Every read site (APP.heroTitle) is unchanged. */
@@ -8897,13 +8559,24 @@ function calChip(a,s,o){
 }
 /* 2026-12-24 PO5 (DECISIONS-PO5 §4.3 B-9; owner Q452): what a day of the home calendar holds: its exams, then its tasks as before, in the two weeks, the month, the
    phone's list and the day's sheet. An exam opens the exams page; one that a task stands for shows once, as that task (Q.unlinkedExams). Was: tasks alone. Backend: none
-   (the exams' own read). */
+   (the exams' own read).
+   2026-12-25 LAST (DECISIONS-LAST §3 EV-3; owner, A3, 9): and the student's own events (Q.myEvents), after the day's exams and before its tasks, so that an event is not among
+   the «+N» of a full day. Was: exams and tasks. */
 function calDays(s){ const by={}, add=(d,x)=>{ (by[d]=by[d]||[]).push(x); };
-  Q.unlinkedExams(s).forEach(e=>add(e.date,{e})); Q.studentAssignments(s).forEach(a=>add(a.due,{a})); return by; }
-/* the phone's list and the sheet read a day's tasks by their subject's name; its exams stand first */
+  Q.unlinkedExams(s).forEach(e=>add(e.date,{e})); Q.myEvents(s.id).forEach(v=>add(v.date,{v})); Q.studentAssignments(s).forEach(a=>add(a.due,{a})); return by; }
+/* the phone's list and the sheet read a day's tasks by their subject's name; its exams stand first, then its events by their hour */
 function calDayItems(s,iso){ const by=(x,y)=>subjectName(Q.sub(x.subjectId))<subjectName(Q.sub(y.subjectId))?-1:1;
-  return {exams:Q.unlinkedExams(s).filter(e=>e.date===iso).sort(by),tasks:Q.studentAssignments(s).filter(a=>a.due===iso).sort(by)}; }
-function calItem(x,s,o){ return x.e?calExamChip(x.e,o):calChip(x.a,s,o); }
+  return {exams:Q.unlinkedExams(s).filter(e=>e.date===iso).sort(by),events:Q.myEvents(s.id).filter(v=>v.date===iso),tasks:Q.studentAssignments(s).filter(a=>a.due===iso).sort(by)}; }
+function calItem(x,s,o){ return x.e?calExamChip(x.e,o):x.v?calEventChip(x.v,o):calChip(x.a,s,o); }
+/* 2026-12-25 LAST (EV-3): an event's chip: no subject and no status, so it is drawn neutral: its icon where an exam has the clipboard, its hour, its title in its own direction. On a phone the tag
+   is one short word, and the hour, the place and the title are in the day's list below. The club's event opens the club, the trip the day's sheet. */
+const EV_ICON={club:'party',trip:'globe'}; // the guardian's icons for the same two kinds (FCAL_TYPES)
+function evKind(v){ return t(v.kind==='trip'?'evTrip':'evClub'); }
+function evMeetText(v){ return t('evMeet').replace('{t}',()=>clockText(v.meetMin)).replace('{p}',()=>bi(v.meetPlace)); }
+function calEventChip(v,o){
+  const sep=DB.lang==='ar'?'، ':', ', mark=`<span class="cal-tick cal-ex">${icon(EV_ICON[v.kind],{size:o.stack?12:10})}</span>`, ttl=bi(v.title);
+  return `<button class="cal-chip cal-ev${o.k>=3?' x3':''}${o.k>=o.lim?' xl':''}" style="--c:var(--muted)" data-event="${v.id}" onclick="event.stopPropagation();${v.kind==='club'?`openActivity('${v.activityId}')`:`openDaySheet('${v.date}')`}"><span class="cc-full"><span class="cc-sub">${esc(clockText(v.meetMin))}</span><span class="cc-line">${mark}<span class="cc-title"${ownAt(ttl)}>${esc(ttl)}</span></span><span class="vh">${sep}${esc(bi(v.meetPlace))}</span></span><span class="cc-tag">${mark}${evKind(v)}<span class="vh">${sep}${esc(clockText(v.meetMin))}</span></span></button>`;
+}
 /* an exam's chip: a task's chip with the clipboard where a done task has its tick, and the exam's kind where a task has its status */
 function calExamChip(e,o){
   const sub=Q.sub(e.subjectId), nm=subjectName(sub), kind=examTypeLbl(e.type), sep=DB.lang==='ar'?'، ':', ';
@@ -8934,7 +8607,10 @@ function calDayList(s){
   const rows=day.exams.map(e=>{ const sub=Q.sub(e.subjectId); // 2026-12-24 PO5 (B-9; Q452): the day's exams, each with its kind. Was: none
     return `<button class="cdl-row" style="--c:${sub.color}" data-exam="${e.id}" onclick="setView('exams')">
       <span class="cdl-main"><span class="cdl-sub">${esc(subjectName(sub))}</span><b class="cdl-title" dir="auto">${esc(e.title)}</b></span>
-      <span class="cdl-st"><span class="chip chip-gray">${examTypeLbl(e.type)}</span></span></button>`; }).join('')+day.tasks.map(a=>{ const sub=Q.sub(a.subjectId), ts=Q.taskStatus(a,s.id);
+      <span class="cdl-st"><span class="chip chip-gray">${examTypeLbl(e.type)}</span></span></button>`; }).join('')+day.events.map(v=>{ const ttl=bi(v.title); // 2026-12-25 LAST (EV-3): then its events, when and where to meet under the title. Was: none
+    return `<button class="cdl-row" style="--c:var(--muted)" data-event="${v.id}" onclick="${v.kind==='club'?`openActivity('${v.activityId}')`:`openDaySheet('${v.date}')`}">
+      <span class="cdl-main"><b class="cdl-title"${ownAt(ttl)}>${esc(ttl)}</b><span class="small muted">${esc(evMeetText(v))}</span></span>
+      <span class="cdl-st"><span class="chip chip-gray">${icon(EV_ICON[v.kind],{size:13})} ${evKind(v)}</span></span></button>`; }).join('')+day.tasks.map(a=>{ const sub=Q.sub(a.subjectId), ts=Q.taskStatus(a,s.id);
     return `<button class="cdl-row" style="--c:${sub.color}" data-id="${a.id}" onclick="openAssignment('${a.id}')">
       <span class="cdl-main"><span class="cdl-sub">${esc(subjectName(sub))}</span><b class="cdl-title" dir="auto">${esc(a.title)}</b></span>
       <span class="cdl-st">${ts.state==='upcoming'?dueWordHtml(a.due):taskPill(ts)}</span></button>`; }).join('');
@@ -9175,10 +8851,13 @@ function ttWho(L,day){
 function ttFor(L,tag,cls){
   return (L&&L.substitute&&L.teacher)?`<${tag} class="${cls}">${t('ttSubFor')} <bdi>${esc(L.teacher)}</bdi></${tag}>`:'';
 }
+/* 2026-12-25 (DECISIONS-PRINCIPAL §1, §6; owner, the principal's answer): the break is called what the school calls it, «الفرصة»: one name, in the policy of the shared block (its times of
+   supervision), for the strip, the day's list and the week. Was: «الفسحة» and «فسحة», by hand. Backend: the school's own policy, with the timetable */
+function breakName(){ const b=kitBy(SAMPLE.policy.duty.times).break; return DB.lang==='ar'?b.name:b.nameEn; }
 function ttRange(L,sep){ return `<span class="num" dir="ltr">${clockRange(L.start,L.end,sep)}</span>`; } // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): one period named once. Was: rangeBi(fmtMin(…),fmtMin(…),sep)
 /* ===== the «الآن» strip — three parts in reading order: الآن (filled) · التالية · ثم. Every figure comes from
    Q.timetableNow(s) (state, current/next/following lesson, minutes, progress); the home's «حصص اليوم» card
-   reuses the same query in pass 2. The other states keep the same slots: break («الفسحة · تنتهي بعد N د»,
+   reuses the same query in pass 2. The other states keep the same slots: break («الفرصة · تنتهي بعد N د»,
    التالية = the next lesson), before the first lesson, after the last (الآن card alone), weekend (alone). ===== */
 /* 2026-11-12 teacher pass P5 (DECISIONS-P5 §5, §4.1; owner REPORT-P4 §8 item 1) — the student strip follows the teacher
    rule (tchNowStrip since P4): the breathing dot means a lesson in progress and nothing else. .now-dot is drawn ONLY in the
@@ -9211,10 +8890,10 @@ function ttNowStrip(s,q){
         <div class="tts-body">${tag}<b class="tts-sub">${esc(subjectName(sub))}</b><span class="tts-meta">${ttWho(L)} · ${esc(L.room)}</span>${ttFor(L,'span','tts-meta tt-for')}</div>
         <div class="tts-end"><span class="tts-time">${ttRange(L)}</span><span class="tts-meta tts-left">${t('ttEndsIn')} ${minTxt(q.minsLeft)}</span></div></div>
       <div class="tts-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><span style="width:${p}%"></span></div>`);
-    next=nextCard(q.next, q.next?(q.breakFirst?t('ttAfterBreak'):`${t('ttStartsIn')} ${minTxt(q.minsUntil)}`):'');
+    next=nextCard(q.next, q.next?(q.breakFirst?t('ttAfterBreak').replace('{b}',breakName()):`${t('ttStartsIn')} ${minTxt(q.minsUntil)}`):'');
     then=thenCard(q.following);
   } else if(q.state==='break'){
-    now=nowCard(`<div class="tts-head">${tagQ}</div><b class="tts-sub">${t('ttBreakNow')}</b><span class="tts-meta">${t('ttEndsIn')} ${minTxt(q.minsLeft)}</span>`,'tts-state');
+    now=nowCard(`<div class="tts-head">${tagQ}</div><b class="tts-sub">${esc(breakName())}</b><span class="tts-meta">${t('ttEndsIn')} ${minTxt(q.minsLeft)}</span>`,'tts-state');
     next=nextCard(q.next, `${t('ttStartsIn')} ${minTxt(q.minsUntil)}`); then=thenCard(q.following);
   } else if(q.state==='before'){
     now=nowCard(`<div class="tts-head">${tagQ}</div><b class="tts-sub">${t('ttBeforeFirst')} ${minTxt(q.minsUntil)}</b>`,'tts-state');
@@ -9250,7 +8929,7 @@ function ttDayView(s){
         </div>
         <div class="tl-when"><span class="tl-pn">${t('period')} ${N(p+1)}</span><span class="tl-rng num" dir="ltr">${clockRange(L.start,L.end)}</span></div>
       </div></div>`;
-    if(p<row.length-1){ const g=pm[p+1][0]-pm[p][1]; if(g>0) rows+=`<div class="tl-gap"><span>☕ ${t('breakN')} ${countNoun(g,'minute',true)}</span></div>`; } // 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-9. Was: ${N(g)} ${t('breakMinutes')}
+    if(p<row.length-1){ const g=pm[p+1][0]-pm[p][1]; if(g>0) rows+=`<div class="tl-gap"><span>☕ ${esc(breakName())} ${countNoun(g,'minute',true)}</span></div>`; } // 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-9. Was: ${N(g)} ${t('breakMinutes')}
   }
   /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-7, the chip as a label «الحصص القادمة: ‹n›». Was: «‹n› حصص قادمة». */
   return `${head}<span class="tt-count num">${t('upcomingClasses')}: ${N(upcoming)}</span></div>
@@ -9289,10 +8968,10 @@ function ttWeekView(s){
     const nowline=(isToday&&nowY!=null)?`<div class="wk-nowline" style="top:${nowY}px"><i class="wk-enddot" aria-hidden="true"></i></div>`:'';
     return `<div class="wk-col ${isToday?'today':''}"><div class="wk-colh"><span>${days[d]}</span><small class="num">${chartDay(addDays(weekStart,d))}</small>${isToday?`<span class="tt-today-badge">${t('todayPill')}</span>`:''}</div><div class="wk-track" style="height:${span*PX}px">${blocks}${nowline}</div></div>`;
   }).join('');
-  /* the seed's break(s): each gap between consecutive periods (DB.periodMin) becomes one labelled row «الفسحة»
+  /* the seed's break(s): each gap between consecutive periods (DB.periodMin) becomes one labelled row «الفرصة»
      across the day columns — with the current seed that is the single 10:00–10:20 break */
   const breaks=pm.slice(1).map((p,i)=>({from:pm[i][1],to:p[0]})).filter(g=>g.to>g.from)
-    .map(g=>`<div class="wk-break" style="top:${HEAD+1+(g.from-T0)*PX}px;height:${(g.to-g.from)*PX}px"><span>${t('ttBreakNow')}</span></div>`).join('');
+    .map(g=>`<div class="wk-break" style="top:${HEAD+1+(g.from-T0)*PX}px;height:${(g.to-g.from)*PX}px"><span>${esc(breakName())}</span></div>`).join('');
   return `${ttNowStrip(s,q)}
     <div class="card card-pad"><div class="wk-scroll"><div class="wk-grid">${axis}${cols}${breaks}</div></div></div>
     <button class="tt-weekbtn" onclick="DB.ui.ttView='day';render()">${backInline()} ${t('ttDay')}</button>`;
@@ -9411,6 +9090,11 @@ function stuActivity(s){
       <span class="small muted">${t('due')} <span class="num">${D(tk.due)}</span></span></span>
       ${taskPill(ts,{upcoming:true,late:'actTaskPassed'})}</div>`;
   };
+  /* 2026-12-25 LAST (DECISIONS-LAST §3 EV-3; owner, A3, 9): the events of a club he is in, from today on: the title, the day, when and where to meet, in the club tasks' own row. A club he is not
+     in shows none (Q.myEvents holds none), and a club with none has no such part. Was: no event on this page */
+  const evs=enrolled?Q.myEvents(s.id).filter(v=>v.activityId===a.id&&v.date>=TODAY):[];
+  const evRow=v=>`<div class="task" style="--c:var(--brand)" data-event="${v.id}"><span class="lead-bar"></span><span style="flex:1;min-width:0"><b style="display:block" class="tw-own"${ownAt(bi(v.title))}>${esc(bi(v.title))}</b>
+      <span class="small muted" style="display:block">${esc(D(v.date,true))}</span><span class="small muted" style="display:block">${esc(evMeetText(v))}</span></span></div>`;
   // cap + clash are live-derived (no flags). Cap dominates; otherwise show a clash note when this activity
   // would overlap an already-enrolled one. Both are honest, surfaced before the sign-up action.
   const atCap=!enrolled && Q.myActivities(s.id).length>=MAX_ACTIVITIES;
@@ -9449,6 +9133,7 @@ function stuActivity(s){
       <span>${icon('student',{size:14})} <b>${actSeatsText(seats)}</b></span>
     </div>
     <div class="act-fill-wrap">${actFillRow(a)}</div>
+    ${evs.length?`<div class="sec"><h4>${icon('calendar',{size:16})} ${t('actUpcomingEvents')}</h4><div class="task-group">${evs.map(evRow).join('')}</div></div>`:''}
     <div class="sec"><h4>${icon('clipboard',{size:16})} ${t('actTasks')}</h4>
       ${a.tasks&&a.tasks.length?`<div class="task-group">${a.tasks.slice().sort((x,y)=>x.due<y.due?-1:1).map(taskRow).join('')}</div>`:`<div class="muted small">${t('actNoTasks')}</div>`}
     </div>

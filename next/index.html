@@ -25,8 +25,6 @@
   /* spacing scale — every vertical gap on the page speaks this scale */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
   --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
-  /* suite mark gradient — teal → navy (the five-portal brand range) */
-  --mark-a:#0F8B8D; --mark-b:#1E3A5F;
 }
 [data-theme="dark"]{
   --bg:#0B0F1A; --surface:#121826; --surface-2:#0F1521;
@@ -36,11 +34,10 @@
   --sh-1:0 1px 2px rgba(0,0,0,.4);
   --sh-2:0 2px 10px rgba(0,0,0,.5);
   --sh-3:0 16px 50px rgba(0,0,0,.6);
-  --mark-a:#3DBBB6; --mark-b:#6E92C9;
 }
 /* per-portal accents — EXACT light/dark --brand pairs read from each file (accents appear only on their own card) */
-.p-st{--c:#0F8B8D;--c-soft:#E6F5F5} .p-te{--c:#6D28D9;--c-soft:#F1ECFB}
-.p-sc{--c:#334155;--c-soft:#EEF1F6} .p-pa{--c:#0F8B8D;--c-soft:#E6F5F5}
+.p-st{--c:#0E8385;--c-soft:#E6F5F5} .p-te{--c:#6D28D9;--c-soft:#F1ECFB}
+.p-sc{--c:#334155;--c-soft:#EEF1F6} .p-pa{--c:#0E8385;--c-soft:#E6F5F5} /* 2026-12-25 (DECISIONS-LAST CO-1; owner A5): the student's and the parent's cards follow their portals' light brand. Was: #0F8B8D, twice */
 .p-di{--c:#1E3A5F;--c-soft:#E8EEF5}
 [data-theme="dark"] .p-st{--c:#3DBBB6;--c-soft:#123030}
 [data-theme="dark"] .p-te{--c:#A78BFA;--c-soft:#251D3B}
@@ -57,7 +54,7 @@ html{scroll-behavior:smooth}
 body{font-family:var(--ar),system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;
   -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;
   transition:background var(--t),color var(--t)}
-h1,h2,h3,h4,.dis{font-family:var(--dis),var(--ar),sans-serif}
+h1,h2,h3,h4{font-family:var(--dis),var(--ar),sans-serif}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;font-size:1rem}
 a{color:inherit}
 .icn{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -120,12 +117,10 @@ html[dir="ltr"] .p-pa .pmark svg,html[dir="ltr"] .p-di .pmark svg{transform:none
 .app .go:hover{filter:brightness(1.08)}
 [data-theme="dark"] .p-sc .go,[data-theme="dark"] .p-di .go,[data-theme="dark"] .p-st .go,
 [data-theme="dark"] .p-pa .go,[data-theme="dark"] .p-te .go{color:#0B0F1A}
-.app-link{text-decoration:none;color:inherit;display:flex}
-.app-link:focus-visible .app,.go:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.go:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 /* 2026-11-27 LINK (DECISIONS-LINK §1 stage 3; owner Q51, Q52, Q99) — the «معاينة» / "Preview" badge beside the h2 of the school
    and district cards (the footer's dashed pill, in the card's colour), and the line after their description
-   2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q161 (a)): the school card no longer draws them (its .app-h holds the h2 alone); the district
-   card keeps both, and these rules stay for it. Was: the school and district cards
+   2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q161 (a)): the school card no longer draws them (its .app-h holds the h2 alone). Was: the school and district cards
    2026-12-06 DI3 (DECISIONS-DI3 §2; Q233 (a)): the district card no longer draws them either (its .app-h holds the h2 alone), so the badge's
    and the line's rules (.app-h .pv-badge, .pv-badge, .app .pv-line) are removed; .app-h stays for both cards' titles. Was: the district card */
 .app-h{display:flex;align-items:baseline;gap:var(--sp-2);margin-bottom:var(--sp-1)}
@@ -180,6 +175,7 @@ footer{border-top:1px solid var(--line);background:var(--surface-2);padding:var(
 .x{width:34px;height:34px;border-radius:10px;background:var(--gray-soft);display:grid;place-items:center;
   font-size:1rem;color:var(--muted);flex-shrink:0}
 .x:hover{background:var(--line);color:var(--ink)}
+/* 2026-12-25 (DECISIONS-LAST CO-6; owner A5): the four dialogs' close mark is the portals' own drawing, icon('x') at 16: the same two lines and stroke, at 1em of the button. Was: the character U+2715 */
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
 .faq-q{padding:var(--sp-4) 0;border-bottom:1px solid var(--line-2)}
@@ -249,7 +245,7 @@ footer{border-top:1px solid var(--line);background:var(--surface-2);padding:var(
       <li><span data-k="ixVisit4">كل ما تراه بيانات تجريبية، والنسخة التجريبية لا ترسل شيئًا. إعادة التحميل تبدأ من جديد، ولا يبقى إلا اللغة والمظهر وتسجيلات الأندية ودخولك في التبويب نفسه.</span></li>
       <li><span data-k="ixVisit6">ما يحمل وسم «خارج النسخة التجريبية» موصوف ولا يعمل.</span></li>
     </ul>
-    <div class="visit-cn" id="cnRow" hidden><span data-k="ixCnLine">ويبقى على هذا المتصفّح أيضًا ما سُجّل في الحضور والتغطية والمناوبة، حتى يُمسح.</span><button onclick="openInfo('m-cn')"><span data-k="ixCnClear">مسح ما سُجّل</span></button></div>
+    <div class="visit-cn" id="cnRow" hidden><span data-k="ixCnLine">ويبقى على هذا المتصفّح أيضًا ما سُجّل في الحضور والإجازات والتغطية والإشراف والتواقيع، حتى يُمسح.</span><button onclick="openInfo('m-cn')"><span data-k="ixCnClear">مسح ما سُجّل</span></button></div>
     <p class="visit-cn" id="cnSaid" tabindex="-1" hidden><span data-k="ixCnDone">مُسح ما سُجّل، وعادت البوابات كما كانت.</span></p>
     <p class="visit-foot"><span data-k="ixVisit7">أرسل ملاحظاتك إلى من شاركك هذا الرابط.</span></p>
   </section>
@@ -342,13 +338,13 @@ footer{border-top:1px solid var(--line);background:var(--surface-2);padding:var(
 <!-- ============ the connected flow's question (DECISIONS-PO5 §11) ============ -->
 <div class="modal-bg" id="m-cn" hidden onclick="if(event.target===this&&event.detail<2)closeInfo()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-cn-t" aria-describedby="m-cn-p">
-    <div class="modal-h"><h3 id="m-cn-t"><span data-k="ixCnClear">مسح ما سُجّل</span></h3><button class="x" onclick="closeInfo()" data-ka="ixClose" aria-label="إغلاق">✕</button></div>
+    <div class="modal-h"><h3 id="m-cn-t"><span data-k="ixCnClear">مسح ما سُجّل</span></h3><button class="x" onclick="closeInfo()" data-ka="ixClose" aria-label="إغلاق"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div class="modal-b"><p id="m-cn-p"><span data-k="ixCnAsk">هل تمسح ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ تعود البوابات كما كانت.</span></p>
       <div class="cn-acts"><button onclick="closeInfo()"><span data-k="ixCancel">إلغاء</span></button><button class="cn-go" onclick="connectDo()"><span data-k="ixCnClear">مسح ما سُجّل</span></button></div></div></div></div>
 <!-- ============ FAQ ============ -->
 <div class="modal-bg" id="m-faq" hidden onclick="if(event.target===this&&event.detail<2)closeInfo()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-faq-t">
-    <div class="modal-h"><h3 id="m-faq-t"><span data-k="ixFaq">الأسئلة الشائعة</span></h3><button class="x" data-ka="ixClose" aria-label="إغلاق" onclick="closeInfo()">✕</button></div>
+    <div class="modal-h"><h3 id="m-faq-t"><span data-k="ixFaq">الأسئلة الشائعة</span></h3><button class="x" data-ka="ixClose" aria-label="إغلاق" onclick="closeInfo()"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div class="modal-b">
       <div class="faq-q"><h4><span data-k="ixQ1">ما «مدارسنا»؟</span></h4>
         <p><span data-k="ixA1">منصّة لإدارة المدارس بخمس بوّابات مستقلّة: الطالب، المعلّم، إدارة المدرسة، وليّ الأمر، والمنطقة التعليمية. النسخة التجريبية تعمل ببيانات تجريبية مدمجة داخل كل بوّابة، وغير متصلة بأنظمة الوزارة.</span></p></div>
@@ -375,7 +371,7 @@ footer{border-top:1px solid var(--line);background:var(--surface-2);padding:var(
 <!-- ============ DATA PROTECTION ============ -->
 <div class="modal-bg" id="m-dp" hidden onclick="if(event.target===this&&event.detail<2)closeInfo()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-dp-t">
-    <div class="modal-h"><h3 id="m-dp-t"><span data-k="ixDpTitle">مبادئ حماية البيانات في التصميم</span></h3><button class="x" data-ka="ixClose" aria-label="إغلاق" onclick="closeInfo()">✕</button></div>
+    <div class="modal-h"><h3 id="m-dp-t"><span data-k="ixDpTitle">مبادئ حماية البيانات في التصميم</span></h3><button class="x" data-ka="ixClose" aria-label="إغلاق" onclick="closeInfo()"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div class="modal-b">
       <p class="mt-note" data-k="ixOfficialAr" hidden></p>
       <ul class="dp-list">
@@ -403,7 +399,7 @@ footer{border-top:1px solid var(--line);background:var(--surface-2);padding:var(
 <!-- ============ TERMS (DRAFT) ============ -->
 <div class="modal-bg" id="m-terms" hidden onclick="if(event.target===this&&event.detail<2)closeInfo()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-terms-t">
-    <div class="modal-h"><h3 id="m-terms-t"><span data-k="ixTermsTitle">أحكام الاستخدام (مسودة)</span></h3><button class="x" data-ka="ixClose" aria-label="إغلاق" onclick="closeInfo()">✕</button></div>
+    <div class="modal-h"><h3 id="m-terms-t"><span data-k="ixTermsTitle">أحكام الاستخدام (مسودة)</span></h3><button class="x" data-ka="ixClose" aria-label="إغلاق" onclick="closeInfo()"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div class="modal-b">
       <p class="mt-note" data-k="ixOfficialAr" hidden></p>
       <div class="draft-banner"><span data-k="ixDraft">مسودة: تُعتمد صيغتها النهائية من الجهة المختصة بوزارة التربية</span></div>
@@ -491,8 +487,7 @@ const T={
      the password as every sign-in draws it («١٢٣٤» / 1234). The owner's answers after the stop (2026-11-27): no feedback form, so no
      link (Q55, Q102 replaced) and the last line ixVisit7; line 3 ixVisit3 in the owner's words; each card's line ixPreviewLine for its
      own portal; line 4's English without "anywhere". Each Arabic HTML default span above carries the same Arabic.
-     2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q161 (a)): ixPreview and ixPreviewLine are drawn on the district card only; the school card's
-     badge and line are removed. Was: on the school and district cards
+     2026-12-02 SC3 (DECISIONS-SC3 §1 stage 2; Q161 (a)): the school card's badge and line are removed. Was: on the school and district cards
      2026-12-06 DI3 (DECISIONS-DI3 §2; Q233 (a)): the district card's badge and line are removed too, so ixPreview and ixPreviewLine leave T.
      Was: on the district card */
   ixVisitH:{ar:'جرّب النسخة التجريبية',en:'Try the demo'},
@@ -505,7 +500,9 @@ const T={
   ixVisit3:{ar:'يمكنك تغيير اللغة من صفحة الدخول، وبعد الدخول تجد اللغة والمظهر في الشريط العلوي أو في قائمة الحساب.',en:'You can switch the language on the sign-in page. After sign-in, the language and theme are in the top bar or the account menu.'},
   ixVisit4:{ar:'كل ما تراه بيانات تجريبية، والنسخة التجريبية لا ترسل شيئًا. إعادة التحميل تبدأ من جديد، ولا يبقى إلا اللغة والمظهر وتسجيلات الأندية ودخولك في التبويب نفسه.',en:'Everything is sample data, and the demo sends nothing. A reload starts afresh: only the language, the theme, the club sign-ups and your sign-in in that tab are kept.'},
   /* 2026-12-25 PO5 (DECISIONS-PO5 §11; owner Q469 (a), Q470 (a)): the connected flow's line in the visitors' box, the clearing, its question and what it did. Was: none */
-  ixCnLine:{ar:'ويبقى على هذا المتصفّح أيضًا ما سُجّل في الحضور والتغطية والمناوبة، حتى يُمسح.',en:'What was recorded in attendance, cover and duty also stays in this browser, until it is cleared.'},
+  /* 2026-12-25 (DECISIONS-PRINCIPAL §1, §6): the line names all that stays, in the words of the portals: the leave a school decides and the signatures stay here too, and «إشراف» is
+     the one word for a duty. Was: attendance, cover and duty («المناوبة») alone */
+  ixCnLine:{ar:'ويبقى على هذا المتصفّح أيضًا ما سُجّل في الحضور والإجازات والتغطية والإشراف والتواقيع، حتى يُمسح.',en:'What was recorded in attendance, leave, cover, supervision and signatures also stays in this browser, until it is cleared.'},
   ixCnClear:{ar:'مسح ما سُجّل',en:'Clear what was recorded'},
   ixCnAsk:{ar:'هل تمسح ما سُجّل في النسخة التجريبية على هذا المتصفّح؟ تعود البوابات كما كانت.',en:'Clear what was recorded in the demo in this browser? The portals go back to how they were.'},
   ixCnDone:{ar:'مُسح ما سُجّل، وعادت البوابات كما كانت.',en:'What was recorded is cleared. The portals are back to how they were.'},
@@ -561,7 +558,6 @@ const T={
   ixT6:{ar:'٦ · التعديل',en:'6 · Amendment'},
   ixT6b:{ar:'للجهة المختصة بوزارة التربية تعديل هذه الأحكام، ويُعمل بالصيغة المعتمدة المنشورة.',en:'The competent authority at the Ministry of Education may amend these terms; the published approved wording applies.'},
   ixHeroP:{ar:'خمس بوّابات مستقلّة (للطالب والمعلّم وإدارة المدرسة ووليّ الأمر والمنطقة التعليمية) تعمل في النسخة التجريبية <b>ببيانات تجريبية مدمجة</b>، وفي المنصة المتصلة <b>على قاعدة بيانات واحدة مشتركة</b>.',en:'Five independent portals (Student, Teacher, School administration, Guardian and Educational district) run in the demo on <b>built-in sample data</b>, and on the connected platform on <b>one shared database</b>.'},
-  ixMark:{ar:'م',en:'M'},
   ixClose:{ar:'إغلاق',en:'Close'},
   ixThemeToggle:{ar:'تبديل المظهر',en:'Switch theme'},
   ixThemeLight:{ar:'المظهر: فاتح',en:'Theme: light'},
@@ -652,10 +648,10 @@ function saveLang(l){ try{ localStorage.setItem(LANG_KEY,l); }catch(e){} langAdd
 /* ===== §connect: what one portal shows of what another recorded, in this same browser =====
    2026-12-25 the connected flow (DECISIONS-PO5 §11; the owner's answers Q465 (b), Q466 (a), Q467 (b), Q468 (a), Q470 (a), Q472 (a), Q473 (a)),
    with COVER (DECISIONS-COVER §3). One entry, CONNECT_KEY, holding ids, dates and codes alone, never a name, a reason or a note:
-     {"v":"E3", "att":{"2026-06-14|c5a":{"s1":"a"}}, "staff":{…}, "seen":{…}}
+     {"v":"E3", "att":{"2026-06-14|c5a":{"s1":"a"}}, "staff":{…}, "seen":{…}, "signed":{…}}
    v: the sample's version (an entry of another version is no entry). att: by day and section, the pupils whose mark in the teacher's register
-   is not the sample's own, 'p' present, 'l' late or 'a' absent. staff and seen: the school's covers and duties and the teachers'
-   confirmations, read and written by their own block (§connect staff), which the student's, the teacher's and the school's portals hold.
+   is not the sample's own, 'p' present, 'l' late or 'a' absent. staff, seen and signed: the school's covers and duties, the teachers'
+   confirmations and what they signed (2026-12-25, DECISIONS-PRINCIPAL §3), read and written by their own block (§connect staff), which the student's, the teacher's and the school's portals hold.
      connectOn()            the pages come from one site (opened from the disk, the flow is off and every page is as before)
      connectRead(v,regs,may)the rows [{date, sectionId, studentId, mark}] a page may show: regs = its own registers of the days it draws
                             ([{date, sectionId, marks}], each pupil's own mark), may = the ids the signed-in person may see. A mark of any other pupil
@@ -676,7 +672,7 @@ function connectRead(v,regs,may){ const out=[], has=(o,k)=>Object.prototype.hasO
       if(own&&mark!==own&&(mark==='p'||mark==='l'||mark==='a')) out.push({date:r.date,sectionId:r.sectionId,studentId:id,mark}); } }
   return out; }
 function connectPut(v,part,x){ if(!connectOn()) return false; const o=connectRaw(v), n={v};
-  for(const k of ['att','staff','seen']){ const y=k===part?x:o[k]; if(y&&typeof y==='object'&&Object.keys(y).length) n[k]=y; }
+  for(const k of ['att','staff','seen','signed']){ const y=k===part?x:o[k]; if(y&&typeof y==='object'&&Object.keys(y).length) n[k]=y; }
   const s=Object.keys(n).length>1?JSON.stringify(n):null;
   try{ if(s===null) localStorage.removeItem(CONNECT_KEY); else localStorage.setItem(CONNECT_KEY,s); return localStorage.getItem(CONNECT_KEY)===s; }catch(e){ return false; } }
 function connectSave(v,rows){ const att={}; for(const r of rows){ const k=r.date+'|'+r.sectionId; (att[k]=att[k]||{})[r.studentId]=r.mark; } return connectPut(v,'att',att); }
