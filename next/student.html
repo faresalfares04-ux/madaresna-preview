@@ -128,6 +128,89 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 [data-theme="dark"] .auth-logo .mark,[data-theme="dark"] .sb-brand .mark{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .auth-logo .mark svg,.sb-brand .mark svg{display:block;width:100%;height:100%}
 /* ===== §brand tile end ===== */
+/* ===== §row: the one row, for everything that has a name, its facts and one thing to press (CLEAR; owner, 26 December 2026) =====
+   The same styles and functions in the five portals (the functions: §row functions). At the start a calendar leaf (something that has a day) or an icon tile; the first line is the largest: what it is or what is
+   asked, with its own name; under it the facts, each with a small icon, the time alone in bold ink; at the end one button that says what the press does, or a mark in large figures.
+   Colour is not the hierarchy tool: the portal's colour stands on today's leaf and on the button alone. On a phone the button stays at the row's end; a filled one goes under the text. The words keep at least 8rem: with a
+   long English button or with the words at double size, what stands at the end goes under them, whole, instead of lying on them (CL-D46). */
+.rw{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .9rem;padding:.9rem 1.1rem;min-width:0}
+.rw+.rw{border-top:1px solid var(--line-2)}
+.rw-leaf,.rw-ic{flex:none;width:3.1rem}
+.rw-leaf{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);text-align:center;line-height:1.4;--on:var(--brand)}
+.rw-leaf i{display:block;font-style:normal;font-size:.7rem;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.rw-leaf i:first-child{background:var(--gray-soft);padding:.08rem 0}
+.rw-leaf b{display:block;font-size:1.2rem;font-weight:800;line-height:1.35;color:var(--ink)}
+[data-theme="dark"] .rw-leaf{--on:color-mix(in srgb,var(--brand) 62%,#000)}
+.rw-leaf.on{border-color:var(--on)}.rw-leaf.on i:first-child{background:var(--on);color:#fff}
+.rw-ic{display:grid;place-items:center;height:3.1rem;border-radius:12px;background:var(--gray-soft);color:var(--ink-2)}
+.rw-m{flex:1 1 6.4rem;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem;justify-items:start}
+.rw-t{font-size:1rem;font-weight:800;line-height:1.6;color:var(--ink);overflow-wrap:break-word;max-width:100%;letter-spacing:inherit;margin:0}
+.rw-t .chip{vertical-align:.1em}
+.rw-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand);margin-inline-end:.45rem;vertical-align:.12em}
+.rw-f{display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.86rem;line-height:1.7;color:var(--ink-2);min-width:0;max-width:100%}
+.rw-i{display:inline-flex;align-items:flex-start;gap:.35rem;min-width:0;max-width:100%;overflow-wrap:break-word}
+.rw-i svg{flex:none;width:15px;height:15px;margin-top:.32em;color:var(--muted)}
+.rw-i.b{font-weight:800;color:var(--ink)}.rw-i.b .num{white-space:nowrap}@media(max-width:400px){.rw-i.b .num{white-space:normal}}
+.rw-n{margin:0;font-size:.82rem;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word;max-width:100%}
+.rw-t,.rw-i,.rw-n{text-wrap:pretty} /* no word or letter alone on its last line («شعبة أ») */
+.rw-e{flex:none;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-inline-start:auto}
+.rw .btn,.rw .chip,.rw .dir-tag{max-width:100%;white-space:normal}.rw .chip,.rw .dir-tag{flex-shrink:1}
+.rw-mk{display:grid;justify-items:center;line-height:1.5}.rw-mk small{font-size:.74rem;font-weight:600;color:var(--ink-2)}.rw-mk b{font-size:1.25rem;font-weight:800;color:var(--ink);white-space:nowrap}
+.rw-q .rw-t{font-weight:700;color:var(--ink-2)}
+.rw-w{display:grid;gap:1rem}
+@media(min-width:900px){.rw-w{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.rw-w>:only-child{grid-column:1/-1}}
+@media(max-width:560px){.rw-e>.btn-ghost{max-width:7.2rem}.rw{padding:.85rem .95rem;gap:.55rem .75rem}.rw-leaf,.rw-ic{align-self:flex-start}.rw:has(>.rw-e>.btn-primary)>.rw-m{flex-basis:max(8rem,100% - 3.85rem)}.rw:has(>.rw-e>.btn-primary)>.rw-e{margin-inline-start:clamp(0rem,(100% - 12rem)*999,3.85rem);flex:0 1 auto}}
+@media(max-width:860px),(pointer:coarse){.rw-e .btn,.pg-back{min-height:44px}}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* the way back: one button, one place, above the title of every page but the portal's first (D) */
+.pg-back{scroll-margin-top:5rem;display:flex;width:fit-content;max-width:100%;white-space:normal;text-align:start;align-items:center;gap:.35rem;margin-block-end:.8rem}.pg-back+nav{margin-block:-.2rem .7rem}
+@media print{.pg-back{display:none}}
+@media(max-width:760px){.shell:has(.chatx-open) .pg-back{display:none}} /* an open conversation fills a phone: its own way back stands in its head */
+/* words at double size (a phone whose browser enlarges the page, or a browser that enlarges the words alone): when the page, or a dialog, is too narrow for its words, a line wraps, a layout in columns stands in one, a table scrolls inside its
+   card, and a word breaks only when it alone is wider than its line. The measure is in the words' own size, so at the usual size no width meets it (390 px is 23rem, 320 px 18rem; a laptop's page 46rem and up). An open conversation keeps
+   its own form: only the words at its head and foot wrap, and it scrolls when they leave it no room. The layouts of one portal alone stand after this block */
+.content{container:page/inline-size}
+.modal-bg{container:page dialog/inline-size}
+.content:has(.mpick-bg,.msg-am,.msg-view,.msg-catch,.msg-scrim,.msg-mc,.msg-lift,.msg-overlay,.ai-ov){container-type:normal} /* a layer over the window: an older browser would hold it inside the measured page */
+@container page (max-width:15rem){
+  :is(.content,.modal) :not(.chatx-open,.chatx-open *,.avatar){text-wrap-mode:wrap!important;overflow-wrap:break-word!important;hyphens:auto}
+  :is(.content,.modal) :not(svg,svg *,button,.chatx-open,.chatx-open *){min-width:auto!important}
+  :is(.content,.modal) :not(svg,svg *,.chatx-open *){max-width:100%!important}
+  :is(.content,.modal) :not(.chatx-open,.chatx-open *,.modal-h,.mpick,.msg-view-fig){flex-wrap:wrap!important}
+  :is(.content,.modal) :has(>svg:first-child){flex-wrap:nowrap!important}
+  :is(.content,.modal) :is(button,a,[class*=chip],[class*=pill]){border-radius:1.1rem!important}
+  :is(.content,.modal) .rw-e{flex:0 1 auto!important;margin-inline-start:0!important}
+  :is(.content,.modal) :has(>table){overflow-x:auto!important}:is(#main,.modal) select{min-width:0!important}
+  .content :has(>*>.stat-v){display:flex!important}
+  .chatx-open :is(.chat-head,.chat-input) *{text-wrap-mode:wrap!important;overflow-wrap:break-word!important}
+  .chatx-open :is(.chat-head,.chat-input){flex-wrap:wrap!important}
+  .chatx-open{overflow-y:auto!important}.chatx-open>*{min-height:min-content!important}.chatx-open .chat-body{min-height:9rem!important}
+}
+@media(min-width:1040px){@container page (max-width:42rem){
+  .content :not(.chatx-open,.chatx-open *,.avatar){text-wrap-mode:wrap!important;overflow-wrap:break-word!important}
+  .content :not(svg,svg *,button,.chatx-open *){min-width:auto!important;max-width:100%!important}
+  .content :has(>*>.stat-v){display:flex!important;flex-wrap:wrap!important}
+  .content :has(>table){overflow-x:auto!important}
+  .chatx-open .chat-head *{text-wrap-mode:wrap!important;overflow-wrap:break-word!important}
+}
+@container dialog (max-width:50rem){
+  .modal *{text-wrap-mode:wrap!important;overflow-wrap:break-word!important}
+  .modal :not(svg,svg *,button){min-width:auto!important;max-width:100%!important}
+  .modal :is(.modal-acts,.modal-actions){flex-wrap:wrap!important}
+}}
+/* ===== §row end ===== */
+/* 2026-12-26 CLEAR (CL-D48): words at double size, this portal's own layouts (the rule for every page stands in §row) */
+.shell:has(.chatx:not(.chatx-open)) .content{overflow-y:auto} /* the list of conversations scrolls with its page when the page is too short for it */
+@container page (max-width:15rem){
+  .content .chat{flex-wrap:nowrap!important} /* a column with a height of its own: it would wrap into a second one */
+  .content .chatx:not(.chatx-open){flex:none!important;height:auto!important}.content .chatx:not(.chatx-open) .thread-list{overflow:visible!important}
+  .content .wk-grid{flex-wrap:nowrap!important;max-width:none!important;min-width:86rem!important}.content .wk-grid *{overflow-wrap:normal!important}.content .wk-grid .wk-block{max-width:none!important} /* the week keeps one table and scrolls in its card */
+}
+@media(min-width:1040px){@container page (max-width:42rem){
+  .content :is(.td-row,.att-metric){flex-wrap:wrap!important}
+  .content .chatx{overflow-y:auto!important}.content .chatx .chat{min-height:min-content!important}.content .chatx .chat-body{min-height:12rem!important}
+}}
+/* own end */
 .auth-logo b{font-family:var(--dis);font-size:1.25rem;font-weight:800}
 .auth-card h2{margin-bottom:.3rem} .auth-card .lead{color:var(--ink-2);margin-bottom:1.7rem}
 .auth-card .faint,.auth-card .muted{color:var(--ink-2)}
@@ -242,7 +325,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 
 /* ============ MAIN / TOPBAR ============ */
 .main{display:flex;flex-direction:column;min-width:0}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:.8rem;padding:.85rem 1.6rem;
+.topbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;padding:.85rem 1.6rem;
    background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .burger{display:none;width:40px;height:40px;border-radius:11px;background:var(--gray-soft)}
 .topbar h2{font-size:1.15rem}
@@ -273,6 +356,9 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .card-h h3{font-size:1rem}
 .grid{display:grid;gap:1.1rem}
 .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+.g2.gr-top{grid-template-columns:minmax(14rem,1fr) minmax(0,2.7fr)} /* 2026-12-26 CLEAR (DECISIONS-CLEAR §3; owner: "«المعدّل الحالي» becomes a narrow card, and the chart takes the rest"). Was: two halves */
+.pf-top{grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));margin-bottom:1.3rem} /* 2026-12-26 CLEAR (DECISIONS-CLEAR §6): the person's card and the two figures share one line. Was: the card alone across the whole bar, the figures at the page's foot */
+.gr-avg{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;justify-content:center;align-content:center}
 .chip{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
 .chip-gray{background:var(--gray-soft);color:var(--ink-2)}
 .subj-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
@@ -414,6 +500,12 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .task:hover{border-color:var(--brand);box-shadow:var(--sh-2);transform:translateY(-1px)}
 .task .lead-bar{width:4px;align-self:stretch;border-radius:999px;background:var(--c,var(--brand));flex-shrink:0}
 .task-group{display:flex;flex-direction:column;gap:.5rem}
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6): «الواجبات» and a club's page draw a task as the shared row, a card of its own as before; two beside one another where the page is wide, never one across the whole bar */
+.task.rw{border:1px solid var(--line);background:var(--surface);padding:.7rem .8rem}
+.task.rw .rw-e{gap:.4rem}
+.rw-i .subj-dot{margin-top:.5em}
+.task-pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,27rem),1fr))}
+.task-pairs>.tg-h{grid-column:1/-1;margin-block-end:0}
 .task-group+.task-group{margin-top:1.2rem}
 .tg-h{display:flex;align-items:center;gap:.5rem;font-weight:800;font-family:var(--dis);font-size:.92rem;margin-bottom:.2rem}
 .tg-h .cnt{background:var(--gray-soft);color:var(--ink-2);font-size:.74rem;border-radius:999px;padding:.05rem .5rem}
@@ -445,8 +537,6 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .comment{display:flex;gap:.7rem;padding:.8rem 0;border-bottom:1px solid var(--line-2)}
 .comment:last-child{border:0}
 .comment .bubble{background:var(--surface-2);border:1px solid var(--line-2);border-radius:0 13px 13px 13px;padding:.7rem .9rem;flex:1}
-.timeline-item{display:flex;gap:.8rem;padding:.7rem 0}
-.timeline-item .ti-dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1rem;flex-shrink:0}
 
 /* ============ TABLES ============ */
 table{width:100%;border-collapse:collapse;font-size:.9rem}
@@ -508,28 +598,18 @@ tbody tr:hover{background:var(--surface-2)}
 .chat-back .lic{width:16px;height:16px}
 
 /* ============ NOTIFICATIONS ============ */
-.notif{display:flex;gap:.8rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line-2);transition:background var(--t);position:relative}
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §3; owner: "the same pattern in every place"): a notice is the shared row (.rw): its look is §row's. What is this page's own: an unread row shows itself by the dot and the hidden word in its title, a read one by a
+   quieter title; the whole row is pressed. Was: a row of its own (.ni, .unread-dot, .notif-sample), a title that said the notice's kind, the work's name and a date alone under it in grey. */
+.notif{transition:background var(--t)}
 .notif:hover{background:var(--surface-2)}
-/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-1 to A-5; owner Q281 (b), Q318 (a)): the calm row. An unread row keeps no tint
-   (A-1: its rule is deleted) and shows itself by its dot and its darker body and date (A-2, the teacher's T-26 rule byte for byte:
-   --ink-2, 10.35 / 11.94 on --surface; a read row keeps --muted). The tile is neutral in every row, --ink-2 on --gray-soft (A-3,
-   9.14 / 10.71; the render drops its inline subject or brand colour, A-4), and the dot takes --ink-2 (A-5, 10.35 / 11.94). No box
-   moves. Was:
-   .notif.unread{background:var(--brand-soft)}
-   .notif .ni{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
-   .notif .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--brand);align-self:center} */
-.notif.unread .muted,.notif.unread .faint{color:var(--ink-2)}
-.notif .ni{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0;background:var(--gray-soft);color:var(--ink-2)}
-.notif .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--ink-2);align-self:center}
-/* 2026-10-22 session D part D3 (DECISIONS-D3 §2): the notification's «بيانات تجريبية» chip — inline-styled grey fill
-   until D3 — takes a class with the quiet recipe (--muted on --surface, no border, 600) at its own size (.66rem) */
-.notif .chip.notif-sample{background:var(--surface);color:var(--muted);border:0;font-weight:600;font-size:.66rem;margin-inline-start:.3rem}
+.notif:not(.unread) .rw-t{font-weight:700}
+.ntf-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.4rem .8rem}
 /* 2026-11-21 ST (DECISIONS-ST §1, stage 2 (f); T-08, Q29) — the teacher's three rules (P8), byte for byte: a row that opens something is a
    keyboard button (role=button) whose focus ring is drawn inside the card, and its chevron (.notif-go) sits at the row's end in the quiet
    ink. Was: none (the row a div with onclick, no chevron). */
 .notif[role="button"]{cursor:pointer}
 .notif[role="button"]:focus-visible{outline-offset:-3px}
-.notif .notif-go{align-self:center;display:inline-flex;flex:none;color:var(--muted)}
+.rw .notif-go{display:inline-flex;align-items:center;gap:.25rem;flex:none}.rw-mk+.notif-go{color:var(--muted)}
 
 /* ============ EMPTY / SKELETON ============ */
 .empty{text-align:center;padding:2.5rem 1rem;color:var(--muted)}
@@ -601,7 +681,8 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 }
 @media(max-width:760px){
   .searchbar{display:none}
-  .g3,.g2{grid-template-columns:1fr}
+  .g3,.g2,.g2.gr-top,.pf-top{grid-template-columns:1fr}
+  .gr-avg{justify-content:flex-start}
   .msg-layout{grid-template-columns:1fr} .thread-list.hide-m{display:none}
   .content{padding:1.2rem 1rem}
 }
@@ -623,7 +704,6 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .crumb:hover{color:var(--brand-ink)} /* 2026-12-25 (CO-2): the ink, on the page's grey. Was: var(--brand) */
 .crumb-sep{color:var(--muted);opacity:1}
 .crumb-cur{color:var(--ink);font-weight:800;padding-inline:.2rem} /* 2026-12-24 PO5 (A-30): the gap after its arrow, as the others have, on both sides: a title of the other language turns its own start round. Was: none */
-.subj-back{margin-bottom:.7rem}
 .hero{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
 /* 2026-12-25 (DECISIONS-LAST CO-4; owner A5): the banner's button is white with a dark teal word, in both themes: 6.04:1 at rest, 5.38 hovered, 4.92 pressed. It stands above the banner's pale circle (.hero::after),
    which would pale the word (4.90, 4.42, 4.08); its keyboard ring is white, as on the parent's board (the general ring is --brand, which the banner begins with). Was: white on a thin white fill (3.12 in light, 3.82
@@ -633,7 +713,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .hero-cta:hover{background:color-mix(in srgb,#0B6E70 8%,#fff)} .hero-cta:active{background:color-mix(in srgb,#0B6E70 14%,#fff)}
 .hero-cta:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* --- grades: subject cards --- */
-.subj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem}
+.subj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1.1rem}
 .subj-card{display:flex;flex-direction:column;gap:.85rem;text-align:start;cursor:pointer;font:inherit;color:var(--ink);
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1);
   padding:1.2rem;border-top:4px solid var(--c);transition:transform var(--t),box-shadow var(--t)}
@@ -653,18 +733,9 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .sc-cta{color:var(--c);font-weight:700;align-self:flex-end}
 /* subject detail assessment list */
 .assess-list{display:flex;flex-direction:column}
-.assess-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line);cursor:pointer}
-.assess-row:last-child{border-bottom:0}
+.assess-row.rw{cursor:pointer;padding-inline:0} /* 2026-12-26 CLEAR: the shared row's look; the subject's card has its own margins */
 .assess-row:hover{background:var(--surface-2)}
-.exr{display:flex;align-items:center;gap:.8rem;padding:.85rem 1.2rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.exr:last-child{border-bottom:0}
-/* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-35; owner Q371 (a), Q453 (a)): on a phone an exam's title takes the row's width; its kind, and its date with the length or
-   the mark, stand under it, as in the parent's. Was: the title in up to five lines beside them, and at 360 its kind stood on the subject. Backend: none. */
-.exr-t{flex:1;min-width:0}
-.exr-d{text-align:center;min-width:104px}
-@media(max-width:480px){.exr{row-gap:.45rem}.exr-t{flex-basis:calc(100% - 4rem)}.exr>.chip{margin-inline-start:calc(38px + .8rem)}.exr-d{flex:1 1 0;text-align:end}}
 .mid-dot{white-space:nowrap} /* the same day (A-35; owner Q382 (a)): the space before «·» does not break, so «·» stays with the word before it */
-.exr-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:1.15rem;background:color-mix(in srgb,var(--c) 16%,var(--surface));flex-shrink:0}
 .wg-t{width:100%;font-size:.78rem;border-collapse:collapse}
 .wg-t th,.wg-t td{padding:.4rem .5rem;text-align:start;border-bottom:1px solid var(--line-2)}
 .wg-t tr:last-child td{border-bottom:0}
@@ -675,7 +746,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 /* the same day (A-35): under 390 px the English table is still 315 px wide in a card of 287 (measured at 360); one step smaller it needs 283 */
 @media(max-width:389px){html[lang="en"] .wg-t th{font-size:.66rem} html[lang="en"] .wg-t th,html[lang="en"] .wg-t td{padding-inline:.2rem}}
 .wg-cur{font-size:1.35rem;font-weight:800}
-.ar-main{flex:1;min-width:0}.ar-grade{text-align:center;white-space:nowrap}
+.ar-grade{display:grid;justify-items:center;gap:.1rem;white-space:nowrap}
 /* curriculum: subject → unit → lesson → materials */
 /* materials library (subject detail) */
 .mat-intro{display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);border-radius:var(--r);padding:.85rem 1rem;color:var(--ink-2);font-weight:600;font-size:.9rem;background:color-mix(in srgb,var(--c,var(--brand)) 5%,var(--surface));margin-bottom:1.5rem}
@@ -783,27 +854,36 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
    The filled card is the portal's own DARK brand shade so white text passes AA (#0B6E70 → 6.1:1 in light);
    in dark mode --brand is too light under white, so the fill is the brand mixed towards black — no new
    colour token, the hue stays the student's teal. ===== */
-.tts{display:grid;grid-template-columns:7fr 5fr minmax(min-content,2fr);gap:.8rem;margin-bottom:1.3rem;align-items:stretch} /* 2026-12-24 PO5 (A-9): the last card is at least as wide as its longest word. Was: 2fr alone, and at 820 and 1024 in English "Educatio" / "n" */
-.tts.tts-solo{grid-template-columns:1fr}
-.tts-next:last-child{grid-column:2/-1}
+.tts{display:grid;grid-template-columns:6.4fr 5fr minmax(min-content,3.6fr);gap:.8rem;margin-bottom:1.3rem;align-items:stretch} /* 2026-12-24 PO5 (A-9): the last card is at least as wide as its longest word. 2026-12-26 CLEAR (A; DECISIONS-CLEAR §2, §3): the third card holds a lesson's room, its hours and, where a new day begins, that day. Was: 7fr 5fr 2fr; + one card across the bar (.tts-solo) */
+.tts.tts-two{grid-template-columns:7fr 5fr}
 .tts-card{position:relative;min-width:0;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-1);padding:.95rem 1.1rem;display:flex;flex-direction:column;gap:.3rem}
 .tts-now{--fill:var(--brand-d);background:var(--fill);border-color:var(--fill);color:#fff}
 [data-theme="dark"] .tts-now{--fill:color-mix(in srgb,var(--brand) 62%,#000)}
-.tts-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.tts-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.2rem .6rem}
 .tts-tag{display:inline-flex;align-items:center;gap:.45rem;font-size:.74rem;font-weight:800;color:var(--muted)}
 .tts-now .tts-tag{color:#fff}
 .tts-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;line-height:1;background:var(--surface-2);flex:none}
 .tts-now .tts-ic{background:rgba(255,255,255,.16)}
-.tts-row{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem;min-width:0} /* 2026-12-24 PO5 (A-9): the time goes under the words where the longest of them has no room beside it (820 to 1180 px in English: "Educatio" / "n"). Was: always beside, and the word parted */
+.tts-row{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem;min-width:0;flex:1} /* 2026-12-24 PO5 (A-9): the time goes under the words where the longest of them has no room beside it (820 to 1180 px in English: "Educatio" / "n"). Was: always beside, and the word parted */
 .tts-body{min-width:min-content;flex:1;display:flex;flex-direction:column;gap:.15rem}
-.tts-end{flex:none;margin-inline-start:auto;text-align:end;display:flex;flex-direction:column;gap:.15rem;align-items:flex-end}
-.tts-time{font-size:.92rem;font-weight:800;white-space:nowrap}
+.tts-end{flex:none;margin-inline-start:auto;text-align:end;display:flex;flex-direction:column;gap:.35rem;align-items:flex-end}
+/* 2026-12-26 CLEAR (A; DECISIONS-CLEAR §2, §3): the look of the teacher's cards: the hours of the big card in large figures, how long in a pill under them; the word over its title and beside it what the moment is; the facts each with its icon. Was: the hours at .92rem */
+.tts-time{font-size:1.45rem;font-weight:800;line-height:1.35;white-space:nowrap}
+.tts-next .tts-row{flex:none}
+@media(min-width:761px) and (max-width:1180px){.tts-end{flex-basis:100%;flex-flow:row wrap;justify-content:space-between;align-items:center;margin-inline-start:0;text-align:start}} /* the hours under the words where the three cards are narrow, so no subject is parted */
+.tts-by .num,.tts-pill .num,.tts-left .num,.tts-f .num{font-weight:inherit}
+.tts-now .tts-left{padding:.18rem .75rem;border-radius:999px;background:rgba(0,0,0,.16);font-size:.84rem;font-weight:700}
+.tts-by{display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;font-weight:600;color:#fff}
+.tts-by::before{content:'';width:1px;height:.95em;background:currentColor;opacity:.55}
+.tts-top{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .55rem;line-height:1.6}
+.tts-f{display:flex;flex-wrap:wrap;align-items:center;gap:.05rem .9rem}.tts-f b{font-size:.98rem;font-weight:800;color:var(--ink);white-space:nowrap}
+.tts-f .rw-i svg{color:inherit}.tts-day{display:inline-flex;align-items:center;gap:.4rem;font-size:.95rem;font-weight:800;color:var(--ink)}.tts-day svg{color:var(--brand)}
 /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-9; owner Q371 (a)): the subject and the lines of the three cards wrap, so a teacher, a room and a time are whole at 820 and
    1024, where they were cut in English and, in the last card, in Arabic. Was: one line, cut with dots. */
 .tts-sub{display:block;font-size:1.15rem;font-weight:800;color:var(--ink);line-height:1.25;overflow-wrap:break-word}
 .tts-now .tts-sub{color:#fff;font-size:1.35rem}
 .tts-meta{font-size:.84rem;font-weight:600;color:var(--ink-2);overflow-wrap:break-word}
-.tts-now .tts-meta{color:#fff;opacity:.94}
+.tts-now .tts-meta{color:#fff;opacity:.94}.tts-now .tts-left{opacity:1} /* 2026-12-26 CLEAR (CL-D43): how long is left, in whole white on a darker pill (7.1 to 1 at least). Was: on a lighter one, at .94 (4.1) */
 .tts-meta .num{white-space:nowrap} /* 2026-12-24 PO5 (A-9): a time never parts from its AM or PM. Was: it did at 820 and 1024 */
 /* 2026-10-22 session D part D3 (DECISIONS-D3 §2): a tag on the filled card takes the quiet recipe's filled-card form —
    transparent + #fff (white on the fill 6.04:1 light / 5.5 dark, I-sub). The strip itself carries no sample tag any more
@@ -813,9 +893,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .tts-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:.5rem}
 .tts-bar span{display:block;height:100%;border-radius:99px;background:#fff}
 .tts-then .tts-sub{font-size:.98rem;padding-inline-start:calc(9px + .4rem);text-indent:calc(-9px - .4rem)} /* 2026-12-24 PO5 (A-9): a second line starts under the word, not under the dot. Was: no indent */
-.tts-then .tts-meta{font-size:.78rem}
 .tts-dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--brand));display:inline-block;vertical-align:.05em;margin-inline-end:.4rem}
-.tts-state .tts-sub{white-space:normal;font-size:1.15rem}
 /* "now" breathing (BUILD 9, session 2 — replaces pass 1's halo that grew to twice its size). A white dot breathes from
    full white to about 40% with a slight scale; the week pill's soft red glow breathes with it — one 2 s ease-in-out
    cycle, in step, endlessly. The week line's end dot never moves. Under prefers-reduced-motion the global rule at
@@ -938,7 +1016,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .wk-nowpill.live::after{animation:nowGlow 2s ease-in-out infinite}
 .np-dot{width:6px;height:6px;border-radius:50%;background:#fff;flex:none;animation:nowBreath 2s ease-in-out infinite}
 /* --- activities (الأنشطة): neutral cards, TEAL/brand accents only — never subject/urgency colors --- */
-.act-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1rem}
 .act-card{display:flex;flex-direction:column;gap:.8rem;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-lg);padding:1.1rem 1.2rem;box-shadow:var(--sh-1)}
 .act-card-h{display:flex;align-items:flex-start;gap:.7rem}
 .act-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--brand);background:var(--brand-soft)}
@@ -950,6 +1028,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .act-meta{display:flex;flex-direction:column;gap:.4rem;font-size:.84rem;color:var(--muted)}
 .act-meta span{display:flex;align-items:center;gap:.45rem}
 .act-meta .lic{color:var(--faint);flex:none}
+.act-meta b{color:var(--ink)}.act-meta b span{display:inline}
 .act-foot{display:flex;align-items:center;justify-content:space-between;gap:.7rem;border-top:1px solid var(--line-2);padding-top:.8rem}
 .act-seats{font-size:.85rem;font-weight:700;color:var(--ink-2)}
 /* fill indicator (seats taken/total) — complementary to the «بقي» sentence.
@@ -987,8 +1066,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
   .att-summary{gap:.6rem}.att-stat{padding:.9rem}.att-stat .dis{font-size:1.5rem}
   .subj-grid{grid-template-columns:1fr}
   /* timetable: now/next stack; day timeline rail narrows; week grid scrolls horizontally */
-  .tts{grid-template-columns:1fr;gap:.7rem}
-  .tts-next:last-child{grid-column:auto}
+  .tts,.tts.tts-two{grid-template-columns:1fr;gap:.7rem}
   .tts-row{flex-wrap:wrap}
   .tts-end{flex-basis:100%;flex-direction:row;justify-content:space-between;align-items:center;margin-inline-start:0;text-align:start}
   .tl-rail{width:64px}
@@ -1281,6 +1359,7 @@ div.day-sheet-row{cursor:default}
 .due-today{font-weight:800;color:var(--ink)}
 .tg-pill{font-family:var(--ar)}
 .ts-mark{font-size:.8rem;font-weight:800;color:var(--ink-2)}
+.rw-mk .ts-mark{font-size:inherit;color:inherit} /* 2026-12-26 CLEAR: the mark at a row's end is the row's large figure */
 /* BUILD 4 — the assignment page: the late line carries the status (the submit button stays the normal one); a
    task with no upload area says so instead of showing a dropzone */
 .ts-late-line{display:flex;align-items:center;gap:.45rem;margin-bottom:.65rem;padding:.55rem .8rem;border-radius:10px;background:var(--red-soft);color:var(--red-ink);font-weight:700;font-size:.86rem}
@@ -1318,13 +1397,11 @@ div.day-sheet-row{cursor:default}
    Appended at the END of the sheet like session 1's block above, so source order wins over equal-specificity rules. */
 /* BUILD 5 — the detail pages' top row: «رجوع» (the chat's own .chat-back look — that rule stays display:none outside
    the phone chat and no messaging rule is edited; .det-back shows it at every width) then the breadcrumb */
-.det-nav{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .75rem;margin-bottom:.5rem}
-.det-nav .crumbs{margin-bottom:0}
-.det-back{display:inline-flex}
 /* BUILD 8 — a recent-activity row is a button that opens its assignment */
-button.timeline-item{width:calc(100% + .9rem);margin-inline:-.45rem;padding-inline:.45rem;text-align:start;font:inherit;color:inherit;background:none;border:0;border-radius:10px;cursor:pointer;transition:background var(--t)}
-button.timeline-item:hover{background:var(--surface-2)}
-.ti-main{flex:1;min-width:0;display:flex;flex-direction:column}
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §3): the row is the shared one (.rw), a button here. Was: a tile, the kind and the title, and the mark or the note's words under it in grey */
+.timeline-item{width:100%;text-align:start;font:inherit;color:inherit;background:none;border:0;cursor:pointer;transition:background var(--t)}
+.timeline-item+.timeline-item{border-top:1px solid var(--line-2)}
+.timeline-item:hover{background:var(--surface-2)}
 /* 2026-12-14 PO2 (DECISIONS-PO2 §8; survey B §C.3; the teacher's P8 rules): the skip link «تخطَّ إلى المحتوى» (.skip-link) is the page's
    first Tab stop, off screen until it has focus; Enter puts focus on the page's main heading (skipToMain). It is fixed, so the
    .shell grid gives it no cell. A heading focused as a landing point (tabindex -1 only while focused) draws no ring at every width
@@ -1657,6 +1734,7 @@ const T = {
      2026-12-11 PO1 fix 3 (DECISIONS-PO1 §17; po1-review-words-2 B1): corrected: search stays, with main 30a2527's words, because the phone top bar's title reads
      it too (APP.navLabel's search:'search', drawn by .tb-page on the search view); only the heading moved to searchHead. Was: "search removed (freed: its one
      reader was this heading). Was: search:{ar:'بحث…',en:'Search…'}", and no search line. */
+  searchBack:{ar:'نتائج البحث',en:'Search results'}, // 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the results' name in the way back
   searchHead:{ar:'نتائج البحث عن «{q}»',en:'Results for “{q}”'},
   subject:{ar:'المادة',en:'Subject'},
   stage:{ar:'المرحلة',en:'Stage'},
@@ -1973,9 +2051,6 @@ const T = {
   navStudy:{ar:'الدراسة',en:'Study'},
   navConnect:{ar:'التواصل',en:'Connect'},
   timetable:{ar:'الجدول الدراسي',en:'Timetable'},
-  backTo:{ar:'العودة إلى',en:'Back to'},
-  priorityUrgent:{ar:'عاجل',en:'Urgent'},
-  priorityImportant:{ar:'مهم',en:'Important'},
   priorityInfo:{ar:'للعلم',en:'Informational'},
   trendUp:{ar:'في تحسّن',en:'Improving'},
   trendDown:{ar:'في تراجع',en:'Declining'},
@@ -2024,19 +2099,23 @@ const T = {
   clockPM:{ar:'م',en:'PM'},
   ttNext:{ar:'التالية',en:'Next'},
   ttThen:{ar:'ثم',en:'Then'},
-  ttEndsIn:{ar:'تنتهي بعد',en:'Ends in'},
-  ttMinShort:{ar:'د',en:'min'},
-  ttStartsIn:{ar:'بعد',en:'In'},
-  ttAfterBreak:{ar:'بعد {b}',en:'After the break'}, // 2026-12-25 (DECISIONS-PRINCIPAL §1, §6; owner, the principal's answer): {b}, the break's name, breakName. Was: «الفسحة», written here; and two keys more, ttBreakNow and breakN
-  ttBeforeFirst:{ar:'تبدأ الحصة الأولى بعد',en:'First lesson starts in'},
-  ttDayDone:{ar:'انتهى الدوام لليوم',en:'School is over for today'},
-  ttWeekendNext:{ar:'لا حصص اليوم · الحصة الأولى',en:'No lessons today · first lesson'},
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §2; owner: "Whole words: «تبدأ بعد ٤٥ دقيقة», never «٤٥ د»"): the words of the strip's three cards, the teacher's own (teacher.html, ts*); {t}: minsText; {b}: the break's name (breakName; 2026-12-25, the
+     principal's answer). Was: «د», and a sentence in place of a card before the first lesson, in the break, after the last one and on a day with no school */
+  tsEnd:{ar:'تنتهي بعد {t}',en:'Ends in {t}'},
+  tsStart:{ar:'تبدأ بعد {t}',en:'Starts in {t}'},
+  tsAfter:{ar:'بعدها',en:'After that'},
+  tsFirst:{ar:'حصتك الأولى',en:'Your first lesson'},
+  tsUp:{ar:'حصتك القادمة',en:'Your next lesson'},
+  tsBreak:{ar:'{b} الآن، تنتهي بعد {t}',en:'Break now, ends in {t}'},
+  tsNoMore:{ar:'لا شيء بعدها في جدولك',en:'Nothing after it in your timetable'},
+  ttDayDone:{ar:'انتهت حصصك اليوم',en:'No more lessons today'},
+  ttNoDay:{ar:'لا حصص اليوم',en:'No lessons today'},
   todayPill:{ar:'اليوم',en:'Today'},
   /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): breakMinutes removed (freed: the break row draws through countNoun(…,'minute',true), ST-9). Was:
      breakMinutes:{ar:'دقيقة',en:'min'}. */
   viewFullWeek:{ar:'عرض الأسبوع كاملاً',en:'View full week'},
-  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-7, the day head's chip as a label («الحصص القادمة: ‹n›» / "Classes left: ‹n›"; PO1-D10: a label). Was: «حصص قادمة» / "classes left". */
-  upcomingClasses:{ar:'الحصص القادمة',en:'Classes left'},
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-7, the day head's chip as a label («‹words›: ‹n›»; PO1-D10: a label). Was: «حصص قادمة» / "classes left". */
+  upcomingClasses:{ar:'الحصص الباقية اليوم',en:'Lessons left today'}, // 2026-12-26 CLEAR (CL-D47): what is counted, in words: «٠» stood above a card «حصتك القادمة». Was: «الحصص القادمة» / "Classes left"
   noSchoolToday:{ar:'لا دوام اليوم',en:'No school today'},
   activities:{ar:'الأنشطة',en:'Activities'},
   actAvailable:{ar:'المتاحة',en:'Available'},
@@ -2130,6 +2209,7 @@ const T = {
   evClub:{ar:'نشاط',en:'Activity'},
   evTrip:{ar:'رحلة',en:'Trip'},
   evMeet:{ar:'اللقاء {t}، {p}',en:'Meet at {t}, {p}'},
+  evMeetAt:{ar:'اللقاء {t}',en:'Meet at {t}'}, // 2026-12-26 CLEAR (CL-D47): in a row the hour and the place are two facts
   actUpcomingEvents:{ar:'الأحداث القادمة',en:'Upcoming events'}, // the guardian's words on the same club's page
   sampleChip:{ar:'بيانات تجريبية',en:'Sample'},
   /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §10; Q267 (a), PO1-D11 (6)): the student's literals moved into keys, every word unchanged (sampleChip and welcome
@@ -2145,12 +2225,29 @@ const T = {
   matKindAudio:{ar:'تسجيل صوتي',en:'Audio'},
   matKindZip:{ar:'حزمة',en:'Archive'},
   matKindFile:{ar:'ملف',en:'File'},
-  notifSortLead:{ar:'مرتّبة حسب الأولوية',en:'Sorted by priority'},
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §3; the owner's picture): the page's two groups, its lead and what each row says; a date never stands without its word. {t}: the work's own name; {d}: dayText, with the hour where there is one; {a}: dayAway.
+     Was: «مرتّبة حسب الأولوية»; the kind of notice as the title («يقترب موعده», «الدرجة المرصودة»), the work's name and a bare date under it */
+  notifSortLead:{ar:'المطلوب منك أولاً، من الأقرب موعداً',en:'What you need to do first, the nearest date first'},
+  ntfNoNeed:{ar:'لا شيء مطلوب منك الآن.',en:'Nothing is required of you now.'},
+  ntfNeed:{ar:'مطلوب منك',en:'To do'},
+  ntfLateT:{ar:'فات موعده: {t}',en:'Past due: {t}'},
+  ntfHandT:{ar:'للتسليم: {t}',en:'Hand in: {t}'},
+  ntfReciteT:{ar:'للتسميع: {t}',en:'Recite: {t}'},
+  ntfNoteT:{ar:'ملاحظة من معلّمك: {t}',arF:'ملاحظة من معلّمتك: {t}',en:'A note from your teacher: {t}'},
+  ntfWas:{ar:'كان موعده {a}',en:'Was due {a}'},
+  ntfDueOn:{ar:'موعده {d}',en:'Due {d}'},
+  ntfTold:{ar:'وصل التنبيه {d}',en:'Reminder came {d}'},
+  ntfCame:{ar:'وصلت {d}',en:'Received {d}'},
+  ntfPosted:{ar:'إعلان نُشر {d}',en:'Announcement posted {d}'},
+  ntfMarked:{ar:'رُصدت {d}',en:'Recorded {d}'},
+  yourMark:{ar:'درجتك',en:'Your mark'},
+  totalMarks:{ar:'الدرجة الكلية: {n}',en:'Total marks: {n}'},
+  exHeld:{ar:'أُجري {d}',en:'Held {d}'},
   // 2026-12-14 PO2 (DECISIONS-PO2 §6; owner Q262 (b), Q299 (a)): the posts' line under the lead of «الإشعارات» (ntfLangNote) and on the
   // home's «الإعلانات» card (annLangNote), shown only when a post or message there is in the other language. Was: no line
   ntfLangNote:{ar:'تظهر المنشورات والرسائل باللغة التي كُتبت بها.',en:'Posts and messages appear in the language they were written in.'},
   annLangNote:{ar:'تظهر المنشورات باللغة التي كُتبت بها.',en:'Posts appear in the language they were written in.'},
-  notifSampleNote:{ar:'العناصر الموسومة «بيانات تجريبية» أمثلة على ما يصلك في المنصة المتصلة، مثل رسالة بثّ من معلّمك إلى شعبتك أو تذكير بموعد واجب؛ النسخة التجريبية لا تستقبل إشعارات حيّة.',en:'“Sample”-marked items are examples of what reaches you on the connected platform, such as a broadcast from your teacher to your section or a task due-date reminder; the demo receives no live notices.'},
+  notifSampleNote:{ar:'الإشعارات هنا بيانات تجريبية: أمثلة على ما يصلك في المنصة المتصلة، مثل رسالة بثّ من معلّمك إلى شعبتك أو تذكير بموعد واجب؛ النسخة التجريبية لا تستقبل إشعارات حيّة.',en:'The notifications here are sample data: examples of what reaches you on the connected platform, such as a broadcast from your teacher to your section or a task due-date reminder; the demo receives no live notices.'},
   examsSampleNote:{ar:'العناصر أعلاه بيانات تجريبية؛ في المنصة المتصلة يصل جدول امتحاناتك ونتائجك الفعلية من معلّميك.',en:'The items above are sample data; on the connected platform your real exam schedule and results come from your teachers.'},
   close:{ar:'إغلاق',en:'Close'},
   acctNotFound:{ar:'الحساب غير موجود',en:'Account not found'},
@@ -2203,6 +2300,8 @@ const COUNT_FORMS={
     en:{one:'{n} absence day',other:'{n} absence days'}},
   minute:{ar:{one:'دقيقة واحدة',two:'دقيقتان',twoObl:'دقيقتين',few:'{n} دقائق',many:'{n} دقيقة',other:'{n} دقيقة'},
     en:{one:'{n} min',other:'{n} min'}},
+  hour:{ar:{one:'ساعة',two:'ساعتان',twoObl:'ساعتين',few:'{n} ساعات',many:'{n} ساعة',other:'{n} ساعة'},
+    en:{one:'{n} h',other:'{n} h'}},
   ofSchools:{ar:{one:'{n} من المدارس',two:'{n} من المدارس',twoObl:'{n} من المدارس',few:'{n} من المدارس',many:'{n} من المدارس',other:'{n} من المدارس'},
     en:{one:'{n} school',other:'{n} schools'}},
 };
@@ -4561,7 +4660,7 @@ const DB={
   lang:'ar',
   currentUser:null,
   view:'dashboard',
-  ui:{msgMenu:null,msgMenuConfirm:false,msgEdit:null,msgEditDrop:null,msgCompose:{},msgPick:false,msgPickQ:'',msgDraft:null,msgReport:null,role:'student',sbOpen:false,theme:'light',calMonth:TODAY.slice(0,7),calDay:TODAY,attMonth:TODAY.slice(0,7),calView:'biweek',ttView:'day',actTab:'available',openActivity:null,openAssignment:null,openThread:null,notifReadAt:'2000-01-01',q:'',searchOpen:false,gbClass:null,gbSubject:null,attClass:null,attDate:TODAY,repStudent:null,annClass:null,hwClass:null,userTab:'students',gradeQueue:null,settingsTab:'general',uFilterGrade:'',uFilterSubject:'',uPage:0,acctMenu:false,bulkClass:null},
+  ui:{pgFrom:null,msgMenu:null,msgMenuConfirm:false,msgEdit:null,msgEditDrop:null,msgCompose:{},msgPick:false,msgPickQ:'',msgDraft:null,msgReport:null,role:'student',sbOpen:false,theme:'light',calMonth:TODAY.slice(0,7),calDay:TODAY,attMonth:TODAY.slice(0,7),calView:'biweek',ttView:'day',actTab:'available',openActivity:null,openAssignment:null,openThread:null,notifReadAt:'2000-01-01',q:'',searchOpen:false,gbClass:null,gbSubject:null,attClass:null,attDate:TODAY,repStudent:null,annClass:null,hwClass:null,userTab:'students',gradeQueue:null,settingsTab:'general',uFilterGrade:'',uFilterSubject:'',uPage:0,acctMenu:false,bulkClass:null},
   /* the coursework (assignments, submissions, grades, rubrics, comments) and the exams with their marks come from the
      §sample loader below (session C part C2a) — the literals that stood here are gone */
   attendance:{},   // 'date|classId' -> {sId:'p'|'l'|'a'}
@@ -4887,7 +4986,8 @@ const Q={
        start/end = minutes since midnight (DB.periodMin); teacher = the class's subject teacher
        (DB.classes[].subjects[].teacherId); room = the slot's own room (roomOf — session B part B4);
        substitute = the substitute's name when that DATED slot is covered — the school's coverage row for the date of
-       `day` in TODAY's week (ttDate), the student's section and the period (stuCoverFor) — else null; sample = that
+       `day` in TODAY's week (ttDate), or of `date` where the caller gives one (2026-12-26 CLEAR: the strip reads the next
+       school days too), the student's section and the period (stuCoverFor) — else null; date = that date; sample = that
        coverage row, since COVER a waiting one too, is the sample's own as it stands (covOwn). Returns null off the timetable (weekend, bad index).
        Session D part D1 (DECISIONS-D1 §3b) — two fields more, every field above unchanged (teacher stays the slot
        teacher's name): substituteId = the covered row's substitute id (its gender words, kitGenderOf), else null;
@@ -4901,16 +5001,17 @@ const Q={
        null, substituteId kept (review F5; none in the demo data: the loader admits a row by the kit's teachers). Was: teacher the
        Arabic name, substitute the Arabic name copied by the §sample loader.
      Owner once connected: the scheduling service (slot, teacher, room) + the coverage service (substitute). */
-  lesson(s,day,p){
+  lesson(s,day,p,date){
     const tt=DB.timetable[s.classId]; if(!tt||!tt[day]||p<0||p>=tt[day].length) return null;
-    const subjectId=tt[day][p], pm=DB.periodMin[p], cv=stuCoverFor(ttDate(day),s.classId,p);
-    return {period:p,subjectId,start:pm[0],end:pm[1],teacher:ttTeacher(s,subjectId),room:roomOf(s.classId,day,p),substitute:cv?(personName(Q.tch(cv.substituteId))||null):null,sample:covOwn(cv?(cv.sample?cv:null):stuAwaitFor(ttDate(day),s.classId,p)),   // 2026-11-19 P11b (DECISIONS-P11b §1): by substituteId. Was: cv?cv.substitute:null
-      substituteId:cv?cv.substituteId:null,pending:!cv&&!!stuAwaitFor(ttDate(day),s.classId,p)};
+    date=date||ttDate(day);
+    const subjectId=tt[day][p], pm=DB.periodMin[p], cv=stuCoverFor(date,s.classId,p);
+    return {period:p,date,subjectId,start:pm[0],end:pm[1],teacher:ttTeacher(s,subjectId),room:roomOf(s.classId,day,p),substitute:cv?(personName(Q.tch(cv.substituteId))||null):null,sample:covOwn(cv?(cv.sample?cv:null):stuAwaitFor(date,s.classId,p)),   // 2026-11-19 P11b (DECISIONS-P11b §1): by substituteId. Was: cv?cv.substitute:null
+      substituteId:cv?cv.substituteId:null,pending:!cv&&!!stuAwaitFor(date,s.classId,p)};
   },
   /* §timetable — Q.timetableNow(s, now, dow) → where the app clock falls in the school day.
      Takes the student, `now` in minutes since midnight (defaults to the app clock NOW_MIN — a const that is
      never mutated; a test passes another value) and `dow` (defaults to TODAY's weekday, 0 = Sunday).
-     Returns {state, dow, now, current, next, following, minsLeft, minsUntil, progress, breakFirst, firstLessonAt}
+     Returns {state, dow, date, now, current, next, following, minsLeft, minsUntil, progress, breakFirst, firstLessonAt}
        state         'lesson' | 'break' | 'before' (first lesson not started) | 'after' (last one over) | 'weekend'
        current       the lesson in progress (Q.lesson shape) or null
        next          the next lesson to start, or null; following = the one after it
@@ -4921,23 +5022,40 @@ const Q={
        firstLessonAt start of the day's first period (minutes), for the before/weekend copy
      Every "what is on now" surface reads this one query (timetable strip + now-line; the home's «حصص اليوم»
      card in pass 2). Owner once connected: the scheduling service (periods, timetable) + the coverage service. */
-  timetableNow(s,now,dow){
+  timetableNow(s,now,dow,date){ // 2026-12-26 CLEAR: a day the school calendar closes is no school day either (state 'weekend'); date, that weekday's date, this week's without one. Was: the weekday alone
     const nowMin=(typeof now==='number')?now:NOW_MIN;
     const day=(typeof dow==='number')?dow:new Date(TODAY+'T12:00:00').getDay();
     const tt=DB.timetable[s.classId], pm=DB.periodMin;
-    const o={state:'weekend',dow:day,now:nowMin,current:null,next:null,following:null,minsLeft:0,minsUntil:0,progress:0,breakFirst:false,firstLessonAt:pm[0][0]};
-    if(!(day<=4 && tt && tt[day])) return o;
+    date=date||ttDate(day);
+    const o={state:'weekend',dow:day,date,now:nowMin,current:null,next:null,following:null,minsLeft:0,minsUntil:0,progress:0,breakFirst:false,firstLessonAt:pm[0][0]};
+    if(!(day<=4 && tt && tt[day] && isSchoolDay(date))) return o;
     let cur=-1,next=-1;
     for(let p=0;p<pm.length;p++){ if(nowMin>=pm[p][0] && nowMin<pm[p][1]) cur=p; }
     for(let p=0;p<pm.length;p++){ if(pm[p][0]>nowMin){ next=p; break; } }
-    o.current=cur>=0?Q.lesson(s,day,cur):null;
-    o.next=next>=0?Q.lesson(s,day,next):null;
-    o.following=next>=0?Q.lesson(s,day,next+1):null;
+    o.current=cur>=0?Q.lesson(s,day,cur,date):null;
+    o.next=next>=0?Q.lesson(s,day,next,date):null;
+    o.following=next>=0?Q.lesson(s,day,next+1,date):null;
     if(cur>=0){ o.state='lesson'; o.minsLeft=pm[cur][1]-nowMin; o.progress=(nowMin-pm[cur][0])/(pm[cur][1]-pm[cur][0]); o.breakFirst=next>=0&&pm[next][0]>pm[cur][1]; o.minsUntil=next>=0?pm[next][0]-nowMin:0; }
     else if(nowMin<pm[0][0]){ o.state='before'; o.minsUntil=pm[0][0]-nowMin; }
     else if(next<0){ o.state='after'; }
     else { o.state='break'; o.minsLeft=pm[next][0]-nowMin; o.minsUntil=o.minsLeft; }
     return o;
+  },
+  /* §timetable: Q.studentAhead(s, now, date) → {run, list, today, school, breakLeft}: what the timetable's strip shows (2026-12-26 CLEAR,
+     DECISIONS-CLEAR §2, §3; owner: "today's or the next school day's"; the teacher's Q.teacherAhead, for a section's lessons).
+       run        the lesson on now, or null
+       list       up to three lessons (Q.lesson's shape, each with its date): run, else the next one, then what follows it, today's first and then the next
+                  school days', to the end of the term
+       today      the day's lessons; school false on a day with none (a weekend, a holiday); breakLeft the minutes left of the break, 0 outside it
+     Owner once connected: the scheduling service (periods, timetable, calendar) + the coverage service. */
+  studentAhead(s,now,date){
+    now=typeof now==='number'?now:NOW_MIN; date=date||TODAY;
+    const day=d=>isSchoolDay(d)?((DB.timetable[s.classId]||[])[kitWeekday(d)]||[]).map((x,p)=>Q.lesson(s,kitWeekday(d),p,d)).filter(Boolean):[];
+    const today=day(date), run=today.find(L=>L.start<=now&&now<L.end)||null, last=kitTermEnd(SAMPLE);
+    let list=today.filter(L=>now<L.end);
+    for(let d=addDays(date,1);list.length<3&&d<=last;d=addDays(d,1)) list=list.concat(day(d));
+    const nx=today.find(L=>L.start>now);
+    return {run,list:list.slice(0,3),today,school:today.length>0,breakLeft:nx&&!run&&now>=today[0].start?nx.start-now:0};
   },
   // FLAG §4 receiving contract: backend delivers cross-portal events here.
   // Shape: [{id,type:'due|grade|comment|ann|reassign|roster',title,body,date ISO,subjectId?,link?,route?,read,sample?}]
@@ -5144,7 +5262,7 @@ function setSession(role,id,kept){ // 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner
   toast(DB.lang==='ar'?t('welcome')+' '+u.name:t('welcome')+' \u2068'+personName(u)+'\u2069'); return true; // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §10): the word is welcome's. Was: 'مرحباً ' / 'Welcome '
 }
 
-function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ msgComposeReset(); noticesEnd(); DB.ui.q=''; DB.ui.openThread=null;/* 2026-12-25 PO5 (the fresh review of stage B): nor a notice, a searched word or an open conversation. Was: all three stayed */ DB.currentUser=null; NTF.uid=null; NTF.ids=new Set();/* 2026-12-25 (DECISIONS-PRINCIPAL PR-D16): who opened the notices last goes too, as in the teacher's. Was: it stayed */ connectApply(); DB.view='dashboard'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // the drawer and the account menu never survive a sign-out. 2026-11-21 ST (DECISIONS-ST §1, stage 4): navOut — inside the sign-out tap (the sidebar's or the account menu's) the current entry becomes a signed-out guard and the sign-in screen goes above it, as the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step (a back took one press per old entry, and a later sign-in's forward walked the earlier person's trail). Backend: none — per-device view.
+function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ msgComposeReset(); noticesEnd(); DB.ui.q=''; DB.ui.openThread=null;/* 2026-12-25 PO5 (the fresh review of stage B): nor a notice, a searched word or an open conversation. Was: all three stayed */ DB.currentUser=null; NTF.uid=null; NTF.ids=new Set();/* 2026-12-25 (DECISIONS-PRINCIPAL PR-D16): who opened the notices last goes too, as in the teacher's. Was: it stayed */ connectApply(); DB.view='dashboard'; DB.ui.pgFrom=null; DB.ui.sbOpen=false; DB.ui.acctMenu=false; navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // the drawer and the account menu never survive a sign-out. 2026-11-21 ST (DECISIONS-ST §1, stage 4): navOut — inside the sign-out tap (the sidebar's or the account menu's) the current entry becomes a signed-out guard and the sign-in screen goes above it, as the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step (a back took one press per old entry, and a later sign-in's forward walked the earlier person's trail). Backend: none — per-device view.
 
 function me(){
   const cu=DB.currentUser; if(!cu)return null;
@@ -6843,7 +6961,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ===== §icons notice end ===== */
-const ICONS={
+const ICONS={ // 2026-12-26 CLEAR: + mapPin, user (the row's facts), the drawing the other portals have
+  mapPin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   dashboard:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
   users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   classes:'<path d="M14 22v-4a2 2 0 0 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m4 6 8-4 8 4"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/>',
@@ -6935,6 +7055,44 @@ function icon(name,opts){
    of the mark draws it through this function (tools/blocks.mjs, "the app's mark"). Backend: none (presentational). */
 function brandMark(){ return '<svg viewBox="0 0 480 480" aria-hidden="true" focusable="false"><path fill="#FFFFFF" d="M92 340V245c0-24 18-44 42-45v20c-12 2-22 12-22 25v95zM143 340V200c0-24 19-43 43-45v20c-13 2-22 12-22 25V340zM294 175V155c24 2 43 21 43 45V340H316V200c0-13-9-23-22-25zM346 220V200c24 1 42 21 42 45v95H368V245c0-13-10-23-22-25zM75 362c0-5 4-8 8-8H397c4 0 8 3 8 8c0 4-4 8-8 8H83c-4 0-8-4-8-8z"/><path fill="#E3BE72" d="M195 340V155c0-25 20-45 45-45c25 0 45 20 45 45V340H265V155c0-14-11-25-25-25c-14 0-25 11-25 25V340z"/></svg>'; }
 /* ===== §brand mark end ===== */
+/* ===== §row functions: the one row of the five portals (CLEAR; owner, 26 December 2026) =====
+   Every text a caller passes is HTML already (its own esc, ownSp, bdi); a date never stands without a word that says what it is: the caller writes the word («زارك», «سُلِّم», «وصل») before dayText.
+     dayText(iso)      «الأربعاء ١٠ يونيو» / "Wed 10 Jun"; the year only when it is not this year
+     dayNear(iso)      «اليوم»; «غداً، الإثنين»; else dayText
+     dayAway(iso)      «اليوم», «غداً», «بعد يومين», «بعد ٣ أيام»; «أمس», «قبل يومين», «قبل ٣ أيام»
+     minsText(n, obl)  «٤٥ دقيقة», «ساعة و٣٥ دقيقة» / "45 min", "1 h 35 min"; obl: after «بعد» or «قبل»
+     msgWhen(iso, k, hour)  when a conversation's last message came, was sent or was written here (k: came, sent, wrote): the word and the day, today's its hour
+     rowLeaf(iso)      the calendar leaf: the weekday or «اليوم», the number, the month; spoken as dayNear
+     rowFact(k, html)  one fact with its icon: time (the one in bold ink), place, who, sub, cls, day, school; any other k is an icon's own name
+     rowMark(word, v)  a mark in large figures, with its word
+     rowItem(o)        {day or ic, t (the first line), facts: [html], n (a small last line), end (a button or a mark), isNew (the unread word: a dot and the word for a reader), id, fk, cls, at (more attributes), tag, h (a heading's tag)}
+     pgBack(to, fk)    the way back above a page's title: to = {label, go, cls (the class a page's own one had)}: «العودة إلى ‹label›»
+   Backend: none (presentational). */
+const ROW_W={today:['اليوم','Today'],tomorrow:['غداً','Tomorrow'],yesterday:['أمس','Yesterday'],after:['بعد {n}','in {n}'],before:['قبل {n}','{n} ago'],back:['العودة إلى','Back to'],came:['وصلت','Received'],sent:['أُرسلت','Sent'],wrote:['كُتبت','Written']};
+const ROW_I={time:'clock',place:'mapPin',who:'user',sub:'book',cls:'building',school:'building',day:'calendar'};
+function rowW(k){ return ROW_W[k][DB.lang==='ar'?0:1]; }
+function rowDays(iso){ return Math.round((Date.parse(iso+'T12:00:00Z')-Date.parse(TODAY+'T12:00:00Z'))/864e5); }
+function dayText(iso){ const ar=DB.lang==='ar', y=iso.slice(0,4); return `${(ar?AR_DAYS:EN_DAYS)[kitWeekday(iso)]} ${N(+iso.slice(8,10))} ${(ar?AR_MONTHS:EN_MONTHS)[+iso.slice(5,7)-1]}${y===TODAY.slice(0,4)?'':' '+N(y)}`; }
+function dayNear(iso){ const n=rowDays(iso), ar=DB.lang==='ar'; return n===0?rowW('today'):n===1?rowW('tomorrow')+(ar?'، ':', ')+(ar?AR_DAYS:EN_DAYS)[kitWeekday(iso)]:dayText(iso); }
+function dayAway(iso){ const n=rowDays(iso); return n===0?rowW('today'):n===1?rowW('tomorrow'):n===-1?rowW('yesterday'):rowW(n>0?'after':'before').replace('{n}',countNoun(Math.abs(n),'day',true)); }
+function minsText(n,obl){ const h=Math.floor(n/60), m=n%60; if(!h) return countNoun(m,'minute',obl); return countNoun(h,'hour',obl)+(m?(DB.lang==='ar'?' و':' ')+countNoun(m,'minute',obl):''); }
+function msgWhen(iso,k,hour){ const y=iso.slice(0,4); return `${rowW(k)} ${iso===TODAY?hour||rowW('today'):`${N(+iso.slice(8,10))} ${(DB.lang==='ar'?AR_MONTHS:EN_MONTHS)[+iso.slice(5,7)-1]}${y===TODAY.slice(0,4)?'':' '+N(y)}`}`; }
+function rowLeaf(iso){ const ar=DB.lang==='ar', on=iso===TODAY; return `<span class="rw-leaf${on?' on':''}" aria-hidden="true"><i>${on?rowW('today'):(ar?AR_DAYS:EN_DAYS)[kitWeekday(iso)]}</i><b>${N(+iso.slice(8,10))}</b><i>${(ar?AR_MONTHS:EN_MONTHS)[+iso.slice(5,7)-1]}</i></span><span class="vh">${dayNear(iso)}</span>`; }
+function rowFact(k,html){ return `<span class="rw-i${k==='time'?' b':''}">${icon(ROW_I[k]||k,{size:15})}<span${k==='time'?' class="num"':''}>${html}</span></span>`; }
+function rowMark(word,v){ return `<span class="rw-mk"><small>${word}</small> <b class="num">${v}</b></span>`; }
+function rowItem(o){ const g=o.tag||'div', h=o.h||'b', L=(o.facts||[]).filter(Boolean);
+  return `<${g} class="rw${o.cls?' '+o.cls:''}"${o.id?` id="${o.id}"`:''}${o.fk?` data-fk="${o.fk}"`:''}${o.at||''}>${o.day?rowLeaf(o.day):`<span class="rw-ic" aria-hidden="true">${icon(o.ic,{size:20})}</span>`}
+    <div class="rw-m"><${h} class="rw-t">${o.isNew?`<span class="rw-dot"></span><span class="vh">${o.isNew} </span>`:''}${o.t}</${h}>${L.length?`<div class="rw-f">${L.join(' ')}</div>`:''}${o.n?`<p class="rw-n">${o.n}</p>`:''}</div>${o.end?`<div class="rw-e">${o.end}</div>`:''}</${g}>`; }
+function pgBack(to,fk){ return `<button type="button" class="btn btn-ghost btn-sm${to.cls?' '+to.cls:''} pg-back no-print" data-fk="${fk||'pg:back'}" onclick="${to.go}">${backInline()} <span>${rowW('back')} ${esc(to.label)}</span></button>`; }
+/* the way back of every page but the account's first (DECISIONS-CLEAR §5). The page he came from is DB.ui.pgFrom, one of the page's items (NAV_UI), so the browser's back and forward bring each page back with its own; null: from the menu or by a way
+   back, so the first page (or the page above a detail, APP.pgUp). pgLeave: setView's, before the page changes; PG_HOW says how ('menu', 'back', or '' for a press inside a page). pgBackPut: the drawn page with the button first, above its title;
+   a page that draws its own (pgBack in it) keeps it, so never two. */
+let PG_HOW='';
+function pgLeave(v){ if(PG_HOW==='menu') DB.ui.pgFrom=null; else if(v!==DB.view) DB.ui.pgFrom=PG_HOW?null:DB.view; PG_HOW=''; }
+function pgOrigin(){ const f=DB.ui.pgFrom, v=DB.view; return f&&f!==v?f:(APP.pgUp&&APP.pgUp[v])||APP.pgFirst(); }
+function pgBackPut(body){ if(DB.view===APP.pgFirst()||body.includes(' pg-back')) return body;
+  const f=pgOrigin(), k=APP.pgAbove?APP.pgAbove():'', i=k&&body.startsWith(k)?k.length:0; return body.slice(0,i)+pgBack({label:APP.pgName(f),go:APP.pgGo(f)})+body.slice(i); }
+/* ===== §row functions end ===== */
 /* directional chevron that mirrors with locale */
 function chevronInline(){ return icon('forward'); } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): through ICON_DIR, the same path bytes in each language. Was: Arabic the left path written out, English icon('chevron')
 function backInline(){ return icon('back'); } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): through ICON_DIR, the same path bytes in each language. Was: Arabic icon('chevron'), English the left path written out
@@ -7077,13 +7235,13 @@ function closeModal(){ pairOnce(); const ask=!!(MODAL&&MODAL.desc); MODAL=null; 
    sign-out a back took one press per old entry, and a later sign-in's forward walked the earlier person's trail.
    Backend: none — per-device view (history entries are UI state on this device; nothing is sent, no Q/A seam, no clock). */
 const NAV={depth:0,ready:false,sid:'',n:0,pid:Math.random().toString(36).slice(2),pos:0,top:0,g:0,ask:false,first:null,base:null,deadAt:null,leaving:false};
-const NAV_UI=['openAssignment','openActivity','gradeSubject','subject','calView','calMonth','calDay','ttView','actTab','attMonth']; // 2026-12-25 PO5 (DECISIONS-PO5 §12; the owner's rule: history entries never hold text people type; the school's form, PO5-D24): the typed search left the entries; after a back the results are those of the text still in the field. Was: 'q' at the end
+const NAV_UI=['pgFrom','openAssignment','openActivity','gradeSubject','subject','calView','calMonth','calDay','ttView','actTab','attMonth']; // 2026-12-25 PO5 (DECISIONS-PO5 §12; the owner's rule: history entries never hold text people type; the school's form, PO5-D24): the typed search left the entries; after a back the results are those of the text still in the field. Was: 'q' at the end
 function navSnap(){ const o={app:'stu',sid:NAV.sid,view:DB.view,scrollY:Math.round(window.scrollY||0)}; NAV_UI.forEach(k=>{ o[k]=DB.ui[k]===undefined?null:DB.ui[k]; }); return o; } // 2026-11-21 ST (DECISIONS-ST §1, stage 4): + sid. Was: {app:'stu',view,scrollY}. Backend: none — per-device view.
 /* which screen a snapshot shows: the view + its item (two snapshots with the same key are the same screen) */
 function navKey(s){ const item={assignment:'openAssignment',activity:'openActivity',gradeSubject:'gradeSubject',subject:'subject'}[s.view]; return s.view+'|'+(item?s[item]:''); }
 /* keep the current entry true to the screen (a month or day picked without navigating, the scroll position) —
    debounced after every render and scroll; the entry's depth is kept */
-function navSync(){ if(!DB.currentUser) return; try{ const st=history.state; if(st&&st.app==='stu'&&!st.guard&&st.sid===NAV.sid&&(st.depth||0)===NAV.depth){ const s=Object.assign(navSnap(),{depth:NAV.depth,pos:st.pos}); history.replaceState(s,''); if(!s.depth) NAV.first=s; } }catch(e){} } // 2026-11-21 ST (DECISIONS-ST §1, stage 4): only a screen entry of this sign-in at the router's depth (never a guard), and it keeps its pos; the first screen's is kept in NAV.first. Was: any 'stu' entry rewritten, its depth kept. Backend: none — per-device view.
+function navSync(){ if(!DB.currentUser) return; try{ const st=history.state; if(st&&st.app==='stu'&&!st.guard&&st.sid===NAV.sid&&(st.depth||0)===NAV.depth){ const s=Object.assign(navSnap(),{depth:NAV.depth,pos:st.pos},st.below?{below:st.below}:null); history.replaceState(s,''); if(!s.depth) NAV.first=s; } }catch(e){} } // 2026-11-21 ST (DECISIONS-ST §1, stage 4): only a screen entry of this sign-in at the router's depth (never a guard), and it keeps its pos; the first screen's is kept in NAV.first. Was: any 'stu' entry rewritten, its depth kept. Backend: none — per-device view.
 /* 2026-11-21 ST (DECISIONS-ST §1, stage 4) — the sign-in (setSession, inside the sign-in tap): the current entry becomes the guard,
    the first screen goes above it; the sign-out (logout, inside the sign-out tap): the current entry becomes a signed-out guard,
    the sign-in screen goes above it. Both as the teacher's (P7, P8). Was: navReset() at sign-in, nothing at sign-out. Backend: none — per-device view. */
@@ -7096,7 +7254,7 @@ function navOut(){ NAV.depth=0; NAV.ask=false; NAV.first=null; const p=NAV.pos;
    carry depth and pos; on the guard (navGuardStay) the first screen goes back above it first; when the browser refuses the entry
    (its rate limit on state changes) the counts stay true to the history. Was: the two calls inline in setView, depth only. Backend: none — per-device view. */
 function navPush(leaving,next){ pairOnce(); const s0=history.state, onG=navOnGuard(s0);
-  leaving.depth=NAV.depth; next.depth=NAV.depth+1; next.scrollY=0; leaving.pos=onG?s0.pos+1:NAV.pos; next.pos=leaving.pos+1;
+  leaving.depth=NAV.depth; next.depth=NAV.depth+1; next.scrollY=0; leaving.pos=onG?s0.pos+1:NAV.pos; next.pos=leaving.pos+1; next.below=leaving.view; if(!onG&&s0&&s0.below) leaving.below=s0.below;
   try{ if(onG) history.pushState(leaving,''); else history.replaceState(leaving,''); history.pushState(next,''); }catch(e){}
   if(!leaving.depth) NAV.first=leaving;
   const st=history.state; if(!(st&&st.app==='stu'&&st.sid===next.sid&&st.depth===next.depth)){ if(onG&&navAt(leaving.pos)) NAV.g=s0.pos; return; }
@@ -7235,7 +7393,7 @@ function navInit(){
 /* setView(v, open?) — show view v; `open` names the item a detail view shows, e.g. {openAssignment:'a16'}. A new screen
    becomes a history entry: the one being left is saved with its scroll, and the new one opens at the top. */
 function setView(v,open){
-  const leaving=navSnap();
+  const leaving=navSnap(); pgLeave(v);
   DB.view=v; if(open) Object.assign(DB.ui,open); DB.ui.sbOpen=false; DB.ui.acctMenu=false; // §account menu: navigating closes it
   DB.ui.msgPick=false; DB.ui.msgPickQ=''; // D1: and «رسالة جديدة» (it stayed open off the messages view and took the next Escape)
   const next=navSnap();
@@ -7244,8 +7402,10 @@ function setView(v,open){
   render(); window.scrollTo(0,0);
 }
 /* «رجوع»: back to the screen this one was opened from (history), or to `fallback` when it was opened from nowhere */
-function navBack(fallback){ pairOnce(); if(NAV.depth>0) history.back(); else setView(fallback); }
-function navTo(v){ pairOnce(); const d=drawerSnap(); setView(v); window.scrollTo(0,0); drawerAfterNav(d); msgPhoneArrive(); } // NAV-TAB clicks — also back to the top when the tab is already open. 2026-11-21 ST (DECISIONS-ST §1, stage 2 (a); Q26): the tab bar's or the drawer's «الرسائل» with a conversation left open on a phone lands in it (msgPhoneArrive: the newest message, never «رجوع» or the page body); every other arrival is unchanged. Was: no msgPhoneArrive. Backend: none — per-device view.
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): back to `fallback`, the page the button names: the browser's own back when the entry just below is that page (navPush writes it into the new entry, below), else that page opened. Was: the browser's back whatever the entry
+   below was, and `fallback` only when nothing lay below */
+function navBack(fallback){ pairOnce(); const s=history.state; if(NAV.depth>0&&s&&!s.guard&&s.below===fallback) history.back(); else { PG_HOW='back'; setView(fallback); } }
+function navTo(v){ pairOnce(); const d=drawerSnap(); PG_HOW='menu'; setView(v); window.scrollTo(0,0); drawerAfterNav(d); msgPhoneArrive(); } // NAV-TAB clicks — also back to the top when the tab is already open. 2026-11-21 ST (DECISIONS-ST §1, stage 2 (a); Q26): the tab bar's or the drawer's «الرسائل» with a conversation left open on a phone lands in it (msgPhoneArrive: the newest message, never «رجوع» or the page body); every other arrival is unchanged. Was: no msgPhoneArrive. Backend: none — per-device view.
 /* ===== §drawer — the menu drawer at 860px and below (2026-10-07; the same block in all five portals) ===============
    ☰ opens and closes the drawer IN PLACE: the class flips on the same <aside> and nothing is re-rendered, so the .25s
    ease-out slide plays both ways from the start side (right in Arabic, left in English) and the drawer's markup is
@@ -7676,10 +7836,11 @@ function breadcrumb(trail){ // trail: [{label, view?, go?}] — go = the crumb's
 }
 
 /* BUILD 5 — «رجوع» at the top of a detail page, in the chat's own back-control look: it returns to the screen the page
-   was opened from (same view, month, picked day and scroll — §nav), or to `fallback` when it was opened from none.
-   detNav = the page's top row: «رجوع» at its start, the breadcrumb beside it (the breadcrumb stays). */
-function detBack(fallback){ return `<button class="chat-back det-back" onclick="navBack('${fallback}')">${backInline()} ${t('back')}</button>`; }
-function detNav(fallback,trail){ return `<div class="det-nav">${detBack(fallback)}${trail?breadcrumb(trail):''}</div>`; }
+   was opened from (same view, month, picked day and scroll — §nav), or to the page above it (APP.pgUp) when it was opened from none.
+   detNav = the page's top: the way back, the breadcrumb under it.
+   2026-12-26 CLEAR (DECISIONS-CLEAR §5): the one way back of every page (pgBack), which names the page it leads to. Was: «رجوع» in the chat's look, the breadcrumb beside it in one row */
+function detBack(){ const f=pgOrigin(); return pgBack({label:APP.pgName(f),go:APP.pgGo(f),cls:'det-back'}); }
+function detNav(trail){ return detBack()+(trail?breadcrumb(trail):''); }
 
 function greeting(){
   const h=Math.floor(NOW_MIN/60); // the app clock's hour (meta.clock: 09:35 → «صباح الخير»)
@@ -7722,7 +7883,7 @@ if(CHART_MQ&&CHART_MQ.addEventListener) CHART_MQ.addEventListener('change',()=>{
 });
 /* 2026-12-24 PO5 (A-6): on a phone the drawing of §charts; the desktop's is as it was */
 function lineChartSVG(points,labels,opts){ // points: 0..100; opts.ref = {v,label} draws a labelled dashed reference line at v
-  const ph=chartPhone(), [W,H,p,top,low,foot,fs]=ph?[320,150,30,14,26,8,11]:[560,220,34,34,34,10,0];
+  const ph=chartPhone(), [W,H,p,top,low,foot,fs]=ph?[320,150,30,14,26,8,11]:[opts&&opts.wide?760:560,220,34,34,34,10,0]; // 2026-12-26 CLEAR: wide, where the chart has most of the page's width («الدرجات»), so its words and its height stay near what they were. Was: 560 alone
   const n=points.length; if(!n)return '';
   const xs=i=>axisX(i,n,W,p);
   const ys=v=>H-low-(H-top-low)*(v/100);
@@ -8004,12 +8165,24 @@ function msgThreadAv(o,hide){
     : `<span class="avatar"${ah} style="${avStyle(o.id)};width:38px;height:38px">${esc(initials(o.name))}</span>`;
 }
 
-function notifPriority(n){
-  if(n.type==='late') return 'urgent'; // §tasks: «فات موعد التسليم»
-  if(n.type==='due') return n.date<TODAY?'urgent':'important';
-  if(n.type==='tosubmit') return 'urgent';
-  if(n.type==='ann'||n.type==='reassign'||n.type==='broadcast') return 'important';
-  return 'info'; // grade, comment, roster
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §3): how near a day is, or how long past («كان موعده قبل ٣ أيام»), the first fact of a row, in bold ink: dayAway's word, a capital first in English. Backend: none */
+function nearFact(iso,late){ return `<span class="rw-i b">${nearPlain(iso,late)}</span>`; }
+function nearPlain(iso,late){ const w=late?t('ntfWas').replace('{a}',dayAway(iso).toLowerCase()):dayAway(iso); return `<span class="num">${w[0].toUpperCase()+w.slice(1)}</span>`; } // 2026-12-26 CLEAR (CL-D47): the same words not in bold, where the row's hour is the bold fact
+/* 2026-12-26 CLEAR (CL-D47): the day a work is due, with its word: «كان موعده الإثنين ٤ مايو» once it is past, as the guardian's portal says of the same work. Was: «موعده …», past or not. Backend: none */
+function dueOn(iso){ return t(iso<TODAY?'ntfWas':'ntfDueOn').replace(/\{[ad]\}/,()=>dayText(iso)); }
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §3; owner: "«مطلوب منك» by due date", "one work never stands twice"): the notices in two groups.
+     need   one row for each work the student has still to do: {a (the task), ts (Q.taskStatus), ns (its reminders)}, the nearest date first, a passed one before them
+     info   the rest, the newest first: {n}; and a work whose reminders are here but that is done, or waits for its mark: {a, ts, ns}
+   A row is not a notice: the count of the bell and «تعليم الكل كمقروء» stay the notices' (Q.unreadNotifs). Was: notifPriority, three groups («عاجل», «مهم», «للعلم») in the notices' own order, and a late work twice, by its two reminders.
+   Backend: none (a grouping of GET /me/notifications by the task each one names). */
+function ntfRows(u){
+  const work=new Map(), need=[], info=[];
+  Q.notifications(u.id).forEach(n=>{ const a=(n.type==='due'||n.type==='late')&&n.link?DB.assignments.find(x=>x.id===n.link):null;
+    if(!a){ info.push({n,at:n.date+'T'+(n.time||'')}); return; }
+    let w=work.get(a.id); if(!w){ w={a,ts:Q.taskStatus(a,u.id),ns:[]}; work.set(a.id,w); } w.ns.push(n); });
+  work.forEach(w=>{ if(w.ts.state==='upcoming'||w.ts.state==='late') need.push(w); else info.push({...w,at:w.a.due+'T'}); });
+  need.sort((x,y)=>x.a.due<y.a.due?-1:x.a.due>y.a.due?1:0); info.sort((x,y)=>x.at<y.at?1:x.at>y.at?-1:0);
+  return {need,info};
 }
 
 /* 2026-11-21 ST (DECISIONS-ST §1, stage 2, Q61) — drawing the notifications page writes nothing to DB, ported from the teacher's P4 (T-22,
@@ -8033,52 +8206,25 @@ function ntfAfterDraw(){
 function notificationsView(u){
   const list=Q.notifications(u.id);
   ntfArrive(u,list); // 2026-11-21 ST (DECISIONS-ST §1, stage 2, Q61): the arrival's unread ids (above). Was: list.forEach(n=>{ n._wasUnread=!n.read; });
-  const isNew=n=>NTF.ids.has(n.id);
-  const nicon={due:icon('clock',{size:16}),late:icon('alert',{size:16}),grade:icon('percent',{size:16}),comment:icon('message',{size:16}),ann:icon('megaphone',{size:16}),tosubmit:icon('penLine',{size:16}),reassign:icon('teacher',{size:16}),roster:icon('users',{size:16}),broadcast:icon('megaphone',{size:16})};
-  const groups={urgent:[],important:[],info:[]};
-  list.forEach(n=>groups[notifPriority(n)].push(n));
-  /* §sweep (pass 1): the priority headings are NEUTRAL — icon + word, no red/amber/green heading colour and no
-     coloured dot (parent.html's treatment). Colour identifies, never judges; «عاجل»/«مهم»/«للعلم» carry the meaning. */
-  const meta={urgent:[icon('alert',{size:14}),t('priorityUrgent')],important:[icon('bell',{size:14}),t('priorityImportant')],info:[icon('check',{size:14}),t('priorityInfo')]};
-  /* 2026-10-22 session D part D3 (DECISIONS-D3 §2): the «بيانات تجريبية» chip on a sample notification takes the class
-     .notif-sample (the quiet recipe) instead of its inline grey fill — same words, same place, same size */
-  /* 2026-12-14 PO2 (DECISIONS-PO2 §3 site S-e, §5 form 3; Appendix S E-11; owner Q269 (a), Q294 (a), Q295 (a), Q298 (a)): the card's
-     body. A body with a mark draws the stored title in its own span (E2, ownSp), then nBody's separator («،» in Arabic, « · » in
-     English) and the mark; a stored body alone keeps its own direction on the page's side (E1: ownAt, .tw-own: a block); a body of
-     system words (bodyBi) as before. The div's text is nBody(n), as it was. Was: <div class="small muted">${esc(nBody(n))}</div> */
-  const nCardBody=n=>{ const b=n.bodyBi?null:n.body;
-    if(b!=null&&n.score) return `<div class="small muted">${ownSp(b)}${DB.lang==='ar'?'، ':' · '}${N(n.score.g)}/${N(n.score.max)}</div>`;
-    return b?`<div class="small muted tw-own"${ownAt(b)}>${esc(b)}</div>`:`<div class="small muted">${esc(nBody(n))}</div>`; };
-  // 2026-12-14 PO2 (DECISIONS-PO2 §5, ST-1; owner Q298 (a)): the card's date line joins the date and the time with «،» in Arabic
-  // («١٠ يونيو ٢٠٢٦، ٤:٣٠ م»), English unchanged. Was: « · » in both
-  const card=n=>{
-    const sub=n.subjectId?Q.sub(n.subjectId):null;
-    /* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-4; owner Q281 (b), Q318 (a)): the tile is neutral (.notif .ni draws --gray-soft and
-       --ink-2), so the tile's span carries no inline style and the accent local goes (the tile was its only reader). Was:
-       const accent=sub?sub.color:'var(--brand)';
-       <span class="ni" style="background:color-mix(in srgb,${accent} 15%,var(--surface));color:${accent}">${nicon[n.type]}</span> */
-    /* 2026-11-21 ST (DECISIONS-ST §1, stage 2 (f); T-08, Q29, Q61) — as the teacher's P8 and P9 (its notificationsView): a row that opens something is
-       a keyboard button (role=button, tabindex 0; Enter and Space do what a tap does, its own click) with a chevron after its text
-       (.notif-go, aria-hidden); a row that opens nothing stays plain text, not a Tab stop. An unread row (NTF.ids, Q61) carries a visually
-       hidden «غير مقروء» / "unread" (ntfUnread, span.vh) just after its dot, a direct child of the card — outside its title (b), its chips,
-       its section line (span.tiny.muted) and .notif-sample — so the card's text is unchanged. Was: a div with onclick only, the highlight
-       and the dot from n._wasUnread, the dot unspoken, no chevron. */
-    const go=!!(n.link||n.route), btn=go?` role="button" tabindex="0" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}"`:'';
-    return `<div class="notif ${isNew(n)?'unread':''}"${btn} ${n.link?`onclick="openAssignment('${n.link}')" style="cursor:pointer"`:n.route?`onclick="setView('${n.route}')" style="cursor:pointer"`:''}>
-      <span class="ni">${nicon[n.type]}</span>
-      <div style="flex:1;min-width:0"><b style="font-size:.92rem">${esc(nTitle(n))}</b>
-        ${sub?`<span class="chip subj-ink subj-ink-t" style="--c:${sub.color};background:color-mix(in srgb,${sub.color} 13%,var(--surface));color:${sub.color};font-size:.66rem;margin-inline-start:.3rem">${esc(subjectName(sub))}</span>`:''}
-        ${n.section?`<span class="tiny muted" style="margin-inline-start:.3rem">· ${esc(clsLabel(n.section))}</span>`:''}
-        ${n.sample?`<span class="chip notif-sample">${t('sampleChip')}</span>`:''}
-        ${nCardBody(n)}<div class="tiny faint num">${D(n.date)}${n.time?(DB.lang==='ar'?'، ':' · ')+clockOf(n.time):''}</div></div>
-      ${isNew(n)?`<span class="unread-dot"></span><span class="vh">${t('ntfUnread')}</span>`:''}${go?`<span class="notif-go" aria-hidden="true">${chevronInline()}</span>`:''}</div>`;
-  };
-  const section=(key)=>{
-    const g=groups[key]; if(!g.length)return '';
-    const[ic,lbl]=meta[key];
-    return `<div class="notif-group"><div class="ng-h">${ic} ${lbl} <span class="cnt num">${N(g.length)}</span></div>
-      <div class="card">${g.map(card).join('')}</div></div>`;
-  };
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §3; the owner's picture): the rows. A work he has to do: the leaf of its date, what is asked with the work's own name, how near or how long past, the subject; the reminder's day where the date is past. A broadcast: its
+     own words, who wrote it, the subject, the section, when it came. A note: whose it is and of which work. A mark: the work's name, and the mark in large figures at the end. data-ntf names the notices a row stands for, so a check can see that every notice is on the page once. A row that opens something is one control (role=button; Enter and Space do what a tap
+     does, 2026-11-21 ST), and says so at its end: «فتح», or the chevron beside a mark; a row that opens nothing is plain text. Every stored text keeps its own direction (ownSp, 2026-12-14 PO2). Was: the kind of notice, the subject's chip, a grey line, a bare date */
+  const isNew=ns=>ns.some(n=>NTF.ids.has(n.id))?t('ntfUnread'):'', fill=(k,v,g)=>t(k,g).replace(/\{[tda]\}/,()=>v), subj=id=>id?rowFact('sub',esc(subjectName(Q.sub(id)))):'';
+  const when=(k,iso,time)=>`<span class="num">${fill(k,dayText(iso)+(time?(DB.lang==='ar'?'، ':', ')+clockOf(time):''))}</span>`;
+  const openW=`<span class="btn btn-ghost btn-sm notif-go" aria-hidden="true">${t('open')} ${chevronInline()}</span>`, chev=`<span class="notif-go" aria-hidden="true">${chevronInline()}</span>`;
+  const put=(o,ns,link)=>rowItem({...o,isNew:isNew(ns),cls:`notif${isNew(ns)?' unread':''}`,
+    at:` data-ntf="${ns.map(n=>n.id).join(' ')}"`+(link?` role="button" tabindex="0" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}" onclick="openAssignment('${link}')"`:''),end:link?(o.end?o.end+chev:openW):''});
+  const workRow=({a,ts,ns})=>{ const own=ownSp(a.title), late=ts.state==='late', k=late?'ntfLateT':ts.kind==='upload'?'ntfHandT':ts.kind==='recite'?'ntfReciteT':'', told=late&&ns.find(n=>n.type==='late');
+    if(late||ts.state==='upcoming') return put({day:a.due,t:k?fill(k,own):own,facts:[nearFact(a.due,late),subj(a.subjectId),told?when('ntfTold',told.date):'']},ns,a.id);
+    return put({ic:'clipboard',t:own,facts:[taskPill(ts,{mark:false}),subj(a.subjectId),`<span class="num">${dueOn(a.due)}</span>`],end:ts.state==='graded'?rowMark(t('yourMark'),`${N(ts.grade)}/${N(ts.max)}`):''},ns,a.id); };
+  const row=x=>{ if(x.a) return workRow(x); const n=x.n, own=ownSp(n.bodyBi?bi(n.bodyBi):n.body);
+    if(n.type==='broadcast') return put({ic:'megaphone',t:own,facts:[rowFact('who',`<bdi>${esc(nTitle(n))}</bdi>`),subj(n.subjectId),n.section?rowFact('cls',esc(clsLabel(n.section))):'',when('ntfCame',n.date,n.time)]},[n],n.link);
+    if(n.type==='ann') return put({ic:'megaphone',t:own,facts:[when('ntfPosted',n.date,n.time)]},[n],n.link);
+    if(n.type==='comment') return put({ic:'message',t:fill('ntfNoteT',own,n.g),facts:[subj(n.subjectId),when('ntfCame',n.date,n.time)]},[n],n.link);
+    if(n.type==='grade') return put({ic:'percent',t:own,facts:[subj(n.subjectId),when('ntfMarked',n.date,n.time)],end:rowMark(t('yourMark'),`${N(n.score.g)}/${N(n.score.max)}`)},[n],n.link);
+    return put({ic:{reassign:'teacher',roster:'users'}[n.type]||'bell',t:esc(nTitle(n)),facts:[subj(n.subjectId),when('ntfCame',n.date,n.time)],n:own},[n],n.link); };
+  const {need,info}=ntfRows(u), group=(ic,lbl,L)=>L.length?`<div class="notif-group"><div class="ng-h">${icon(ic,{size:14})} ${t(lbl)} <span class="cnt num">${N(L.length)}</span></div>
+      <div class="card">${L.map(row).join('')}</div></div>`:'';
   /* 2026-10-23 session D part D4 (DECISIONS-D4 §2/§6; owner rule: a lead names only notice types that exist): the lead
      under the heading, still shown only when some row is a sample, now names the student's two sample-marked kinds —
      a teacher's broadcast to the section and a task's due-date reminder (a16's due + late rows, F.10). Root cause: the
@@ -8091,11 +8237,12 @@ function notificationsView(u){
      announcement row's or a broadcast row's body) in the other language than the screen (txtDir); task titles do not count. The line
      sits under the lead inside the page head's div (capB's lead check reads .content > p.tiny.muted only). Was: no line */
   const ntfOther=list.some(n=>(n.type==='ann'||n.type==='broadcast')&&(d=>!!d&&d!==(DB.lang==='ar'?'rtl':'ltr'))(txtDir(n.body)));
+  // 2026-12-26 CLEAR (DECISIONS-CLEAR §3): «بيانات تجريبية» once, in the head, and the sentence that explains it under the last row. Was: a chip on a16's rows and on the broadcast, and the sentence between the lead and the first row
+  const sample=list.some(n=>n.sample);
   const head=`<div class="page-head" style="display:flex;align-items:flex-end;justify-content:space-between"><div><h1>${icon('bell',{size:18})} ${t('notifications')}</h1>
-      <p class="muted">${t('notifSortLead')}</p>${ntfOther?`<p class="small muted ntf-lang">${t('ntfLangNote')}</p>`:''}</div>
-    ${list.length?`<button class="btn btn-ghost btn-sm" onclick="A.markAllRead()">${t('markAllRead')}</button>`:''}</div>
-    ${list.some(n=>n.sample)?`<p class="tiny muted" style="margin:-.4rem 0 1rem;line-height:1.6">${t('notifSampleNote')}</p>`:''}
-    ${list.length?`${section('urgent')}${section('important')}${section('info')}`:`<div class="card"><div class="empty"><span class="ic">${icon('bell',{size:18})}</span>${t('noNotifications')}</div></div>`}`;
+      <p class="muted">${t(need.length||!list.length?'notifSortLead':'ntfNoNeed')}</p>${ntfOther?`<p class="small muted ntf-lang">${t('ntfLangNote')}</p>`:''}</div>
+    ${list.length?`<div class="ntf-acts">${sample?`<span class="act-sample-chip">${t('sampleChip')}</span>`:''}<button class="btn btn-ghost btn-sm" onclick="A.markAllRead()">${t('markAllRead')}</button></div>`:''}</div>
+    ${list.length?`${group('alert','ntfNeed',need)}${group('check','priorityInfo',info)}${sample?`<p class="tiny muted" style="line-height:1.6">${t('notifSampleNote')}</p>`:''}`:`<div class="card"><div class="empty"><span class="ic">${icon('bell',{size:18})}</span>${t('noNotifications')}</div></div>`}`;
   // 2026-11-21 ST (DECISIONS-ST §1, stage 2, Q61): no write while drawing — the arrival's one A.markRead runs after the draw (ntfAfterDraw,
   // from render). Was: A.markRead(u.id); here.
   return head;
@@ -8462,7 +8609,7 @@ function render(){
   /* 2026-11-21 ST (DECISIONS-ST §1, stage 2, Q61) — the view is drawn first; an arrival at the notifications page is marked read once
      (ntfAfterDraw → A.markRead) before the chrome (appShell) reads the counts, as the teacher's P4. Was: $app().innerHTML=appShell(APP.portal());
      with the mark inside notificationsView. Backend: none — per-device view. */
-  const fk=focusNote(), body=APP.portal(); ntfAfterDraw();
+  const fk=focusNote(), body=pgBackPut(APP.portal()); ntfAfterDraw();
   const my=menuTop(); $app().innerHTML=namesWhole(appShell(body)); menuPut(my); // 2026-12-24 PO5 (B-23): the menu keeps its place. Was: none
   if(typeof initLazy==='function') initLazy();
   initTitleObserver();
@@ -8515,6 +8662,8 @@ const APP={
   navBadge:{messages:()=>Q.unreadMessages(DB.currentUser.id)},
   activeMap:{dashboard:['search'],assignments:['assignment'],grades:['gradeSubject'],subjects:['subject'],activities:['activity']},
   bottomTabs:[['dashboard','dashboard','home'],['assignments','clipboard','assignments'],['grades','award','grades'],['timetable','clock','timetable'],['messages','message','messages']],
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the first page, a page's name in the way back, how it is reached, the page above a detail */
+  pgFirst:()=>'dashboard', pgName:v=>t({assignment:'assignment',subject:'subject',search:'searchBack'}[v]||APP.navLabel[v]||v), pgGo:v=>`navBack('${v}')`, pgUp:{assignment:'assignments',gradeSubject:'grades',subject:'subjects',activity:'activities'},
   portal:()=>studentPortal(), portalName:()=>t('studentPortal'),
   /* the sidebar + account-menu line under the name. BUILD 8: «شعبة» and its letter ("Section A") are joined by a
      no-break space (U+00A0), so a narrow column wraps before them and never between them. */
@@ -8719,18 +8868,15 @@ function todaySchedule(s){
 /* BUILD 8 — recent activity = recorded grades and teacher comments only (announcements have their own card). Each
    event keeps its assignment id, so its row opens that assignment. */
 function buildTimeline(s){
-  const ev=[], cls=Q.cls(s.classId);
+  const ev=[], cls=Q.cls(s.classId), told=new Map(Q.notifications(s.id).filter(n=>n.type==='grade').map(n=>[n.link,n.date]));
   Q.studentAssignments(s).forEach(a=>{
-    const sub=Q.sub(a.subjectId), tid=(cls.subjects.find(x=>x.subjectId===a.subjectId)||{}).teacherId; // D1: the task's teacher (its teaching assignment), for «ملاحظات المعلّم/ة»
-    const tm=Q.taskMark(a,s.id), g=tm.g;
-    /* 2026-12-14 PO2 (DECISIONS-PO2 §3 forms E2 and E1, sites S-b1, S-b2, S-c; owner Q269 (a), Q294 (a)): the task's title in its own
-       span (ownSp); a comment's text (subOwn) keeps its own direction on the page's side where it is drawn (ownAt, .tw-own: a flex
-       item of .ti-main); a mark's figures as before. Was: ${esc(a.title)}; <span class="small muted"> with no dir */
-    // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q296 (a)): « · » after the label in both languages, «الدرجة المرصودة · ‹العنوان›» /
-    // "Recorded grade · ‹title›" (no figure touches the dot). Was: «‹label›: ‹title›», a second colon beside a title that may hold its own
-    if(g!=null)ev.push({id:a.id,date:a.due,ic:icon('percent',{size:14}),color:sub.color,title:`${t('gradeRecorded')} · ${ownSp(a.title)}`,sub:`${N(g)}/${N(tm.max)}`});
+    const tid=(cls.subjects.find(x=>x.subjectId===a.subjectId)||{}).teacherId; // D1: the task's teacher (its teaching assignment), for «ملاحظة من معلّمك» / «معلّمتك»
+    const tm=Q.taskMark(a,s.id), own=ownSp(a.title), sub=rowFact('sub',esc(subjectName(Q.sub(a.subjectId)))), on=(k,iso)=>iso?`<span class="num">${t(k).replace('{d}',dayText(iso))}</span>`:'';
+    /* 2026-12-26 CLEAR (DECISIONS-CLEAR §3; owner: "the rows of «النشاط الأخير» on the home"): a row as on «الإشعارات»: a mark is the work's name, the subject, the day it was recorded (the notice's) and the mark in large figures; a note says whose it is and
+       of which work, the subject and its day, and the note's own words under them. Every stored text keeps its own direction (ownSp, 2026-12-14 PO2). Was: «الدرجة المرصودة · ‹العنوان›» and the figure under it in grey, «ملاحظات المعلّم · ‹العنوان›»; no subject and no day */
+    if(tm.g!=null)ev.push({id:a.id,date:a.due,ic:'percent',t:own,facts:[sub,on('ntfMarked',told.get(a.id))],end:rowMark(t('yourMark'),`${N(tm.g)}/${N(tm.max)}`)});
     const c=(DB.subComments[a.id+'|'+s.id]||[])[0];
-    if(c)ev.push({id:a.id,date:a.due,ic:icon('message',{size:14}),color:sub.color,title:`${t('teacherComments',kitGenderOf(SAMPLE,tid))} · ${ownSp(a.title)}`,sub:esc(c.text),subOwn:c.text});
+    if(c)ev.push({id:a.id,date:a.due,ic:'message',t:t('ntfNoteT',kitGenderOf(SAMPLE,tid)).replace('{t}',()=>own),facts:[sub,on('ntfCame',c.date)],n:ownSp(c.text)});
   });
   return ev.sort((a,b)=>a.date<b.date?1:-1).slice(0,6);
 }
@@ -8787,8 +8933,7 @@ function stuDashboard(s){
         ${annOther?`<p class="small muted dash-anns-lang">${t('annLangNote')}</p>`:''}${anns.length?`<div class="card-pad dash-anns-list">${anns.map(an=>`<div><b style="font-size:.9rem"${ownAt(an.title)}>${esc(an.title)}</b><div class="small muted ann-prev" dir="auto">${esc(an.body)}</div></div>`).join('')}</div>`:emptyState(t('noAnnouncements'),icon('megaphone',{size:24}))}
       </div>
       <div class="card dash-feed"><div class="card-h"><h3>🕐 ${t('timeline')}</h3></div>
-        ${tl.length?`<div class="card-pad" style="padding-block:.5rem">${tl.map(e=>`<button class="timeline-item" data-id="${e.id}" onclick="openAssignment('${e.id}')"><span class="ti-dot subj-ink" style="--c:${e.color};background:color-mix(in srgb,${e.color} 16%,var(--surface));color:${e.color}">${e.ic}</span>
-          <span class="ti-main"><b style="font-size:.88rem">${e.title}</b><span class="small muted${e.subOwn!=null?' tw-own':''}"${e.subOwn!=null?ownAt(e.subOwn):''}>${e.sub}</span></span></button>`).join('')}</div>`:emptyState(t('noRecentActivity'),icon('clock',{size:24}))}
+        ${tl.length?tl.map(({id,date,...e})=>rowItem({...e,tag:'button',cls:'timeline-item',at:` type="button" data-id="${id}" onclick="openAssignment('${id}')"`})).join(''):emptyState(t('noRecentActivity'),icon('clock',{size:24}))}
       </div>
     </div>
   </div>`;
@@ -8837,11 +8982,11 @@ function ttTeacher(s,subId){
 /* ONE switch for the marker's swap icon (owner D3 #1: word-only as shipped; both versions captured). A top-level `let`,
    so a capture can run `SUB_ICON=true;render()` on a fresh page — no URL flag, no UI. */
 let SUB_ICON=false;
-/* 2026-12-25 COVER: `day` (0 = Sunday, the week's own; today's without it): a lesson with no substitute waits for cover until its end, and then had no teacher. Was: ttWho(L), waiting for ever */
-function ttWho(L,day){
+/* 2026-12-25 COVER: a lesson with no substitute waits for cover until its end, and then had no teacher. Was: waiting for ever. 2026-12-26 CLEAR: by the lesson's own date (Q.lesson). Was: `day`, this week's weekday */
+function ttWho(L){
   if(!L) return '';
   if(L.substitute) return `<bdi>${esc(L.substitute)}</bdi> <span class="tt-subtag">${SUB_ICON?icon('swap',{size:11}):''}${t('ttSubTag',kitGenderOf(SAMPLE,L.substituteId))}</span>`;
-  if(L.pending){ const d=day==null?TODAY:ttDate(day); return `<span class="tt-pending">${t(d<TODAY||(d===TODAY&&L.end<=NOW_MIN)?'ttNone':'ttPending')}</span>`; }
+  if(L.pending){ const d=L.date||TODAY; return `<span class="tt-pending">${t(d<TODAY||(d===TODAY&&L.end<=NOW_MIN)?'ttNone':'ttPending')}</span>`; }
   return L.teacher?(DB.lang==='ar'?esc(L.teacher):`<bdi>${esc(L.teacher)}</bdi>`):'';   // 2026-11-19 P11b (DECISIONS-P11b §1; review F1): in <bdi> in English. Was: esc(L.teacher)
 }
 /* 2026-10-22 session D part D3 (DECISIONS-D3 §2): the line «بدلاً من <bdi>absent teacher</bdi>» under a COVERED lesson
@@ -8855,69 +9000,48 @@ function ttFor(L,tag,cls){
    supervision), for the strip, the day's list and the week. Was: «الفسحة» and «فسحة», by hand. Backend: the school's own policy, with the timetable */
 function breakName(){ const b=kitBy(SAMPLE.policy.duty.times).break; return DB.lang==='ar'?b.name:b.nameEn; }
 function ttRange(L,sep){ return `<span class="num" dir="ltr">${clockRange(L.start,L.end,sep)}</span>`; } // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): one period named once. Was: rangeBi(fmtMin(…),fmtMin(…),sep)
-/* ===== the «الآن» strip — three parts in reading order: الآن (filled) · التالية · ثم. Every figure comes from
-   Q.timetableNow(s) (state, current/next/following lesson, minutes, progress); the home's «حصص اليوم» card
-   reuses the same query in pass 2. The other states keep the same slots: break («الفرصة · تنتهي بعد N د»,
-   التالية = the next lesson), before the first lesson, after the last (الآن card alone), weekend (alone). ===== */
-/* 2026-11-12 teacher pass P5 (DECISIONS-P5 §5, §4.1; owner REPORT-P4 §8 item 1) — the student strip follows the teacher
-   rule (tchNowStrip since P4): the breathing dot means a lesson in progress and nothing else. .now-dot is drawn ONLY in the
-   «الآن» card of state 'lesson' (tag); the break, before, after and weekend cards carry the plain «الآن» word (tagQ). The
-   test hook .tts-now .now-dot in state lesson is kept. Backend: none — per-device view (the read is Q.timetableNow). */
+/* a school day: a weekday of meta.clock.schoolDays that no holiday of the shared calendar covers (DB.holidayDays, this school's own); the rule of teacher.html's isSchoolDay. Backend: the school calendar decides on the server. */
+function isSchoolDay(iso){ return SAMPLE.meta.clock.schoolDays.includes(kitWeekday(iso))&&!DB.holidayDays.includes(iso); }
+/* ===== the timetable's strip: three cards in reading order, the big one (filled) and the two after it =====
+   2026-12-26 CLEAR (A; DECISIONS-CLEAR §2; owner: "Never an almost empty card, and never one card across the whole bar"): the three cards read Q.studentAhead: the lesson on now or the next one, then the two after it, today's first and then the
+   next school day's. Above the big one's title: «الآن» with the dot; «حصتك الأولى»; «التالية» and beside it «الفرصة الآن، تنتهي بعد …»; «انتهت حصصك اليوم» or «لا حصص اليوم» and beside it «حصتك القادمة», and then its day stands under its hours.
+   A card whose day is not the one's before it carries that day as its headline. A covered lesson says who gives it and in whose place, on each card (ttWho, ttFor); the third says the subject, the hours and the room (CL-D47). No strip where nothing
+   at all is ahead (the end of the term). Was: in the break, before the first lesson, after the last one and on a day with no school the big card held one sentence, alone across the bar after the last lesson and on a weekend.
+   2026-11-12 teacher pass P5 (DECISIONS-P5 §5): the breathing dot means a lesson in progress and nothing else. Backend: none, a per-device view (the read is Q.studentAhead; q, Q.timetableNow's, gives the minute and the day). */
 function ttNowStrip(s,q){
   q=q||Q.timetableNow(s);
-  const minTxt=m=>`<span class="num">${N(m)}</span> ${t('ttMinShort')}`;
-  const tag=`<span class="tts-tag"><i class="now-dot"></i>${t('ttNow')}</span>`, tagQ=`<span class="tts-tag">${t('ttNow')}</span>`;
-  const nowCard=(body,cls)=>`<div class="tts-card tts-now ${cls||''}">${body}</div>`;
-  // 2026-12-14 PO2 (DECISIONS-PO2 §5, ST-2; owner Q298 (a)): the «التالية» card's line «٧:٣٠–٨:١٥ ص، ‹room›» in Arabic, English
-  // unchanged. Was: « · » after the range in both
-  const nextCard=(L,pill)=>{
-    if(!L) return '';
-    const sub=Q.sub(L.subjectId);
-    return `<div class="tts-card tts-next" style="--c:${sub.color}"><div class="tts-head"><span class="tts-tag">${t('ttNext')}</span>${pill?`<span class="tts-pill">${pill}</span>`:''}</div>
-      <div class="tts-row"><span class="tts-ic">${sub.icon}</span><div class="tts-body"><b class="tts-sub">${esc(subjectName(sub))}</b><span class="tts-meta">${ttRange(L)}${DB.lang==='ar'?'، ':' · '}${esc(L.room)}</span>${(L.substitute||L.pending)?`<span class="tts-meta">${ttWho(L)}</span>`:''}${ttFor(L,'span','tts-meta tt-for')}</div></div></div>`;
-  }; // 2026-10-22 session D part D3 (DECISIONS-D3 §2): + the «بدلاً من» line (ttFor) on a covered lesson; ttWho has no sample chip to opt out of
-  const thenCard=L=>{
-    if(!L) return '';
-    const sub=Q.sub(L.subjectId);
-    return `<div class="tts-card tts-then" style="--c:${sub.color}"><span class="tts-tag">${t('ttThen')}</span><b class="tts-sub"><i class="tts-dot subj-mark"></i>${esc(subjectName(sub))}</b><span class="tts-meta">${ttRange(L)}</span></div>`;
-  };
-  let now='', next='', then='';
-  /* 2026-10-22 session D part D3 (DECISIONS-D3 §2): the «الآن» card of a covered lesson adds the «بدلاً من» line (ttFor)
-     under its who line; no sample tag on any strip card — the timetable page head carries it once */
-  if(q.state==='lesson'){
-    const L=q.current, sub=Q.sub(L.subjectId), p=Math.round(q.progress*100);
-    now=nowCard(`<div class="tts-row"><span class="tts-ic">${sub.icon}</span>
-        <div class="tts-body">${tag}<b class="tts-sub">${esc(subjectName(sub))}</b><span class="tts-meta">${ttWho(L)} · ${esc(L.room)}</span>${ttFor(L,'span','tts-meta tt-for')}</div>
-        <div class="tts-end"><span class="tts-time">${ttRange(L)}</span><span class="tts-meta tts-left">${t('ttEndsIn')} ${minTxt(q.minsLeft)}</span></div></div>
-      <div class="tts-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><span style="width:${p}%"></span></div>`);
-    next=nextCard(q.next, q.next?(q.breakFirst?t('ttAfterBreak').replace('{b}',breakName()):`${t('ttStartsIn')} ${minTxt(q.minsUntil)}`):'');
-    then=thenCard(q.following);
-  } else if(q.state==='break'){
-    now=nowCard(`<div class="tts-head">${tagQ}</div><b class="tts-sub">${esc(breakName())}</b><span class="tts-meta">${t('ttEndsIn')} ${minTxt(q.minsLeft)}</span>`,'tts-state');
-    next=nextCard(q.next, `${t('ttStartsIn')} ${minTxt(q.minsUntil)}`); then=thenCard(q.following);
-  } else if(q.state==='before'){
-    now=nowCard(`<div class="tts-head">${tagQ}</div><b class="tts-sub">${t('ttBeforeFirst')} ${minTxt(q.minsUntil)}</b>`,'tts-state');
-    next=nextCard(q.next, `${t('ttStartsIn')} ${minTxt(q.minsUntil)}`); then=thenCard(q.following);
-  } else if(q.state==='after'){
-    now=nowCard(`<div class="tts-head">${tagQ}</div><b class="tts-sub">${t('ttDayDone')}</b>`,'tts-state');
-  } else { // weekend — the next school day is Sunday; the first period comes from the seed (DB.periodMin)
-    const days=DB.lang==='ar'?AR_DAYS:EN_DAYS;
-    now=nowCard(`<div class="tts-head">${tagQ}</div><b class="tts-sub">${t('ttWeekendNext')} ${days[0]} <span class="num" dir="ltr">${fmtMin(q.firstLessonAt)}</span></b>`,'tts-state');
-  }
-  const solo=!next&&!then;
-  return `<div class="tts ${solo?'tts-solo':''}">${now}${next}${then}</div>`;
+  const now=q.now, date=q.date||ttDate(q.dow), a=Q.studentAhead(s,now,date), [big,two,three]=a.list, run=a.run; if(!big) return '';
+  const left=(k,n)=>t(k).replace('{b}',()=>esc(breakName())).replace('{t}',()=>`<span class="num">${minsText(n,true)}</span>`), here=big.date===date;
+  const room=L=>`<span class="rw-i">${icon('mapPin',{size:15})}<span>${esc(L.room)}</span></span>`, name=L=>esc(subjectName(Q.sub(L.subjectId))), hue=L=>`style="--c:${Q.sub(L.subjectId).color}"`;
+  const tile=L=>`<span class="tts-ic" aria-hidden="true">${Q.sub(L.subjectId).icon}</span>`, who=(L,all)=>all||L.substitute||L.pending?`<span class="tts-meta">${ttWho(L)}</span>${ttFor(L,'span','tts-meta tt-for')}`:'';
+  const pc=run?Math.round((now-big.start)/(big.end-big.start)*100):0, first=here&&!run&&a.today[0]===big, done=t(a.school?'ttDayDone':'ttNoDay');
+  const tag=run?`<i class="now-dot"></i>${t('ttNow')}`:!here?done:t(first?'tsFirst':'ttNext'), by=run?'':!here?t('tsUp'):a.breakLeft?left('tsBreak',a.breakLeft):'';
+  const one=`<div class="tts-card tts-now"><div class="tts-row">${tile(big)}
+        <div class="tts-body"><span class="tts-top"><span class="tts-tag">${tag}</span>${by?`<span class="tts-by"><span>${by}</span></span>`:''}</span><b class="tts-sub">${name(big)}</b>${who(big,true)}<span class="tts-meta tts-f"><span>${t('period')} <span class="num">${N(big.period+1)}</span></span>${room(big)}</span></div>
+        <div class="tts-end"><span class="tts-time">${ttRange(big)}</span><span class="tts-meta tts-left">${run?left('tsEnd',big.end-now):here?left('tsStart',big.start-now):dayNear(big.date)}</span></div></div>${run?`
+      <div class="tts-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><span style="width:${pc}%"></span></div>`:''}</div>`;
+  // the head of a card after the big one: its place in the order, or its day where a new day begins; and beside it when it starts
+  const head=(L,prev,word)=>{ const same=L.date===prev.date;
+    return `<div class="tts-head">${same?`<span class="tts-tag">${t(word)}</span>`:`<span class="tts-day">${icon('calendar',{size:17})} ${dayNear(L.date)}</span>`}<span class="tts-pill">${!same?t('tsFirst'):L.date===date?left('tsStart',L.start-now):dayNear(L.date)}</span></div>`; };
+  const next=two?`<div class="tts-card tts-next" ${hue(two)}>${head(two,big,run?'ttNext':'ttThen')}
+      <div class="tts-row">${tile(two)}<div class="tts-body"><b class="tts-sub">${name(two)}</b><span class="tts-meta tts-f"><b>${ttRange(two)}</b>${room(two)}</span>${who(two)}</div></div></div>`:`<div class="tts-card tts-next"><span class="tts-meta">${t('tsNoMore')}</span></div>`;
+  const then=three?`<div class="tts-card tts-then" ${hue(three)}>${head(three,two,run?'ttThen':'tsAfter')}
+      <b class="tts-sub"><i class="tts-dot subj-mark"></i>${name(three)}</b><span class="tts-meta tts-f"><b>${ttRange(three)}</b>${room(three)}</span>${who(three)}</div>`:''; // 2026-12-26 CLEAR (CL-D47): a lesson with a cover, or waiting for one, says so here too. Was: on the first two cards alone
+  return `<div class="tts${three?'':' tts-two'}">${one}${next}${then}</div>`;
 }
 /* DAY view — vertical timeline with time rail */
 function ttDayView(s){
-  const info=ttNowInfo(s), q=info.q, days=DB.lang==='ar'?AR_DAYS:EN_DAYS;
-  const head=`<div class="tt-dayhead"><h2>${days[info.dow]} <span class="num" style="font-weight:700;color:var(--ink-2)">${D(TODAY)}</span> <span class="tt-today-badge">${t('todayPill')}</span></h2>`;
-  if(!info.school) return `${head}</div>${ttNowStrip(s,q)}<div class="card card-pad"><div class="empty"><span class="ic">📅</span>${t('noSchoolToday')}</div></div>`;
-  const row=info.tt[info.dow], pm=info.pm;
+  const info=ttNowInfo(s), q=info.q, days=DB.lang==='ar'?AR_DAYS:EN_DAYS, pm=info.pm;
+  const head=`<div class="tt-dayhead"><h2>${days[info.dow]} <span class="num" style="font-weight:700;color:var(--ink-2)">${D(q.date)}</span> <span class="tt-today-badge">${t('todayPill')}</span></h2>`;
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §3; owner: "never an almost empty card"): on a day with no school, the next school day's lessons under its own date. Was: «لا دوام اليوم», alone in a card across the page, now only where no school day is left */
+  const next=info.school?null:Q.studentAhead(s,q.now,q.date).list[0], date=info.school?q.date:next&&next.date;
+  if(!date) return `${head}</div><div class="card card-pad"><div class="empty"><span class="ic">📅</span>${t('noSchoolToday')}</div></div>`;
+  const dow=kitWeekday(date), row=info.tt[dow];
   const upcoming=row.reduce((n,_,p)=>n+(pm[p][0]>q.now?1:0),0);
   let rows='';
   for(let p=0;p<row.length;p++){
-    const L=Q.lesson(s,info.dow,p), sub=Q.sub(L.subjectId);
-    const isPast=L.end<=q.now, isNow=info.cur===p;
+    const L=Q.lesson(s,dow,p,date), sub=Q.sub(L.subjectId);
+    const isPast=info.school&&L.end<=q.now, isNow=info.cur===p;
     // 2026-10-22 session D part D3 (DECISIONS-D3 §2): a covered row adds div.tl-meta.tt-for «بدلاً من <absent teacher>» (ttFor) under .tl-meta
     // 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): .tl-rng through clockRange («١١:١٠ ص – ١٢:٠٠ م»). Was: rangeBi(fmtMin(L.start),fmtMin(L.end))
     rows+=`<div class="tl-row ${isPast?'past':''} ${isNow?'now':''} ${(L.substitute||L.pending)?'has-sub':''}" style="--c:${sub.color}">
@@ -8931,10 +9055,10 @@ function ttDayView(s){
       </div></div>`;
     if(p<row.length-1){ const g=pm[p+1][0]-pm[p][1]; if(g>0) rows+=`<div class="tl-gap"><span>☕ ${esc(breakName())} ${countNoun(g,'minute',true)}</span></div>`; } // 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-9. Was: ${N(g)} ${t('breakMinutes')}
   }
-  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-7, the chip as a label «الحصص القادمة: ‹n›». Was: «‹n› حصص قادمة». */
-  return `${head}<span class="tt-count num">${t('upcomingClasses')}: ${N(upcoming)}</span></div>
+  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-7, the chip as a label «الحصص الباقية اليوم: ‹n›» (CL-D47). Was: «‹n› حصص قادمة». */
+  return `${head}${info.school?`<span class="tt-count num">${t('upcomingClasses')}: ${N(upcoming)}</span>`:''}</div>
     ${ttNowStrip(s,q)}
-    <div class="tl">${rows}</div>
+    ${info.school?'':`<div class="tt-dayhead"><h2>${dayNear(date)}</h2></div>`}<div class="tl">${rows}</div>
     <button class="tt-weekbtn" onclick="DB.ui.ttView='week';render()">${t('viewFullWeek')} ${chevronInline()}</button>`;
 }
 /* WEEK view — proportional-duration timeline grid with the now-line on today */
@@ -8960,7 +9084,7 @@ function ttWeekView(s){
       const sub=Q.sub(L.subjectId);
       const top=(L.start-T0)*PX, h=(L.end-L.start)*PX, isNow=isToday&&info.cur===p;
       blocks+=`<div class="wk-block ${isNow?'now':''} ${(L.substitute||L.pending)?'has-sub':''}" style="--c:${sub.color};top:${top}px;height:${h}px">
-        <b class="wk-sub subj-ink subj-ink-t">${esc(subjectName(sub))}</b><span class="wk-rng num" dir="ltr">${clockRange(L.start,L.end,'–')}</span><span class="wk-tch${L.substitute?' wk-tch-sub':''}">${ttWho(L,d)}</span><span class="wk-room">${esc(L.room)}</span></div>`;
+        <b class="wk-sub subj-ink subj-ink-t">${esc(subjectName(sub))}</b><span class="wk-rng num" dir="ltr">${clockRange(L.start,L.end,'–')}</span><span class="wk-tch${L.substitute?' wk-tch-sub':''}">${ttWho(L)}</span><span class="wk-room">${esc(L.room)}</span></div>`;
       // 2026-10-22 session D part D3 (DECISIONS-D3 §2): the block keeps the name + the marker; no «بدلاً من» line (an 85-px block is full)
     }
     /* now-line: across today's column only, above every block (z-index), centred on the time; its pill is in the
@@ -9050,8 +9174,8 @@ function actCard(a,sId){
     </div>
     <div class="act-meta">
       <span>${icon('student',{size:13})} ${esc(personName(Q.tch(a.supervisorId)))}</span>
-      <span>${icon('building',{size:13})} ${esc(loc)}</span>
-      <span>${icon('calendar',{size:13})} ${actScheduleLine(a)}</span>
+      <span>${icon('mapPin',{size:13})} ${esc(loc)}</span>
+      <span>${icon('clock',{size:13})} <b>${actScheduleLine(a)}</b></span>${/* 2026-12-26 CLEAR (CL-D47): the place has the pin, the hours the clock and bold ink. Was: a building, a calendar, grey */''}
     </div>
     ${actFillRow(a)}
     <div class="act-foot"><span class="act-seats">${actSeatsText(seats)}</span>${action}</div>
@@ -9072,7 +9196,7 @@ function stuActivities(s){
 }
 function stuActivity(s){
   const a=Q.activity(DB.ui.openActivity);
-  if(!a)return `${detNav('activities')}${emptyState()}`;
+  if(!a)return `${detNav()}${emptyState()}`;
   const enrolled=a.enrolled, seats=Q.activitySeatsLeft(a.id);
   const closed=!enrolled && kitClubOpen(SAMPLE,a.id,s.id); // session F part F5: the card's state here too — Back after another student's session never reaches an enabled «تسجيل»
   const name=DB.lang==='ar'?a.name:(a.en||a.name);
@@ -9085,16 +9209,13 @@ function stuActivity(s){
   // page's side (ownAt, .tw-own: a block). Was: <b style="display:block"> with no dir
   const taskRow=tk=>{
     const ts=Q.taskStatus(tk,s.id);
-    return `<div class="task" style="--c:var(--brand)">
-      <span class="lead-bar"></span><span style="flex:1;min-width:0"><b style="display:block" class="tw-own"${ownAt(tk.title)}>${esc(tk.title)}</b>
-      <span class="small muted">${t('due')} <span class="num">${D(tk.due)}</span></span></span>
-      ${taskPill(ts,{upcoming:true,late:'actTaskPassed'})}</div>`;
+    /* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6): the shared row, the leaf of the due day and its word; how near it is only while it is ahead. Was: «موعد التسليم ١٢ يونيو ٢٠٢٦» in grey under the title */
+    return rowItem({cls:'task',day:tk.due,t:ownSp(tk.title),facts:[ts.state==='upcoming'?nearFact(tk.due):tk.due.slice(0,4)!==TODAY.slice(0,4)?rowFact('day',dueOn(tk.due)):'',taskPill(ts,{late:'actTaskPassed'})]}); // 2026-12-26 CLEAR (CL-D47): a past day stands once, on the leaf, and «انتهى موعده» says what it is. Was: «موعده ‹the same day›» beside it
   };
   /* 2026-12-25 LAST (DECISIONS-LAST §3 EV-3; owner, A3, 9): the events of a club he is in, from today on: the title, the day, when and where to meet, in the club tasks' own row. A club he is not
      in shows none (Q.myEvents holds none), and a club with none has no such part. Was: no event on this page */
   const evs=enrolled?Q.myEvents(s.id).filter(v=>v.activityId===a.id&&v.date>=TODAY):[];
-  const evRow=v=>`<div class="task" style="--c:var(--brand)" data-event="${v.id}"><span class="lead-bar"></span><span style="flex:1;min-width:0"><b style="display:block" class="tw-own"${ownAt(bi(v.title))}>${esc(bi(v.title))}</b>
-      <span class="small muted" style="display:block">${esc(D(v.date,true))}</span><span class="small muted" style="display:block">${esc(evMeetText(v))}</span></span></div>`;
+  const evRow=v=>rowItem({cls:'task',at:` data-event="${v.id}"`,day:v.date,t:ownSp(bi(v.title)),facts:[rowFact('time',t('evMeetAt').replace('{t}',()=>clockText(v.meetMin))),rowFact('place',esc(bi(v.meetPlace))),nearPlain(v.date)]}); // 2026-12-26 CLEAR (DECISIONS-CLEAR §1, CL-D47): the shared row: the hour in bold, the place with the pin, how near it is, in the order of the guardian's portal. Was: «اللقاء ٨:٣٠ ص، البوابة الرئيسية», one grey fact
   // cap + clash are live-derived (no flags). Cap dominates; otherwise show a clash note when this activity
   // would overlap an already-enrolled one. Both are honest, surfaced before the sign-up action.
   const atCap=!enrolled && Q.myActivities(s.id).length>=MAX_ACTIVITIES;
@@ -9115,7 +9236,7 @@ function stuActivity(s){
   // name as shown (personName), in <bdi> inside the sentence in English; the Arabic line is unchanged (review F1). Was:
   // a.supervisor, the kit's Arabic copy, bare.
   return `
-  ${detNav('activities',[{label:t('activities'),view:'activities'},{label:name}])}
+  ${detNav([{label:t('activities'),view:'activities'},{label:name}])}
   <div class="card detail act-detail" style="margin-top:.8rem">
     <div class="detail-head">
       <span class="avatar act-avatar">${icon('party',{size:22})}</span>
@@ -9128,14 +9249,14 @@ function stuActivity(s){
       <div class="act-about-sec"><h4>${icon('award',{size:16})} ${t('actBenefits')}</h4><p>${esc(benefits)}</p></div>
     </div>
     <div class="detail-meta">
-      <span>${icon('building',{size:14})} ${t('actLocation')}: <b>${esc(loc)}</b></span>
-      <span>${icon('calendar',{size:14})} ${t('actSchedule')}: <b>${actScheduleLine(a)}</b></span>
+      <span>${icon('mapPin',{size:14})} ${t('actLocation')}: <b>${esc(loc)}</b></span>
+      <span>${icon('clock',{size:14})} ${t('actSchedule')}: <b>${actScheduleLine(a)}</b></span>${/* 2026-12-26 CLEAR (CL-D47): the pin and the clock, as on the card. Was: a building and a calendar */''}
       <span>${icon('student',{size:14})} <b>${actSeatsText(seats)}</b></span>
     </div>
     <div class="act-fill-wrap">${actFillRow(a)}</div>
-    ${evs.length?`<div class="sec"><h4>${icon('calendar',{size:16})} ${t('actUpcomingEvents')}</h4><div class="task-group">${evs.map(evRow).join('')}</div></div>`:''}
+    ${evs.length?`<div class="sec"><h4>${icon('calendar',{size:16})} ${t('actUpcomingEvents')}</h4><div class="task-group task-pairs">${evs.map(evRow).join('')}</div></div>`:''}
     <div class="sec"><h4>${icon('clipboard',{size:16})} ${t('actTasks')}</h4>
-      ${a.tasks&&a.tasks.length?`<div class="task-group">${a.tasks.slice().sort((x,y)=>x.due<y.due?-1:1).map(taskRow).join('')}</div>`:`<div class="muted small">${t('actNoTasks')}</div>`}
+      ${a.tasks&&a.tasks.length?`<div class="task-group task-pairs">${a.tasks.slice().sort((x,y)=>x.due<y.due?-1:1).map(taskRow).join('')}</div>`:`<div class="muted small">${t('actNoTasks')}</div>`}
     </div>
     ${clash?actConflictNote(clash):''}
     <div class="act-detail-foot">${actionBtn}</div>
@@ -9154,12 +9275,15 @@ function stuAssignments(s){
   // page's side (ownAt, .tw-own: a block). Was: <b style="display:block"> with no dir
   // 2026-12-14 PO2 (DECISIONS-PO2 §5, ST-5 and ST-6, PO2-D10; owner Q298 (a)): both joins beside the due word take «،» in Arabic on
   // every row (the slot can hold a date), «الرياضيات، ١٦ يونيو، الدرجة ١٠»; English unchanged. Was: « · » in both
-  const row=({a,ts})=>{const sub=Q.sub(a.subjectId);return `<button class="task" style="--c:${sub.color}" data-id="${a.id}" onclick="openAssignment('${a.id}')">
-    <span class="lead-bar subj-mark"></span><span style="flex:1;min-width:0"><b style="display:block" class="tw-own"${ownAt(a.title)}>${esc(a.title)}</b>
-    <span class="small muted">${esc(subjectName(sub))}${DB.lang==='ar'?'، ':' · '}${dueWordHtml(a.due)}${DB.lang==='ar'?'، ':' · '}${t('score')} <span class="num">${N(Q.taskMark(a,s.id).max)}</span></span></span>
-    ${taskPill(ts,{soon:true})}</button>`;};
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6; owner: "a date without a word"): the shared row (rowItem): the leaf of the due day, the work's title, then how near it is (or how long past) in bold, or «موعده …» for a work that is done, the subject with its
+     colour, and what the mark is out of; the status word at the end as before; a marked work has its mark at the end, in large figures, and the word among the facts. Was: the title, and «الرياضيات، ١١ يونيو، الدرجة ١٠» in grey under it, across the whole bar */
+  /* 2026-12-26 CLEAR (CL-D47): a work that is done has its icon and «كان موعده الإثنين ٤ مايو» once: the leaf is for a work still to hand in. Was: the leaf, and «موعده» with the same day beside it */
+  const row=({a,ts})=>{ const sub=Q.sub(a.subjectId), n=x=>`<span class="num">${x}</span>`, late=ts.state==='late', open=late||ts.state==='upcoming', done=ts.state==='graded'&&ts.max!=null;
+    return rowItem({tag:'button',cls:'task',at:` style="--c:${sub.color}" data-id="${a.id}" onclick="openAssignment('${a.id}')"`,...(open?{day:a.due}:{ic:done?'percent':'clipboard'}),t:ownSp(a.title),
+      facts:[open?nearFact(a.due,late):n(dueOn(a.due)),`<span class="rw-i">${subDot(sub)}<span>${esc(subjectName(sub))}</span></span>`,done?taskPill(ts,{mark:false}):n(t('totalMarks').replace('{n}',N(Q.taskMark(a,s.id).max)))],
+      end:done?rowMark(t('yourMark'),`<span class="ts-mark">${N(ts.grade)}/${N(ts.max)}</span>`):taskPill(ts,{soon:true})}); };
   return `<div class="page-head"><h1>${t('assignments')}</h1><p>${esc(clsLabel(Q.cls(s.classId).name))}</p></div>
-    ${groups.map(([g,ic,lbl])=>by[g]&&by[g].length?`<div class="task-group" data-group="${g}"><div class="tg-h">${ic} ${t(lbl)} <span class="cnt num">${N(by[g].length)}</span></div>${by[g].map(row).join('')}</div>`:'').join('')||emptyState()}`;
+    ${groups.map(([g,ic,lbl])=>by[g]&&by[g].length?`<div class="task-group task-pairs" data-group="${g}"><div class="tg-h">${ic} ${t(lbl)} <span class="cnt num">${N(by[g].length)}</span></div>${by[g].map(row).join('')}</div>`:'').join('')||emptyState()}`;
 }
 
 function subjectTrend(s,subjectId){
@@ -9211,8 +9335,8 @@ function stuGrades(s){
      2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §A.3 R3; owner Q300 (a)): the name joins the figure and the band word with «،» in
      Arabic, « · » in English ("Current average: 63.80% · Good"). Was: « — » in both */
   return `<div class="page-head"><div><h1>🏆 ${t('grades')}</h1><p class="muted">${esc(tx(DB.currentTerm))} · ${passMarkLabel()}</p></div></div>
-    <div class="grid g2" style="margin-bottom:1.4rem">
-      <div class="card card-pad" style="display:flex;gap:1.2rem;align-items:center">
+    <div class="grid g2 gr-top" style="margin-bottom:1.4rem">
+      <div class="card card-pad gr-avg">
         ${donut(avg,'var(--brand)',{dec:true,label:avg!=null?`${t('avgScore')}: ${pct2(avg)}${DB.lang==='ar'?'، ':' · '}${Q.gradeWord(kitGrade(avg))}`:`${t('avgScore')}: ${t('pNotRecorded')}`})}
         <div><div class="muted small" aria-hidden="true">${t('avgScore')}</div><div class="dis" aria-hidden="true" style="font-size:1.7rem;font-weight:800">${avg!=null?pct2(avg):t('pNotRecorded')}</div>
         ${/* §grades: was a hardcoded avg>=70 «فوق حدّ الإتقان / واصل الاجتهاد». Now the band word
@@ -9221,7 +9345,7 @@ function stuGrades(s){
         ${Q.stuFullyMarked(s)?'':`<div class="small muted grade-cov">${icon('info',{size:13})} ${t('pCoverageNote')}</div>`}</div>
       </div>
       <div class="card card-pad"><h4 style="margin-bottom:.5rem">📈 ${t('gradeTrend')}</h4>
-        ${showTrend?`<div style="color:var(--brand)">${lineChartSVG(trend,series.map(p=>chartDay(p.date)),{ref:{v:passMark(),label:t('passMark')}})}</div>`:`<div class="empty" style="padding:1rem">${t('noData')}</div>`}</div>
+        ${showTrend?`<div style="color:var(--brand)">${lineChartSVG(trend,series.map(p=>chartDay(p.date)),{wide:true,ref:{v:passMark(),label:t('passMark')}})}</div>`:`<div class="empty" style="padding:1rem">${t('noData')}</div>`}</div>
     </div>
     <div class="subj-grid">${cards}</div>`;
 }
@@ -9264,27 +9388,25 @@ function stuGradeSubject(s){
      ${esc(c.text)} beside the icon
      2026-12-14 PO2 (DECISIONS-PO2 §5, ST-4, PO2-D10; owner Q298 (a)): the due date and the status pill join with «،» in Arabic (plain
      text beside the year, not an own-element divider), English unchanged. Was: « · » in both */
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6; owner: "a date without a word"): the shared row (rowItem): a work still ahead has the leaf of its day and how near it is in bold; any other the day with its word; the status word, the teacher's note under them, and
+     the mark in large figures at the end with its percentage. Was: «١١ يونيو ٢٠٢٦، رُصدت الدرجة» in grey under the title */
+  const histRow=(o,g,max)=>rowItem({...o,cls:'assess-row',end:g!=null?`<span class="ar-grade">${rowMark(t('yourMark'),`${N(g)}/${N(max)}`)} ${Number.isFinite(100*g/max)?`<span class="chip chip-gray num" style="font-size:.7rem">${pct2(100*g/max)}</span>`:''}</span>`:`<span class="ar-grade muted small">${t('notGradedYet')}</span>`});
   const examRow=e=>{ const m=Q.stuExamMark(e.id,s.id);
-    return `<div class="assess-row" onclick="setView('exams')">
-      <div class="ar-main"><b${ownAt(e.title)}>${esc(e.title)}</b><div class="small muted"><span class="num">${D(e.date)}</span>${DB.lang==='ar'?'، ':' · '}<span class="chip chip-gray">${examTypeLbl(e.type)}</span></div></div>
-      <div class="ar-grade"><span class="dis num" style="font-size:1.15rem;font-weight:800">${N(m)}</span><span class="muted num">/${N(e.max)}</span>
-        <div>${Number.isFinite(100*m/e.max)?`<span class="chip chip-gray num" style="font-size:.7rem">${pct2(100*m/e.max)}</span>`:''}</div></div>
-    </div>`; };
-  const rows=allA.map(a=>({d:a.due,a})).concat(exams.map(e=>({d:e.date,e}))).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0).map(({a,e})=>{
+    return histRow({at:` onclick="setView('exams')"`,ic:'percent',t:ownSp(e.title),facts:[`<span class="num">${t('exHeld').replace('{d}',dayText(e.date))}</span>`,rowFact('penLine',examTypeLbl(e.type))]},m,e.max); };
+  /* 2026-12-26 CLEAR (CL-D47; owner: "What is required comes first, then by date"): the works that are late or still to come first, the nearest first, then the rest, the newest first. Was: all from the oldest, so what is asked stood at the foot */
+  const ask=x=>x.a&&['late','upcoming'].includes(Q.taskStatus(x.a,s.id).state)?1:0;
+  const rows=allA.map(a=>({d:a.due,a})).concat(exams.map(e=>({d:e.date,e}))).map(x=>({...x,k:ask(x)})).sort((x,y)=>y.k-x.k||(x.d===y.d?0:(x.d<y.d)===!!x.k?-1:1)).map(({a,e})=>{
     if(e) return examRow(e);
-    const tm=Q.taskMark(a,s.id), g=tm.g, pp=g!=null?100*g/tm.max:null;
+    const tm=Q.taskMark(a,s.id), g=tm.g;
     const c=(DB.subComments[a.id+'|'+s.id]||[])[0];
     const ts=Q.taskStatus(a,s.id); // pass 2: the status WORD from Q.taskStatus — words only, same layout
-    return `<div class="assess-row" onclick="openAssignment('${a.id}')">
-      <div class="ar-main"><b${ownAt(a.title)}>${esc(a.title)}</b><div class="small muted"><span class="num">${D(a.due)}</span>${DB.lang==='ar'?'، ':' · '}${taskPill(ts,{upcoming:true,mark:false})}</div>
-        ${c?`<div class="small" style="margin-top:.25rem">${icon('message',{size:13})} ${ownSp(c.text)}</div>`:''}</div>
-      <div class="ar-grade">${g!=null?`<span class="dis num" style="font-size:1.15rem;font-weight:800">${N(g)}</span><span class="muted num">/${N(tm.max)}</span>
-        <div>${pp!=null?`<span class="chip chip-gray num" style="font-size:.7rem">${pct2(pp)}</span>`:''}</div>`:`<span class="muted small">${t('notGradedYet')}</span>`}</div>
-    </div>`;
+    const ahead=ts.state==='upcoming', late=ts.state==='late';
+    return histRow({at:` onclick="openAssignment('${a.id}')"`,...(ahead||late?{day:a.due}:{ic:g!=null?'percent':'clipboard'}),t:ownSp(a.title),
+      facts:[ahead||late?nearFact(a.due,late):`<span class="num">${dueOn(a.due)}</span>`,taskPill(ts,{mark:false})],n:c?`${icon('message',{size:13})} ${ownSp(c.text)}`:''},g,tm.max);
   }).join('');
   // 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 student, Grades): «معلّم المادة: <name>» takes the name as shown (personName), in
   // <bdi> inside the sentence in English («—» guard kept); the Arabic line is unchanged (review F1). Was: the Arabic name, bare.
-  return `${detNav('grades',[{label:t('grades'),view:'grades'},{label:subjectName(sub)}])}
+  return `${detNav([{label:t('grades'),view:'grades'},{label:subjectName(sub)}])}
     <div class="card detail" style="margin-top:.8rem;--c:${sub.color}">
       <div class="detail-head subj-edge" style="--c:${sub.color}">
         <span class="avatar" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface));width:50px;height:50px;font-size:1.4rem">${sub.icon}</span>
@@ -9314,25 +9436,17 @@ function stuExams(s){
   const sample=`<span class="act-sample-chip">${t('sampleChip')}</span>`;
   /* 2026-12-14 PO2 (DECISIONS-PO2 §3, sites S-g1 and S-g2; owner Q269 (a), Q294 (a)): an exam's title keeps its own direction (E1,
      ownAt: inline); the unit's title after the subject in its own span (E2, ownSp). Was: <b> with no dir; ${esc(u)} */
-  const left=e=>{ const sub=Q.sub(e.subjectId), u=unitTitle(e);
-    return `<span class="exr-ic" style="--c:${sub.color}">${sub.icon}</span>
-      <div class="exr-t"><b${ownAt(e.title)}>${esc(e.title)}</b>
-        <div class="small muted">${esc(subjectName(sub))}${u?`${midDot()}${ownSp(u)}`:''}</div></div>
-      <span class="chip chip-gray">${examTypeLbl(e.type)}</span>`; };
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6; owner: "a date without a word"): the shared row (rowItem): an exam that is coming has the leaf of its day and how near it is in bold; one that was held the day it was held, and the mark in large figures at the end;
+     then the subject (its emoji before its name), the unit, the kind, and for one that is coming its length and what it is out of. Was: the subject's emoji in a tile, «١٥ يونيو ٢٠٢٦» alone at the row's far end, and the length and «الدرجة: ١٠» in grey under it */
+  const subj=e=>{ const sub=Q.sub(e.subjectId); return `<span class="rw-i"><span aria-hidden="true">${sub.icon}</span><span>${esc(subjectName(sub))}</span></span>`; }, kind=e=>rowFact('penLine',examTypeLbl(e.type)), unit=e=>ownSp(unitTitle(e));
   /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): ST-8, the duration through countNoun(…,'minute') (a 5-minute exam would read «٥ دقائق»). Was: ${N(e.duration)} ${t('examMinutes')}. */
-  const exRow=e=>`<div class="exr">${left(e)}
-      <div class="exr-d">
-        <div class="num" style="font-weight:800">${D(e.date)}</div>
-        <div class="tiny muted num">${t('examDuration')}: ${countNoun(e.duration,'minute')}${midDot()}${t('score')}: ${N(e.max)}</div>
-      </div></div>`;
+  const exRow=e=>rowItem({cls:'exr',day:e.date,t:ownSp(e.title),facts:[nearFact(e.date),subj(e),kind(e),
+    rowFact('clock',`${t('examDuration')}: <span class="num">${countNoun(e.duration,'minute')}</span>`),`<span class="num">${t('totalMarks').replace('{n}',N(e.max))}</span>`],n:unit(e)});
   /* a held exam with no mark yet (e5) reads «بانتظار الرصد» — the tasks' own word and neutral pill (Q.taskStatus
      'awaiting', session C part C2a), never «—/١٠» */
   const resRow=e=>{ const m=Q.stuExamMark(e.id,s.id);
-    return `<div class="exr">${left(e)}
-      <div class="exr-d">
-        ${m!=null?`<div class="dis num" style="font-weight:800;font-size:1.15rem">${N(m)}<span class="muted" style="font-size:.8rem">/${N(e.max)}</span></div>`:`<div>${taskPill({state:'awaiting'})}</div>`}
-        <div class="tiny muted num">${D(e.date)}</div>
-      </div></div>`; };
+    return rowItem({cls:'exr',ic:'percent',t:ownSp(e.title),facts:[subj(e),kind(e),`<span class="num">${t('exHeld').replace('{d}',dayText(e.date))}</span>`,m==null?taskPill({state:'awaiting'}):''],n:unit(e),
+      end:m!=null?rowMark(t('yourMark'),`${N(m)}/${N(e.max)}`):''}); }; // 2026-12-26 CLEAR: at the end a mark or nothing; «بانتظار الرصد» is one of the facts, and the title has the row
   /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §1) — the footer under the two cards: sample data, and what the connected platform does (no later delivery). */
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): the two card heads take «label: n» («الامتحانات القادمة: ٢», «نتائج الامتحانات: ٣»),
      SC1's form. Was: «‹label› — ‹n›» */
@@ -9425,8 +9539,7 @@ function stuSubject(s){
   }).join('');
   // 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 student, Subjects): «معلّم المادة: <name>» takes the name as shown (personName), in
   // <bdi> inside the sentence in English («—» guard kept); the Arabic line is unchanged (review F1). Was: the Arabic name, bare.
-  return `${breadcrumb([{label:t('subjects'),view:'subjects'},{label:subjectName(sub)}])}
-    <button class="btn btn-ghost subj-back" onclick="setView('subjects')">${backInline()} ${t('backTo')} ${t('subjects')}</button>
+  return `${detNav([{label:t('subjects'),view:'subjects'},{label:subjectName(sub)}])}
     <div class="card detail" style="margin-top:.8rem;--c:${sub.color}">
       <div class="detail-head subj-edge" style="--c:${sub.color}">
         <span class="avatar subj-ink" style="background:color-mix(in srgb,${sub.color} 14%,var(--surface));color:${sub.color};width:50px;height:50px">${icon('book',{size:24})}</span>
@@ -9542,7 +9655,7 @@ function stuAttendance(s){
               <div class="att-metric"><span class="att-metric-l">${icon('calendar',{size:16})} ${t('daysOfTerm')}</span><span class="att-metric-v num">${N(termDays)}</span></div>
               <div class="att-metric"><span class="att-metric-l">${icon('flame',{size:16})} ${t('currentStreak')}</span><span class="att-metric-v"><span class="num">${N(streak)}</span>&nbsp;${t('streakDays')}</span></div>
               <div class="att-metric"><span class="att-metric-l">${icon('trend',{size:16})} ${t('termTrend')}</span><span class="att-metric-v ${trendCls}">${trendIcon} ${trendTxt}</span></div>
-              <div class="att-metric"><span class="att-metric-l">${icon('clock',{size:16})} ${t('lastAbsence')}</span><span class="att-metric-v">${lastAbs?D(lastAbs):t('noAbsence')}</span></div>
+              <div class="att-metric"><span class="att-metric-l">${icon('clock',{size:16})} ${t('lastAbsence')}</span><span class="att-metric-v">${lastAbs?dayText(lastAbs):t('noAbsence')}</span></div>
             </div>
           </div>
         </div>
@@ -9567,10 +9680,14 @@ function stuProfile(s){
   // 2026-11-21 ST (DECISIONS-ST §1, stage 3; Q31) — the profile avatar takes avStyle(s.id): the fill, plus the dark ink where it reads
   // better (avInk). Was: style="background:${avColor(s.id)};…".
   return `<div class="page-head"><h1>${t('profile')}</h1></div>
-    <div class="card card-pad" style="display:flex;align-items:center;gap:1.1rem;margin-bottom:1.3rem">
+    <div class="grid pf-top">
+    <div class="card card-pad" style="display:flex;align-items:center;gap:1.1rem">
       <span class="avatar" style="${avStyle(s.id)};width:64px;height:64px;font-size:1.4rem;border-radius:18px">${esc(initials(personName(s)))}</span>
       <div><h2>${esc(personName(s))}</h2><div class="muted">${esc(clsLabel(cls.name))} · ${esc(tx(cls.stage))}</div>
       <div class="small faint">${accountEmail(s,'student')}</div></div>
+    </div>
+      ${statCard(icon('percent',{size:20}),'var(--brand-soft)','var(--brand)',avg!=null?pct2(avg):t('pNotRecorded'),t('avgScore'),avg!=null?`<span class="chip chip-gray">${Q.gradeWord(kitGrade(avg))}</span>`:'')}
+      ${statCard(icon('calendar',{size:20}),'var(--green-soft)','var(--green)',pct(att.rate),t('attRate'))}
     </div>
     <div class="card card-pad" style="margin-bottom:1.3rem">
       <h4 style="margin-bottom:1rem">📊 ${t('progressTracker')}</h4>
@@ -9580,10 +9697,6 @@ function stuProfile(s){
         ${statCard(icon('clock',{size:20}),'var(--amber-soft)','var(--amber)',N(pending),t('pendingA'))}
         ${statCard(icon('calendar',{size:20}),'var(--brand-soft)','var(--brand)',N(upcoming),t('upcomingD'))}
       </div>
-    </div>
-    <div class="grid g2">
-      ${statCard(icon('percent',{size:20}),'var(--brand-soft)','var(--brand)',avg!=null?pct2(avg):t('pNotRecorded'),t('avgScore'),avg!=null?`<span class="chip chip-gray">${Q.gradeWord(kitGrade(avg))}</span>`:'')}
-      ${statCard(icon('calendar',{size:20}),'var(--green-soft)','var(--green)',pct(att.rate),t('attRate'))}
     </div>`;
 }
 
@@ -9601,7 +9714,7 @@ function swRenderAttach(){ const inp=document.getElementById('sw_file'), box=doc
 // take dir="auto". Was: no dir
 function stuAssignment(s){
   const a=DB.assignments.find(x=>x.id===DB.ui.openAssignment);
-  if(!a||a.classId!==s.classId)return `${detNav('assignments')}${emptyState()}`;
+  if(!a||a.classId!==s.classId)return `${detNav()}${emptyState()}`;
   const sub=Q.sub(a.subjectId), cls=Q.cls(a.classId);
   const tid=(cls.subjects.find(x=>x.subjectId===a.subjectId)||{}).teacherId;
   /* BUILD 4 — every state on this page reads Q.taskStatus. An upload task shows the upload area; once its date has
@@ -9622,7 +9735,7 @@ function stuAssignment(s){
     <div class="ts-noupload">${icon('clipboard',{size:16})}<span><b>${t(TASK_KINDS[ts.kind].k)}</b> · ${t('noUploadNote')}</span></div>` : sm ? `
     <div class="subm-ok">
       <div class="row-between"><b>${t('yourSubmission')}</b><span class="st st-submitted" data-state="${sm.late?'submittedLate':'submitted'}">${sm.late?t('submittedLate'):t('tsSubmitted')}</span></div>
-      <div class="small muted" style="margin-top:.4rem">${t('submittedAt')}: <span class="num">${D(sm.at,true)}</span></div>
+      <div class="small muted" style="margin-top:.4rem">${t('submittedAt')}: <span class="num">${dayText(sm.at)}</span></div>${/* 2026-12-26 CLEAR (CL-D47): here and in the head, the year only when it is not this year. Was: D(…,true), «الخميس، ١١ يونيو ٢٠٢٦» */''}
       ${sm.file?`<div class="small" style="margin-top:.3rem">${icon('paperclip',{size:13})} ${ownSp(sm.file)}</div>`:''}
       ${sm.note?`<div class="small muted" style="margin-top:.2rem">«${ownSp(sm.note)}»</div>`:''}
       ${/* 2026-12-24 PO5 (B-7; Q452): with a mark on file one line stands in the button's place. Was: the button */''}<div style="margin-top:.7rem"${g!=null?' class="small muted"':''}>${g!=null?t('unsubmitGraded'):`<button class="btn btn-subtle btn-sm" onclick="A.unsubmit('${a.id}')">${icon('undo',{size:14})} ${t('unsubmit')}</button>`}</div>
@@ -9658,7 +9771,7 @@ function stuAssignment(s){
   // 2026-11-21 ST (DECISIONS-ST §1, stage 3; Q31) — a comment's avatar takes avStyle(c.by||'t'): the fill, plus the dark ink where it reads
   // better (avInk; the fallback 't' is the green hue, white 3.38:1 → dark 5.67). Was: style="background:${avColor(c.by||'t')};…".
   return `
-  ${detNav('assignments',[{label:t('assignments'),view:'assignments'},{label:subjectName(sub),go:`openGradeSubject('${a.subjectId}')`},{label:a.title}])}
+  ${detNav([{label:t('assignments'),view:'assignments'},{label:subjectName(sub),go:`openGradeSubject('${a.subjectId}')`},{label:a.title}])}
   <div class="card detail" style="margin-top:.8rem;--c:${sub.color}">
     <div class="detail-head subj-edge" style="--c:${sub.color}">
       <span class="avatar" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface));width:50px;height:50px;font-size:1.3rem">${sub.icon}</span>
@@ -9667,7 +9780,7 @@ function stuAssignment(s){
       <div class="ts-head">${a.sample?`<span class="act-sample-chip">${t('sampleChip')}</span>`:''}${taskPill(ts,{upcoming:true,mark:false})}</div>
     </div>
     <div class="detail-meta">
-      <span>${icon('calendar',{size:14})} ${t('due')}: <b class="num">${D(a.due,true)}</b></span>
+      <span>${icon('calendar',{size:14})} ${t('due')}: <b class="num">${dayText(a.due)}</b></span>
       <span>${icon('percent',{size:14})} ${t('score')}: <b class="num">${N(tm.max)}</b></span>
       <span>${icon('clipboard',{size:14})} ${t('progressStatus')}: <b>${esc(taskWord(ts))}</b></span>
     </div>
@@ -9677,7 +9790,7 @@ function stuAssignment(s){
     <div class="sec"><h4>${icon('clipboard',{size:16})} ${t('submissionArea')}</h4>${subArea}</div>
     <div class="sec"><h4>${icon('award',{size:16})} ${t('gradeRecorded')}</h4>${g!=null?`<div class="row-between"><span class="dis" style="font-size:1.4rem;font-weight:800">${N(g)} / ${N(tm.max)}</span><span class="chip chip-gray">${Q.gradeWord(kitGrade(100*g/tm.max))}</span></div>`:`<div class="muted small">${t('notGradedYet')}</div>`}</div>
     <div class="sec"><h4>${icon('message',{size:16})} ${t('teacherComments',kitGenderOf(SAMPLE,tid))}</h4>
-      ${comments.length?comments.map(c=>`<div class="comment"><span class="avatar" style="${avStyle(c.by||'t')};width:34px;height:34px;font-size:.75rem">${esc(initials(Q.tch(c.by)?personName(Q.tch(c.by)):(DB.lang==='ar'?'؟':'?')))}</span><div class="bubble"><div class="small tw-own"${ownAt(c.text)}>${esc(c.text)}</div><div class="tiny faint num" style="margin-top:.2rem">${D(c.date)}</div></div></div>`).join(''):`<div class="muted small">${t('noComments')}</div>`}
+      ${comments.length?comments.map(c=>`<div class="comment"><span class="avatar" style="${avStyle(c.by||'t')};width:34px;height:34px;font-size:.75rem">${esc(initials(Q.tch(c.by)?personName(Q.tch(c.by)):(DB.lang==='ar'?'؟':'?')))}</span><div class="bubble"><div class="small tw-own"${ownAt(c.text)}>${esc(c.text)}</div><div class="tiny faint num" style="margin-top:.2rem">${t('ntfCame').replace('{d}',dayText(c.date))}</div></div></div>`).join(''):`<div class="muted small">${t('noComments')}</div>`}
     </div>
   </div>`;
 }
@@ -9699,8 +9812,8 @@ function stuSearch(s){
      .tw-own: a block) keep their own direction. Was: esc(DB.ui.q); <b> and <div class="small muted"> with no dir */
   return `<div class="page-head"><h1>${t('searchHead').replace('{q}',()=>ownSp(DB.ui.q))}</h1></div>
     ${none?emptyState(t('noResults'),icon('search',{size:24})):''}
-    ${asg.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('clipboard',{size:18})} ${t('assignments')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.5rem">${asg.map(a=>{const su=Q.sub(a.subjectId);return `<button class="task" style="--c:${su.color}" onclick="openAssignment('${a.id}')"><span class="lead-bar subj-mark"></span><span style="flex:1"><b${ownAt(a.title)}>${esc(a.title)}</b><div class="small muted">${esc(subjectName(su))}</div></span>${taskPill(Q.taskStatus(a,s.id),{upcoming:true})}</button>`;}).join('')}</div></div>`:''}
-    ${exams.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('clipboard',{size:18})} ${t('exams')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.5rem">${exams.map(e=>{const su=Q.sub(e.subjectId);return `<button class="task" style="--c:${su.color}" onclick="setView('exams')"><span class="lead-bar subj-mark"></span><span style="flex:1;min-width:0"><b${ownAt(e.title)}>${esc(e.title)}</b><div class="small muted">${esc(subjectName(su))}${DB.lang==='ar'?'، ':' · '}<span class="num">${D(e.date)}</span></div></span><span class="chip chip-gray">${examTypeLbl(e.type)}</span></button>`;}).join('')}</div></div>`:''}
+    ${asg.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('clipboard',{size:18})} ${t('assignments')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.5rem">${asg.map(a=>{const su=Q.sub(a.subjectId);return `<button class="task" style="--c:${su.color}" onclick="openAssignment('${a.id}')"><span class="lead-bar subj-mark"></span><span style="flex:1"><b${ownAt(a.title)}>${esc(a.title)}</b><div class="small muted">${esc(subjectName(su))}${DB.lang==='ar'?'، ':' · '}<span class="num">${dueOn(a.due)}</span></div></span>${taskPill(Q.taskStatus(a,s.id))}</button>`;}).join('')}</div></div>`:''}${/* 2026-12-26 CLEAR (CL-D47): a work's day with its word, as an exam's under it, and the pill only for a state. Was: «غداً», «٢٢ يونيو» in the pill, and no word */''}
+    ${exams.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('clipboard',{size:18})} ${t('exams')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.5rem">${exams.map(e=>{const su=Q.sub(e.subjectId);return `<button class="task" style="--c:${su.color}" onclick="setView('exams')"><span class="lead-bar subj-mark"></span><span style="flex:1;min-width:0"><b${ownAt(e.title)}>${esc(e.title)}</b><div class="small muted">${esc(subjectName(su))}${DB.lang==='ar'?'، ':' · '}<span class="num">${t(e.date>=TODAY?'ntfDueOn':'exHeld').replace('{d}',dayText(e.date))}</span></div></span><span class="chip chip-gray">${examTypeLbl(e.type)}</span></button>`;}).join('')}</div></div>`:''}
     ${subs.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('award',{size:18})} ${t('subjects')}</h3></div><div class="card-pad" style="display:flex;gap:.5rem;flex-wrap:wrap">${subs.map(su=>`<span class="chip subj-ink subj-ink-t" style="--c:${su.color};background:color-mix(in srgb,${su.color} 14%,var(--surface));color:${su.color}">${subDot(su)} ${esc(subjectName(su))}</span>`).join('')}</div></div>`:''}
     ${clubs.length?`<div class="card" style="margin-bottom:1.1rem"><div class="card-h"><h3>${icon('party',{size:18})} ${t('activities')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.5rem">${clubs.map(a=>`<button class="task" style="--c:var(--brand)" onclick="openActivity('${a.id}')"><span class="lead-bar"></span><span style="flex:1;min-width:0"><b>${esc(DB.lang==='ar'?a.name:(a.en||a.name))}</b><div class="small muted">${esc(DB.lang==='ar'?a.category:(a.catEn||a.category))}</div></span>${a.enrolled?`<span class="act-badge">${t('actEnrolled')}</span>`:''}</button>`).join('')}</div></div>`:''}
     ${anns.length?`<div class="card"><div class="card-h"><h3>${icon('megaphone',{size:18})} ${t('announcements')}</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:.7rem">${anns.map(an=>`<div><b${ownAt(an.title)}>${esc(an.title)}</b><div class="small muted tw-own"${ownAt(an.body)}>${esc(an.body)}</div></div>`).join('')}</div></div>`:''}`;

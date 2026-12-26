@@ -111,6 +111,106 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 [data-theme="dark"] .auth-logo .mark,[data-theme="dark"] .sb-brand .mark{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .auth-logo .mark svg,.sb-brand .mark svg{display:block;width:100%;height:100%}
 /* ===== §brand tile end ===== */
+/* ===== §row: the one row, for everything that has a name, its facts and one thing to press (CLEAR; owner, 26 December 2026) =====
+   The same styles and functions in the five portals (the functions: §row functions). At the start a calendar leaf (something that has a day) or an icon tile; the first line is the largest: what it is or what is
+   asked, with its own name; under it the facts, each with a small icon, the time alone in bold ink; at the end one button that says what the press does, or a mark in large figures.
+   Colour is not the hierarchy tool: the portal's colour stands on today's leaf and on the button alone. On a phone the button stays at the row's end; a filled one goes under the text. The words keep at least 8rem: with a
+   long English button or with the words at double size, what stands at the end goes under them, whole, instead of lying on them (CL-D46). */
+.rw{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .9rem;padding:.9rem 1.1rem;min-width:0}
+.rw+.rw{border-top:1px solid var(--line-2)}
+.rw-leaf,.rw-ic{flex:none;width:3.1rem}
+.rw-leaf{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);text-align:center;line-height:1.4;--on:var(--brand)}
+.rw-leaf i{display:block;font-style:normal;font-size:.7rem;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.rw-leaf i:first-child{background:var(--gray-soft);padding:.08rem 0}
+.rw-leaf b{display:block;font-size:1.2rem;font-weight:800;line-height:1.35;color:var(--ink)}
+[data-theme="dark"] .rw-leaf{--on:color-mix(in srgb,var(--brand) 62%,#000)}
+.rw-leaf.on{border-color:var(--on)}.rw-leaf.on i:first-child{background:var(--on);color:#fff}
+.rw-ic{display:grid;place-items:center;height:3.1rem;border-radius:12px;background:var(--gray-soft);color:var(--ink-2)}
+.rw-m{flex:1 1 6.4rem;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem;justify-items:start}
+.rw-t{font-size:1rem;font-weight:800;line-height:1.6;color:var(--ink);overflow-wrap:break-word;max-width:100%;letter-spacing:inherit;margin:0}
+.rw-t .chip{vertical-align:.1em}
+.rw-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand);margin-inline-end:.45rem;vertical-align:.12em}
+.rw-f{display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.86rem;line-height:1.7;color:var(--ink-2);min-width:0;max-width:100%}
+.rw-i{display:inline-flex;align-items:flex-start;gap:.35rem;min-width:0;max-width:100%;overflow-wrap:break-word}
+.rw-i svg{flex:none;width:15px;height:15px;margin-top:.32em;color:var(--muted)}
+.rw-i.b{font-weight:800;color:var(--ink)}.rw-i.b .num{white-space:nowrap}@media(max-width:400px){.rw-i.b .num{white-space:normal}}
+.rw-n{margin:0;font-size:.82rem;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word;max-width:100%}
+.rw-t,.rw-i,.rw-n{text-wrap:pretty} /* no word or letter alone on its last line («شعبة أ») */
+.rw-e{flex:none;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-inline-start:auto}
+.rw .btn,.rw .chip,.rw .dir-tag{max-width:100%;white-space:normal}.rw .chip,.rw .dir-tag{flex-shrink:1}
+.rw-mk{display:grid;justify-items:center;line-height:1.5}.rw-mk small{font-size:.74rem;font-weight:600;color:var(--ink-2)}.rw-mk b{font-size:1.25rem;font-weight:800;color:var(--ink);white-space:nowrap}
+.rw-q .rw-t{font-weight:700;color:var(--ink-2)}
+.rw-w{display:grid;gap:1rem}
+@media(min-width:900px){.rw-w{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.rw-w>:only-child{grid-column:1/-1}}
+@media(max-width:560px){.rw-e>.btn-ghost{max-width:7.2rem}.rw{padding:.85rem .95rem;gap:.55rem .75rem}.rw-leaf,.rw-ic{align-self:flex-start}.rw:has(>.rw-e>.btn-primary)>.rw-m{flex-basis:max(8rem,100% - 3.85rem)}.rw:has(>.rw-e>.btn-primary)>.rw-e{margin-inline-start:clamp(0rem,(100% - 12rem)*999,3.85rem);flex:0 1 auto}}
+@media(max-width:860px),(pointer:coarse){.rw-e .btn,.pg-back{min-height:44px}}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* the way back: one button, one place, above the title of every page but the portal's first (D) */
+.pg-back{scroll-margin-top:5rem;display:flex;width:fit-content;max-width:100%;white-space:normal;text-align:start;align-items:center;gap:.35rem;margin-block-end:.8rem}.pg-back+nav{margin-block:-.2rem .7rem}
+@media print{.pg-back{display:none}}
+@media(max-width:760px){.shell:has(.chatx-open) .pg-back{display:none}} /* an open conversation fills a phone: its own way back stands in its head */
+/* words at double size (a phone whose browser enlarges the page, or a browser that enlarges the words alone): when the page, or a dialog, is too narrow for its words, a line wraps, a layout in columns stands in one, a table scrolls inside its
+   card, and a word breaks only when it alone is wider than its line. The measure is in the words' own size, so at the usual size no width meets it (390 px is 23rem, 320 px 18rem; a laptop's page 46rem and up). An open conversation keeps
+   its own form: only the words at its head and foot wrap, and it scrolls when they leave it no room. The layouts of one portal alone stand after this block */
+.content{container:page/inline-size}
+.modal-bg{container:page dialog/inline-size}
+.content:has(.mpick-bg,.msg-am,.msg-view,.msg-catch,.msg-scrim,.msg-mc,.msg-lift,.msg-overlay,.ai-ov){container-type:normal} /* a layer over the window: an older browser would hold it inside the measured page */
+@container page (max-width:15rem){
+  :is(.content,.modal) :not(.chatx-open,.chatx-open *,.avatar){text-wrap-mode:wrap!important;overflow-wrap:break-word!important;hyphens:auto}
+  :is(.content,.modal) :not(svg,svg *,button,.chatx-open,.chatx-open *){min-width:auto!important}
+  :is(.content,.modal) :not(svg,svg *,.chatx-open *){max-width:100%!important}
+  :is(.content,.modal) :not(.chatx-open,.chatx-open *,.modal-h,.mpick,.msg-view-fig){flex-wrap:wrap!important}
+  :is(.content,.modal) :has(>svg:first-child){flex-wrap:nowrap!important}
+  :is(.content,.modal) :is(button,a,[class*=chip],[class*=pill]){border-radius:1.1rem!important}
+  :is(.content,.modal) .rw-e{flex:0 1 auto!important;margin-inline-start:0!important}
+  :is(.content,.modal) :has(>table){overflow-x:auto!important}:is(#main,.modal) select{min-width:0!important}
+  .content :has(>*>.stat-v){display:flex!important}
+  .chatx-open :is(.chat-head,.chat-input) *{text-wrap-mode:wrap!important;overflow-wrap:break-word!important}
+  .chatx-open :is(.chat-head,.chat-input){flex-wrap:wrap!important}
+  .chatx-open{overflow-y:auto!important}.chatx-open>*{min-height:min-content!important}.chatx-open .chat-body{min-height:9rem!important}
+}
+@media(min-width:1040px){@container page (max-width:42rem){
+  .content :not(.chatx-open,.chatx-open *,.avatar){text-wrap-mode:wrap!important;overflow-wrap:break-word!important}
+  .content :not(svg,svg *,button,.chatx-open *){min-width:auto!important;max-width:100%!important}
+  .content :has(>*>.stat-v){display:flex!important;flex-wrap:wrap!important}
+  .content :has(>table){overflow-x:auto!important}
+  .chatx-open .chat-head *{text-wrap-mode:wrap!important;overflow-wrap:break-word!important}
+}
+@container dialog (max-width:50rem){
+  .modal *{text-wrap-mode:wrap!important;overflow-wrap:break-word!important}
+  .modal :not(svg,svg *,button){min-width:auto!important;max-width:100%!important}
+  .modal :is(.modal-acts,.modal-actions){flex-wrap:wrap!important}
+}}
+/* ===== §row end ===== */
+/* 2026-12-26 CLEAR (CL-D48): words at double size, this portal's own layouts (the rule for every page stands in §row) */
+.shell:has(.chatx) .content:has(.dc2){overflow-y:auto} /* the conversations scroll with their page when it is too short for them */
+@container page (max-width:15rem){
+  .content .chat{flex-wrap:nowrap!important} /* a column with a height of its own: it would wrap into a second one */
+  .content :is(.dc2,.dir-split,.dan-rows){grid-template-columns:minmax(0,1fr)!important}
+  .content :is(.dan-row,.dsch-metrics){display:flex!important}.content .dan-track{flex:1 0 100%}
+  .chatx-open :is(.dc2-thread,.cv-thread){height:auto!important;min-height:min-content!important;overflow:visible!important}
+  .content .fcal-num{overflow-wrap:normal!important}.content .fcal-grid{gap:.1rem!important}.content .fcal-cell{padding-inline:0!important}
+  .content .dmx-head{flex-wrap:nowrap!important}.content .dmx-inner{min-width:36rem!important} /* the comparison keeps one table and scrolls in its card */
+}
+@media(min-width:1040px){@container page (max-width:42rem){
+  .content .dsch-metrics{display:flex!important;flex-wrap:wrap!important}.content .card.stat{flex-wrap:wrap!important}
+  .content .dc2{flex:none!important;height:auto!important;min-height:40rem}.content .dc2-list{min-height:min-content!important}.content .dc2-feed{overflow:visible!important}
+  .content .cv-thread:not(.dc2 *){overflow-y:auto!important}.content .cv-thread:not(.dc2 *) .chat{min-height:min-content!important}.content .chatx .chat-body{min-height:12rem!important}
+  .content .dc2-thread{align-self:start!important} /* an open conversation has its own height, not the whole list's */
+}}
+/* own end */
+/* ===== §drop-down: the arrow of every drop-down (CLEAR; owner, 26 December 2026) =====
+   Our own thin arrow, the line of the other icons (chevronDown), 16 px, as far from its edge as the words are from theirs, with room kept so that the words never run under it. Its side is the page's (html's dir), never the
+   words' own: an English name in an Arabic form does not meet it, so the room is written left and right, not start and end. The drawing is in the file; its ink is --ink-2 of each theme. In the forced colours mode the browser's
+   own arrow stays. One rule for every select of the portal, those of a dialog too: no other rule draws or moves an arrow (tools/selectcheck.mjs). */
+:root{--sel-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+[data-theme="dark"]{--sel-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23CBD5E1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+@media not all and (forced-colors:active){
+  html[dir] select:not([multiple]):not([size]){appearance:none;-webkit-appearance:none;background-image:var(--sel-i);background-repeat:no-repeat;background-size:16px 16px;text-overflow:ellipsis}
+  html[dir="rtl"] select:not([multiple]):not([size]){background-position:left .8rem center;padding-left:calc(1.6rem + 16px)}
+  html[dir="ltr"] select:not([multiple]):not([size]){background-position:right .8rem center;padding-right:calc(1.6rem + 16px)}
+}
+/* ===== §drop-down end ===== */
 .auth-logo b{font-family:var(--dis);font-size:1.25rem;font-weight:800}
 .auth-logo .app-tag{font-size:.7rem;font-weight:800;color:var(--on-brand);background:var(--c,var(--brand));padding:.2rem .5rem;border-radius:999px} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (b); owner Q210 (a)): --on-brand. Was: color:#fff */
 /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), §13 DI1-D4; owner Q212 (a); the school's SC1-D4): the sign-in card sits on --bg, where
@@ -174,7 +274,8 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .sb-user .x{margin-inline-start:auto;color:var(--muted);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex-shrink:0}
 .sb-user .x:hover{background:var(--gray-soft);color:var(--ink)}
 .main{display:flex;flex-direction:column;min-width:0}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:.8rem;padding:.85rem 1.6rem;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;padding:.85rem 1.6rem;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+@media(max-width:360px){.topbar{padding-inline:1rem;column-gap:.4rem}} /* 2026-12-26 CLEAR (CL-D48): one line at 320 px, where the bar may wrap now */
 .burger{display:none;width:40px;height:40px;border-radius:10px}
 .topbar-title{flex:1;font-weight:800;font-family:var(--dis);font-size:1.05rem}
 .topbar-actions{display:flex;align-items:center;gap:.5rem;margin-inline-start:auto}
@@ -207,6 +308,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .pad{padding:1.2rem 1.3rem}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:1rem 1.3rem;border-bottom:1px solid var(--line-2)}
 .card-h h3{font-size:1rem;display:flex;align-items:center;gap:.5rem}
+.card-h:has(>.sampleband){flex-wrap:wrap}.card-h:has(>.sampleband)>:first-child{flex:1 1 7rem} /* 2026-12-26 CLEAR (CL-D46): with the words at double size «بيانات تجريبية» goes under the card's title. Was: cut at the card's edge */
 .card-h h3 .lic{color:var(--brand)}
 .chip{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
 /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 5 (c); Q247 (a); §13 DI2-D8, DI2-D28): .chip-brand removed, freed with the fallback page's chip (its
@@ -242,7 +344,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .sampleband .lic{display:none}
 
 /* ============ OVERVIEW ============ */
-.dov-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem;margin-bottom:1.6rem}
+.dov-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1.1rem;margin-bottom:1.6rem}
 .dsec-h{display:flex;align-items:center;gap:.55rem;font-size:1.14rem;font-weight:800;font-family:var(--dis);margin:1.8rem 0 .9rem}
 .dsec-h .lic{color:var(--brand)}
 .dsec-h .sampleband{margin-inline-start:auto;font-family:var(--ar)}
@@ -280,7 +382,7 @@ h2.dsec-h{letter-spacing:inherit}
 .dins-review .dins-chev{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:border-color var(--t),color var(--t),background var(--t)}
 .dins-review .dins-row:hover .dins-chev{border-color:var(--brand);color:var(--brand);background:var(--surface)}
 /* by-type cards */
-.dtype-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
+.dtype-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1rem}
 .dtype-card{background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--tc,var(--line));border-radius:var(--r);box-shadow:var(--sh-1);padding:1rem 1.1rem}
 .dtype-top{display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem}
 .dtype-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.22rem .6rem;border-radius:999px;font-size:.74rem;font-weight:800;color:var(--tk,var(--tc));background:color-mix(in srgb,var(--tc) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--tc) 28%,transparent)}
@@ -359,10 +461,6 @@ h2.dsec-h{letter-spacing:inherit}
 /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 5 (c); Q245 (a); §13 DI2-D8, DI2-D28): .dplace h3 removed, freed with the card's h3. Was:
    .dplace h3{font-size:1.15rem;color:var(--ink);margin-bottom:.4rem} */
 .dplace p{max-width:40ch;margin:0 auto .9rem}
-/* canonical back pill */
-.cvx-back{display:inline-flex;align-items:center;gap:.3rem;padding:.4rem .8rem;margin-bottom:1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:.84rem;font-weight:700;cursor:pointer;transition:background var(--t),border-color var(--t)}
-.cvx-back:hover{background:var(--surface-2);border-color:var(--brand)}
-.cvx-back .lic{width:16px;height:16px}
 /* schools directory */
 .dsch-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.3rem}
 .dsch-chips{display:flex;gap:.5rem;flex-wrap:wrap}
@@ -378,7 +476,7 @@ h2.dsec-h{letter-spacing:inherit}
    --muted was 4.45); its field rests on --field-edge. Was: color:var(--muted); border:1px solid var(--line) */
 .dsch-sort{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:700;color:var(--ink-2)}
 .dsch-sort select{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--field-edge);border-radius:10px;padding:.4rem .6rem;cursor:pointer}
-.dsch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem}
+.dsch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1.1rem}
 .dsch-card{position:relative;text-align:start;background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--tc);border-radius:14px;padding:1.1rem 1.2rem;box-shadow:var(--sh-1);cursor:pointer;transition:box-shadow var(--t),transform var(--t),border-color var(--t);font-family:inherit}
 .dsch-card:hover{box-shadow:var(--sh-2,0 8px 24px rgba(0,0,0,.1));transform:translateY(-2px)}
 .dsch-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.7rem}
@@ -394,7 +492,7 @@ h2.dsec-h{letter-spacing:inherit}
 /* 2026-12-24 PO5 (DECISIONS-PO5 §4 B-31; owner Q459 (a)): the line beside the size of the one school the sample holds students of (dDemoFew) */
 .d-few{display:block;margin:.6rem 0 0;font-size:.74rem;font-weight:400;line-height:1.5;color:var(--muted);text-align:start}
 .d-few-pop{margin:0 0 .9rem}
-.d-few-page{margin:-1rem 0 1.6rem}
+.content>.d-few{color:var(--ink-2)}.d-few-page{margin:-1rem 0 1.6rem;color:var(--ink-2)} /* 2026-12-26 CLEAR: --ink-2 on the page's --bg. Was: --muted, 4.45:1 */
 .dsch-review .dins-row{border-top:1px solid var(--line-2)}
 .dsch-review .dins-row:first-child{border-top:none}
 /* schools map — inline SVG Kuwait (self-contained) + animated HTML-overlay markers + click popup */
@@ -535,8 +633,8 @@ button.dan-row:hover{background:var(--surface-2)}
 .dcal-filter-row{margin-bottom:1.3rem}
 /* agenda + detail rows reuse .dins-row; stacked text block */
 .dcal-list{display:flex;flex-direction:column}
-.dcal-grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12rem}
-@media(max-width:380px){.dins-row:has(>.dcal-grow){flex-wrap:wrap;row-gap:.5rem}.dins-row>.dcal-grow{min-width:min-content}} /* 2026-12-24 PO5 (A-35): on the narrowest phones a chip that has no room goes under the words. Was: the words' last dot ran onto it */
+.dcal-grow{flex:1 1 8rem;min-width:min(100%,8rem);display:flex;flex-direction:column;gap:.12rem}
+.dins-row:has(>.dcal-grow){flex-wrap:wrap;row-gap:.5rem}.dcal-grow~*{margin-inline-start:auto}.dcal-grow small,.dcal-grow b{overflow-wrap:break-word} /* 2026-12-24 PO5 (A-35): a chip that has no room goes under the words. 2026-12-26 CLEAR (CL-D47): at every width, as the shared row: the words keep 8rem, what stands at the end keeps its end. Was: up to 380 px alone */
 .dcal-grow b{font-size:.92rem;color:var(--ink)}
 .dcal-grow small{color:var(--muted);font-size:.8rem}
 .dcal-grow .dcal-desc{color:var(--muted);font-size:.78rem} /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d); Q212 (a)): text never --faint; --muted on the card, 4.76:1 light, 6.92 dark (was 2.56 / 3.73). Was: color:var(--faint) */
@@ -653,7 +751,8 @@ button.dan-row:hover{background:var(--surface-2)}
 .cvx-ghead .conv-admin{width:40px;height:40px}
 .cvx-tav{flex-shrink:0;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--gray-soft);color:var(--ink-2);font-weight:700;font-size:.85rem;border:1px solid var(--line)}
 .cvx-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12rem}
-.cvx-r1{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
+.cvx-r1{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1rem .6rem}
+.cvx-r1>.cvx-name{flex:1 1 5rem} /* 2026-12-26 CLEAR (CL-D46): with the words at double size the day goes under the name. Was: one line, the name a letter wide */
 .cvx-name{color:var(--ink);font-size:.92rem;font-weight:700;min-width:0;overflow-wrap:break-word} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-35; owner Q371 (a)): a school's name wraps in the list and in a group's head (.cvx-gname). Was: one line, cut */
 .cvx-ts{font-size:.72rem;color:var(--muted);white-space:nowrap;flex-shrink:0}
 .cvx-role{font-size:.82rem;font-weight:700;color:var(--brand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -703,10 +802,12 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 /* .cvx-back was EMITTED twice (the standalone thread + the mobile pane back) but never
    defined — the rule was missed when this shell was ported from parent. Both buttons
    rendered as bare, unstyled <button>s. Ported now, at district's own 16px icon size. */
-.cvx-back{display:inline-flex;align-items:center;gap:.2rem;font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.42rem .8rem;min-height:40px;cursor:pointer;flex-shrink:0}
-.cvx-back:hover{background:var(--gray-soft);border-color:var(--gray);color:var(--ink)}
-.cvx-back:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.cvx-back .lic{width:16px;height:16px}
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): in a conversation's head on a phone alone, where the page's own way back (.pg-back) does not stand; wider, the page's stands above it. Was: at every width */
+.cvx-head .cvx-back{display:none;align-items:center;gap:.2rem;font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.42rem .8rem;min-height:40px;cursor:pointer;flex-shrink:0}
+.cvx-head .cvx-back:hover{background:var(--gray-soft);border-color:var(--gray);color:var(--ink)}
+.cvx-head .cvx-back:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.cvx-head .cvx-back .lic{width:16px;height:16px}
+@media(max-width:760px){.cvx-head .cvx-back{display:inline-flex}}
 .cvx-headmeta{display:flex;flex-direction:column;gap:.12rem;min-width:0}
 /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a), §13 DI2-D4; Q223 (a); B-35): the conversation's name is a heading (<h2>), with the <b>'s
    look kept: the body's family, 700 (the <b>'s bolder over the body's 400) and the body's letter-spacing, so neither the global h2 rule's
@@ -741,13 +842,11 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 .dc2-thread{min-width:0;min-height:0}
 .dc2-thread .cv-thread{height:100%}
 .dc2-emptywrap{align-items:center;justify-content:center;display:flex}
-.dc2-back{display:none}
 @media(max-width:760px){
   .dc2{grid-template-columns:1fr}
   .dc2-thread{display:none}
   .dc2.has-sel .dc2-list{display:none}
   .dc2.has-sel .dc2-thread{display:block}
-  .dc2-back{display:inline-flex}
   /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-23; owner Q375 (a)): with no conversation open the page scrolls as every page does, its rows under its
      head; an open conversation keeps the lock (the message area is the only thing that scrolls). A row that takes focus stops above the
      tab bar. Was: the lock for both, which left the list no height under its head at 390. Backend: none. */
@@ -760,16 +859,14 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 .dsch-head-act{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;justify-content:flex-end}
 /* التعميمات والمراسلات — issued list + composer */
 .dir-list{display:flex;flex-direction:column}
-.dir-row{display:flex;gap:.9rem;padding:1rem 1.3rem;border-top:1px solid var(--line-2)}
+.dir-row:not(.rw){display:flex;gap:.9rem;padding:1rem 1.3rem;border-top:1px solid var(--line-2)}
 .dir-list .dir-row:first-child{border-top:0}
 .dir-ic{flex-shrink:0;width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--brand-soft);color:var(--brand)}
-.dir-pending .dir-ic{background:var(--gray-soft);color:var(--muted)}
 .dir-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:.4rem}
 .dir-r1{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
 .dir-r1 b{font-size:.96rem;color:var(--ink)}
-.dir-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.dir-tags{display:flex;flex-wrap:wrap;gap:.4rem;min-width:0;max-width:100%}
 .dir-tags .chip{display:inline-flex;align-items:center;gap:.3rem}
-.dir-body{font-size:.86rem;color:var(--ink-2);line-height:1.55;margin:0}
 /* 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (d), (e); owner Q212 (a); R-15 (f)): the composer's fields rest on --field-edge (3.18:1 light, 3.36
    dark on their --surface-2; --line was 1.17), keep the page's focus ring (the brand edge stays), and their placeholders draw --muted at full
    opacity, P9's rule (4.64:1 light, 7.12 dark; the browser's grey was 4.49 / 3.96). Was: border:1.5px solid var(--line);
@@ -871,7 +968,7 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 .dsrch-res{margin-top:.6rem;display:flex;flex-direction:column;gap:.4rem}
 .dsrch-res:empty{display:none}
 /* selected pills */
-.dsrch-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.85rem}
+.dsrch-pills{display:flex;flex-wrap:wrap;gap:.75rem .5rem;margin-bottom:.85rem}
 .dsrch-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .55rem .35rem .7rem;border:1px solid color-mix(in srgb,var(--tc) 30%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--tc) 8%,var(--surface));color:var(--ink);font-size:.84rem;font-weight:700}
 .dsrch-pill-lg{padding:.45rem .7rem;font-size:.9rem}
 .dsrch-pill-x{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--tc) 16%,transparent);color:var(--ink-2);font-size:1rem;line-height:1;cursor:pointer;transition:background var(--t),color var(--t)}
@@ -1106,20 +1203,24 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
 .fe-h2{font-size:1rem;display:flex;align-items:center;gap:.5rem;letter-spacing:inherit;min-width:0;overflow-wrap:anywhere}
 .fe-grp{margin-bottom:1rem}
 .fe-part{margin-bottom:1.2rem}
+/* 2026-12-26 CLEAR (CL-D41): the official amendments, two beside each other on a wide screen. Was: each across the whole page */
+.fe-amds{display:grid;gap:1.1rem;align-items:start}.fe-amds>.fe-part{margin:0}
+@media(min-width:1000px){.fe-amds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fe-note{color:var(--ink-2);font-size:.86rem;margin:0 0 .9rem}
 .fe-log{display:flex;align-items:flex-start;gap:.45rem;color:var(--ink-2);font-size:.84rem;margin:0 0 1.2rem}
 .fe-log .lic{flex-shrink:0;margin-top:.15rem}
-.fe-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.8rem 1.2rem;margin:0}
+.fe-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12rem),1fr));gap:.8rem 1.2rem;margin:0}
 .fe-dl>div{min-width:0}
 .fe-dl dt{color:var(--ink-2);font-size:.78rem;font-weight:700;margin-bottom:.15rem}
 .fe-dl dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 /* 2026-12-23 FE stage 1, the image review: a date stays on one line (.fe-nw, D6); the first contact number begins a line of its own
    (.fe-c1, D13), so the second stands beside it. Was: none */
 .fe-nw{white-space:nowrap}
+.rw-i.b .fe-nw{white-space:normal} /* 2026-12-26 CLEAR (CL-D47): in a row's bold fact, «النقل», a school's long name breaks between its words. Was: whole, past the row's edge at 390 */
 .fe-dl>.fe-c1{grid-column-start:1}
 .fe-h3{font-size:.98rem;margin:1.3rem 0 .6rem;letter-spacing:inherit}
 .fe-h3:first-child{margin-top:0}
-.fe-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.7rem;list-style:none;padding:0;margin:0}
+.fe-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:.7rem;list-style:none;padding:0;margin:0}
 .fe-doc{border:1px dashed var(--line);border-radius:var(--r-sm);padding:.75rem .9rem;background:var(--surface-2);display:flex;flex-direction:column;gap:.25rem;min-width:0}
 .fe-doc b{font-weight:700;font-size:.9rem;overflow-wrap:anywhere}
 .fe-doc small{color:var(--ink-2);font-size:.78rem;overflow-wrap:anywhere}
@@ -1173,8 +1274,7 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
 /* FE stage 3, the powers: the look */
 /* 2026-12-24 FE stage 3 (D3-2 to D3-13, D3-26; Appendix C C-21): the district's powers, under new class names only (.fe-pw-…); colours from
    the tokens alone, so the three themes follow, and no colour says a state: a state is a word. .fe-pw-l: a quiet line; .fe-pw-own: a text
-   a person wrote, in its own direction; .fe-pw-rec: one record of a list (an assignment, a visit), its name and its state on one line, its
-   facts under them, one layout at every width; .fe-pw-way: a transfer's two schools side by side, each as wide as its name; .fe-pw-go: a transfer in the list, its step beside it, under it at 640 px and below;
+   a person wrote, in its own direction; a transfer, an assignment and a visit in a list are the one row (.rw, 2026-12-26 CLEAR); .fe-pw-way: a transfer's two schools side by side, each as wide as its name;
    .fe-pw-trail: the steps a transfer took; .fe-pw-grid: the schools' staffing cards, two in a row where they fit; .fe-pw-t: the two tables:
    a row's name is its heading, the figures' columns are the same in every card (.fe-pw-stf; .fe-pw-reg, the registration's), and a row named
    by a school becomes a block at 640 px and below (.fe-pw-stack: the school on its own line, then the three figures, each under its word,
@@ -1185,17 +1285,13 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
 .fe-pw-ses{color:var(--ink-2);font-size:.82rem;font-weight:400;white-space:nowrap}
 .fe-pw-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem .8rem}
 .fe-pw-h .fe-h2,.fe-pw-land{scroll-margin-block:5rem}
+.fe-pw-list>.rw{scroll-margin-block:5rem}
 .fe-pw-list{list-style:none;margin:0;padding:0}
-.fe-pw-rec{padding:1rem 1.3rem;border-bottom:1px solid var(--line-2)}
-.fe-pw-rec:last-child{border-bottom:0}
-.fe-pw-rec .fe-pw-h{margin-bottom:.15rem}
-.fe-pw-when{color:var(--ink-2);font-size:.84rem;font-weight:600;white-space:nowrap}
 .fe-pw-way{display:flex;flex-wrap:wrap;column-gap:2.6rem}
 .fe-pw-full{flex-basis:100%}
 .fe-pw-2{display:block;font-weight:400}
 .fe-pw-act{margin:1.2rem 0 0}
 .fe-pw-act .btn{scroll-margin-block:5rem}
-.fe-row.fe-pw-go{display:grid;grid-template-columns:minmax(0,1fr) auto auto;padding-block:.85rem;scroll-margin-block:5rem}
 .fe-pw-trail{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
 .fe-pw-trail li{position:relative;min-width:0;padding-inline-start:1.5rem}
 .fe-pw-trail li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:10px;height:10px;border-radius:50%;background:var(--brand)}
@@ -1225,9 +1321,6 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
 .fe-pw-ro{font-weight:600;line-height:1.6}
 .fe-pw-ro.none{font-weight:400;color:var(--ink-2)}
 @media(max-width:640px){
-  .fe-row.fe-pw-go{grid-template-columns:minmax(0,1fr) auto;row-gap:.45rem}
-  .fe-pw-go .chip{grid-column:1;grid-row:2;justify-self:start}
-  .fe-pw-go .fe-chev{grid-column:2;grid-row:1/span 2}
   .fe-pw-stf.fe-tbl th:first-child{width:36%}
   .fe-pw-stf.fe-tbl th:nth-child(2){width:18%}
   .fe-pw-stf.fe-tbl th:nth-child(3){width:16%}
@@ -1253,15 +1346,14 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
 /* FE stage 3, the evaluations: the look */
 /* 2026-12-24 FE stage 3 (D3-14 to D3-25; Appendix C C-21): the district's evaluations, under new class names only (.fe-cp-…); colours from the
    tokens alone, so the three themes follow, and no colour says a step or a grade: each is a word. .fe-cp-nm: a person's or a school's name,
-   whole where a line can hold it, broken inside where it is longer; .fe-cp-l: a quiet line; .fe-cp-of2: the small title over a text a person
-   wrote (.fe-cp-own, in its own direction); .fe-cp-h: a heading with its state or its button on one line; .fe-cp-rec: one record of a list, its buttons under its facts
-   (.fe-cp-do); .fe-cp-t: a school's evaluations, a table whose rows become blocks at 1150 px and below (the name, the step, then each figure
+   whole where a line can hold it, broken inside where it is longer; .fe-cp-l: a quiet line; .fe-cp-own: a text a person
+   wrote, in its own direction; .fe-cp-h: a heading with its state or its button on one line; a record of a list is the one row (.rw, 2026-12-26 CLEAR), its buttons (.fe-cp-do)
+   at its end; .fe-cp-t: a school's evaluations, a table whose rows become blocks at 1150 px and below (the name, the step, then each figure
    after its own word, .fe-cp-cap, in place of the column headings); .fe-cp-go: the buttons under a form; .fe-cp-op: the opinion's field, under
    the factors it is about; .fe-cp-no: the disagreement's field in its dialog; .fe-cp-foot: a line under the cards. Was: none */
 .fe-cp-nm{display:inline-block;max-width:100%;overflow-wrap:anywhere}
 .fe-cp-l{color:var(--ink-2);font-size:.88rem;line-height:1.7;overflow-wrap:anywhere}
 .fe-cp-2{display:block}
-.fe-cp-of2{margin-top:.45rem;color:var(--ink-2);font-size:.86rem;font-weight:700;line-height:1.6}
 .fe-cp-own+.fe-cp-l,.fe-dl+.fe-cp-l{margin-top:.6rem}
 .fe-cp-own{margin-top:.15rem;line-height:1.75;color:var(--ink);overflow-wrap:anywhere;white-space:pre-line}
 .fe-dl :is(.fe-cp-own,.fe-pw-own){font-weight:400} /* 2026-12-24 (the review, N7; the image review, D1): what a person wrote is regular text here too, a nomination's note and a transfer's reason. Was: .fe-dl dd's 600 */
@@ -1274,11 +1366,9 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
    transfer could not be moved from under it */
 @media(min-width:761px){:is([data-fe-page="feAmend"],[data-fe-page="feTransfer"],[data-fe-page="feLeaderEvals"],[data-fe-page="feReports"],[data-fe-page="feNoms"],[data-fe-page="feEval"]){padding-bottom:4rem}}
 .fe-cp-list{list-style:none;margin:0;padding:0}
-.fe-cp-rec{padding:1rem 1.3rem;border-bottom:1px solid var(--line-2)}
-.fe-cp-rec:last-child{border-bottom:0}
-.fe-cp-rec .fe-cp-h{align-items:flex-start}
 .fe-cp-do{display:flex;flex-wrap:wrap;gap:.5rem .6rem}
-.fe-cp-rec>.fe-cp-do,.pad>.fe-cp-do{margin-top:.85rem}
+.pad>.fe-cp-do{margin-top:.85rem}
+@media(min-width:1000px){[data-fe-page="feNoms"] .pad:has(>.fe-cp-do){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.2rem}[data-fe-page="feNoms"] .pad>*{grid-column:1}[data-fe-page="feNoms"] .pad>.fe-cp-do{grid-column:2;grid-row:1/span 6;align-self:center;margin:0}} /* 2026-12-26 CLEAR (CL-D47): on a wide screen «اعتماد الترشيح» stands at the card's end, beside its words. Was: under them */
 .fe-cp-t th[scope="row"]{color:var(--ink);font-size:.9rem;font-weight:700;line-height:1.6;padding-block:.7rem;border-bottom:1px solid var(--line-2);vertical-align:middle}
 .fe-cp-t tr:last-child th[scope="row"]{border-bottom:0}
 .fe-cp-t th small{font-weight:400}
@@ -2305,7 +2395,7 @@ const T = {
   feTrfFrom:{ar:'من',en:'From'},
   feTrfTo:{ar:'إلى',en:'To'},
   feTrfWhy:{ar:'سبب الطلب',en:'Reason'},
-  feTrfOf:{ar:'نقل {name}',en:'Transfer: {name}'},
+  feTrfOf:{ar:'نقل {name}',en:'Transfer: {name}'}, feTrfSee:{ar:'عرض: نقل {name}',en:'View transfer: {name}'}, dirOn:{ar:'صدر {d}',en:'Issued {d}'}, drvFrom:{ar:'بلاغ من {n}',en:'Report from {n}'}, drvCame:{ar:'وصل {d}',en:'Received {d}'}, feTrfAskedOn:{ar:'طُلب {d}',en:'Requested {d}'}, feVisOf:{ar:'زيارة فنية: {name}',en:'Technical visit: {name}'}, feVisOn:{ar:'كانت الزيارة {d}',en:'Visited {d}'},
   feTrfCard:{ar:'طلب النقل',en:'Transfer request'},
   feTrfFacts:{ar:'تفاصيل الطلب',en:'Request details'},
   feTrfTrail:{ar:'مسار النقل',en:'Transfer trail'},
@@ -2421,7 +2511,7 @@ const T = {
   feCpNomUp:{ar:'للترقية',en:'promotion'},
   feCpNomPay:{ar:'لمكافأة',en:'a bonus'},
   feCpNomDone:{ar:'تم اعتماد الترشيح في هذه الجلسة فقط؛ في المنصة المتصلة تراه المدرسة.',en:'Nomination approved in this session only; on the connected platform the school sees it.'},
-  feCpNomKind:{ar:'نوع الترشيح',en:'Kind'},
+  feOpAsk:{ar:'الرأي الفني',en:'Technical opinion'},
   feCpPromotion:{ar:'ترشيح للترقية',en:'Promotion nomination'},
   feCpBonus:{ar:'ترشيح لمكافأة',en:'Bonus nomination'},
   feCpNomNote:{ar:'ملاحظة',en:'Note'},
@@ -2458,6 +2548,8 @@ const COUNT_FORMS={
     en:{one:'{n} absence day',other:'{n} absence days'}},
   minute:{ar:{one:'دقيقة واحدة',two:'دقيقتان',twoObl:'دقيقتين',few:'{n} دقائق',many:'{n} دقيقة',other:'{n} دقيقة'},
     en:{one:'{n} min',other:'{n} min'}},
+  hour:{ar:{one:'ساعة',two:'ساعتان',twoObl:'ساعتين',few:'{n} ساعات',many:'{n} ساعة',other:'{n} ساعة'},
+    en:{one:'{n} h',other:'{n} h'}},
   ofSchools:{ar:{one:'{n} من المدارس',two:'{n} من المدارس',twoObl:'{n} من المدارس',few:'{n} من المدارس',many:'{n} من المدارس',other:'{n} من المدارس'},
     en:{one:'{n} school',other:'{n} schools'}},
 };
@@ -5153,7 +5245,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ===== §icons notice end ===== */
-const ICONS={
+const ICONS={ // 2026-12-26 CLEAR: + user (the row's facts), the drawing the other portals have
+  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   dashboard:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
   building:'<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>',
   chart:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
@@ -5234,6 +5327,44 @@ function icon(name,opts){
    of the mark draws it through this function (tools/blocks.mjs, "the app's mark"). Backend: none (presentational). */
 function brandMark(){ return '<svg viewBox="0 0 480 480" aria-hidden="true" focusable="false"><path fill="#FFFFFF" d="M92 340V245c0-24 18-44 42-45v20c-12 2-22 12-22 25v95zM143 340V200c0-24 19-43 43-45v20c-13 2-22 12-22 25V340zM294 175V155c24 2 43 21 43 45V340H316V200c0-13-9-23-22-25zM346 220V200c24 1 42 21 42 45v95H368V245c0-13-10-23-22-25zM75 362c0-5 4-8 8-8H397c4 0 8 3 8 8c0 4-4 8-8 8H83c-4 0-8-4-8-8z"/><path fill="#E3BE72" d="M195 340V155c0-25 20-45 45-45c25 0 45 20 45 45V340H265V155c0-14-11-25-25-25c-14 0-25 11-25 25V340z"/></svg>'; }
 /* ===== §brand mark end ===== */
+/* ===== §row functions: the one row of the five portals (CLEAR; owner, 26 December 2026) =====
+   Every text a caller passes is HTML already (its own esc, ownSp, bdi); a date never stands without a word that says what it is: the caller writes the word («زارك», «سُلِّم», «وصل») before dayText.
+     dayText(iso)      «الأربعاء ١٠ يونيو» / "Wed 10 Jun"; the year only when it is not this year
+     dayNear(iso)      «اليوم»; «غداً، الإثنين»; else dayText
+     dayAway(iso)      «اليوم», «غداً», «بعد يومين», «بعد ٣ أيام»; «أمس», «قبل يومين», «قبل ٣ أيام»
+     minsText(n, obl)  «٤٥ دقيقة», «ساعة و٣٥ دقيقة» / "45 min", "1 h 35 min"; obl: after «بعد» or «قبل»
+     msgWhen(iso, k, hour)  when a conversation's last message came, was sent or was written here (k: came, sent, wrote): the word and the day, today's its hour
+     rowLeaf(iso)      the calendar leaf: the weekday or «اليوم», the number, the month; spoken as dayNear
+     rowFact(k, html)  one fact with its icon: time (the one in bold ink), place, who, sub, cls, day, school; any other k is an icon's own name
+     rowMark(word, v)  a mark in large figures, with its word
+     rowItem(o)        {day or ic, t (the first line), facts: [html], n (a small last line), end (a button or a mark), isNew (the unread word: a dot and the word for a reader), id, fk, cls, at (more attributes), tag, h (a heading's tag)}
+     pgBack(to, fk)    the way back above a page's title: to = {label, go, cls (the class a page's own one had)}: «العودة إلى ‹label›»
+   Backend: none (presentational). */
+const ROW_W={today:['اليوم','Today'],tomorrow:['غداً','Tomorrow'],yesterday:['أمس','Yesterday'],after:['بعد {n}','in {n}'],before:['قبل {n}','{n} ago'],back:['العودة إلى','Back to'],came:['وصلت','Received'],sent:['أُرسلت','Sent'],wrote:['كُتبت','Written']};
+const ROW_I={time:'clock',place:'mapPin',who:'user',sub:'book',cls:'building',school:'building',day:'calendar'};
+function rowW(k){ return ROW_W[k][DB.lang==='ar'?0:1]; }
+function rowDays(iso){ return Math.round((Date.parse(iso+'T12:00:00Z')-Date.parse(TODAY+'T12:00:00Z'))/864e5); }
+function dayText(iso){ const ar=DB.lang==='ar', y=iso.slice(0,4); return `${(ar?AR_DAYS:EN_DAYS)[kitWeekday(iso)]} ${N(+iso.slice(8,10))} ${(ar?AR_MONTHS:EN_MONTHS)[+iso.slice(5,7)-1]}${y===TODAY.slice(0,4)?'':' '+N(y)}`; }
+function dayNear(iso){ const n=rowDays(iso), ar=DB.lang==='ar'; return n===0?rowW('today'):n===1?rowW('tomorrow')+(ar?'، ':', ')+(ar?AR_DAYS:EN_DAYS)[kitWeekday(iso)]:dayText(iso); }
+function dayAway(iso){ const n=rowDays(iso); return n===0?rowW('today'):n===1?rowW('tomorrow'):n===-1?rowW('yesterday'):rowW(n>0?'after':'before').replace('{n}',countNoun(Math.abs(n),'day',true)); }
+function minsText(n,obl){ const h=Math.floor(n/60), m=n%60; if(!h) return countNoun(m,'minute',obl); return countNoun(h,'hour',obl)+(m?(DB.lang==='ar'?' و':' ')+countNoun(m,'minute',obl):''); }
+function msgWhen(iso,k,hour){ const y=iso.slice(0,4); return `${rowW(k)} ${iso===TODAY?hour||rowW('today'):`${N(+iso.slice(8,10))} ${(DB.lang==='ar'?AR_MONTHS:EN_MONTHS)[+iso.slice(5,7)-1]}${y===TODAY.slice(0,4)?'':' '+N(y)}`}`; }
+function rowLeaf(iso){ const ar=DB.lang==='ar', on=iso===TODAY; return `<span class="rw-leaf${on?' on':''}" aria-hidden="true"><i>${on?rowW('today'):(ar?AR_DAYS:EN_DAYS)[kitWeekday(iso)]}</i><b>${N(+iso.slice(8,10))}</b><i>${(ar?AR_MONTHS:EN_MONTHS)[+iso.slice(5,7)-1]}</i></span><span class="vh">${dayNear(iso)}</span>`; }
+function rowFact(k,html){ return `<span class="rw-i${k==='time'?' b':''}">${icon(ROW_I[k]||k,{size:15})}<span${k==='time'?' class="num"':''}>${html}</span></span>`; }
+function rowMark(word,v){ return `<span class="rw-mk"><small>${word}</small> <b class="num">${v}</b></span>`; }
+function rowItem(o){ const g=o.tag||'div', h=o.h||'b', L=(o.facts||[]).filter(Boolean);
+  return `<${g} class="rw${o.cls?' '+o.cls:''}"${o.id?` id="${o.id}"`:''}${o.fk?` data-fk="${o.fk}"`:''}${o.at||''}>${o.day?rowLeaf(o.day):`<span class="rw-ic" aria-hidden="true">${icon(o.ic,{size:20})}</span>`}
+    <div class="rw-m"><${h} class="rw-t">${o.isNew?`<span class="rw-dot"></span><span class="vh">${o.isNew} </span>`:''}${o.t}</${h}>${L.length?`<div class="rw-f">${L.join(' ')}</div>`:''}${o.n?`<p class="rw-n">${o.n}</p>`:''}</div>${o.end?`<div class="rw-e">${o.end}</div>`:''}</${g}>`; }
+function pgBack(to,fk){ return `<button type="button" class="btn btn-ghost btn-sm${to.cls?' '+to.cls:''} pg-back no-print" data-fk="${fk||'pg:back'}" onclick="${to.go}">${backInline()} <span>${rowW('back')} ${esc(to.label)}</span></button>`; }
+/* the way back of every page but the account's first (DECISIONS-CLEAR §5). The page he came from is DB.ui.pgFrom, one of the page's items (NAV_UI), so the browser's back and forward bring each page back with its own; null: from the menu or by a way
+   back, so the first page (or the page above a detail, APP.pgUp). pgLeave: setView's, before the page changes; PG_HOW says how ('menu', 'back', or '' for a press inside a page). pgBackPut: the drawn page with the button first, above its title;
+   a page that draws its own (pgBack in it) keeps it, so never two. */
+let PG_HOW='';
+function pgLeave(v){ if(PG_HOW==='menu') DB.ui.pgFrom=null; else if(v!==DB.view) DB.ui.pgFrom=PG_HOW?null:DB.view; PG_HOW=''; }
+function pgOrigin(){ const f=DB.ui.pgFrom, v=DB.view; return f&&f!==v?f:(APP.pgUp&&APP.pgUp[v])||APP.pgFirst(); }
+function pgBackPut(body){ if(DB.view===APP.pgFirst()||body.includes(' pg-back')) return body;
+  const f=pgOrigin(), k=APP.pgAbove?APP.pgAbove():'', i=k&&body.startsWith(k)?k.length:0; return body.slice(0,i)+pgBack({label:APP.pgName(f),go:APP.pgGo(f)})+body.slice(i); }
+/* ===== §row functions end ===== */
 
 /* ---------- chrome control helpers ---------- */
 function toastLift(){ const b=document.querySelector('.btab'); document.documentElement.style.setProperty('--btab-h',(b?b.offsetHeight:0)+'px'); } // 2026-12-24 PO5 (A-3): how high the phone's menu bar stands, for the notice that comes (0 when no bar is drawn)
@@ -5335,9 +5466,9 @@ function drvActKey(p,at){ const s=DB.lang==='ar'?'، ':' · '; return (p?p.name:
    And a page change closes the map popup (DB.ui.mapSchool cleared, Q221 (a)), as it closes the account menu. Was: function setView(v){
    DB.view=v; DB.ui.sbOpen=false; DB.ui.acctMenu=false; render(); } and navTo without RENDERED_VIEW (the heading took focus only after a page
    chosen from the open drawer, drawerAfterNav; the popup's school stayed open behind a page change). Backend: none — per-device view. */
-function setView(v){ const was=RENDERED_VIEW; DB.view=v; DB.ui.sbOpen=false; DB.ui.acctMenu=false; DB.ui.mapSchool=null; render(); // §account menu: navigating closes it
+function setView(v){ const was=RENDERED_VIEW; pgLeave(v); DB.view=v; DB.ui.sbOpen=false; DB.ui.acctMenu=false; DB.ui.mapSchool=null; render(); // §account menu: navigating closes it
   if(DB.currentUser&&was!==DB.view&&!drawerAbove()) drawerArrive(); }
-function navTo(v){ pairOnce(); const d=drawerSnap(); RENDERED_VIEW=null; setView(v); window.scrollTo(0,0); drawerAfterNav(d); } // NAV-TAB clicks only — resets PAGE scroll; deep-links (openSchool/dcOpen) and back keep setView untouched
+function navTo(v,link){ pairOnce(); const d=drawerSnap(); RENDERED_VIEW=null; PG_HOW=link?'':'menu'; /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): link: a press inside a page, not the menu's */ setView(v); window.scrollTo(0,0); drawerAfterNav(d); } // NAV-TAB clicks only — resets PAGE scroll; deep-links (openSchool/dcOpen) and back keep setView untouched
 /* ===== §drawer — the menu drawer at 860px and below (2026-10-07; the same block in all five portals) ===============
    ☰ opens and closes the drawer IN PLACE: the class flips on the same <aside> and nothing is re-rendered, so the .25s
    ease-out slide plays both ways from the start side (right in Arabic, left in English) and the drawer's markup is
@@ -6098,7 +6229,7 @@ const DB={
   lang:'ar',
   currentUser:null,
   view:'overview',
-  ui:{msgMenu:null,msgMenuConfirm:false,msgEdit:null,msgEditDrop:null,msgCompose:{},msgPick:false,msgPickQ:'',msgReport:null,sbOpen:false, theme:'light', acctMenu:false, schoolId:null, schoolFilter:'all', schoolSort:'perf',
+  ui:{pgFrom:null,msgMenu:null,msgMenuConfirm:false,msgEdit:null,msgEditDrop:null,msgCompose:{},msgPick:false,msgPickQ:'',msgReport:null,sbOpen:false, theme:'light', acctMenu:false, schoolId:null, schoolFilter:'all', schoolSort:'perf',
       anMode:'subject', anSubject:null, anSchool:null, cmpSchools:['sch_amal','sch_kuwait'],
       calYM:null, calSel:null, calType:'all', convKey:null, dcType:'directive', dcScope:'all',
       /* search primitive — all session-only, reset on reload (NO persistence) */
@@ -8372,7 +8503,7 @@ function closeModal(){ pairOnce(); const m=MODAL, ask=!!(m&&m.desc); if(m&&m.fro
      view alias), and the parent's setView and navTo (the district's own stay).
    Was: none. Backend: none — per-device view (history entries are UI state on this device; nothing is sent, no Q/A seam, no clock). ===== */
 const NAV={ready:false,sid:'',n:0,pid:Math.random().toString(36).slice(2),depth:0,stack:[],cur:null,skip:null,t:0,pos:0,top:0,g:0,ask:false,base:null,deadAt:null,leaving:false,apply:false}; // the parent's NAV, and apply: navApply's own render is under way (navNote adds no entry)
-const NAV_UI=['schoolId','convKey','threadReturn',
+const NAV_UI=['pgFrom','schoolId','convKey','threadReturn',
   'schoolFilter','schoolSort','anMode','anSubject','anSchool','cmpSchools','calYM','calSel','calType','dcFilter','dcStage','dcGroup','drvFilter','dcType','dcScope',
   'feStudentId','feStuSchool','feIssue','feIssued','feTransferSel','feEvalSel','feEvalFrom','feEvalForm']; // 2026-12-24 FE stage 3 (D3-1; plans/features/STAGE-3.md §3): + the transfer open, and the evaluation open with the list it was opened from and whether its form is open (the items: navKey); what a person types never is. Was: without them // 2026-12-23 FE stage 2: + feIssue, the issue page of the open file ({kind, lang, to}: its kind is an item, navKey; the language and the school are its in-screen choices), and feIssued, the document open. // 2026-12-20 FE stage 1 (DECISIONS-FE §6; Appendix C §7.1): + the student file's student (an item: navKey) and student affairs' school filter (a view key). Was: the 18 below. The 18 screen items (plan-DI3 §1.1; Q257 (a)): the 3 items, then the 15 view keys; threadReturn {view, schoolId}, cmpSchools [ids] and calYM {y, m} are copied (navClone)
 function navClone(v){ return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v; }
@@ -8543,7 +8674,7 @@ function navInit(){ if(NAV.ready) return; NAV.ready=true;
    المدارس» (navBack('schools')), dcBack (threadReturn's page) and dcDeselect (the list). */
 function navBack(v,to){ pairOnce(); const p=NAV.depth>0?NAV.stack[NAV.depth-1]:null;
   if(DB.currentUser&&p&&navKey(p)===navKey(Object.assign(navSnap(),to,{view:v}))){ NAV.skip={depth:p.depth,key:navKey(p)}; navApply(p); try{ history.back(); }catch(e){} return; }
-  Object.assign(DB.ui,to); setView(v); }
+  Object.assign(DB.ui,to); PG_HOW='back'; setView(v); }
 /* the sign-out's reset (logout, Q232 (a)), so the next sign-in never walks the earlier trail: the notice closes; NAV_OUT — NAV_UI's 18
    items, then the layers (the palette, the map popup, the account menu, the drawer, the picker, the report sheet, the message menu and an
    open edit) and the searches and highlights (palQuery, palIndex, cmpQuery, cmpIndex, anQuery, anIndex, msgPickQ), recentSchools and the
@@ -8852,7 +8983,7 @@ function render(){
     document.title=t('appName')+' · '+t('dPortal'); return; } // 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.1; owner Q272 (a), Q302 (a)): the signed-out tab «مدارسنا · بوابة المنطقة» / "Madaresna · District Portal" (the one signed-out screen), the teacher's form. Was: line 6's title
   navNote(); // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (a); Q230 (a)): before the page is drawn, a new screen (navKey: a view, or the item it shows) becomes a history entry — the screen left as it was last drawn — and opens at the top (§nav, the school's render form). The district's one place for an entry: its openers call setView or render() alone. Was: none. Backend: none — per-device view.
   const my=menuTop(); // 2026-12-24 FE stage 3 (D3-1): the menu keeps its place. Was: none
-  $app().innerHTML=namesWhole(appShell(APP.portal())); menuPut(my);
+  $app().innerHTML=namesWhole(appShell(pgBackPut(APP.portal()))); menuPut(my);
   RENDERED_VIEW=DB.view; // 2026-12-05 DI2 stage 2 (d): the view this render drew (renderFocusKey's view check)
   draftRestore(); // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (c); Q228 (a)): the circulars draft, back into the fields drawn — the school's place, before renderFocusBack (the values move the caret). Was: none
   dSrchAria(); // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 4 (b); Q227 (a)): compare's and the analysis's fields, listboxes and status lines follow the drawn rows. Was: none
@@ -9179,7 +9310,7 @@ function districtSchoolDetail(){
   if(!s){ DB.view='schools'; return districtSchools(); }
   const sup=feSupSubject(); // 2026-12-20 FE stage 1 (DECISIONS-FE §4.1, §5.1; owner Q426 (a); Appendix C D1-6): a technical supervisor's school page holds his subject's row alone (no «الأدنى» flag, which ranks the subjects), with the line feSupLine, and no conversation button (Q431 (a)). The director's page as before. Was: none
   const c=s.typeColor;
-  const back=`<button class="cvx-back" onclick="navBack('schools')">${backInline()} ${t('schools')}</button>`; // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (b); Q255 (a)): «دليل المدارس» goes through navBack (§nav), the parent's form for every «رجوع» — back through history when the entry just below is the directory (its filter, sort and scroll as left), otherwise the directory opens as a new entry; its words and look unchanged. Was: onclick="setView('schools')" (always a new screen). Backend: none — per-device view.
+  const back=pgBack({label:t('schools'),go:`navBack('schools')`,cls:'cvx-back'}); // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (b); Q255 (a)): «دليل المدارس» goes through navBack (§nav), the parent's form for every «رجوع» — back through history when the entry just below is the directory (its filter, sort and scroll as left), otherwise the directory opens as a new entry; its words and look unchanged. Was: onclick="setView('schools')" (always a new screen). Backend: none — per-device view.
 
   const stats=`<div class="dov-stats">
     ${statCard(icon('award',{size:22}),'var(--brand-soft)','var(--brand)',pct2(s.overall)||'—',t('dPerformance'))}
@@ -9547,8 +9678,8 @@ function dcalColor(e){ return 'var(--muted)'; } /* §sweep: exam was the only re
 function eventCovers(e,iso){ return e.end ? (iso>=e.date && iso<=e.end) : iso===e.date; }
 function dcalTitle(e){ return DB.lang==='ar'?e.title:e.en; }
 function dcalDesc(e){ return DB.lang==='ar'?e.desc:e.en_desc; }
-/* span/date label: range → "start – end"; single → date. */
-function dcalWhen(e){ return e.end ? `${D(e.date)} – ${D(e.end)}` : D(e.date); }
+/* 2026-12-26 CLEAR (CL-D47): the days of an event that has an end, «من ‹اليوم› إلى ‹اليوم›», the same words in the agenda, in «التالي» and in the day's detail; the year only when it is not this year. Was: "‹date› – ‹date›" with the year, in the detail alone */
+function dcalWhen(e){ return t('feActSpan').replace('{a}',()=>dayText(e.date)).replace('{b}',()=>dayText(e.end)); }
 /* coarse countdown vs TODAY: a range currently covering TODAY = ongoing; else pRel/within-week to start. */
 /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §8.6; Q267 (a)): dcalCountday(e, mid): mid true where the countdown stands mid-line, after «·»
    in the next-event line, lowers its English first letter ("· in 2 days", "· ongoing", "· within a week", "· today"); the chip (no mid)
@@ -9595,14 +9726,13 @@ function districtCalendar(){
   }
   const head=AR_DAYS.map((_,i)=>`<div class="fcal-dow${(i===5||i===6)?' fcal-we':''}">${esc(DB.lang==='ar'?AR_DAYS[i]:EN_DAYS[i])}</div>`).join('');
   /* --- القادمة agenda: next events from TODAY (range still upcoming if its end >= TODAY), chronological --- */
-  const upcoming=events.filter(e=>(e.end||e.date)>=TODAY).slice(0,6);
+  const upcoming=events.filter(e=>(e.end||e.date)>=TODAY).slice(0,6); // 2026-12-26 CLEAR (DECISIONS-CLEAR §4): each row begins with its day's leaf. Was: the type's icon in its colour; and the exam's chip «اختبارات», the word its own row already says (here and in the day's detail)
   // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S D-4, D-5, D-6): the agenda row, the event panel's meta and the next
   // event's line join a date with «،» in Arabic. Was: ' · '
   const agenda=upcoming.length?upcoming.map(e=>{ const tp=dcalType(e.type), col=dcalColor(e);
     return `<button type="button" class="dins-row" data-fk="cal:ag:${e.id}" onclick="calGoto('${e.date}')">
-      <span class="fcal-ev-ic" style="color:${col}">${icon(tp.ic,{size:18})}</span>
-      <div class="dcal-grow"><b>${esc(dcalTitle(e))}</b><small>${esc(t(tp.lbl))}${DB.lang==='ar'?'، ':midDot()}${esc(dcalWhen(e))}</small></div>
-      ${e.type==='exam'?`<span class="chip chip-gray">${t('dcalExam')}</span>`:''}
+      ${rowLeaf(e.date)}
+      <div class="dcal-grow"><b class="rw-t">${esc(dcalTitle(e))}</b><small class="rw-f"><span class="rw-i">${icon(tp.ic,{size:15})}<span>${esc(t(tp.lbl))}</span></span>${e.end||e.date.slice(0,4)!==TODAY.slice(0,4)?` ${rowFact('day',`<span class="num">${e.end?dcalWhen(e):dayText(e.date)}</span>`)}`:''}</small></div>${/* 2026-12-26 CLEAR (CL-D47): the day in words only where there is an end («من … إلى …»), or another year, which the leaf does not say: one day is on the leaf. Was: said again */''}
       <span class="chip chip-gray fcal-cd">${esc(dcalCountday(e))}</span>
     </button>`; }).join(''):emptyState(t('dcalNoUpcoming'),icon('calendar',{size:24}));
   /* --- day detail (selected day; defaults TODAY). Empty → honest note + التالي pointer to next event --- */
@@ -9614,13 +9744,12 @@ function districtCalendar(){
       <span class="fcal-ev-ic" style="color:${col}">${icon(tp.ic,{size:18})}</span>
       <div class="dcal-grow"><b>${esc(dcalTitle(e))}</b><small>${meta}</small><small class="dcal-desc">${esc(dcalDesc(e))}</small></div>
       ${dcalScope(e)}
-      ${e.type==='exam'?`<span class="chip chip-gray">${t('dcalExam')}</span>`:''}
     </div>`; }).join('')
     :`${emptyState(t('dcalNoEvents'),icon('calendar',{size:24}))}${nextEv?`<button type="button" class="dins-row fcal-next" data-fk="cal:nextev" onclick="calGoto('${nextEv.date}')">
         <span class="fcal-next-l">${t('dcalNext')}:</span>
-        <span class="fcal-ev-ic" style="color:${dcalColor(nextEv)}">${icon(dcalType(nextEv.type).ic,{size:16})}</span>
-        <div class="dcal-grow"><b>${esc(dcalTitle(nextEv))}</b><small>${esc(dcalWhen(nextEv))}${DB.lang==='ar'?'، ':midDot()}${esc(dcalCountday(nextEv,true))}</small></div>
-      </button>`:''}`;
+        ${rowLeaf(nextEv.date)}
+        <div class="dcal-grow"><b>${esc(dcalTitle(nextEv))}</b><small>${nextEv.end||nextEv.date.slice(0,4)!==TODAY.slice(0,4)?(nextEv.end?dcalWhen(nextEv):dayText(nextEv.date))+(DB.lang==='ar'?'، ':midDot()):''}${esc(dcalCountday(nextEv,!!nextEv.end))}</small></div>
+      </button>`:''/* 2026-12-26 CLEAR (CL-D32, CL-D47): as the row above: «بعد يومين», the days only where there is an end. Was: the leaf's own day again */}`;
   const legend=DCAL_TYPES.map(x=>`<span class="fcal-leg"><span class="fcal-leg-ic">${icon(x.ic,{size:13})}</span>${t(x.lbl)}</span>`).join('');
   // 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (b); Q225 (a); B-26): the type filter says which is chosen (aria-pressed) and its group is named (dcalTypeFilter «نوع الفعالية»). Was: role="group" unnamed, no aria-pressed
   const filter=`<div class="seg dcal-seg" role="group" aria-label="${esc(t('dcalTypeFilter'))}">
@@ -9717,7 +9846,7 @@ function dcRow(cv){
   /* «أنت:» exactly when the last message is yours; the not-sent glyph sits right after it so the
      CSS ellipsis can never swallow it. A withdrawn message previews as its placeholder text. */
   const prev = (cv.lastBody||cv.lastDeleted||(cv.lastAtt&&cv.lastAtt.length)) ? `${cv.lastMine?t('dcYou')+' ':''}${cv.lastMine&&cv.lastPending&&!cv.lastDeleted?msgNotSentIcon()+' ':''}${cv.lastDeleted?esc(t('msgDeleted')):cv.lastBody?esc(cv.lastBody):msgAttPreview(cv.lastAtt)}` : esc(t('dcNoMessages'));
-  const ts = cv.lastDate ? D(cv.lastDate) : '';
+  const ts = cv.lastDate ? msgWhen(cv.lastDate,!cv.lastMine?'came':cv.lastPending?'wrote':'sent') : ''; // 2026-12-26 CLEAR (DECISIONS-CLEAR §4, CL-D32): the word that says what the day is. Was: D() alone
   /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form P, PO2-D6, sites D-a1 and D-a2 (dcFeedRow); owner Q269 (a), Q294 (a), Q317 (a)): the box in both
      languages. An own message: the prefix (with the not-sent glyph) and the body as two flex children (.pv-two), the body with its own
      direction (ownAt of the stored text), the box dir="auto" (it resolves by the prefix, the page's side) and .tw-own; any other
@@ -9747,7 +9876,7 @@ function dcFeedRow(cv){
   /* «أنت:» exactly when the last message is yours; the not-sent glyph sits right after it so the
      CSS ellipsis can never swallow it. A withdrawn message previews as its placeholder text. */
   const prev = (cv.lastBody||cv.lastDeleted||(cv.lastAtt&&cv.lastAtt.length)) ? `${cv.lastMine?t('dcYou')+' ':''}${cv.lastMine&&cv.lastPending&&!cv.lastDeleted?msgNotSentIcon()+' ':''}${cv.lastDeleted?esc(t('msgDeleted')):cv.lastBody?esc(cv.lastBody):msgAttPreview(cv.lastAtt)}` : esc(t('dcNoMessages'));
-  const ts = cv.lastDate ? D(cv.lastDate) : '';
+  const ts = cv.lastDate ? msgWhen(cv.lastDate,!cv.lastMine?'came':cv.lastPending?'wrote':'sent') : ''; // 2026-12-26 CLEAR (DECISIONS-CLEAR §4, CL-D32): the word that says what the day is. Was: D() alone
   // 2026-12-14 PO2 (DECISIONS-PO2 §3 form P, PO2-D6, site D-a2): the box as dcRow's. Was: English only, one string
   const pvHas=!!(cv.lastBody||cv.lastDeleted||(cv.lastAtt&&cv.lastAtt.length)), pvOwn=pvHas&&!cv.lastDeleted&&cv.lastBody?cv.lastBody:'', pvBody=cv.lastDeleted?esc(t('msgDeleted')):cv.lastBody?esc(cv.lastBody):msgAttPreview(cv.lastAtt);
   const pvBox=pvHas&&cv.lastMine?`<span class="cvx-prev pv-two tw-own" dir="auto"><span class="pv-you">${t('dcYou')} ${cv.lastPending&&!cv.lastDeleted?msgNotSentIcon()+' ':''}</span><span class="pv-pb"${ownAt(pvOwn)}>${pvBody}</span></span>`
@@ -9900,7 +10029,8 @@ function districtThread(){
   const cv=Q.districtConversation(DB.ui.convKey);
   if(!cv){ DB.view='communication'; return districtComm(); }
   const back=`<button class="cvx-back" onclick="dcBack()">${backInline()} ${t('dcBack')}</button>`;
-  return districtBanner()+`<div class="msg-layout cv-thread chatx chatx-open">${dcChat(cv, back)}</div>`;
+  const to=(DB.ui.threadReturn&&DB.ui.threadReturn.view)||'communication';
+  return districtBanner()+pgBack({label:APP.pgName(to),go:'dcBack()'})+`<div class="msg-layout cv-thread chatx chatx-open">${dcChat(cv, back)}</div>`;
 }
 /* a circular's scope tag(s) in its row's dir-tags: 'all' → all schools; 'type' → "<type> schools" — ONE grey chip
    (neutral, name never colour). 2026-10-23 session D part D4 (DECISIONS-D4 §7): 'list' (a circular to named schools —
@@ -9932,14 +10062,9 @@ function districtReports(){
   /* 2026-12-14 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a), Q317 (a)): the title and the text take .tw-own and their attribute (ownAt
      of the text shown) in both languages. Was: DB.lang==='ar'?'':' class="tw-own" dir="auto"' (English only) */
   const rows=list.length?list.map(d=>{ const km=kindMeta(d), dTi=DB.lang==='ar'?d.title:(d.en||d.title), dBo=DB.lang==='ar'?d.body:(d.en_body||d.body);
-    return `<div class="dir-row${d.pending?' dir-pending':''}">
-      <span class="dir-ic">${icon(km.ic,{size:18})}</span>
-      <div class="dir-main">
-        <div class="dir-r1"><b class="tw-own"${ownAt(dTi)}>${esc(dTi)}</b><span class="cvx-ts">${esc(D(d.date))}</span></div>
-        <div class="dir-tags"><span class="chip chip-gray">${t(km.lbl)}</span>${dirScope(d)}${d.pending?`<span class="chip chip-gray">${t('dcPendingBadge')}</span>`:''}</div>
-        <p class="dir-body tw-own"${ownAt(dBo)}>${esc(dBo)}</p>
-      </div>
-    </div>`;
+    /* 2026-12-26 CLEAR (DECISIONS-CLEAR §4): the one row, the day with its word («صدر الثلاثاء ٩ يونيو»). Was: a row of its own, the date alone at the end of the title's line */
+    return rowItem({cls:'dir-row',ic:km.ic,t:`<span class="tw-own"${ownAt(dTi)}>${esc(dTi)}</span>`,facts:[`<span class="dir-tags"><span class="chip chip-gray">${t(km.lbl)}</span>${dirScope(d)}${d.pending?`<span class="chip chip-gray">${t('dcPendingBadge')}</span>`:''}</span>`,rowFact('day',t('dirOn').replace('{d}',()=>`<span class="num">${dayText(d.date)}</span>`))],
+      n:`<span class="dir-body tw-own"${ownAt(dBo)}>${esc(dBo)}</span>`});
   }).join(''):emptyState(t('dcNoDirectives'),icon('megaphone',{size:24}));
   const isNotice=DB.ui.dcType==='notice';
   /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 2 (d); Q222 (a)): the composer's controls keyed, so focus stays on the one used across the
@@ -10063,7 +10188,7 @@ const midDot=()=>'<span class="mid-dot"> ·</span> '; // 2026-12-24 PO5 (DECISIO
 function drvCtx(x,hit){
   const g=x.role==='teacher'&&x.senderId?dcGenderOf(x.senderId):null;
   const c=x.senderId?(DB.districtContacts||[]).find(y=>y.id===x.senderId):null, nm=c?personName(c):rpL(x.sender);   // 2026-11-20 P11c (DECISIONS-P11c §1.2): a contact by senderId. Was: rpL(x.sender)
-  return `<div class="drv-ctx-row${hit?' drv-hit':''}"><div class="drv-ctx-meta">${hit?`<span><b>${t('drvReportedMsg')}</b><span class="mid-dot"> ·</span></span> `:''}<span><bdi>${esc(nm)}</bdi>${midDot()}${esc(drvRole(x.role,g))}${DB.lang==='ar'?'، ':'<span class="mid-dot"> ·</span> '}</span><span class="num" dir="ltr">${drvMin(x.time)}</span> ${D((x.time||'').slice(0,10))}</div><div class="drv-ctx-text tw-own"${ownAt(rpWritten(x.text))}>${esc(rpWritten(x.text))}</div></div>`;
+  return `<div class="drv-ctx-row${hit?' drv-hit':''}"><div class="drv-ctx-meta">${hit?`<span><b>${t('drvReportedMsg')}</b><span class="mid-dot"> ·</span></span> `:''}<span><bdi>${esc(nm)}</bdi>${midDot()}${esc(drvRole(x.role,g))}${DB.lang==='ar'?'، ':'<span class="mid-dot"> ·</span> '}</span><span class="num" dir="ltr">${drvMin(x.time)}</span> ${dayText((x.time||'').slice(0,10))}</div><div class="drv-ctx-text tw-own"${ownAt(rpWritten(x.text))}>${esc(rpWritten(x.text))}</div></div>`;
 }
 /* 2026-10-22 session D part D3 (owner D3 #3, coordinator follow-up): every person's or office's name on this screen sits in
    <bdi>, as the reporter / writer / saved-copy senders already did — now also the row head's reporter, the referring office
@@ -10090,16 +10215,16 @@ function districtReportReview(){
     const sch=DB.schools.find(x=>x.id===r.schoolId), rep=Q.msgReportParty(r.reporter), wr=Q.msgReportParty(r.writer);
     const who=(DB.officers||[]).find(o=>o.id===r.reviewedBy);
     const act=r.status==='new'?`<button class="btn btn-primary btn-sm" aria-label="${esc(actName('drvMark',repKeys[ri]+repNo[ri]))}" data-fk="rev:mark:${r.id}" onclick="A.markReportReviewed('${r.id}')">${t('drvMark')}</button>`
-      :`<span class="muted tiny">${t('drvDoneBy',dcGenderOf(r.reviewedBy))} <bdi>${esc(who?personName(who):'—')}</bdi>${DB.lang==='ar'?'، ':' · '}<span class="num">${D((r.reviewedAt||'').slice(0,10))}</span></span>`;
+      :`<span class="muted tiny">${t('drvDoneBy',dcGenderOf(r.reviewedBy))} <bdi>${esc(who?personName(who):'—')}</bdi>${DB.lang==='ar'?'، ':' · '}<span class="num">${dayText((r.reviewedAt||'').slice(0,10))}</span></span>`; // 2026-12-26 CLEAR (CL-D47): on a report's page every day leaves this year's year out (dayText): here, when it came, who referred it, each message. Was: D(…), the year always
     return `<div class="dir-row"><span class="dir-ic">${icon(r.kind==='referred'?'inbox':'building',{size:18})}</span>
       <div class="dir-main">
-        <div class="dir-r1"><b><bdi>${esc(rep.name)}</bdi></b><span class="cvx-ts">${esc(D(r.reportedAt.slice(0,10)))}</span></div>
+        <div class="dir-r1"><b>${t('drvFrom').replace('{n}',()=>`<bdi>${esc(rep.name)}</bdi>`)}</b><span class="cvx-ts">${t('drvCame').replace('{d}',()=>`<span class="num">${dayText(r.reportedAt.slice(0,10))}</span>`)}</span></div>
         <div class="dir-tags"><span class="chip chip-gray drv-kind">${t(r.kind==='referred'?'drvReferred':'drvAboutAdmin')}</span><span class="chip chip-gray drv-reason">${t(DRV_REASONS[r.reason]||'msgReportROther')}</span><span class="chip chip-gray sch-chip">${icon('building',{size:12})} <span class="sch-n">${esc(sch?(DB.lang==='ar'?sch.name:sch.en):'—')}</span>${sch?schoolGenderHtml(sch):''}</span><span class="chip chip-gray">${t(r.status==='new'?'drvStNew':'drvStReviewed')}</span>${r.sample?`<span class="chip chip-sample">${t('dSample')}</span>`:''}</div>
         <div class="drv-kv"><span class="drv-k">${t('drvReporter')}</span><span><bdi>${esc(rep.name)}</bdi> · ${esc(drvRole(rep.role,rep.g))}</span>
           <span class="drv-k">${t('drvWriter')}</span><span><bdi>${esc(wr.name)}</bdi> · ${esc(drvRole(wr.role,wr.g))}</span>
-          <span class="drv-k">${t('drvWhen')}</span><span class="num">${D(r.reportedAt.slice(0,10))}${DB.lang==='ar'?'، ':' · '}${drvMin(r.reportedAt)}</span>
+          <span class="drv-k">${t('drvWhen')}</span><span class="num">${dayText(r.reportedAt.slice(0,10))}${DB.lang==='ar'?'، ':' · '}${drvMin(r.reportedAt)}</span>
           ${r.note?`<span class="drv-k">${t('drvNote')}</span><span class="tw-own"${ownAt(rpWritten(r.note))}>${esc(rpWritten(r.note))}</span>`:''}
-          ${r.kind==='referred'?`<span class="drv-k">${t('drvSchoolReason')}</span><span class="tw-own"${ownAt(rpWritten(r.referNote))}>${esc(rpWritten(r.referNote))}</span><span class="drv-k">${t('drvReferredBy')}</span><span><bdi>${esc(rpL(r.referredBy))}</bdi>${DB.lang==='ar'?'، ':' · '}<span class="num" style="white-space:nowrap">${D((r.referredAt||'').slice(0,10))}</span></span>`:''}</div>
+          ${r.kind==='referred'?`<span class="drv-k">${t('drvSchoolReason')}</span><span class="tw-own"${ownAt(rpWritten(r.referNote))}>${esc(rpWritten(r.referNote))}</span><span class="drv-k">${t('drvReferredBy')}</span><span><bdi>${esc(rpL(r.referredBy))}</bdi>${DB.lang==='ar'?'، ':' · '}<span class="num" style="white-space:nowrap">${dayText((r.referredAt||'').slice(0,10))}</span></span>`:''}</div>
         <div class="drv-ctx"><div class="drv-k">${t('drvCopy')}</div>${(r.context||[]).map(x=>drvCtx(x,false)).join('')}${drvCtx(r.msg,true)}</div>
         <div class="drv-act">${act}</div>
       </div></div>`; }).join('')||`<div class="pad">${emptyState(t('drvNone'),icon('shield',{size:24}))}</div>`;
@@ -10436,7 +10561,7 @@ function feHead(title,lead,eyebrow,noBand){ const cfg=DB.config;
    of the view is read or drawn */
 function feRefusedPage(v){ const land=feLanding(), lbl=feViewLabel(v);
   return districtBanner()+`<div class="fe-refused" data-fe-refused="${esc(v)}">
-    <button class="cvx-back" onclick="navBack('${land}')">${backInline()} ${esc(feViewLabel(land))}</button>
+    ${pgBack({label:feViewLabel(land),go:`navBack('${land}')`,cls:'cvx-back'})}
     <div class="page-head"><div><h1>${esc(lbl||t('feRefused'))}</h1></div></div>
     <div class="card">${emptyState(t('feRefused'),icon('shield',{size:26}))}</div>
   </div>`; }
@@ -10477,11 +10602,11 @@ function feOneKey(a){ const stop=e=>{ if((e.key==='Enter'||e.key===' ')&&(e.repe
 function feTaskList(){ const p=fePost(); return p?feTasksPowers(p).concat(feTasksEvals(p)).filter(k=>k.n>0).concat(feTaskLinks(p)):[]; }
 function feTaskLinks(p){
   if(p.post==='supervisor'){ const s=feSubName(p.subjectId), id=p.subjectId;
-    return [{ic:'dashboard',title:t('feTaskSubject').replace('{s}',s),sub:t('overview'),go:`navTo('overview')`},
+    return [{ic:'dashboard',title:t('feTaskSubject').replace('{s}',s),sub:t('overview'),go:`navTo('overview',1)`},
       {ic:'chart',title:t('feTaskBySchool').replace('{s}',s),sub:t('analysis'),go:`openAnalysisSubject('${id}')`},
-      {ic:'scale',title:t('feTaskCompare').replace('{s}',s),sub:t('compare'),go:`navTo('compare')`}]; }
-  if(p.post==='studentAffairs') return [{ic:'graduation',title:t('feTaskFiles'),sub:t('feFileParts'),go:`navTo('feStudents')`},
-    {ic:'fileText',title:t('feTaskIssue'),sub:t('feTaskIssueSub'),go:`navTo('feStudents')`}]; // 2026-12-23 FE stage 2 (D2-6): the documents' task, to the list whose files hold the two actions. Was: the files alone
+      {ic:'scale',title:t('feTaskCompare').replace('{s}',s),sub:t('compare'),go:`navTo('compare',1)`}]; }
+  if(p.post==='studentAffairs') return [{ic:'graduation',title:t('feTaskFiles'),sub:t('feFileParts'),go:`navTo('feStudents',1)`},
+    {ic:'fileText',title:t('feTaskIssue'),sub:t('feTaskIssueSub'),go:`navTo('feStudents',1)`}]; // 2026-12-23 FE stage 2 (D2-6): the documents' task, to the list whose files hold the two actions. Was: the files alone
   return []; }
 function feTasksPage(){ const rows=feTaskList().map(k=>`<button class="fe-task" onclick="feOnePress();${k.go}"><span class="fe-task-ic">${icon(k.ic,{size:18})}</span><span class="fe-task-main"><b>${esc(k.title)}</b> <small>${esc(k.n?t('feWaitingYou')+': '+N(k.n):k.sub)}</small></span><span class="fe-chev">${chevronInline()}</span></button>`).join('');
   return districtBanner()+`<div data-fe-page="feTasks">${feHead(esc(t('feTasks')),esc(feRoleWord(me())),null,true)}
@@ -10528,7 +10653,7 @@ function feStudentFilePage(){ const L=Q.feFileList(); if(!L.ok) return feRefused
   const P=Q.feFilePart(id,'personal'), A=Q.feFilePart(id,'academic'), C=Q.feFilePart(id,'contacts');
   const dl=items=>`<dl class="fe-dl">${items.map(([k,v,c])=>`<div${c?` class="${c}"`:''}><dt>${t(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`; // c: a class of the item's own (fe-c1 below)
   const val=v=>v==null||v===''?feNone():esc(v); // 2026-12-24 (the reading of every changed line, F-1): here and in the five places below a missing value carries its spoken name, as the contact numbers' does (feNone). Was: the bare sign
-  const day=x=>`<span class="fe-nw">${esc(D(x))}</span>`; // 2026-12-23 FE stage 1, the image review (D6): a date never breaks inside («١٢ سبتمبر» then «٢٠٢١»). Was: esc(D(…)), which a line's end could part
+  const day=fePwDay; // 2026-12-26 CLEAR (CL-D47): this year's year goes out of the filing dates, as in fePwDay; the birth date keeps its own. 2026-12-23 FE stage 1, the image review (D6): a date never breaks inside («١٢ سبتمبر» then «٢٠٢١»). Was: esc(D(…)), which a line's end could part
   const part=(n,ic,title,body)=>`<section class="card fe-part" aria-labelledby="fe-p${n}"><div class="card-h"><h2 class="fe-h2" id="fe-p${n}">${icon(ic,{size:18})} ${t(title)}</h2></div><div class="pad">${body}</div></section>`;
   /* part 1 */
   const pr=(P.ok&&P.personal)||{};
@@ -10566,7 +10691,7 @@ function feStudentFilePage(){ const L=Q.feFileList(); if(!L.ok) return feRefused
   const p4=dl([['feArea',val(ar?ad.area:ad.areaEn)],['feBlock',ad.block!=null?esc(N(ad.block)):feNone()],['feStreet',ad.street!=null?esc(N(ad.street)):feNone()],['feHouse',ad.house!=null?esc(N(ad.house)):feNone()],
     ['feContact1',ph(cs[0]),'fe-c1'],['feContact2',ph(cs[1])]]); // 2026-12-23 FE stage 1, the image review (D13): the first number begins a line (fe-c1), so the second stands beside it. Was: the first at the end of the address's line, the second alone under «المنطقة»
   return districtBanner()+`<div data-fe-page="feStudentFile">
-    <button class="cvx-back" onclick="navBack('feStudents')">${backInline()} ${t('feStudents')}</button>
+    ${pgBack({label:t('feStudents'),go:`navBack('feStudents')`,cls:'cvx-back'})}
     ${feHead(`<bdi>${esc(nm)}</bdi>`,esc([feSchoolName(row.schoolId),feGradeName(row.gradeLevelId)].filter(Boolean).join(' · ')),t('feStudentFile',sg))}
     ${feIssueActs(id)}
     <p class="fe-log">${icon('shield',{size:15})}<span>${t('feLogLine')}</span></p>
@@ -10629,7 +10754,7 @@ function feIssueActs(sid){ const b=(kind,k)=>`<button class="btn btn-ghost" data
 function feIssuedHtml(L){ const own=d=>d.kind==='transcript'?t(d.lang==='en'?'feLangEn':'feLangAr'):d.kind==='transferCertificate'?feSchoolName(d.toSchoolId):'';
   const line=d=>d.districtId?t(d.kind==='transcript'?'feDocLang':'feToSchool')+': '+(esc(own(d))||feMiss(DB.lang)):esc(t('feYear').replace('{y}',N(d.academicYear))+feSep()+t('feTermFull'));
   const say=L.map(d=>feDocTitle(d.kind)+(own(d)?feSep()+own(d):'')), no=actNo(say);
-  const row=(d,i)=>`<div class="fe-iss"><div class="fe-iss-t"><b>${esc(feDocTitle(d.kind))}</b><small>${line(d)}</small><small>${t('feIssuedL')}: <span class="fe-nw">${esc(D(d.issuedAt.slice(0,10)))}</span></small></div>
+  const row=(d,i)=>`<div class="fe-iss"><div class="fe-iss-t"><b>${esc(feDocTitle(d.kind))}</b><small>${line(d)}</small><small>${t('feIssuedL')}: ${fePwDay(d.issuedAt)}</small></div>
       <button class="btn btn-ghost btn-sm" data-fk="fe:issued:${d.id}" aria-label="${esc(actName('feView',say[i])+no[i])}" onclick="feOpenIssued('${d.id}')">${t('feView')}</button></div>`;
   return `<div class="fe-issued"><h3 class="fe-h3">${t('feDocView')}</h3>${L.length?`<div>${L.map(row).join('')}</div>`:`<p class="fe-note">${t('feNoIssued')}</p>`}</div>`; }
 /* the openers and the steps back. Each page is an arrival (the heading takes the focus); a back returns to the student's file with the focus
@@ -10650,7 +10775,7 @@ function feIssuePage(row){ const x=DB.ui.feIssue, sid=row.studentId, sg=dcGender
     :`<div class="field"><span class="fe-lbl" id="fe_lang">${t('feDocLang')}</span><div class="seg" role="group" aria-labelledby="fe_lang">${lang('ar')}${lang('en')}</div></div>`;
   const doc=feDocSays({kind:x.kind,studentId:sid,districtId:SAMPLE.districts[0].id,lang:x.lang,toSchoolId:x.to});
   return districtBanner()+`<div data-fe-page="feStudentFile">
-    <button class="cvx-back" onclick="feBackFile('${sid}','fe:issue:${x.kind}')">${backInline()} ${t('feStudentFile',sg)}</button>
+    ${pgBack({label:t('feStudentFile',sg),go:`feBackFile('${sid}','fe:issue:${x.kind}')`,cls:'cvx-back'})}
     ${feDocHead(t(tc?'feIssueTransfer':'feIssueTranscript'),sid)}
     <div class="card fe-part fe-pick"><div class="pad">${field}<div class="fe-acts"><button type="button" class="btn btn-primary" data-fk="fe:issue:go" onclick="feIssueGo()">${t('feIssue')}</button>
       <button type="button" class="btn btn-ghost" onclick="feBackFile('${sid}','fe:issue:${x.kind}')">${t('cancel')}</button></div></div></div>
@@ -10688,7 +10813,7 @@ function feAskYes(){ const f=MODAL&&MODAL.from; if(!f) return; const c=FE_ASK[f[
    and its state, then the sheet */
 function feIssuedPage(){ const r=Q.feDocument(DB.ui.feIssued); if(!r.ok) return feRefusedPage('feDocView'); const d=r.doc;
   return `<div data-fe-page="feDocView"><div class="no-print">${districtBanner()}
-    <button class="cvx-back" onclick="feBackFile('${d.studentId}','fe:issued:${d.id}')">${backInline()} ${t('feStudentFile',dcGenderOf(d.studentId))}</button>
+    ${pgBack({label:t('feStudentFile',dcGenderOf(d.studentId)),go:`feBackFile('${d.studentId}','fe:issued:${d.id}')`,cls:'cvx-back'})}
     ${feDocHead(feDocTitle(d.kind),d.studentId)}
     <div class="fe-acts"><button class="btn btn-primary" data-fk="fe:print" onclick="feOnePress();docPrint()">${icon('printer',{size:16})} ${t('fePrint')}</button><span class="chip chip-gray">${t('feStIssued')}</span></div></div>
     ${feSheet(d)}</div>`; }
@@ -10765,8 +10890,8 @@ function feCanPowers(member,args){ const a=args[0];
 /* what waits for the account here (D3-26): {ic, title, n, go}, counted by the account's own reads, so an account that may not read a list has no
    task of it: the director's transfers still to be proposed or decided, student affairs' notices still to be approved; none for a supervisor */
 function feTasksPowers(p){ const n=(q,open)=>q.ok?q.rows.filter(open).length:0;
-  return [{ic:'layers',title:t('feAmend'),n:n(Q.feAmendments(),x=>x.state==='waiting'),go:`navTo('feAmend')`},
-    {ic:'swap',title:t('feTrfTask'),n:n(Q.feTransfers(),x=>x.step==='requested'||x.step==='proposed'),go:`navTo('feTransfers')`}]; }
+  return [{ic:'layers',title:t('feAmend'),n:n(Q.feAmendments(),x=>x.state==='waiting'),go:`navTo('feAmend',1)`},
+    {ic:'swap',title:t('feTrfTask'),n:n(Q.feTransfers(),x=>x.step==='requested'||x.step==='proposed'),go:`navTo('feTransfers',1)`}]; }
 /* ---- what a write refuses in its fields: field → the T key of its line (fePwBadLine puts its parts in). A visit is on a school day of this year,
    not after today; an acting assignment begins no earlier than the school year and ends no earlier than it begins, one at a time in a department.
    A day the teacher was away is not refused: the refusal would tell a supervisor about an absence ---- */
@@ -10787,7 +10912,7 @@ function feVisBad(p){ const bad={};
 function fePwBadLine(k,v){ const c=k==='feActTaken'?feActClash(Object.assign({},feActPeople().find(x=>x.id===v.personId),v)):null;
   return feFill(t(k),{s:fePwDay(fePwYear0()),e:fePwDay(TODAY),name:c?fePwName(c.personId):''}); }
 /* ---- small parts of the pages ---- */
-function fePwDay(iso){ return `<span class="fe-nw">${esc(D(String(iso).slice(0,10)))}</span>`; } // a day never breaks inside
+function fePwDay(iso){ const x=String(iso).slice(0,10); return `<span class="fe-nw">${esc(x.slice(0,4)===TODAY.slice(0,4)?dayText(x):D(x))}</span>`; } // a day never breaks inside. 2026-12-26 CLEAR (CL-D47): a day of this year leaves the year out («الأربعاء ١٠ يونيو»); a birth date and a day of another year keep it. Was: the year always
 /* a name in a sentence stays whole: a line ends before it, never inside it; one longer than a phone's line may break between its words, never
    at a word's own hyphen (2026-12-24, the fresh review, N8. Was: whole up to 40 letters, 7 px past the dialog's text at 360) */
 function fePwWhole(x){ const s=String(x); return s.length<=36?`<bdi class="fe-nw">${esc(s)}</bdi>`:`<bdi>${s.split(' ').map(w=>w.includes('-')?`<span class="fe-nw">${esc(w)}</span>`:esc(w)).join(' ')}</bdi>`; }
@@ -10820,19 +10945,19 @@ function feAmdOver(p,sid){ const o=p&&Object.assign({},p); if(o) feAmdAll().forE
 function feAmendPage(){ const q=Q.feAmendments(); if(!q.ok) return feRefusedPage('feAmend');
   const rows=fePwWaitFirst(q.rows,x=>x.state==='waiting'), no=actNo(rows.map(x=>x.state==='waiting'?x.field+x.studentId:null));
   const card=(x,i)=>{ const st=feStudent(x.studentId), wait=x.state==='waiting', gr=feGradeName(feGradeOf(st));
-    return `<section class="card fe-part" aria-labelledby="fe-amd-${x.id}"><div class="card-h fe-pw-h"><h2 class="fe-h2" id="fe-amd-${x.id}">${fePwName(st.id)}</h2><span class="chip chip-gray">${t(wait?'feAmdWait':'feAmdDone')}</span></div>
+    return `<section class="card fe-part" aria-labelledby="fe-amd-${x.id}"><div class="card-h fe-pw-h"><h2 class="fe-h2" id="fe-amd-${x.id}"><span>${esc(feAmdWord(x.field))}: ${fePwName(st.id)}</span></h2><span class="chip chip-gray">${t(wait?'feAmdWait':'feAmdDone')}</span></div>
       <div class="pad"><p class="fe-note">${esc(feSchoolName(x.schoolId))}${gr?` · <span class="fe-nw">${esc(gr)}</span>`:''}</p>
-        ${fePwDl([[t('feAmdField'),esc(feAmdWord(x.field))],[t(wait?'feAmdFrom':'feAmdWas'),feAmdVal(x,'from')],[t('feAmdTo'),feAmdVal(x,'to')]])}
+        ${fePwDl([[t(wait?'feAmdFrom':'feAmdWas'),feAmdVal(x,'from')],[t('feAmdTo'),feAmdVal(x,'to')]])}
         <p class="fe-pw-l fe-pw-act">${feFill(t('feAmdOn'),{d:fePwDay(x.requestedAt)})}</p>${wait?'':`<p class="fe-pw-l">${feFill(t('feAmdBy'),{name:fePwName(x.decidedById),d:fePwDay(x.decidedAt)})}</p>${fePwSes(x)}`}
         ${wait?`<div class="fe-acts fe-pw-act"><button class="btn btn-primary" data-fk="fe:amd:${x.id}" aria-label="${esc(actName('feAmdGo',feAmdWord(x.field)+feSep()+personName(st))+no[i])}" onclick="feAsk('amendApprove','${x.id}')">${t('feAmdGo')}</button></div>`:''}</div></section>`; };
   return districtBanner()+`<div data-fe-page="feAmend">${feHead(esc(t('feAmend')),esc(t('feAmdLine')))}
-    ${rows.length?rows.map(card).join(''):`<div class="card">${emptyState(t('feAmdNone'),icon('layers',{size:26}))}</div>`}
+    ${rows.length?`<div class="fe-amds">${rows.map(card).join('')}</div>`:`<div class="card">${emptyState(t('feAmdNone'),icon('layers',{size:26}))}</div>`}
   </div>`; }
 /* D3-26: a notice waiting, in the student's own file beside the data it would change; «عرض» opens the notices */
 function feAmdInFile(sid){ const q=Q.feAmendments(); if(!q.ok) return '';
   return q.rows.filter(x=>x.studentId===sid&&x.state==='waiting').map(x=>`<div class="fe-pw-wait"><div class="fe-pw-h"><h3 class="fe-h2">${t('feAmdNotice')}</h3><span class="chip chip-gray">${t('feAmdWait')}</span></div>
       ${fePwDl([[t('feAmdField'),esc(feAmdWord(x.field))],[t('feAmdTo'),feAmdVal(x,'to')]])}
-      <div class="fe-acts fe-pw-act"><button class="btn btn-ghost btn-sm" data-fk="fe:amd:file:${x.id}" aria-label="${esc(actName('feView',t('feAmdNotice')+feSep()+feAmdWord(x.field)))}" onclick="feOnePress();navTo('feAmend')">${t('feView')}</button></div></div>`).join(''); }
+      <div class="fe-acts fe-pw-act"><button class="btn btn-ghost btn-sm" data-fk="fe:amd:file:${x.id}" aria-label="${esc(actName('feView',t('feAmdNotice')+feSep()+feAmdWord(x.field)))}" onclick="feOnePress();navTo('feAmend',1)">${t('feView')}</button></div></div>`).join(''); }
 
 /* ---- D3-4 «التسجيل والتوزيع»: the coming year's places, registered and placed students by school and stage, read only (Q427 (a)) ---- */
 function feRegistrationPage(){ const q=Q.feRegistration(); if(!q.ok) return feRefusedPage('feRegistration');
@@ -10868,10 +10993,13 @@ function feTrfStep(x){ return t(({requested:'feTrfAsked',proposed:'feTrfWait',ap
 function feTrfBy(x){ return x.requestedBy==='teacher'?t('feTrfByT',dcGenderOf(x.personId)):t('feTrfByS'); }
 function feTransfersPage(){ const q=Q.feTransfers(); if(!q.ok) return feRefusedPage('feTransfers');
   const rows=fePwWaitFirst(q.rows,x=>x.step==='requested'||x.step==='proposed');
-  const row=x=>{ const nm=personName(fePerson(x.personId)), path=f=>feFill(t('feTrfPath'),{a:f(feSchoolName(x.fromSchoolId)),b:f(feSchoolName(x.toSchoolId))});
-    return `<button class="fe-row fe-pw-go" data-fk="fe:trf:${x.id}" aria-label="${esc([t('feTrfOf').replace('{name}',()=>nm),feSubName(x.subjectId),feTrfBy(x),path(String),feTrfStep(x)].join(feSep()))}" onclick="feOpenTransfer('${x.id}')"><span class="fe-row-main"><b>${esc(nm)}</b> <small>${esc(feSubName(x.subjectId))} · ${esc(feTrfBy(x))}</small> <small>${path(fePwWhole)}</small></span><span class="chip chip-gray">${feTrfStep(x)}</span><span class="fe-chev">${chevronInline()}</span></button>`; };
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §4; owner, 26 December 2026: "from which school to which is the main fact"): the one row; the way from school to school is its bold fact, «من» and «إلى» never parted from their school (CL-D47), and the day of the request stands on it. Was: a button of three small lines */
+  const row=x=>{ const nm=personName(fePerson(x.personId)), path=f=>feFill(t('feTrfPath'),{a:f(feSchoolName(x.fromSchoolId)),b:f(feSchoolName(x.toSchoolId))}), open=x.step==='requested'||x.step==='proposed';
+    return rowItem({tag:'li',ic:'swap',h:'h2',cls:open?'':'rw-q',t:`${t('feTrfOf').replace('{name}',()=>fePwWhole(nm))} <span class="chip chip-gray">${feTrfStep(x)}</span>`,
+      facts:[`<span class="rw-i b">${icon('building',{size:15})}<span>${path(fePwWhole).replace(/ (?=<bdi)/g,'&nbsp;')}</span></span>`,rowFact('sub',esc(feSubName(x.subjectId))),rowFact('who',esc(feTrfBy(x))),rowFact('day',feFill(t('feTrfAskedOn'),{d:`<span class="num">${dayText(String(x.requestedAt).slice(0,10))}</span>`}))],
+      end:`<button type="button" class="btn btn-ghost btn-sm" data-fk="fe:trf:${x.id}" aria-label="${esc([t('feTrfSee').replace('{name}',()=>nm),feSubName(x.subjectId),feTrfBy(x),path(String),feTrfStep(x)].join(feSep()))}" onclick="feOpenTransfer('${x.id}')">${t('feView')} ${chevronInline()}</button>`}); };
   return districtBanner()+`<div data-fe-page="feTransfers">${feHead(esc(t('feTransfers')),'')}
-    <div class="card">${rows.length?`<div class="fe-tasks">${rows.map(row).join('')}</div>`:emptyState(t('feTrfNone'),icon('swap',{size:26}))}</div>
+    <div class="card">${rows.length?`<ul class="fe-pw-list" role="list">${rows.map(row).join('')}</ul>`:emptyState(t('feTrfNone'),icon('swap',{size:26}))}</div>
   </div>`; }
 /* the opener (an arrival: the heading takes the focus) and the back, to the row it was opened from, inside the window */
 function feOpenTransfer(id){ feOnePress(); DB.ui.feTransferSel=id; RENDERED_VIEW=null; setView('feTransfer'); }
@@ -10885,7 +11013,7 @@ function feTransferPage(){ const q=Q.feTransfers(), x=q.ok?q.rows.find(r=>r.id==
   const note=x.decisionNote?`<p class="fe-pw-l">${t('feTrfNote')}: <span class="fe-pw-ink"${ownAt(x.decisionNote)}>${esc(x.decisionNote)}</span></p>`:'';
   const trail=step(t('feTrfCard'),esc(feTrfBy(x)),x.requestedAt)+(x.proposedAt?step(t('feTrfDid'),fePwName(x.proposedById),x.proposedAt):'')+(x.decidedAt?step(feTrfStep(x),fePwName(x.decidedById),x.decidedAt,note):'');
   return districtBanner()+`<div data-fe-page="feTransfer">
-    <button class="cvx-back" onclick="feBackTransfers('${x.id}')">${backInline()} ${t('feTransfers')}</button>
+    ${pgBack({label:t('feTransfers'),go:`feBackTransfers('${x.id}')`,cls:'cvx-back'})}
     ${feHead(t('feTrfOf').replace('{name}',()=>`<bdi>${esc(nm)}</bdi>`),`${esc(feSubName(x.subjectId))} · ${esc(feTrfBy(x))}`,t('feTransfers'))}
     <section class="card fe-part" aria-labelledby="fe-trf-h1"><div class="card-h fe-pw-h"><h2 class="fe-h2" id="fe-trf-h1">${icon('swap',{size:18})} ${t('feTrfFacts')}</h2><span class="chip chip-gray">${feTrfStep(x)}</span></div>
       <div class="pad">${fePwDl([[t('feTrfFrom'),esc(feSchoolName(x.fromSchoolId))],[t('feTrfTo'),esc(feSchoolName(x.toSchoolId))],[t('feTrfWhy'),`<span class="fe-pw-own"${ownAt(x.reason)}>${esc(x.reason)}</span>`,'fe-pw-full']],'fe-pw-way')}${acts?`<div class="fe-acts fe-pw-act">${acts}</div>`:''}</div></section>
@@ -10893,7 +11021,7 @@ function feTransferPage(){ const q=Q.feTransfers(), x=q.ok?q.rows.find(r=>r.id==
       <div class="pad"><ol class="fe-pw-trail" role="list">${trail}</ol>${x.session?`<p class="fe-pw-l fe-pw-act">${t('fePwSes')}</p>`:''}</div></section>
   </div>`; }
 
-/* ---- D3-10 «التكليف»: the acting assignments with their dates and state: the current ones, then those not begun, then the ended; «تكليف
+/* ---- D3-10 «التكليف»: the acting assignments with their dates and state, each the one row (2026-12-26 CLEAR: its first day on the leaf; was: three grey lines under a name): the current ones, then those not begun, then the ended; «تكليف
    جديد» opens its form (D3-11) ---- */
 /* the head of department on file where the person would act as head (the department may have one, FE-D31), so the director sees who it is; none: '' */
 function feActHead(p){ const h=p&&(SAMPLE.posts||[]).find(x=>x.post==='head'&&x.schoolId===p.schoolId&&x.subjectId===p.subjectId); return h?feFill(t('feActHead',dcGenderOf(h.personId)),{name:fePwName(h.personId)}):''; }
@@ -10902,19 +11030,20 @@ function feActingPage(){ const q=Q.feActing(); if(!q.ok) return feRefusedPage('f
   const ord={current:0,ahead:1,ended:2}, rows=q.rows.sort((a,b)=>ord[a.state]-ord[b.state]||(a.from===b.from?0:a.from<b.from?1:-1));
   return districtBanner()+`<div data-fe-page="feActing">${feHead(esc(t('feActing')),'')}
     <div class="fe-acts"><button class="btn btn-primary" data-fk="fe:form:acting" onclick="fePwFormOpen('acting')">${t('feActNew')}</button></div>
-    <div class="card">${rows.length?`<ul class="fe-pw-list" role="list">${rows.map(x=>`<li class="fe-pw-rec"><div class="fe-pw-h"><h2 class="fe-h2" id="fe-act-${x.id}">${fePwName(x.personId)}</h2><span class="chip chip-gray">${t(({current:'feActCur',ahead:'feActAhead',ended:'feActEnd'})[x.state])}</span></div>
-      <p class="fe-pw-l">${esc(feActRole(x.personId,x.subjectId))}</p><p class="fe-pw-l">${esc(feSchoolName(x.schoolId))}</p><p class="fe-pw-l">${feFill(t('feActSpan'),{a:fePwDay(x.from),b:fePwDay(x.to)})}</p>${fePwSes(x)}</li>`).join('')}</ul>`:emptyState(t('feActNone'),icon('calendar',{size:26}))}</div>
+    <div class="card">${rows.length?`<ul class="fe-pw-list" role="list">${rows.map(x=>rowItem({tag:'li',id:'fe-act-'+x.id,at:' tabindex="-1"',day:x.from,h:'h2',cls:x.state==='ended'?'rw-q':'',t:`${esc(feActRole(x.personId,x.subjectId))}: ${fePwName(x.personId)} <span class="chip chip-gray">${t(({current:'feActCur',ahead:'feActAhead',ended:'feActEnd'})[x.state])}</span>`,
+        facts:[rowFact('school',esc(feSchoolName(x.schoolId))),rowFact('day',feFill(t('feActSpan'),{a:`<span class="num">${dayText(x.from)}</span>`,b:`<span class="num">${dayText(x.to)}</span>`}))],n:x.session?t('fePwSes'):''})).join('')}</ul>`:emptyState(t('feActNone'),icon('calendar',{size:26}))}</div>
   </div>`; }
 
 /* ---- D3-12 «زيارات التوجيه الفني»: the supervision visits, the newest first: the teacher, the day, the school and the notes as written. A
-   technical supervisor reads the visits of the supervisor's own subject and records one (D3-13); the director reads every subject's, each with who made it, and records none ---- */
+   technical supervisor reads the visits of the supervisor's own subject and records one (D3-13); the director reads every subject's, each with who made it, and records none
+   2026-12-26 CLEAR (CL-D47): a visit is past, so its day stands once, in «كانت الزيارة ‹اليوم›», under the visits' own sign. Was: the day's leaf beside the same day ---- */
 function feSupVisitsPage(){ const q=Q.feSupVisits(); if(!q.ok) return feRefusedPage('feSupVisits');
   const sup=!!feSupSubject(), rows=q.rows.reverse().sort((a,b)=>a.date===b.date?0:a.date<b.date?1:-1); // of one day, the later recorded first
   return districtBanner()+`<div data-fe-page="feSupVisits">${feHead(esc(t('feSupVisits')),fePwSup())}
     ${sup?`<div class="fe-acts"><button class="btn btn-primary" data-fk="fe:form:visit" onclick="fePwFormOpen('visit')">${t('feVisNew')}</button></div>`:''}
-    <div class="card">${rows.length?`<ul class="fe-pw-list" role="list">${rows.map(x=>`<li class="fe-pw-rec"><div class="fe-pw-h"><h2 class="fe-h2" id="fe-vis-${x.id}">${fePwName(x.teacherId)}</h2><span class="fe-pw-when">${esc(D(x.date,true))}</span></div>
-      <p class="fe-pw-l">${esc(feSchoolName(x.schoolId))}</p>${sup?'':`<p class="fe-pw-l">${fePwName(x.supervisorId)}${feSep()}${esc(t('feRoleSupervisor',dcGenderOf(x.supervisorId)).replace('{s}',()=>feSubName(x.subjectId)))}</p>`}
-      <p class="fe-pw-own tw-own"${ownAt(x.notes)}>${esc(x.notes)}</p>${fePwSes(x)}</li>`).join('')}</ul>`:emptyState(t('feVisNone'),icon('mapPin',{size:26}))}</div>
+    <div class="card">${rows.length?`<ul class="fe-pw-list" role="list">${rows.map(x=>rowItem({tag:'li',id:'fe-vis-'+x.id,at:' tabindex="-1"',ic:'mapPin',h:'h2',t:feFill(t('feVisOf'),{name:fePwName(x.teacherId)}),
+        facts:[rowFact('day',feFill(t('feVisOn'),{d:`<span class="num">${dayText(x.date)}</span>`})),rowFact('school',esc(feSchoolName(x.schoolId))),sup?'':rowFact('who',`${fePwName(x.supervisorId)}${feSep()}${esc(t('feRoleSupervisor',dcGenderOf(x.supervisorId)).replace('{s}',()=>feSubName(x.subjectId)))}`)],
+        n:`<span class="fe-pw-own tw-own"${ownAt(x.notes)}>${esc(x.notes)}</span>${x.session?`<br>${t('fePwSes')}`:''}`})).join('')}</ul>`:emptyState(t('feVisNone'),icon('mapPin',{size:26}))}</div>
   </div>`; }
 
 /* ---- the confirms before this section's official actions (feAsk): D3-3, D3-8, D3-9. Each names its item and says what the demo does; a step
@@ -11051,6 +11180,7 @@ function feCpWhole(x){ return `<span class="fe-cp-nm">${esc(x)}</span>`; }
 function feCpRole(id){ const g=dcGenderOf(id), q=(SAMPLE.posts||[]).find(p=>p.personId===id), of=k=>t(k,g).replace('{s}',()=>feSubName(q.subjectId));
   if(!q) return feSubName((feCpPerson(id)||{}).subjectId);
   return q.post==='head'?of('feHeadOf'):q.post==='supervisor'?of('feRoleSupervisor'):q.post==='director'?t('feRoleDirector'):t(q.post==='deputy'?'feRoleDeputy':'feRolePrincipal',g); }
+function feCpRoleF(id){ return rowFact((SAMPLE.posts||[]).some(p=>p.personId===id)?'who':'sub',esc(feCpRole(id))); } // 2026-12-26 CLEAR (CL-D47): a subject has the book, a post the person; and the heading's name stands one space after its colon (one span in the flex heading). Was: the person beside «التربية الإسلامية»
 function feCpWho(id){ return personName(feCpPerson(id))+feSep()+feCpRole(id).replace(': ',feSep()); } // the trail's «‹الاسم›، ‹الدور›»; the line has its own colon, so a supervisor's post takes a comma for its own (2026-12-24, the review, N4. Was: two colons in one line)
 /* the step's words: the first line alone in a list; on the sheet the second too (an opinion given; a disagreement beside an approval) */
 function feCpStep(e){ return e.step==='enter'?[t('feEvNotEntered')]:e.step==='opinion'?[t('feEvWaitOpinion')]:e.step==='disputed'?[t('feEvDisputed')]:e.step==='approved'?[t('feEvApproved')].concat(e.disagreement?[t('feEvDisputed')]:[])
@@ -11061,6 +11191,7 @@ function feCpSaid(k,put){ return esc(t(k)).replace(/[^\s{]*\{([ng])\}[^\s{]*/g,(
 function feCpTold(k,put){ return t(k).replace(/\{(\w)\}/g,(m,x)=>put[x]); }
 function feCpIso(id){ return ownIso(personName(feCpPerson(id))); }
 /* the spoken names of a list's rows: the person, numbered where two read the same */
+function feCpRowEnd(id,step,from,who){ return feCpDo(id,step,from,who,' btn-sm').replace(/^<div class="fe-cp-do">|<\/div>$/g,''); } // the same buttons at a row's end (2026-12-26 CLEAR)
 function feCpNames(rows){ const k=rows.map(x=>personName(feCpPerson(x.personId))), n=actNo(k); return Object.fromEntries(rows.map((x,i)=>[x.id,k[i]+n[i]])); }
 function feCpBtn(k,fk,who,go,cls){ return `<button type="button" class="btn ${cls}" data-fk="fe:cp:${fk}" aria-label="${esc(actName(k,who))}" onclick="${go}">${t(k)}</button>`; }
 /* the buttons an evaluation has here and now: the step that waits for this account first, then a disagreement on an approved one, then the sheet.
@@ -11079,15 +11210,13 @@ function feCpLead(){ const s=feSupSubject(); return esc(t('feYear').replace('{y}
 /* ---- D3-14 «بانتظار الرأي الفني»: the evaluations of the supervisor's own subject that wait for the opinion ---- */
 function feOpinionsPage(){ const q=Q.feOpinionQueue(); if(!q.ok) return feRefusedPage('feOpinions'); const who=feCpNames(q.rows);
   return districtBanner()+`<div data-fe-page="feOpinions">${feHead(esc(t('feOpinions')),feCpLead())}
-    <div class="card">${q.rows.length?`<ul class="fe-cp-list" role="list">${q.rows.map(x=>`<li class="fe-cp-rec"><h2 class="fe-h2">${feCpNm(x.personId)}</h2>
-      <p class="fe-cp-l">${esc(feCpRole(x.personId))}</p><p class="fe-cp-l">${esc(feSchoolName(x.schoolId))}</p>${feCpDo(x.id,x.step,'feOpinions',who[x.id],' btn-sm')}</li>`).join('')}</ul>`:emptyState(t('feNothing'),icon('inbox',{size:26}))}</div>
+    <div class="card">${q.rows.length?`<ul class="fe-cp-list" role="list">${q.rows.map(x=>rowItem({tag:'li',ic:'fileText',h:'h2',t:`${esc(t('feOpAsk'))}: ${feCpNm(x.personId)}`,facts:[feCpRoleF(x.personId),rowFact('school',esc(feSchoolName(x.schoolId)))],end:feCpRowEnd(x.id,x.step,'feOpinions',who[x.id])})).join('')}</ul>`:emptyState(t('feNothing'),icon('inbox',{size:26}))}</div>
   </div>`; }
 
 /* ---- D3-17 «تقييم القيادات المدرسية»: the principals and deputy principals, by school, each with the step; the director enters (D3-18), then
    approves (D3-20), two steps (Q430 (a)) ---- */
 function feLeaderEvalsPage(){ const q=Q.feLeaderEvals(); if(!q.ok) return feRefusedPage('feLeaderEvals'); const who=feCpNames(q.rows), has=(DB.schools||[]).filter(s=>q.rows.some(x=>x.schoolId===s.id));
-  const rec=x=>`<li class="fe-cp-rec"><div class="fe-cp-h"><div><h3 class="fe-h2">${feCpNm(x.personId)}</h3><p class="fe-cp-l">${esc(feCpRole(x.personId))}</p>${feCpSes(x)}</div><span class="chip chip-gray">${feCpStep(x)[0]}</span></div>
-      ${feCpDo(x.id,x.step,'feLeaderEvals',who[x.id],' btn-sm')}</li>`;
+  const rec=x=>rowItem({tag:'li',ic:'user',h:'h3',t:`${feCpNm(x.personId)} <span class="chip chip-gray">${feCpStep(x)[0]}</span>`,facts:[`<span>${esc(feCpRole(x.personId))}</span>`],n:x.session?t('feCpSes'):'',end:feCpRowEnd(x.id,x.step,'feLeaderEvals',who[x.id])});
   return districtBanner()+`<div data-fe-page="feLeaderEvals">${feHead(esc(t('feLeaderEvals')),feCpLead())}
     ${has.length?has.map(s=>`<section class="card fe-grp" aria-labelledby="fe-cp-l-${s.id}"><div class="card-h"><h2 class="fe-h2" id="fe-cp-l-${s.id}">${icon('building',{size:18})} ${esc(feSchoolName(s.id))}</h2></div>
       <ul class="fe-cp-list" role="list">${q.rows.filter(x=>x.schoolId===s.id).map(rec).join('')}</ul></section>`).join('')+feCpOthers(has):`<div class="card">${emptyState(t('feCpNone'),icon('shield',{size:26}))}</div>`}
@@ -11109,17 +11238,17 @@ function feReportsPage(){ const q=Q.feEvalList(); if(!q.ok) return feRefusedPage
     return `<section class="card fe-part" aria-labelledby="${h}"><div class="card-h fe-cp-h"><h2 class="fe-h2" id="${h}">${icon('building',{size:18})} ${esc(nm)}</h2>${audit}</div><div class="pad">
       <table class="fe-tbl fe-tbl1 fe-cp-t" role="table" aria-labelledby="${h}"><thead role="rowgroup"><tr role="row">${[t('dSortName'),t('feCpStep'),t('feEvGrade'),bare('feEvLate'),bare('feEvAbsent')].map(w=>`<th scope="col" role="columnheader">${esc(w)}</th>`).join('')}<th scope="col" role="columnheader"><span class="msg-vh">${t('feCpActs')}</span></th></tr></thead>
       <tbody role="rowgroup">${rows.map(row).join('')}</tbody></table></div></section>`; };
-  const bad=q.rows.filter(x=>x.disagreement), no=x=>`<li class="fe-cp-rec"><h3 class="fe-h2">${feCpNm(x.personId)}</h3><p class="fe-cp-l">${esc(feCpRole(x.personId))}</p><p class="fe-cp-l">${esc(feSchoolName(x.schoolId))}</p>
-      <p class="fe-cp-l">${esc(t('feEvByDispute').replace('{n}',()=>feCpWho(x.disagreement.byId)))}</p><p class="fe-cp-of2">${t('feEvDisputeWhy')}</p>${feCpOwn(x.disagreement.text)}${feCpSes(x)}</li>`;
+  const bad=q.rows.filter(x=>x.disagreement), no=x=>rowItem({tag:'li',ic:'alert',h:'h3',t:feCpNm(x.personId),facts:[`<span>${esc(feCpRole(x.personId))}</span>`,rowFact('school',esc(feSchoolName(x.schoolId))),rowFact('who',esc(t('feEvByDispute').replace('{n}',()=>feCpWho(x.disagreement.byId))))],
+      n:`<b>${t('feEvDisputeWhy')}:</b> <span class="tw-own"${ownAt(x.disagreement.text)}>${esc(x.disagreement.text)}</span>${x.session?`<br>${t('feCpSes')}`:''}`});
   return districtBanner()+`<div data-fe-page="feReports">${feHead(esc(t('feReports')),feCpLead())}
     ${has.length?has.map(school).join('')+(bad.length?`<section class="card fe-part" aria-labelledby="fe-cp-bad"><div class="card-h"><h2 class="fe-h2" id="fe-cp-bad">${icon('alert',{size:18})} ${t('feCpNoList')}</h2></div><ul class="fe-cp-list" role="list">${bad.map(no).join('')}</ul></section>`:'')+feCpOthers(has):`<div class="card">${emptyState(t('feCpNone'),icon('scale',{size:26}))}</div>`}
   </div>`; }
 
 /* ---- D3-24 «الترشيحات»: the schools' nominations for promotion or a bonus, the one that waits first, with «اعتماد الترشيح» (D3-25) ---- */
 function feNomsPage(){ const q=Q.feNominations(); if(!q.ok) return feRefusedPage('feNoms'); const open=x=>x.state==='waiting', rows=q.rows.filter(open).concat(q.rows.filter(x=>!open(x))), who=feCpNames(rows);
-  const card=x=>`<section class="card fe-part" aria-labelledby="fe-cp-n-${x.id}"><div class="card-h fe-cp-h"><h2 class="fe-h2" id="fe-cp-n-${x.id}">${feCpNm(x.personId)}</h2><span class="chip chip-gray">${t(open(x)?'feEvWaitDirector':'feEvApproved')}</span></div>
-      <div class="pad"><p class="fe-cp-l">${esc(feCpRole(x.personId))}</p><p class="fe-note">${esc(feSchoolName(x.schoolId))}</p>
-        <dl class="fe-dl"><div><dt>${t('feCpNomKind')}</dt><dd>${t(x.kind==='promotion'?'feCpPromotion':'feCpBonus')}</dd></div>${x.note?`<div class="fe-cp-full"><dt>${t('feCpNomNote')}</dt><dd>${feCpOwn(x.note)}</dd></div>`:''}</dl>${feCpSes(x)}
+  const card=x=>`<section class="card fe-part" aria-labelledby="fe-cp-n-${x.id}"><div class="card-h fe-cp-h"><h2 class="fe-h2" id="fe-cp-n-${x.id}"><span>${t(x.kind==='promotion'?'feCpPromotion':'feCpBonus')}: ${feCpNm(x.personId)}</span></h2><span class="chip chip-gray">${t(open(x)?'feEvWaitDirector':'feEvApproved')}</span></div>
+      <div class="pad"><div class="rw-f">${feCpRoleF(x.personId)} ${rowFact('school',esc(feSchoolName(x.schoolId)))}</div>
+        ${x.note?`<dl class="fe-dl"><div class="fe-cp-full"><dt>${t('feCpNomNote')}</dt><dd>${feCpOwn(x.note)}</dd></div></dl>`:''}${feCpSes(x)}
         ${open(x)?`<div class="fe-cp-do">${feCpBtn('feCpNomOk','nom:'+x.id,who[x.id],`feAsk('nomApprove','${x.id}')`,'btn-primary')}</div>`:''}</div></section>`;
   return districtBanner()+`<div data-fe-page="feNoms">${feHead(esc(t('feNoms')),feCpLead())}
     ${rows.length?rows.map(card).join(''):`<div class="card">${emptyState(t('feCpNoNoms'),icon('award',{size:26}))}</div>`}
@@ -11136,7 +11265,7 @@ function feEvalPage(){ const id=DB.ui.feEvalSel, r=Q.feEval(id); if(!r.ok) retur
   if(d&&(RENDERED_VIEW!=='feEval'||FE_CP_AT!==at)) d.err=null; FE_CP_AT=at;
   const from=feCpFrom(), up=form&&feCpUnder(id)?'feEval':from, who=personName(feCpPerson(e.personId));
   return districtBanner()+`<div data-fe-page="feEval"${form?' onkeyup="feCpSee(event)"':''}>
-    <button class="cvx-back" onclick="feCpBack()">${backInline()} ${esc(feViewLabel(up))}</button>
+    ${pgBack({label:feViewLabel(up),go:`feCpBack()`,cls:'cvx-back'})}
     ${feHead(feCpSaid('feEvalOf',{n:feCpBare(e.personId)}),`${feCpWhole(feCpRole(e.personId))} · ${feCpWhole(feSchoolName(e.schoolId))} <span class="fe-cp-2">${esc(t('feYear').replace('{y}',N(DB.config.academicYear)))}</span>`)}
     ${form==='entry'?feCpEntry(r,d):form==='opinion'?feCpOpinion(r,d):feCpSheet(r,from,who)}
   </div>`; }
@@ -11243,12 +11372,12 @@ function feCpNoSave(){ const id=MODAL&&MODAL.from&&MODAL.from[0]==='evalDisagree
 /* ---- «مهامي»: what waits for the account here, counted by its own reads (0: not listed). The director's: the leaders' evaluations to enter or
    approve, the others waiting for the director's approval, the schools whose approved ones are not audited yet, the nominations ---- */
 function feTasksEvals(p){ const n=(q,f)=>q.ok?q.rows.filter(f).length:0;
-  if(p.post==='supervisor') return [{ic:'inbox',title:t('feOpinions'),n:n(Q.feOpinionQueue(),()=>true),go:`navTo('feOpinions')`}];
+  if(p.post==='supervisor') return [{ic:'inbox',title:t('feOpinions'),n:n(Q.feOpinionQueue(),()=>true),go:`navTo('feOpinions',1)`}];
   if(p.post!=='director') return []; const L=Q.feEvalList(), at=x=>x.step==='approved'&&!x.audited;
-  return [{ic:'shield',title:t('feLeaderEvals'),n:n(Q.feLeaderEvals(),x=>x.step==='enter'||x.step==='approve'),go:`navTo('feLeaderEvals')`},
-    {ic:'scale',title:t('feReports'),n:n(L,x=>x.kind!=='leader'&&x.step==='approve'&&x.approver==='director'),go:`navTo('feReports')`},
-    {ic:'clipboard',title:t('feCpAudit'),n:L.ok?new Set(L.rows.filter(at).map(x=>x.schoolId)).size:0,go:`navTo('feReports')`},
-    {ic:'award',title:t('feNoms'),n:n(Q.feNominations(),x=>x.state==='waiting'),go:`navTo('feNoms')`}]; }
+  return [{ic:'shield',title:t('feLeaderEvals'),n:n(Q.feLeaderEvals(),x=>x.step==='enter'||x.step==='approve'),go:`navTo('feLeaderEvals',1)`},
+    {ic:'scale',title:t('feReports'),n:n(L,x=>x.kind!=='leader'&&x.step==='approve'&&x.approver==='director'),go:`navTo('feReports',1)`},
+    {ic:'clipboard',title:t('feCpAudit'),n:L.ok?new Set(L.rows.filter(at).map(x=>x.schoolId)).size:0,go:`navTo('feReports',1)`},
+    {ic:'award',title:t('feNoms'),n:n(Q.feNominations(),x=>x.state==='waiting'),go:`navTo('feNoms',1)`}]; }
 /* ===== FE stage 3, the district's evaluations end ===== */
 
 function districtPortal(){
@@ -11304,6 +11433,8 @@ const APP={
      unread conversations (the «غير مقروء» tab's set). Was: none. Backend: none — per-device view over Q.districtConversations. */
   navBadge:{communication:()=>Q.districtConversations().filter(dcIsUnread).length},
   bottomTabs:[['overview','dashboard'],['schools','building'],['analysis','chart'],['compare','scale'],['settings','settings']],
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the first page, a page's name in the way back, how it is reached, what stands above every title (the banner) */
+  pgFirst:()=>feLanding(), pgName:v=>feViewLabel(v), pgGo:v=>`navBack('${v}')`, pgAbove:()=>districtBanner(),
   portal:()=>districtPortal(),
   /* the quick sign-in reads the officer's record (session D part D2 — never a second literal of the name): the name and
      the username behind the e-mail come from the block through the §sample loader (DB.officers)

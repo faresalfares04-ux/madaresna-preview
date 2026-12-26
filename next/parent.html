@@ -127,6 +127,86 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 [data-theme="dark"] .auth-logo .mark,[data-theme="dark"] .sb-brand .mark{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .auth-logo .mark svg,.sb-brand .mark svg{display:block;width:100%;height:100%}
 /* ===== §brand tile end ===== */
+/* ===== §row: the one row, for everything that has a name, its facts and one thing to press (CLEAR; owner, 26 December 2026) =====
+   The same styles and functions in the five portals (the functions: §row functions). At the start a calendar leaf (something that has a day) or an icon tile; the first line is the largest: what it is or what is
+   asked, with its own name; under it the facts, each with a small icon, the time alone in bold ink; at the end one button that says what the press does, or a mark in large figures.
+   Colour is not the hierarchy tool: the portal's colour stands on today's leaf and on the button alone. On a phone the button stays at the row's end; a filled one goes under the text. The words keep at least 8rem: with a
+   long English button or with the words at double size, what stands at the end goes under them, whole, instead of lying on them (CL-D46). */
+.rw{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .9rem;padding:.9rem 1.1rem;min-width:0}
+.rw+.rw{border-top:1px solid var(--line-2)}
+.rw-leaf,.rw-ic{flex:none;width:3.1rem}
+.rw-leaf{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);text-align:center;line-height:1.4;--on:var(--brand)}
+.rw-leaf i{display:block;font-style:normal;font-size:.7rem;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.rw-leaf i:first-child{background:var(--gray-soft);padding:.08rem 0}
+.rw-leaf b{display:block;font-size:1.2rem;font-weight:800;line-height:1.35;color:var(--ink)}
+[data-theme="dark"] .rw-leaf{--on:color-mix(in srgb,var(--brand) 62%,#000)}
+.rw-leaf.on{border-color:var(--on)}.rw-leaf.on i:first-child{background:var(--on);color:#fff}
+.rw-ic{display:grid;place-items:center;height:3.1rem;border-radius:12px;background:var(--gray-soft);color:var(--ink-2)}
+.rw-m{flex:1 1 6.4rem;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem;justify-items:start}
+.rw-t{font-size:1rem;font-weight:800;line-height:1.6;color:var(--ink);overflow-wrap:break-word;max-width:100%;letter-spacing:inherit;margin:0}
+.rw-t .chip{vertical-align:.1em}
+.rw-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand);margin-inline-end:.45rem;vertical-align:.12em}
+.rw-f{display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.86rem;line-height:1.7;color:var(--ink-2);min-width:0;max-width:100%}
+.rw-i{display:inline-flex;align-items:flex-start;gap:.35rem;min-width:0;max-width:100%;overflow-wrap:break-word}
+.rw-i svg{flex:none;width:15px;height:15px;margin-top:.32em;color:var(--muted)}
+.rw-i.b{font-weight:800;color:var(--ink)}.rw-i.b .num{white-space:nowrap}@media(max-width:400px){.rw-i.b .num{white-space:normal}}
+.rw-n{margin:0;font-size:.82rem;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word;max-width:100%}
+.rw-t,.rw-i,.rw-n{text-wrap:pretty} /* no word or letter alone on its last line («شعبة أ») */
+.rw-e{flex:none;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-inline-start:auto}
+.rw .btn,.rw .chip,.rw .dir-tag{max-width:100%;white-space:normal}.rw .chip,.rw .dir-tag{flex-shrink:1}
+.rw-mk{display:grid;justify-items:center;line-height:1.5}.rw-mk small{font-size:.74rem;font-weight:600;color:var(--ink-2)}.rw-mk b{font-size:1.25rem;font-weight:800;color:var(--ink);white-space:nowrap}
+.rw-q .rw-t{font-weight:700;color:var(--ink-2)}
+.rw-w{display:grid;gap:1rem}
+@media(min-width:900px){.rw-w{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.rw-w>:only-child{grid-column:1/-1}}
+@media(max-width:560px){.rw-e>.btn-ghost{max-width:7.2rem}.rw{padding:.85rem .95rem;gap:.55rem .75rem}.rw-leaf,.rw-ic{align-self:flex-start}.rw:has(>.rw-e>.btn-primary)>.rw-m{flex-basis:max(8rem,100% - 3.85rem)}.rw:has(>.rw-e>.btn-primary)>.rw-e{margin-inline-start:clamp(0rem,(100% - 12rem)*999,3.85rem);flex:0 1 auto}}
+@media(max-width:860px),(pointer:coarse){.rw-e .btn,.pg-back{min-height:44px}}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* the way back: one button, one place, above the title of every page but the portal's first (D) */
+.pg-back{scroll-margin-top:5rem;display:flex;width:fit-content;max-width:100%;white-space:normal;text-align:start;align-items:center;gap:.35rem;margin-block-end:.8rem}.pg-back+nav{margin-block:-.2rem .7rem}
+@media print{.pg-back{display:none}}
+@media(max-width:760px){.shell:has(.chatx-open) .pg-back{display:none}} /* an open conversation fills a phone: its own way back stands in its head */
+/* words at double size (a phone whose browser enlarges the page, or a browser that enlarges the words alone): when the page, or a dialog, is too narrow for its words, a line wraps, a layout in columns stands in one, a table scrolls inside its
+   card, and a word breaks only when it alone is wider than its line. The measure is in the words' own size, so at the usual size no width meets it (390 px is 23rem, 320 px 18rem; a laptop's page 46rem and up). An open conversation keeps
+   its own form: only the words at its head and foot wrap, and it scrolls when they leave it no room. The layouts of one portal alone stand after this block */
+.content{container:page/inline-size}
+.modal-bg{container:page dialog/inline-size}
+.content:has(.mpick-bg,.msg-am,.msg-view,.msg-catch,.msg-scrim,.msg-mc,.msg-lift,.msg-overlay,.ai-ov){container-type:normal} /* a layer over the window: an older browser would hold it inside the measured page */
+@container page (max-width:15rem){
+  :is(.content,.modal) :not(.chatx-open,.chatx-open *,.avatar){text-wrap-mode:wrap!important;overflow-wrap:break-word!important;hyphens:auto}
+  :is(.content,.modal) :not(svg,svg *,button,.chatx-open,.chatx-open *){min-width:auto!important}
+  :is(.content,.modal) :not(svg,svg *,.chatx-open *){max-width:100%!important}
+  :is(.content,.modal) :not(.chatx-open,.chatx-open *,.modal-h,.mpick,.msg-view-fig){flex-wrap:wrap!important}
+  :is(.content,.modal) :has(>svg:first-child){flex-wrap:nowrap!important}
+  :is(.content,.modal) :is(button,a,[class*=chip],[class*=pill]){border-radius:1.1rem!important}
+  :is(.content,.modal) .rw-e{flex:0 1 auto!important;margin-inline-start:0!important}
+  :is(.content,.modal) :has(>table){overflow-x:auto!important}:is(#main,.modal) select{min-width:0!important}
+  .content :has(>*>.stat-v){display:flex!important}
+  .chatx-open :is(.chat-head,.chat-input) *{text-wrap-mode:wrap!important;overflow-wrap:break-word!important}
+  .chatx-open :is(.chat-head,.chat-input){flex-wrap:wrap!important}
+  .chatx-open{overflow-y:auto!important}.chatx-open>*{min-height:min-content!important}.chatx-open .chat-body{min-height:9rem!important}
+}
+@media(min-width:1040px){@container page (max-width:42rem){
+  .content :not(.chatx-open,.chatx-open *,.avatar){text-wrap-mode:wrap!important;overflow-wrap:break-word!important}
+  .content :not(svg,svg *,button,.chatx-open *){min-width:auto!important;max-width:100%!important}
+  .content :has(>*>.stat-v){display:flex!important;flex-wrap:wrap!important}
+  .content :has(>table){overflow-x:auto!important}
+  .chatx-open .chat-head *{text-wrap-mode:wrap!important;overflow-wrap:break-word!important}
+}
+@container dialog (max-width:50rem){
+  .modal *{text-wrap-mode:wrap!important;overflow-wrap:break-word!important}
+  .modal :not(svg,svg *,button){min-width:auto!important;max-width:100%!important}
+  .modal :is(.modal-acts,.modal-actions){flex-wrap:wrap!important}
+}}
+/* ===== §row end ===== */
+/* 2026-12-26 CLEAR (CL-D48): words at double size, this portal's own layouts (the rule for every page stands in §row) */
+@container page (max-width:15rem){
+  .content .pcal-mini-cell{font-size:.74rem!important}.content .pcal-mini-cell *{overflow-wrap:normal!important}
+}
+@media(min-width:1040px){@container page (max-width:42rem){
+  .content .pcal-mini-cell{font-size:.6rem!important}.content .pcal-mini-cell *{overflow-wrap:normal!important}
+  .content .chatx{overflow-y:auto!important}.content .chatx .chat-body{min-height:12rem!important}
+}}
+/* own end */
 .auth-logo b{font-family:var(--dis);font-size:1.25rem;font-weight:800}
 .auth-card h2{margin-bottom:.3rem} .auth-card .lead{color:var(--ink-2);margin-bottom:1.7rem}
 .auth-card .faint,.auth-card .muted{color:var(--ink-2)}
@@ -259,7 +339,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 
 /* ============ MAIN / TOPBAR ============ */
 .main{display:flex;flex-direction:column;min-width:0}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:.8rem;padding:.85rem 1.6rem;
+.topbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;padding:.85rem 1.6rem;
    background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .burger{display:none;width:40px;height:40px;border-radius:11px;background:var(--gray-soft)}
 .topbar h2{font-size:1.15rem}
@@ -283,7 +363,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1);overflow:hidden}
 .card-pad{padding:1.3rem}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:1.1rem 1.3rem;border-bottom:1px solid var(--line-2)}
-.card-h h3{font-size:1rem}
+.card-h h3,.card-h h2{font-size:1rem}
 .grid{display:grid;gap:1.1rem}
 .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
 .chip{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
@@ -306,13 +386,8 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
    the data and no token changes. Was: the raw colour in both themes */
 [data-theme="dark"] .subj-mark{background-color:color-mix(in srgb,var(--c) 55%,#fff)!important}
 .exam-finals .nw{white-space:nowrap}.exam-finals{margin-top:.35rem;font-weight:700;color:var(--ink)} /* 2026-12-24 PO5 (B-14; Q456 (a)): the finals' period under the child's name */
-.pexr{display:flex;align-items:center;gap:.8rem;padding:.85rem 1.3rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.pexr:last-child{border-bottom:0}
-/* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-34; owner Q453 (a)): on a phone an exam's title takes the row's width; its kind, and its date with the length or the
-   mark, stand under it. Was: the title in up to five lines beside them, and at 360 its kind stood on it. Backend: none. */
-.pexr-t{flex:1;min-width:0}
-.pexr-d{text-align:center;min-width:104px}
-@media(max-width:480px){.pexr{row-gap:.45rem}.pexr-t{flex-basis:calc(100% - 3rem)}.pexr>.chip{margin-inline-start:calc(10px + .8rem)}.pexr-d{flex:1 1 0;text-align:end}}
+.rw-i .subj-dot{margin-top:.5em}
+.rw-none{font-size:.85rem;color:var(--ink-2)}
 .wg-t{width:100%;font-size:.78rem;border-collapse:collapse}
 .wg-t th,.wg-t td{padding:.4rem .5rem;text-align:start;border-bottom:1px solid var(--line-2)}
 .wg-t tr:last-child td{border-bottom:0}
@@ -379,19 +454,11 @@ tbody tr:hover{background:var(--surface-2)}
 .chatx .chat-body{min-height:0;overscroll-behavior:contain}
 
 /* ============ NOTIFICATIONS ============ */
-.notif{display:flex;gap:.8rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line-2);transition:background var(--t);position:relative}
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §3; owner: "the same pattern in every place"): a notice is the shared row (.rw): its look is §row's. What is this page's own: an unread row shows itself by the dot and the hidden word in its title, a read one by a
+   quieter title; the child stands first among the facts, the avatar and the name in ink; on a phone the button, whose words are long here, goes under the text. Was: a row of its own (.ni, .unread-dot, .pn-top), the exam's grey bar at its edge. */
+.notif{transition:background var(--t)}
 .notif:hover{background:var(--surface-2)}
-/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-12 to A-16; owner Q281 (b), Q318 (a)): the calm row. An unread row keeps no tint
-   (A-12: its rule is deleted) and shows itself by its dot and its darker body and date (A-13, the teacher's T-26 rule byte for
-   byte: --ink-2, 10.35 / 11.94 on --surface; a read row keeps --muted). The tile is neutral in every row, --ink-2 on --gray-soft
-   (A-14, 9.14 / 10.71; the render drops its inline subject, brand or muted colour, A-15), and the dot takes --ink-2 (A-16,
-   10.35 / 11.94). No box moves. Was:
-   .notif.unread{background:var(--brand-soft)}
-   .notif .ni{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
-   .notif .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--brand);align-self:center} */
-.notif.unread .muted,.notif.unread .faint{color:var(--ink-2)}
-.notif .ni{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0;background:var(--gray-soft);color:var(--ink-2)}
-.notif .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--ink-2);align-self:center}
+.notif:not(.unread) .rw-t{font-weight:700}
 /* 2026-11-23 PA (DECISIONS-PA §1 stage 2 (f); Q32) — the teacher's (P8) and the student's (ST) ring rule, byte for byte: an unread row that is a
    keyboard button (role=button) draws its focus ring inside the card. No chevron: the row opens nothing, it only marks itself read. Was: none
    (no row was a Tab stop). */
@@ -504,9 +571,6 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .row-item:hover{background:var(--surface-2)}
 .row-item .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
 .row-item .grow small{color:var(--muted);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* 2026-11-26 PV (DECISIONS-PV §13; Q91 (a)): the performance card's upcoming line wraps instead of being cut, at every width and in
-   both languages; that line only (.pup-line), so no other row changes. Was: one line cut with an ellipsis at a phone width */
-.row-item .grow small.pup-line{white-space:normal}
 .status{font-size:.74rem;font-weight:800;padding:.18rem .55rem;border-radius:999px;white-space:nowrap}
 .set-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
 .set-row:last-child{border-bottom:0}
@@ -532,19 +596,18 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
    on its grey pill, as the teacher's (9.14 / 10.71; it was 4.20 / 6.20). Was:
    .ng-h .cnt{background:var(--gray-soft);color:var(--muted);border-radius:999px;padding:.05rem .5rem;font-size:.78rem} */
 .ng-h .cnt{background:var(--gray-soft);color:var(--ink-2);border-radius:999px;padding:.05rem .5rem;font-size:.78rem}
-/* notification center: exam red spine (start edge, RTL-correct) + child chip + wrapping filter row */
-.notif-exam::before{content:'';position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--muted)} /* §sweep: exam category marker neutralized (was red) — the «اختبار» label/icon identifies it */
-.notif .pn-top{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
-.notif .pn-act{margin-top:.45rem}
-@media(max-width:760px){.cn-line .btn,.pn-act.cn-two .btn{min-height:44px;min-width:44px}} /* 2026-12-25 PO5 (DECISIONS-PO5 §11): the clearing, and the button beside it, a finger's size on a phone */
+/* notification center: child chip + wrapping filter row */
+.pn-act{display:flex;flex-wrap:wrap;gap:.4rem}
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §1; owner: "On a phone it stays at the row's end"): a quiet button keeps the row's end on a phone, where it draws no sign and the first word of its name; the rest is out of sight and still in its spoken name (endBtn). A mark is its row's press: the figure and the way in (.pn-mk) */
+@media(max-width:560px){.bt-more{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.pn-act .btn>.lic{display:none}}
+@media(max-width:560px){.rw-e .btn{max-width:7rem}} /* 2026-12-26 CLEAR (CL-D47): «سجّل اهتمامك» and «عرض الأداء» are drawn whole on a phone, on two lines where one has no room. Was: «سجّل», «عرض», which do not say what a press does */
+.pn-mk{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.15rem .3rem;border:0;border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}
+.pn-mk>.lic{color:var(--muted)}.pn-mk:hover{background:var(--gray-soft)}.pn-mk:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.notif .rw-n .btn{padding:.1rem .3rem;border-color:transparent;background:none;font-size:inherit;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:760px){.cn-line .btn,.notif .rw-n .btn{min-height:44px;min-width:44px}} /* 2026-12-25 PO5 (DECISIONS-PO5 §11): the clearing, a finger's size on a phone */
 .cn-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding:.8rem 1.2rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:.86rem;line-height:1.7}.cn-line span{flex:1 1 18rem;min-width:0} /* 2026-12-25 PO5 (DECISIONS-PO5 §11): the connected flow's line under a child's attendance figures and the clearing beside it. Was: none */
-/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-18, A-19; owner Q318 (a)): one filled pill per row, the subject's. The child's chip
-   (A-19: its one caller is the notification row, so the rule is edited) and a row's «اختبار» chip (A-18, the line after: .chip-gray
-   is drawn elsewhere and is not edited) lose their grey fill; padding and radius are kept, so no word moves. Their inks are their
-   own: the child's name --muted (4.75 / 6.91 on --surface), «اختبار» .chip-gray's (Appendix B, B-52). Was:
-   .pn-child{display:inline-flex;align-items:center;gap:.3rem;background:var(--gray-soft);color:var(--muted);border-radius:999px;padding:.08rem .55rem .08rem .15rem;font-size:.7rem;font-weight:700} */
-.pn-child{display:inline-flex;align-items:center;gap:.3rem;color:var(--muted);border-radius:999px;padding:.08rem .55rem .08rem .15rem;font-size:.7rem;font-weight:700}
-.notif .pn-top .chip-gray{background:none}
+/* 2026-12-26 CLEAR: the child on a row, whose notice it is: the avatar and the name in ink, as in the owner's picture. Was: a small grey chip (PO3, A-19) */
+.pn-child{align-items:center;font-weight:700;color:var(--ink)}
 /* §r2: arrival chip — names the child the page is filtered to, and clears the filter when tapped.
    Neutral surface + the child's own avatar; no new colour. 36px tall (it is a dismiss control inside
    a filter row, not a primary target), full focus ring from the global :focus-visible. */
@@ -572,27 +635,14 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .pdelta-tap:hover{border-color:var(--line);box-shadow:var(--sh-1)}
 .pdelta-tap:active{transform:translateY(1px)}
 .pdelta-tap:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.ps-aic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--gray-soft);color:var(--muted);flex:none}
 .ps-sub{margin:.2rem 0 .55rem;font-size:.82rem;font-weight:800;color:var(--muted)}
 .ps-comment{margin:0;font-size:.95rem;line-height:1.75;color:var(--ink)}
 .ps-areas{margin:0;padding-inline-start:1.15rem;display:flex;flex-direction:column;gap:.4rem}
 .ps-areas li{font-size:.92rem;color:var(--ink-2);line-height:1.5}
-.pcomm-ic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--gray-soft);color:var(--muted);flex:none}
-/* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-24 to A-27; owner Q319 (a)): «آخر المستجدّات», the calm row. An unread row keeps no
-   tint (A-24: this rule is deleted; the class stays on the row). Its icon takes --ink-2 on the read icon's --gray-soft (A-25, 9.14 /
-   10.71), its line --ink-2 (A-26, 10.35 / 11.94 on --surface), and the lists' 8 px --ink-2 dot is drawn by the icon itself, a
-   box-shadow at its top inline-end corner, mirrored in Arabic (A-27; DECISIONS-PO3 §18, PO3-D2 P3: no new element, no
-   pseudo-element, no image layer; a shadow moves no box). The 800 weight rule below draws as 700 and is left (Appendix A §A.2). Was:
-   .pcomm.unread{background:var(--brand-soft)}
-   .pcomm.unread .pcomm-ic{background:color-mix(in srgb,var(--brand) 18%,transparent);color:var(--brand)} */
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6): «آخر المستجدّات» is the shared row; a read one has a quieter title, as in «الإشعارات». Was: its own icon, tints and dot (PO3 A-24 to A-27) */
+.pcomm:not(.unread) .rw-t{font-weight:700}
 /* 2026-12-14 PO2 (DECISIONS-PO2 §6; owner Q262 (b)): the posts' line under «آخر المستجدّات»'s head, at the rows' inset. Was: none */
 .pcomm-lang{margin:0;padding:.8rem 1.1rem 0}
-.pcomm.unread .pcomm-ic{color:var(--ink-2)}
-.pcomm.unread b{font-weight:800}
-.pcomm .grow small{white-space:normal} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-13; owner Q371 (a)): a recent update's line wraps, its day included. Was: one line, cut with dots at 390 */
-.pcomm.unread .grow small{color:var(--ink-2)}
-.pcomm.unread .pcomm-ic{box-shadow:14.5px -14.5px 0 -11px var(--ink-2)}
-html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(--ink-2)}
 .pai{padding:1.3rem 1.4rem;border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);background:linear-gradient(135deg,var(--brand-soft),transparent 72%)}
 .pai-h{display:flex;align-items:center;gap:.8rem;margin-bottom:0} /* 2026-11-15 font part (DECISIONS-FONT §1; owner answer 2026-11-15: keep the chip, drop the line) — the head is the card's last part (was margin-bottom .85rem) */
 .pai-ic{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand);flex:none}
@@ -608,6 +658,7 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 .cav-ini{font-size:calc(var(--cav,46px)*0.4);line-height:1}
 .cav-demo{position:absolute;bottom:-3px;inset-inline-end:-3px;display:inline-flex;align-items:center;justify-content:center;width:46%;height:46%;background:var(--gray-soft);color:var(--muted);border:2px solid var(--surface);border-radius:50%}
 .cav-fig{display:block;width:100%;height:100%;border-radius:50%}
+.pn-child .cav-demo svg{width:6px;height:6px;margin:0;color:inherit} /* 2026-12-26 CLEAR: the demo's mark on a small picture keeps its own size among a row's facts, whose signs are 15px */
 /* أبنائي landing card — verdict label, prominent signal pills, subtle needs-attention accent */
 .pchild{transition:box-shadow .15s,border-color .15s}
 /* §hierarchy: .pchild-attn (teal border) and .pchild-verdict (the grey verdict bar) were REMOVED —
@@ -686,10 +737,10 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 .fe-part h3{font-size:.95rem;margin:1.2rem 0 .5rem}
 .fe-part h3:first-child{margin-top:0}
 .fe-line{font-size:.82rem;line-height:1.6;color:var(--ink-2);margin:0 0 .9rem}
-.fe-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.8rem 1.2rem;margin:0}
+.fe-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:.8rem 1.2rem;margin:0}
 .fe-dl dt{font-size:.78rem;font-weight:700;color:var(--muted)}
 .fe-dl dd{margin:.15rem 0 0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
-.fe-dl.fe-wide{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.fe-dl.fe-wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
 /* 2026-12-23 FE stage 1, the image review: a value's digits in its own face and weight (D10; was: .num's face, lighter than the words beside
    them); a date on one line (.fe-nw, D6); the first contact number at the start of a line (.fe-c1, D13); a list's first line level with the
    value beside the list (D13; was: .15rem lower) */
@@ -738,7 +789,7 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 .fe-tile b{color:var(--ink);font-size:1rem;overflow-wrap:anywhere}
 .fe-form{max-width:600px}
 .fe-form .field label{display:block}
-.fe-grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 1rem}
+.fe-grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:0 1rem}
 .fe-pick{border:0;margin:0 0 1rem;padding:0;min-width:0}
 .fe-pick legend{font-weight:600;font-size:.86rem;margin-bottom:.5rem;color:var(--ink-2);padding:0}
 .fe-opt{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .7rem;min-height:44px;padding:.55rem .8rem;margin-bottom:.45rem;
@@ -783,7 +834,7 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 /* 2026-12-23 FE stage 2, the review (finding 5): on a phone «رجوع» (the refusal's too), the crumbs above it and the child switcher are targets
    of 44 px too, on FE's pages alone; «أبنائي», a short word, is made wide enough by padding its margin takes back, so nothing moves. Was: 31,
    22 and 31 px high, «أبنائي» 29 px wide */
-@media(max-width:760px){[data-fe-page] .cvx-back,[data-fe-refused] .cvx-back{min-height:44px}
+@media(max-width:760px){
   [data-fe-page] .crumb{display:inline-flex;align-items:center;min-height:44px}
   [data-fe-page] .crumb:first-child{padding-inline:calc(.2rem + 8px);margin-inline:-8px}
   [data-fe-page] .fe-head .seg button{min-height:44px}}
@@ -808,6 +859,10 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 .grade-cov{display:flex;align-items:center;gap:.35rem;margin-bottom:.9rem}
 .psubj-bar{height:9px;border-radius:999px;background:var(--gray-soft);overflow:hidden}
 .psubj-fill{display:block;height:100%;border-radius:999px}
+/* 2026-12-26 CLEAR (CL-D47): the weakest subject's card stands beside the subjects it is one of; on a narrow screen under them, its button at the end as before. Was: one line across the whole page */
+.pweak-w{display:grid;gap:1.2rem;margin-bottom:1.2rem}
+.pweak{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.pweak-s{display:flex;align-items:center;gap:.6rem}
+@media(min-width:1000px){.pweak-w{grid-template-columns:minmax(0,1fr) 17rem}.pweak{flex-direction:column;justify-content:center;gap:1.1rem;text-align:center}.pweak-s{flex-direction:column}.pweak b{font-size:1.15rem}}
 /* neutral attendance counts — NO traffic-light judgment (label carries the meaning) */
 .pkpi{border-inline-start-color:var(--line)}.pkpi .kpi-val{color:var(--ink)}
 /* parent الأنشطة — أنشطة أبنائي grouped BY CHILD (mirrors الرسائل .cvx-group: child color section
@@ -818,18 +873,20 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 .pact:active{transform:translateY(1px)}
 .pact:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 /* PRIMARY: per-child sections + rich enrolled cards (child color via inherited --cc) */
-.pact-csec-wrap{display:flex;flex-direction:column;gap:1.1rem}
-.pact-cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:.85rem;padding:.9rem 1rem;background:var(--surface-2)}
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §6; owner: "«أنشطة أبنائي» has one small thing across a whole bar: the two children side by side"): two children beside one another where the page is wide, and a club takes its child's width. Was: a bar each, one club in its corner */
+.pact-csec-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.1rem}
+.pact-csec-wrap>:only-child .pact-cgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,258px),1fr))}
+.pact-cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,258px),1fr));gap:.85rem;padding:.9rem 1rem;background:var(--surface-2)}
 .pact-mine{border:1px solid var(--line);border-inline-start:3px solid var(--cc,var(--brand));box-shadow:var(--sh-1);background:var(--surface)}
-.pact-card-top{display:flex;align-items:center;gap:.5rem}
+.pact-card-top{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .5rem}
 .pact-ic{display:inline-flex;color:var(--brand);flex:none}
-.pact-name-t{font-size:1.02rem;font-weight:700;color:var(--ink);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pact-name-t{font-size:1.02rem;font-weight:700;color:var(--ink);flex:1 1 5rem;min-width:0;overflow-wrap:break-word} /* 2026-12-26 CLEAR (CL-D46): with the words at double size a club's name, and a child's in the head above it, stand on two lines. Was: cut («نـ…») */
 .pact-cat{font-size:.74rem;color:var(--muted);flex:none}
 .pact-sched{display:flex;align-items:center;gap:.45rem;background:var(--brand-soft);border-radius:var(--r-sm);padding:.42rem .6rem;font-size:.9rem;color:var(--ink)}
 .pact-sched .pact-line-ic{color:var(--brand);margin:0;flex:none}
 .pact-sched b{font-weight:700;min-width:0}
 .pact-meta{display:flex;flex-wrap:wrap;gap:.25rem 1rem}
-.pact-meta span{display:inline-flex;align-items:center;gap:.35rem}
+.pact-meta span{display:inline-flex;align-items:center;gap:.35rem}.pact-meta b{color:var(--ink)} /* 2026-12-26 CLEAR (CL-D47): a club's hours in bold ink, its place with the pin. Was: grey, and a building */
 /* SECONDARY: available — lighter, compact, neutral, NO colored rule, flatter */
 .pact-other{gap:.45rem;background:var(--surface-2);border:1px solid var(--line);box-shadow:none}
 .pact-other:hover{box-shadow:var(--sh-1)}
@@ -846,7 +903,10 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 .pact-hero .muted{color:var(--ink-2)}
 .pact-hero-ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:var(--surface);color:var(--brand);flex:none}
 .pact-hero-v{font-size:1.06rem;font-weight:800;color:var(--ink)}
-.pact-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin-top:.9rem}
+.pact-marks{display:flex;gap:.4rem;flex-wrap:wrap}
+.ev-meet:has(>.rw-i){display:contents}
+.pact-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.8rem}
+.pact-info-grid .pact-hero{gap:.7rem}.pact-info-grid .pact-hero-ic{width:38px;height:38px;border-radius:11px} /* 2026-12-26 CLEAR (CL-D47; owner: "one small thing never takes a whole bar by itself"): the day or the hours are the first block of the row, beside the others. Was: a bar of their own across the page */
 .pact-block{display:flex;align-items:center;gap:.7rem;box-shadow:var(--sh-1)}
 .pact-block-ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:var(--brand-soft);color:var(--brand);flex:none}
 .pact-block b{font-size:.95rem;color:var(--ink)}
@@ -857,41 +917,19 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 .pcl-group-h h2 .lic{color:var(--brand)}
 .pcl-group-sec{margin-top:2.2rem}
 .pcl-group-sec h3{font-size:.98rem;font-weight:800;margin:0;color:var(--ink-2)}
-/* PRIMARY upcoming card: category-tinted inline-start rule + depth */
-.pcl-card{display:flex;flex-direction:column;gap:.6rem;cursor:pointer;border-inline-start:3px solid var(--catc,var(--brand));box-shadow:var(--sh-1);transition:box-shadow .15s,transform .05s}
-.pcl-card:hover{box-shadow:var(--sh-2)}
-.pcl-card:active{transform:translateY(1px)}
-.pcl-card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-/* SECONDARY past card: lighter/muted, recency by weight+depth (no color) */
-.pcl-past{background:var(--surface-2);box-shadow:none;border-inline-start-color:var(--line-2)}
-.pcl-past:hover{box-shadow:var(--sh-1)}
-.pcl-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6): an item is the shared row, inside a press that opens its page (the note of «سجّل اهتمامك» under the row). Was: a card with a rule at its start, a band for its day, its place, its text and a foot */
+.pcl-card{cursor:pointer}
+.pcl-card+.pcl-card{border-top:1px solid var(--line-2)}
+.pcl-card:hover{background:var(--surface-2)}
+.pcl-card:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.pcl-card .pcl-note{margin:0 1.1rem .9rem}
+.pcl-past .rw-t{font-weight:700;color:var(--ink-2)}
 /* category chip: icon does the heavy lifting + SUBTLE muted per-category tint */
-.pcl-cat{display:inline-flex;align-items:center;gap:.38rem;font-size:.76rem;font-weight:700;padding:.26rem .6rem;border-radius:999px;color:var(--catc,var(--brand));background:color-mix(in srgb,var(--catc,var(--brand)) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--catc,var(--brand)) 28%,transparent)}
-.pcl-cat .lic{color:var(--catc,var(--brand))}
-.pcl-title{font-size:1.08rem;font-weight:800;color:var(--ink);line-height:1.3}
-/* elevated "when" band (teal through-line, like الأنشطة schedule hero) */
-.pcl-when{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;background:var(--brand-soft);border-radius:var(--r-sm);padding:.42rem .65rem;font-size:.9rem;color:var(--ink)}
-.pcl-when .lic{color:var(--brand);flex:none}
-.pcl-when b{font-weight:700}
-.pcl-when .pcl-cd{color:var(--ink-2);font-weight:600}
-.pcl-past .pcl-when{background:var(--gray-soft)}
-.pcl-past .pcl-when .lic{color:var(--muted)}
-.pcl-meta{display:flex;flex-wrap:wrap;gap:.3rem .9rem}
-.pcl-meta span{display:inline-flex;align-items:center;gap:.3rem}
-.pcl-body{margin:0}
-.pcl-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.2rem}
 .pcl-note{display:flex;align-items:flex-start;gap:.45rem;flex-basis:100%;background:var(--gray-soft);color:var(--ink-2);border:1px dashed var(--line);border-radius:var(--r-sm);padding:.55rem .75rem;font-weight:600;font-size:.84rem;line-height:1.6} /* 2026-12-24 PO5 (B-16): the note under the button pressed, stubNote's look */
 .pcl-note .lic{flex:none;margin-top:.28em}
 .pcl-agenda{margin:0;padding-inline-start:1.2rem;display:flex;flex-direction:column;gap:.4rem;font-size:.9rem;color:var(--ink-2)}
-.pcl-agenda li{padding-inline-start:.2rem}
-.pcl-cat-row{margin-bottom:1.1rem;display:flex;flex-wrap:wrap;gap:.5rem}
-/* category tints — muted, calm, meaningful axis = CATEGORY (not child, not subject) */
-/* §sweep-r2: the three category tints are GONE. catMeta() already pairs every category with its own
-   icon AND its own word, so the hue added nothing. It also cost: «خدمة مجتمعية» green was a judging
-   colour, and the indigo workshop tint #6366C7 sat 45 RGB units from عبدالعزيز's avatar #3B6FB5 —
-   close enough to read as "this card is about that child". One neutral token, flips with the theme. */
-.pcat-meeting,.pcat-workshop,.pcat-service{--catc:var(--ink-2)}
+.pcl-agenda li{padding-inline-start:.2rem}html[lang="ar"] .pcl-agenda{list-style-type:arabic-indic} /* 2026-12-26 CLEAR (CL-D47): the agenda counts in the page's digits. Was: 1, 2, 3 in Arabic */
+.pcl-about{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.2rem}.pcl-about p{flex:1 1 16rem;margin:0}.pcl-about .btn{max-width:100%;white-space:normal} /* 2026-12-26 CLEAR (CL-D47): what the meeting is about, with «سجّل اهتمامك» beside it. Was: two cards */
 /* --- الرسائل chat shell: conversation list + thread (reuses .chat-* / .bubble-msg) --- */
 .cv-notice{display:flex;align-items:center;gap:.5rem;background:var(--gray-soft);color:var(--ink-2);border:1px dashed var(--line);border-radius:var(--r-sm);padding:.6rem .85rem;margin-bottom:1.1rem;font-weight:600;font-size:.84rem}
 .conv-admin{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--gray-soft);color:var(--muted);border:1px solid var(--line)}
@@ -900,10 +938,10 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
    color only: child color = section identity, teal = role + active/unread accent. No new hues. */
 .cvx-list{display:flex;flex-direction:column;gap:1.1rem}
 .cvx-group{background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--cc,var(--line));border-radius:var(--r-lg);box-shadow:var(--sh-1);overflow:hidden}
-.cvx-ghead{display:flex;align-items:center;gap:.7rem;padding:.8rem 1.05rem;background:color-mix(in srgb,var(--cc) 8%,var(--surface));border-bottom:1px solid var(--line)}
+.cvx-ghead{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;padding:.8rem 1.05rem;background:color-mix(in srgb,var(--cc) 8%,var(--surface));border-bottom:1px solid var(--line)}
 .cvx-ghead .cav{box-shadow:0 0 0 2px var(--surface),0 0 0 4px color-mix(in srgb,var(--cc) 50%,transparent)}
-.cvx-gmeta{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12rem}
-.cvx-gname{font-size:1rem;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvx-gmeta{flex:1 1 6rem;min-width:0;display:flex;flex-direction:column;gap:.12rem}
+.cvx-gname{font-size:1rem;font-weight:800;color:var(--ink);overflow-wrap:break-word}
 .cvx-gclass{font-size:.78rem;color:var(--ink-2)}
 .cvx-gcount{flex-shrink:0;display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:700;color:var(--cc);background:color-mix(in srgb,var(--cc) 13%,var(--surface));border-radius:999px;padding:.18rem .55rem}
 .cvx-gcount .lic{width:13px;height:13px}
@@ -914,7 +952,8 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 .cvx-row .conv-admin,.cvx-head .conv-admin{width:38px;height:38px}
 .cvx-ghead .conv-admin{width:40px;height:40px}
 .cvx-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12rem}
-.cvx-r1{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
+.cvx-r1{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1rem .6rem}
+.cvx-r1>.cvx-name{flex:1 1 5rem} /* 2026-12-26 CLEAR (CL-D46): with the words at double size the day goes under the name. Was: one line, the name a letter wide */
 .cvx-name{color:var(--ink);font-size:.92rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cvx-ts{font-size:.72rem;color:var(--muted);white-space:nowrap;flex-shrink:0}
 .cvx-role{font-size:.82rem;font-weight:700;color:var(--brand-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* 2026-12-25 (CO-2): the ink, on the open row's soft fill and the hovered row's tint. Was: var(--brand) */
@@ -936,10 +975,12 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 .cvx-emptyrow{padding:.9rem 1.05rem;font-size:.82rem}
 /* thread head: always-visible REAL back control + recipient + role + which-child chip */
 .cvx-head{flex-wrap:wrap;gap:.55rem .7rem}
-.cvx-back{display:inline-flex;align-items:center;gap:.2rem;font-size:.82rem;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.32rem .75rem;cursor:pointer;flex-shrink:0}
-.cvx-back:hover{background:var(--gray-soft);border-color:var(--gray);color:var(--ink)}
-.cvx-back:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.cvx-back .lic{width:16px;height:16px}
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): in a conversation's head on a phone alone, where the page's own way back (.pg-back) does not stand; wider, the page's stands above it. Was: at every width */
+.cvx-head .cvx-back{display:none;align-items:center;gap:.2rem;font-size:.82rem;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.32rem .75rem;cursor:pointer;flex-shrink:0}
+.cvx-head .cvx-back:hover{background:var(--gray-soft);border-color:var(--gray);color:var(--ink)}
+.cvx-head .cvx-back:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.cvx-head .cvx-back .lic{width:16px;height:16px}
+@media(max-width:760px){.cvx-head .cvx-back{display:inline-flex}}
 .cvx-headmeta{display:flex;flex-direction:column;gap:.12rem;min-width:0}
 .cvx-headmeta b{color:var(--ink);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cvx-headrole{font-size:.8rem;font-weight:700;color:var(--brand)}
@@ -969,28 +1010,30 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 /* 2026-12-25 (DECISIONS-LAST CO-1, CO-5; owner A5): the board begins with the light brand's new value, so its heading and its empty line read 4.56:1 where it is lightest. Was: #0F8B8D (4.12). Dark: as it was */
 .phub-board{background:linear-gradient(135deg,#0E8385,#0B6E70);color:#fff;border-radius:var(--r-lg);padding:1.05rem 1.2rem 1.15rem;margin-bottom:1.5rem;box-shadow:var(--sh-1)}
 [data-theme=dark] .phub-board{background:linear-gradient(135deg,#0C6E70,#08494B)}
-.phub-board-h{display:flex;align-items:center;gap:.55rem;margin-bottom:.85rem}
+.phub-board-h{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-bottom:.85rem}
 .phub-board-t{font-size:1.02rem;font-weight:800;display:inline-flex;align-items:center;gap:.5rem}
 .phub-board-t .lic{width:20px;height:20px}
 .phub-board-all{margin-inline-start:auto;display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;color:#fff;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.28rem .7rem;cursor:pointer}
 .phub-board-all:hover{background:rgba(0,0,0,.28)}
 .phub-board-all:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.phub-anns{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+.phub-head>.btn{margin-inline-start:auto} /* 2026-12-26 CLEAR: «رسالة جديدة» at the head's end, beside the demo's mark. Was: alone in the middle of a wide bar */
+.phub-anns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.7rem} /* 2026-12-26 CLEAR (DECISIONS-CLEAR §6): the cards share the width. Was: auto-fill, two cards in half of it */
 .phub-ann{background:rgba(0,0,0,.12);border:1px solid rgba(255,255,255,.16);border-radius:var(--r-sm);padding:.7rem .8rem}
-.phub-ann-top{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem}
+.phub-ann-top{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .5rem;margin-bottom:.4rem}
 .phub-ann-chip{display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:700;background:rgba(0,0,0,.18);border-radius:999px;padding:.16rem .5rem}
 .phub-ann-chip .lic{width:13px;height:13px}
 .phub-ann-date{margin-inline-start:auto;font-size:.72rem;white-space:nowrap}
 .phub-ann-title{font-size:.88rem;font-weight:600;line-height:1.45}
+.phub-ann .rw-f{font-size:.8rem;margin-top:.25rem}.phub-ann .rw-f,.phub-ann .rw-i.b,.phub-ann .rw-i svg{color:inherit}.phub-ann .rw-i.b .num{white-space:normal} /* 2026-12-26 CLEAR: an event's hours and place, in the band's own white */
 .phub-ann-empty{font-size:.85rem;padding:.4rem 0}
 .phub-dir-h{display:inline-flex;align-items:center;gap:.5rem;font-size:1.14rem;font-weight:800;color:var(--ink);margin:0 0 1rem}
 .phub-dir-h .lic{width:20px;height:20px;color:var(--brand)}
-.phub-tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:.7rem;padding:.9rem 1.05rem 1.05rem}
+.phub-tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:.7rem;padding:.9rem 1.05rem 1.05rem}
 .phub-tcard{display:flex;align-items:center;gap:.75rem;width:100%;text-align:start;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:.75rem .85rem;cursor:pointer;transition:border-color .15s,background .15s}
 .phub-tcard:hover{border-color:var(--brand);background:var(--surface)}
 .phub-tcard:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .phub-tmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:.14rem}
-.phub-tr1{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
+.phub-tr1{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1rem .6rem}.phub-tr1>.phub-tname{flex:1 1 5rem} /* 2026-12-26 CLEAR (CL-D46): as .cvx-r1 above */
 .phub-tname{color:var(--ink);font-size:.92rem;font-weight:700;min-width:0;overflow-wrap:break-word} /* 2026-12-24 PO5 (A-35; owner Q371 (a)): a teacher's name wraps beside its date, and the words of a card with no message yet (.invite). Was: one line, cut at 1440 in English */
 .phub-tts{font-size:.72rem;color:var(--muted);white-space:nowrap;flex-shrink:0}
 .phub-trole{font-size:.8rem;font-weight:700;color:var(--brand-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* 2026-12-25 (CO-2): the ink, on the card's tint. Was: var(--brand) */
@@ -1072,7 +1115,7 @@ html[dir="rtl"] .pcomm.unread .pcomm-ic{box-shadow:-14.5px -14.5px 0 -11px var(-
 .pcal-row .grow b{display:block;overflow-wrap:break-word} /* 2026-12-24 PO5 (A-35; owner Q371 (a)): a title wraps. Was: one line, cut on a phone */
 .pcal-row .grow small{color:var(--muted);font-size:.78rem}
 /* 2026-12-25 LAST (DECISIONS-LAST §3 EV-2): when and where to meet, a line of its own under the row's line, whole, in the ink of what must be read */
-.pcal-row .grow small.ev-meet,.pcal-drow .grow small.ev-meet,.row-item .grow small.ev-meet{display:block;color:var(--ink-2);white-space:normal;overflow-wrap:break-word}
+.pcal-row .grow small.ev-meet,.pcal-drow .grow small.ev-meet{display:block;color:var(--ink-2);white-space:normal;overflow-wrap:break-word}
 .pcal-row-exam{border-color:color-mix(in srgb,var(--muted) 30%,var(--line));background:color-mix(in srgb,var(--muted) 5%,var(--surface))} /* §sweep: exam row emphasis neutralized (was red category-colour) */
 .pcal-row-exam .grow small{color:var(--ink-2)}
 .pcal-row-exam:hover{border-color:var(--muted)}
@@ -1769,6 +1812,7 @@ const T = {
   actUpcomingEvents:{ar:'الأحداث القادمة',en:'Upcoming events'},
   actNoEvents:{ar:'لا أحداث قادمة لهذا النشاط',en:'No upcoming events for this activity'},
   evMeet:{ar:'اللقاء {t}، {p}',en:'Meet at {t}, {p}'}, // 2026-12-25 LAST (DECISIONS-LAST §3 EV-2): a club's event and a trip, the hour first
+  evMeetAt:{ar:'اللقاء {t}',en:'Meet at {t}'}, // 2026-12-26 CLEAR (CL-D47): in a row the hour and the place are two facts
 };
 function t(k,g){ const e=T[k]; return e ? (g==='f'&&DB.lang==='ar'&&e.arF?e.arF:e[DB.lang]) : k; }
 
@@ -1804,6 +1848,8 @@ const COUNT_FORMS={
     en:{one:'{n} absence day',other:'{n} absence days'}},
   minute:{ar:{one:'دقيقة واحدة',two:'دقيقتان',twoObl:'دقيقتين',few:'{n} دقائق',many:'{n} دقيقة',other:'{n} دقيقة'},
     en:{one:'{n} min',other:'{n} min'}},
+  hour:{ar:{one:'ساعة',two:'ساعتان',twoObl:'ساعتين',few:'{n} ساعات',many:'{n} ساعة',other:'{n} ساعة'},
+    en:{one:'{n} h',other:'{n} h'}},
   ofSchools:{ar:{one:'{n} من المدارس',two:'{n} من المدارس',twoObl:'{n} من المدارس',few:'{n} من المدارس',many:'{n} من المدارس',other:'{n} من المدارس'},
     en:{one:'{n} school',other:'{n} schools'}},
 };
@@ -4170,7 +4216,7 @@ const DB={
   lang:'ar',
   currentUser:null,
   view:'dashboard',
-  ui:{msgMenu:null,msgMenuConfirm:false,msgEdit:null,msgEditDrop:null,msgCompose:{},msgPick:false,msgPickQ:'',msgReport:null,role:'student',sbOpen:false,theme:'light',calMonth:TODAY.slice(0,7),attMonth:TODAY.slice(0,7),calView:'biweek',ttView:'day',notifReadAt:'2000-01-01',q:'',searchOpen:false,gbClass:null,gbSubject:null,attClass:null,attDate:TODAY,repStudent:null,annClass:null,hwClass:null,userTab:'students',gradeQueue:null,settingsTab:'general',uFilterGrade:'',uFilterSubject:'',uPage:0,acctMenu:false,bulkClass:null},
+  ui:{pgFrom:null,msgMenu:null,msgMenuConfirm:false,msgEdit:null,msgEditDrop:null,msgCompose:{},msgPick:false,msgPickQ:'',msgReport:null,role:'student',sbOpen:false,theme:'light',calMonth:TODAY.slice(0,7),attMonth:TODAY.slice(0,7),calView:'biweek',ttView:'day',notifReadAt:'2000-01-01',q:'',searchOpen:false,gbClass:null,gbSubject:null,attClass:null,attDate:TODAY,repStudent:null,annClass:null,hwClass:null,userTab:'students',gradeQueue:null,settingsTab:'general',uFilterGrade:'',uFilterSubject:'',uPage:0,acctMenu:false,bulkClass:null},
   /* 2026-11-27 LINK (DECISIONS-LINK §1 stage 3, owner Q106): sch_fayhaa's new name. Was: its old name */
   config:{academicYear:'2025/2026',semester:'second',schoolName:'مدرسة الشراع النموذجية',schoolNameEn:'Al-Shiraa Model School'},
   assignments:[],  // the school's tasks — declared EMPTY: the §sample loader filled it from session C part C2a until F2 (no view reads it)
@@ -4281,7 +4327,7 @@ function setSession(role,id,kept){ // 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner
   toast(DB.lang==='ar'?'مرحباً '+u.name:'Welcome \u2068'+personName(u)+'\u2069'); return true;
 }
 
-function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ if(DOC_BACK) DOC_BACK()/* 2026-12-24 (the reading of every changed line): a document's paper, kept in the page while a phone prints, goes with the sign-out. Was: at the next press */; msgComposeReset(); feSignOut(); DB.currentUser=null; connectApply();/* 2026-12-25 COVER (its strict review): the marks kept in this browser leave the page with the sign-out. Was: at the next sign-in */ DB.view='dashboard'; DB.ui.sbOpen=false; DB.ui.acctMenu=false; noticesEnd(); navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // 2026-12-23 FE stage 2 (FE-D22): noticesEnd, every notice ends with the sign-out. Was: a notice stayed for its time on the sign-in page. // the drawer and the account menu never survive a sign-out. 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q23): navOut — inside the sign-out tap (all three buttons: the sidebar's, the account menu's and the settings page's «تسجيل الخروج») the current entry becomes a signed-out guard and the sign-in screen goes above it, as the student's ST and the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step. Backend: none — per-device view. 2026-12-20 FE stage 1 (§fe; the owner's Q393 note): feSignOut drops FE's screen state (the update form's typed values, the document shown, the document picked, the form's error), so nothing restricted and nothing typed survives the sign-in boundary. Was: none.
+function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ if(DOC_BACK) DOC_BACK()/* 2026-12-24 (the reading of every changed line): a document's paper, kept in the page while a phone prints, goes with the sign-out. Was: at the next press */; msgComposeReset(); feSignOut(); DB.currentUser=null; connectApply();/* 2026-12-25 COVER (its strict review): the marks kept in this browser leave the page with the sign-out. Was: at the next sign-in */ DB.view='dashboard'; DB.ui.pgFrom=null; DB.ui.sbOpen=false; DB.ui.acctMenu=false; noticesEnd(); navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // 2026-12-23 FE stage 2 (FE-D22): noticesEnd, every notice ends with the sign-out. Was: a notice stayed for its time on the sign-in page. // the drawer and the account menu never survive a sign-out. 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q23): navOut — inside the sign-out tap (all three buttons: the sidebar's, the account menu's and the settings page's «تسجيل الخروج») the current entry becomes a signed-out guard and the sign-in screen goes above it, as the student's ST and the teacher's P7 / P8 (§nav): a back from the sign-in page leaves, no signed-in screen is drawn again, and the next sign-in never walks this trail. Was: no history step. Backend: none — per-device view. 2026-12-20 FE stage 1 (§fe; the owner's Q393 note): feSignOut drops FE's screen state (the update form's typed values, the document shown, the document picked, the form's error), so nothing restricted and nothing typed survives the sign-in boundary. Was: none.
 
 function me(){
   const cu=DB.currentUser; if(!cu)return null;
@@ -5714,7 +5760,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ===== §icons notice end ===== */
-const ICONS={
+const ICONS={ // 2026-12-26 CLEAR: + mapPin, user (the row's facts), the drawing the other portals have
+  mapPin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   dashboard:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
   users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   classes:'<path d="M14 22v-4a2 2 0 0 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m4 6 8-4 8 4"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/>',
@@ -5806,6 +5854,44 @@ function icon(name,opts){
    of the mark draws it through this function (tools/blocks.mjs, "the app's mark"). Backend: none (presentational). */
 function brandMark(){ return '<svg viewBox="0 0 480 480" aria-hidden="true" focusable="false"><path fill="#FFFFFF" d="M92 340V245c0-24 18-44 42-45v20c-12 2-22 12-22 25v95zM143 340V200c0-24 19-43 43-45v20c-13 2-22 12-22 25V340zM294 175V155c24 2 43 21 43 45V340H316V200c0-13-9-23-22-25zM346 220V200c24 1 42 21 42 45v95H368V245c0-13-10-23-22-25zM75 362c0-5 4-8 8-8H397c4 0 8 3 8 8c0 4-4 8-8 8H83c-4 0-8-4-8-8z"/><path fill="#E3BE72" d="M195 340V155c0-25 20-45 45-45c25 0 45 20 45 45V340H265V155c0-14-11-25-25-25c-14 0-25 11-25 25V340z"/></svg>'; }
 /* ===== §brand mark end ===== */
+/* ===== §row functions: the one row of the five portals (CLEAR; owner, 26 December 2026) =====
+   Every text a caller passes is HTML already (its own esc, ownSp, bdi); a date never stands without a word that says what it is: the caller writes the word («زارك», «سُلِّم», «وصل») before dayText.
+     dayText(iso)      «الأربعاء ١٠ يونيو» / "Wed 10 Jun"; the year only when it is not this year
+     dayNear(iso)      «اليوم»; «غداً، الإثنين»; else dayText
+     dayAway(iso)      «اليوم», «غداً», «بعد يومين», «بعد ٣ أيام»; «أمس», «قبل يومين», «قبل ٣ أيام»
+     minsText(n, obl)  «٤٥ دقيقة», «ساعة و٣٥ دقيقة» / "45 min", "1 h 35 min"; obl: after «بعد» or «قبل»
+     msgWhen(iso, k, hour)  when a conversation's last message came, was sent or was written here (k: came, sent, wrote): the word and the day, today's its hour
+     rowLeaf(iso)      the calendar leaf: the weekday or «اليوم», the number, the month; spoken as dayNear
+     rowFact(k, html)  one fact with its icon: time (the one in bold ink), place, who, sub, cls, day, school; any other k is an icon's own name
+     rowMark(word, v)  a mark in large figures, with its word
+     rowItem(o)        {day or ic, t (the first line), facts: [html], n (a small last line), end (a button or a mark), isNew (the unread word: a dot and the word for a reader), id, fk, cls, at (more attributes), tag, h (a heading's tag)}
+     pgBack(to, fk)    the way back above a page's title: to = {label, go, cls (the class a page's own one had)}: «العودة إلى ‹label›»
+   Backend: none (presentational). */
+const ROW_W={today:['اليوم','Today'],tomorrow:['غداً','Tomorrow'],yesterday:['أمس','Yesterday'],after:['بعد {n}','in {n}'],before:['قبل {n}','{n} ago'],back:['العودة إلى','Back to'],came:['وصلت','Received'],sent:['أُرسلت','Sent'],wrote:['كُتبت','Written']};
+const ROW_I={time:'clock',place:'mapPin',who:'user',sub:'book',cls:'building',school:'building',day:'calendar'};
+function rowW(k){ return ROW_W[k][DB.lang==='ar'?0:1]; }
+function rowDays(iso){ return Math.round((Date.parse(iso+'T12:00:00Z')-Date.parse(TODAY+'T12:00:00Z'))/864e5); }
+function dayText(iso){ const ar=DB.lang==='ar', y=iso.slice(0,4); return `${(ar?AR_DAYS:EN_DAYS)[kitWeekday(iso)]} ${N(+iso.slice(8,10))} ${(ar?AR_MONTHS:EN_MONTHS)[+iso.slice(5,7)-1]}${y===TODAY.slice(0,4)?'':' '+N(y)}`; }
+function dayNear(iso){ const n=rowDays(iso), ar=DB.lang==='ar'; return n===0?rowW('today'):n===1?rowW('tomorrow')+(ar?'، ':', ')+(ar?AR_DAYS:EN_DAYS)[kitWeekday(iso)]:dayText(iso); }
+function dayAway(iso){ const n=rowDays(iso); return n===0?rowW('today'):n===1?rowW('tomorrow'):n===-1?rowW('yesterday'):rowW(n>0?'after':'before').replace('{n}',countNoun(Math.abs(n),'day',true)); }
+function minsText(n,obl){ const h=Math.floor(n/60), m=n%60; if(!h) return countNoun(m,'minute',obl); return countNoun(h,'hour',obl)+(m?(DB.lang==='ar'?' و':' ')+countNoun(m,'minute',obl):''); }
+function msgWhen(iso,k,hour){ const y=iso.slice(0,4); return `${rowW(k)} ${iso===TODAY?hour||rowW('today'):`${N(+iso.slice(8,10))} ${(DB.lang==='ar'?AR_MONTHS:EN_MONTHS)[+iso.slice(5,7)-1]}${y===TODAY.slice(0,4)?'':' '+N(y)}`}`; }
+function rowLeaf(iso){ const ar=DB.lang==='ar', on=iso===TODAY; return `<span class="rw-leaf${on?' on':''}" aria-hidden="true"><i>${on?rowW('today'):(ar?AR_DAYS:EN_DAYS)[kitWeekday(iso)]}</i><b>${N(+iso.slice(8,10))}</b><i>${(ar?AR_MONTHS:EN_MONTHS)[+iso.slice(5,7)-1]}</i></span><span class="vh">${dayNear(iso)}</span>`; }
+function rowFact(k,html){ return `<span class="rw-i${k==='time'?' b':''}">${icon(ROW_I[k]||k,{size:15})}<span${k==='time'?' class="num"':''}>${html}</span></span>`; }
+function rowMark(word,v){ return `<span class="rw-mk"><small>${word}</small> <b class="num">${v}</b></span>`; }
+function rowItem(o){ const g=o.tag||'div', h=o.h||'b', L=(o.facts||[]).filter(Boolean);
+  return `<${g} class="rw${o.cls?' '+o.cls:''}"${o.id?` id="${o.id}"`:''}${o.fk?` data-fk="${o.fk}"`:''}${o.at||''}>${o.day?rowLeaf(o.day):`<span class="rw-ic" aria-hidden="true">${icon(o.ic,{size:20})}</span>`}
+    <div class="rw-m"><${h} class="rw-t">${o.isNew?`<span class="rw-dot"></span><span class="vh">${o.isNew} </span>`:''}${o.t}</${h}>${L.length?`<div class="rw-f">${L.join(' ')}</div>`:''}${o.n?`<p class="rw-n">${o.n}</p>`:''}</div>${o.end?`<div class="rw-e">${o.end}</div>`:''}</${g}>`; }
+function pgBack(to,fk){ return `<button type="button" class="btn btn-ghost btn-sm${to.cls?' '+to.cls:''} pg-back no-print" data-fk="${fk||'pg:back'}" onclick="${to.go}">${backInline()} <span>${rowW('back')} ${esc(to.label)}</span></button>`; }
+/* the way back of every page but the account's first (DECISIONS-CLEAR §5). The page he came from is DB.ui.pgFrom, one of the page's items (NAV_UI), so the browser's back and forward bring each page back with its own; null: from the menu or by a way
+   back, so the first page (or the page above a detail, APP.pgUp). pgLeave: setView's, before the page changes; PG_HOW says how ('menu', 'back', or '' for a press inside a page). pgBackPut: the drawn page with the button first, above its title;
+   a page that draws its own (pgBack in it) keeps it, so never two. */
+let PG_HOW='';
+function pgLeave(v){ if(PG_HOW==='menu') DB.ui.pgFrom=null; else if(v!==DB.view) DB.ui.pgFrom=PG_HOW?null:DB.view; PG_HOW=''; }
+function pgOrigin(){ const f=DB.ui.pgFrom, v=DB.view; return f&&f!==v?f:(APP.pgUp&&APP.pgUp[v])||APP.pgFirst(); }
+function pgBackPut(body){ if(DB.view===APP.pgFirst()||body.includes(' pg-back')) return body;
+  const f=pgOrigin(), k=APP.pgAbove?APP.pgAbove():'', i=k&&body.startsWith(k)?k.length:0; return body.slice(0,i)+pgBack({label:APP.pgName(f),go:APP.pgGo(f)})+body.slice(i); }
+/* ===== §row functions end ===== */
 /* directional chevron that mirrors with locale */
 function chevronInline(){ return icon('forward'); } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): through ICON_DIR, the same path bytes in each language. Was: Arabic the left path written out, English icon('chevron')
 function backInline(){ return icon('back'); } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): through ICON_DIR, the same path bytes in each language. Was: Arabic icon('chevron'), English the left path written out
@@ -5921,7 +6007,7 @@ function closeModal(){ pairOnce(); const ask=!!(MODAL&&MODAL.desc), back=MODAL&&
    no entry, no guard, no notice, and «رجوع» opened its page by setView.
    Backend: none — per-device view (history entries are UI state on this device; nothing is sent, no Q/A seam, no clock). ===== */
 const NAV={ready:false,sid:'',n:0,pid:Math.random().toString(36).slice(2),depth:0,stack:[],cur:null,skip:null,t:0,pos:0,top:0,g:0,ask:false,base:null,deadAt:null,leaving:false}; // the teacher's NAV without back and flush: sid = this page life (pid) + the sign-in count, so an entry left from before a reload or an earlier sign-in is never taken for one of this trail; pos = the current entry's place in this page life, top = this page life's last entry, g = this sign-in's guard, ask = show the leave notice once the first screen is back, base = the entry this page was reloaded onto (navInit), deadAt = the last earlier-life entry stood on, leaving = a leave under way. Backend: none — per-device view.
-const NAV_UI=['childId','subjectKey','convKey','threadReturn','councilId','actId','notifFilter','pnChild','calYM','calSel','calChild','calType','calExpand','feDoc','feRenewPick','feIssued']; // the 13 screen items (plan §1.2): threadReturn {view, pnChild} and calYM {y, m} are copied (navClone) 2026-12-20 FE stage 1 (§fe): + feDoc (the document page of the child's file) and feRenewPick (the document picked on «إرسال نسخة مجدّدة»), so 15; 2026-12-23 FE stage 2: + feIssued (the issued document shown, feDocView), so 16; the update form's typed values are never an item (history entries never hold text people type).
+const NAV_UI=['pgFrom','childId','subjectKey','convKey','threadReturn','councilId','actId','notifFilter','pnChild','calYM','calSel','calChild','calType','calExpand','feDoc','feRenewPick','feIssued']; // the 13 screen items (plan §1.2): threadReturn {view, pnChild} and calYM {y, m} are copied (navClone) 2026-12-20 FE stage 1 (§fe): + feDoc (the document page of the child's file) and feRenewPick (the document picked on «إرسال نسخة مجدّدة»), so 15; 2026-12-23 FE stage 2: + feIssued (the issued document shown, feDocView), so 16; the update form's typed values are never an item (history entries never hold text people type).
 function navClone(v){ return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v; }
 function navSnap(){ const o={app:'par',sid:NAV.sid,view:DB.view,scrollY:Math.round(window.scrollY||0)}; NAV_UI.forEach(k=>{ if(DB.ui[k]!==undefined) o[k]=navClone(DB.ui[k]); else if(k==='childId') o[k]=null; }); return o; } // 2026-11-23 PA (DECISIONS-PA §1 stage 4): an item never set (undefined) is left out of the snapshot, so a back onto the entry leaves it as it is (navApply re-applies only the items an entry holds): the calendar reads an unset day and fold as its first visit (calSel / calExpand === undefined → today, folded), which the teacher's null would not be, and a filter chosen later is kept as before PA. Was (the teacher's): o[k]=DB.ui[k]===undefined?null:navClone(DB.ui[k]). 2026-11-24 PA (review router PA4-1; teacher-pass plan §I, back re-applies the screen the person came from): the child alone is held as null when none was chosen (the teacher's form for that item), so a back onto «الامتحانات» drawn with the first child shows the first child again, not a child chosen on a later screen; its three readers (exams, performance, the subject page) read null as unset (the first child). Was: the child left out too, so a back kept the later child and navSync then rewrote the entry with it. Backend: none — per-device view.
 /* 'dashboard' — the view a sign-in lands on, drawn by parentPortal's default branch as «أبنائي» — is the screen 'children' (Q23) */
@@ -6086,7 +6172,7 @@ function navInit(){ if(NAV.ready) return; NAV.ready=true;
    screen being left is saved as it was last drawn (navCur), the new one is added; the same screen redraws with no entry. The caller's
    DB.ui items are read as before. Was: setView(v){ DB.view=v; DB.ui.sbOpen=false; DB.ui.acctMenu=false; render(); }. Backend: none —
    per-device view. */
-function setView(v){ const leaving=navCur(); DB.view=v; DB.ui.sbOpen=false; DB.ui.acctMenu=false; // §account menu: navigating closes it
+function setView(v){ const leaving=navCur(); pgLeave(v); DB.view=v; DB.ui.sbOpen=false; DB.ui.acctMenu=false; // §account menu: navigating closes it
   const next=navSnap(); if(DB.currentUser&&NAV.cur&&navKey(next)!==navKey(leaving)) navPush(leaving,next);
   render(); }
 /* «رجوع» — 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q18), the teacher's navBack: back to `fallback` — through history when the entry just
@@ -6095,8 +6181,8 @@ function setView(v){ const leaving=navCur(); DB.view=v; DB.ui.sbOpen=false; DB.u
 function navBack(fallback){ pairOnce();
   const p=NAV.depth>0?NAV.stack[NAV.depth-1]:null;
   if(DB.currentUser&&p&&navView(p.view)===fallback){ NAV.skip={depth:p.depth,key:navKey(p)}; navApply(p); try{ history.back(); }catch(e){} return; }
-  setView(fallback); }
-function navTo(v){ pairOnce(); const d=drawerSnap(); setView(v); window.scrollTo(0,0); drawerAfterNav(d); } // NAV-TAB clicks only — resets PAGE scroll; deep-links (cvOpen/pactOpen/pcOpen/psubOpen) and back keep setView untouched
+  PG_HOW='back'; setView(fallback); }
+function navTo(v){ pairOnce(); const d=drawerSnap(); PG_HOW='menu'; setView(v); window.scrollTo(0,0); drawerAfterNav(d); } // NAV-TAB clicks only — resets PAGE scroll; deep-links (cvOpen/pactOpen/pcOpen/psubOpen) and back keep setView untouched
 /* ===== §drawer — the menu drawer at 860px and below (2026-10-07; the same block in all five portals) ===============
    ☰ opens and closes the drawer IN PLACE: the class flips on the same <aside> and nothing is re-rendered, so the .25s
    ease-out slide plays both ways from the start side (right in Arabic, left in English) and the drawer's markup is
@@ -6833,7 +6919,7 @@ function render(){
   if(!DB.currentUser){ const kl=!!document.activeElement&&document.activeElement.id==='au_lang'; $app().innerHTML=namesWhole(authScreen());
     if(kl){ const x=document.getElementById('au_lang'); if(x) x.focus({preventScroll:true}); }
     document.title=t('appName')+' · '+(AUTH_SCREEN==='reset'?t('resetTitle'):AUTH_SCREEN==='activate'?t('actTitle'):t('pPortal')); return; }
-  const fk=focusNote(), body=APP.portal(), my=menuTop(); $app().innerHTML=namesWhole(appShell(body)); menuPut(my); // 2026-12-24 PO5 (B-23): the menu keeps its place. Was: none
+  const fk=focusNote(), body=pgBackPut(APP.portal()), my=menuTop(); $app().innerHTML=namesWhole(appShell(body)); menuPut(my); // 2026-12-24 PO5 (B-23): the menu keeps its place. Was: none
   if(typeof initLazy==='function') initLazy();
   initTitleObserver(); pcalFit();
   if(DB.ui._focusEl){ const el=document.getElementById(DB.ui._focusEl); if(el){ el.focus(); if(el.setSelectionRange)try{el.setSelectionRange(el.value.length,el.value.length);}catch(e){} } DB.ui._focusEl=null; }
@@ -6914,6 +7000,7 @@ Object.assign(T,{
   /* 2026-11-23 PA (DECISIONS-PA §1 stage 1 (h); Q48, PA-1) — an upcoming exam's line names its maximum as what it is, the exam's total marks
      («المدة: ٢٠ دقيقة · الدرجة الكلية: ٢٠»), never as the child's score: an upcoming exam has no mark. {n} is the maximum, in the page's
      digits. Was: score «الدرجة: {max}» / "Score: {max}". */
+  exHeld:{ar:'أُجري {d}',en:'Held {d}'},
   examTotalMarks:{ar:'الدرجة الكلية: {n}',en:'Total marks: {n}'},
   noExamsUpcoming:{ar:'لا امتحانات قادمة',en:'No upcoming exams'},
   /* 2026-11-23 PA (DECISIONS-PA §1 stage 1 (f); Q44) — «بعد» / "yet" dropped (the exams page's results card, empty; not drawn with the sample),
@@ -7283,10 +7370,19 @@ Object.assign(T,{
   pnAnnouncements:{ar:'إعلانات',en:'Announcements'},
   pnGrades:{ar:'درجات',en:'Grades'},
   pnAttendance:{ar:'حضور',en:'Attendance'},
-  pnGrade:{ar:'درجة جديدة',en:'New grade'},
-  pnAttTitle:{ar:'تنبيه غياب',en:'Attendance alert'},
-  /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.3; Q266 (a), PO1-D10): PA-1, the alert's frame; the counted phrase is countNoun(n,'absenceDay',true) («غياب يومين هذا الفصل», «غياب يوم واحد هذا الفصل» / "2 absence days this term", "1 absence day this term"). Was: «أيام غياب هذا الفصل» / "absence days this term". */
-  pnAttDays:{ar:'غياب {n} هذا الفصل',en:'{n} this term'},
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §3; the owner's picture): the page's three groups, and what a row says: a date never stands without its word. {n}: countNoun(n,'absenceDay'); {d}: dayText, or «اليوم», with the hour where there is one; {w}: who. Was: pnGrade «درجة جديدة», pnAttTitle «تنبيه غياب» and pnAttDays «غياب {n} هذا الفصل» (a kind as the title, the fact in grey under it) */
+  pnNeed:{ar:'يحتاج انتباهك',en:'Needs your attention'},
+  pnSoon:{ar:'مواعيد قادمة',en:'Coming up'},
+  pnAttDays:{ar:'غياب هذا الفصل: {n}',en:'This term: {n}'},
+  pnAsOf:{ar:'حتى اليوم',en:'As of today'},
+  pnCame:{ar:'وصلت {d}',en:'Received {d}'},
+  pnPosted:{ar:'إعلان نُشر {d}',en:'Announcement posted {d}'},
+  pnAnnOn:{ar:'نُشر {d}',en:'Posted {d}'}, // 2026-12-26 CLEAR (DECISIONS-CLEAR §1): the day on a card of «إعلانات الإدارة», with its word. Was: the date alone
+  pnTold:{ar:'إعلان من {w}، {d}',en:'Announced by {w}, {d}'},
+  pWasOn:{ar:'كان {d}',en:'Held {d}'},
+  pIsOn:{ar:'الموعد {d}',en:'When: {d}'},
+  pnWasDue:{ar:'كان موعده {d}',en:'Was due {d}'}, // a marked work's day is its due day (the read's recent rows), so the row says that; no day of the marking is read here
+  pnMark:{ar:'الدرجة',en:'Mark'},
   pnInCalendar:{ar:'في التقويم',en:'In calendar'},
   pnReply:{ar:'الرد على المعلّم',arF:'الرد على المعلّمة',en:'Reply to teacher'},
   pSettingsLead:{ar:'إعدادات الحساب والتفضيلات.',en:'Account settings and preferences.'},
@@ -7604,7 +7700,7 @@ Q.parentMessages=(childId)=>{ const c=Q.child(childId); if(!c)return [];
     const nm=personName(Q.tch(m.teacherId)||(SAMPLE.teachers||[]).find(x=>x.id===m.teacherId));
     return f.replace('{name}',()=>DB.lang==='ar'?nm:'\u2068'+nm+'\u2069'); };
   return (c.messages||[]).filter(m=>!m.mine).sort((a,b)=>b.date<a.date?-1:1)
-    .map(m=>({id:m.id,ic:m.ic,kind:bi(m.kind),from:from(m),title:bi(m.title),date:m.date,read:!!m.read,stub:m.stub||'admin',teacherId:m.teacherId||null,subjectKey:m.subjectKey||null,time:m.time||null,att:m.att||[],...(m.event?{event:m.event}:{})})); }; // 2026-12-25 (DECISIONS-PRINCIPAL §6): + a school event's day, hours and place (schoolEventLine). Was: the title and the day it was sent
+    .map(m=>({id:m.id,ic:m.ic,kind:bi(m.kind),from:from(m),title:bi(m.title),date:m.date,read:!!m.read,stub:m.stub||'admin',teacherId:m.teacherId||null,subjectKey:m.subjectKey||null,time:m.time||null,att:m.att||[],...(m.event?{event:m.event}:{})})); }; // 2026-12-25 (DECISIONS-PRINCIPAL §6): + a school event's day, hours and place (eventFacts). Was: the title and the day it was sent
 Q.aiInsight=(childId)=>({available:false}); // coming-soon ONLY — never a generated insight/prediction
 /* IP-P06 (extension) — live unread total across the guardian's children; powers the الرسائل sidebar bell.
    FAKES: sums unread flags from the per-child messages (DB.children). BACKEND: real unread count. */
@@ -7936,16 +8032,16 @@ Q.parentNotifications=(parentId)=>{
        title bare; title = the kind word, body = when.
        2026-12-14 PO2 (DECISIONS-PO2 §3; owner Q294 (a)): the title's isolates in both languages (ownIso). Was: in English only.
        2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S P-2): «،» before the score in Arabic. Was: ' · ' */
-    (perf.recent||[]).forEach(r=>{ const sn=subjectName(Q.sub(r.subject)); // graded → "درجة جديدة"
-      out.push({id:`g_${c.id}_${r.subject}_${r.date}`,kind:'grade',childId:c.id,subjectKey:r.subject,exam:false,title:t('pnGrade'),body:`${sn} · ${ownIso(r.type)}${DB.lang==='ar'?'، ':' · '}${pct2(r.score)}`,date:r.date,read:true,markable:false}); });
+    (perf.recent||[]).forEach(r=>{ // 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §3): the title is the work's own name and pct its mark, for the row's end. Was: the title «درجة جديدة», the subject, the name and the mark in the body
+      out.push({id:`g_${c.id}_${r.subject}_${r.date}`,kind:'grade',childId:c.id,subjectKey:r.subject,exam:false,title:r.type,body:'',pct:r.score,date:r.date,read:true,markable:false}); });
     /* 2026-11-26 PV (DECISIONS-PV §13; R1-10): an exam's row carries its exam chip, so its body is "when" alone, as the calendar row
        leaves out a kind that repeats its type. Was: "kind · when" on every upcoming row. */
     // 2026-12-14 PO2 (DECISIONS-PO2 §5, PO2-D10; owner Q298 (a); Appendix S P-9): pRel's slot (a date beyond 120 days) takes «،» in
     // Arabic on every row. Was: ' · '
-    (perf.upcoming||[]).forEach(u=>{ // upcoming assessment (exam flagged)
-      out.push({id:`a_${c.id}_${u.subject}_${u.date}`,kind:'assessment',childId:c.id,subjectKey:u.subject,exam:(u.type===examLbl),title:u.title,body:u.type===examLbl?pRel(u.date):`${u.type}${DB.lang==='ar'?'، ':' · '}${pRel(u.date)}`,date:u.date,read:true,markable:false}); });
+    (perf.upcoming||[]).forEach(u=>{ // upcoming assessment (exam flagged); 2026-12-26 CLEAR: typ is its kind, and the row says how near its day is itself. Was: "kind، when" as the body
+      out.push({id:`a_${c.id}_${u.subject}_${u.date}`,kind:'assessment',childId:c.id,subjectKey:u.subject,exam:(u.type===examLbl),title:u.title,body:'',typ:u.type,date:u.date,read:true,markable:false}); });
     if(perf.attendance.absent>0){ // attendance alert — derived from real summary counts (standing, as of TODAY)
-      out.push({id:`att_${c.id}`,kind:'attendance',childId:c.id,subjectKey:null,exam:false,title:t('pnAttTitle'),body:t('pnAttDays').replace('{n}',countNoun(perf.attendance.absent,'absenceDay',true)),date:TODAY,read:true,markable:false}); } // 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.3; PA-1): the helper. Was: `${N(perf.attendance.absent)} ${t('pnAttDays')}`
+      out.push({id:`att_${c.id}`,kind:'attendance',childId:c.id,subjectKey:null,exam:false,title:t('pnAttDays').replace('{n}',countNoun(perf.attendance.absent,'absenceDay')),body:'',date:TODAY,read:true,markable:false}); } // 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.3; PA-1): the helper. Was: `${N(perf.attendance.absent)} ${t('pnAttDays')}`
   });
   return Q.myChildren(parentId).flatMap(c=>connectNews(c.id).map(r=>connectRow(c,r))).concat(out.sort((a,b)=>a.date<b.date?1:-1)); // newest first; 2026-12-25 PO5 (DECISIONS-PO5 §11): what this browser keeps, before them. Was: the sorted rows alone
 };
@@ -8511,7 +8607,7 @@ function feMiss(l){ return `<span class="fe-miss" aria-hidden="true">\u2014</spa
 /* 2026-12-23 FE stage 1, the image review: a date never breaks inside (D6: "4 May" then "2026"), so it is drawn on one line. Was: D(…) in the
    words around it. And the name after a contact number (D3; owner T-71, Q298 (a)): «،» in Arabic, where « · » stood beside the number's
    first digit «٠» and read as one more zero; English unchanged. Was: ' · ' in both languages */
-function feDay(iso){ return `<span class="fe-nw">${D(iso)}</span>`; }
+function feDay(iso){ return `<span class="fe-nw">${iso.slice(0,4)===TODAY.slice(0,4)?dayText(iso):D(iso)}</span>`; } // 2026-12-26 CLEAR (CL-D47): a day of this year leaves the year out («الإثنين ٤ مايو»); a birth date and a day of another year keep it. Was: the year always
 function feWhose(id){ return `${DB.lang==='ar'?'،':' ·'} ${feName(fePerson(id))}`; }
 const FE_KIND={studentCivilId:'feKStudentCivil',birthCertificate:'feKBirth',photo:'feKPhoto',guardianCivilId:'feKGuardianCivil'};
 /* the child's gender for the words that name the student beside her name (FE-D6): 'f' for a girl, from the shared block's student
@@ -8530,12 +8626,12 @@ function feWhy(r){ return t(FE_WHY[r&&r.reason]||'feInvalid'); }
 function feChip(d){ return `<span class="chip chip-gray">${t(d.state==='pending'?'feWaitVerify':d.state==='expired'?'feExpired':'feOnFile')}</span>`; }
 /* the child the pages show: DB.ui.childId when it is of the family, the first child when none is chosen; null (the refusal) otherwise */
 function feChildOf(){ const kids=feFamily(), c=DB.ui.childId; return c==null?(kids[0]||null):(kids.includes(c)?c:null); }
-function feRefused(v,title){ return `<div data-fe-refused="${v}"><button class="cvx-back" onclick="navBack('children')">${backInline()} ${t('cvBack')}</button>
-    <div class="page-head fe-head" style="margin-top:.8rem"><div><h1>${esc(title)}</h1></div></div>
+function feRefused(v,title){ return `<div data-fe-refused="${v}">${pgBack({label:APP.pgName('children'),go:`navBack('children')`,cls:'cvx-back'})}
+    <div class="page-head fe-head"><div><h1>${esc(title)}</h1></div></div>
     <p class="fe-refuse">${icon('info',{size:16})}<span>${t('feRefusedPage')}</span></p></div>`; }
 function feCrumbs(cid,name,last){ return last==null?breadcrumb([{label:t('pChildren'),view:'children'},{label:name}])
   :breadcrumb([{label:t('pChildren'),view:'children'},{label:name,view:'feChildFile'},{label:last}]).replace("setView('feChildFile')",`feOpenFile('${cid}')`); }
-function feHead(name,h1,sub,g){ return `<div class="page-head fe-head" style="margin-top:.8rem"><div><p class="fe-eyebrow">${t('feFile',g)}${h1?` · <bdi>${esc(name)}</bdi>`:''}</p>
+function feHead(name,h1,sub,g){ return `<div class="page-head fe-head"><div><p class="fe-eyebrow">${t('feFile',g)}${h1?` · <bdi>${esc(name)}</bdi>`:''}</p>
     <h1${h1?'':' class="fe-h1i"'}>${h1||`${icon('idCard',{size:24})} <bdi>${esc(name)}</bdi>`}</h1>${sub||''}</div>${h1?'':feKidSwitch()}</div>`; }
 function feKidSwitch(){ const kids=feFamily(), cid=feChildOf(); if(kids.length<2) return '';
   return `<div class="seg" role="group" aria-label="${esc(t('pChildren'))}">${kids.map(k=>{ const c=Q.child(k);
@@ -8650,15 +8746,13 @@ function feChildFileView(){
       <button type="button" class="btn btn-ghost btn-sm" data-fe-fk="update" onclick="feOpenUpdate()">${t('feUpdateBtn')}</button></div>
     <div class="card-pad"><dl class="fe-dl">${a?addrDl(a):`<div><dt>${t('feAddress')}</dt><dd>${feMiss()}</dd></div>`}
       ${(cs.length?cs.slice(0,2):[null]).map((x,i)=>`<div${i?'':' class="fe-c1"'}><dt>${phl(i)}</dt><dd>${phone(x)}</dd></div>`).join('')}</dl>${pend}</div></section>`;
-  return `<div data-fe-page="feChildFile">${feCrumbs(cid,name)}
-    <button class="cvx-back" onclick="feBack('children','file-${cid}')">${backInline()} ${t('cvBack')}</button>
+  return `<div data-fe-page="feChildFile">${pgBack({label:APP.pgName('children'),go:`feBack('children','file-${cid}')`,cls:'cvx-back'})}${feCrumbs(cid,name)}
     ${feHead(name,null,sub,g)}${feLog()}${p1}${p2}${p3}${p4}</div>`;
 }
 /* ---- a document placeholder opened, as a page (G1-3): the labelled tile, its state, the logging line; no realistic image ---- */
 function feDocPage(cid,c,name,d,g){
   const tall=d.kind==='birthCertificate', pic=d.kind==='photo'&&c?childAvatar(c,96):icon(tall?'reports':'idCard',{size:48,stroke:1.5});
-  return `<div data-fe-page="feChildFile">${feCrumbs(cid,name,feDocText(d,g))}
-    <button class="cvx-back" onclick="feBack('feChildFile','doc-${d.id}')">${backInline()} ${t('cvBack')}</button>
+  return `<div data-fe-page="feChildFile">${pgBack({label:APP.pgName('feChildFile'),go:`feBack('feChildFile','doc-${d.id}')`,cls:'cvx-back'})}${feCrumbs(cid,name,feDocText(d,g))}
     ${feHead(name,feDocHtml(d,g),'',g)}${feLog()}
     <section class="card card-pad"><div class="fe-tile${tall?' fe-tall':''}">${pic}<b>${feDocHtml(d,g)}</b><span>${t('fePlaceholder')}</span></div>
       <div class="fe-doc"><div class="fe-doc-id"><div class="fe-sub">${feT('feFiledOn',{d:feDay(d.date)})}</div>
@@ -8694,8 +8788,7 @@ function feIssuedHtml(L){ const sep=DB.lang==='ar'?'، ':', ';
 function feIssuedView(){
   const id=DB.ui.feIssued, r=feCan('feDocView',id)?Q.feDocument(id):null; if(!r||!r.ok) return feRefused('feDocView',t('feIssuedDocs'));
   const d=r.doc, cid=d.studentId, c=Q.child(cid), name=c?childName(c):'', title=feDocTitle(d.kind);
-  return `<div data-fe-page="feDocView"><div class="no-print">${feCrumbs(cid,name,title)}
-    <button class="cvx-back" onclick="feBack('feChildFile','issued-${d.id}')">${backInline()} ${t('cvBack')}</button>
+  return `<div data-fe-page="feDocView"><div class="no-print">${pgBack({label:APP.pgName('feChildFile'),go:`feBack('feChildFile','issued-${d.id}')`,cls:'cvx-back'})}${feCrumbs(cid,name,title)}
     ${feHead(name,esc(title),'',feG(cid))}
     <div class="fe-tools"><button type="button" class="btn btn-primary fe-send" data-fe-fk="print" onclick="feOnePress();docPrint()">${icon('printer',{size:16})} ${t('fePrint')}</button><span class="chip chip-gray">${t('feStIssued')}</span></div></div>
     ${feSheet(d)}</div>`;
@@ -8751,8 +8844,7 @@ function feRenewView(){
         ${err?`<p class="fe-err" id="fe_rn_err" role="alert">${icon('alert',{size:14})}<span>${t('feRequired')}</span></p>`:''}</fieldset>
       <div class="fe-acts"><button type="button" class="btn btn-primary fe-send" onclick="feRenewSend()">${t('send')}</button>
         <button type="button" class="btn btn-ghost" onclick="feBack('feChildFile','renew')">${t('cancel')}</button></div>`:`<p class="fe-line">${t(P.docs.length?'feAllWaiting':'feNoDocs')}</p>`;
-  return `<div data-fe-page="feRenew">${feCrumbs(cid,name,t('feRenewBtn'))}
-    <button class="cvx-back" onclick="feBack('feChildFile','renew')">${backInline()} ${t('cvBack')}</button>
+  return `<div data-fe-page="feRenew">${pgBack({label:APP.pgName('feChildFile'),go:`feBack('feChildFile','renew')`,cls:'cvx-back'})}${feCrumbs(cid,name,t('feRenewBtn'))}
     ${feHead(name,esc(t('feRenewBtn')),'',g)}
     <section class="card card-pad fe-form">${form}</section></div>`;
 }
@@ -8787,8 +8879,7 @@ function feUpdateView(){
   const f=(k,lab,attrs)=>`<div class="field"><label for="fe_u_${k}">${lab}</label><input class="inp fe-inp" id="fe_u_${k}" value="${esc(d.v[k])}" ${attrs} autocomplete="off" oninput="feUpdIn('${k}',this.value)"${E[k]?` aria-invalid="true" aria-describedby="fe_u_${k}_err"`:''}>
       ${E[k]?`<p class="fe-err" id="fe_u_${k}_err">${icon('alert',{size:14})}<span>${t(E[k])}</span></p>`:''}</div>`;
   const NUM=`inputmode="numeric" dir="ltr" style="text-align:${DB.lang==='ar'?'right':'start'}"`; // 2026-12-23 FE stage 1, the image review (D9): in Arabic the block, street and house numbers start at the right, under their labels, as the portals' other short numbers; the phone fields keep the left. Was: text-align:start, the left in both languages
-  return `<div data-fe-page="feUpdate">${feCrumbs(cid,name,t('feUpdateBtn'))}
-    <button class="cvx-back" onclick="feBack('feChildFile','update')">${backInline()} ${t('cvBack')}</button>
+  return `<div data-fe-page="feUpdate">${pgBack({label:APP.pgName('feChildFile'),go:`feBack('feChildFile','update')`,cls:'cvx-back'})}${feCrumbs(cid,name,t('feUpdateBtn'))}
     ${feHead(name,esc(t('feUpdateBtn')),'',feG(cid))}
     <section class="card card-pad fe-form"><p class="fe-log">${icon('info',{size:16})}<span>${t('feUpdateLine')}</span></p>
       ${f('area',t('feArea'),'dir="auto"')}
@@ -9047,11 +9138,8 @@ function perfBlock(c){
   // 2026-12-14 PO2 (DECISIONS-PO2 §3; owner Q294 (a)): the name in its <bdi> in both languages. Was: in English only.
   // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S P-3): «،» before the date in Arabic. Was: ' · '
   const upRows=perf.upcoming.length?perf.upcoming.map(u=>{ const sub=Q.sub(u.subject);
-    return `<div class="row-item">
-      <span class="subj-dot subj-mark" style="--c:${sub.color};background:${sub.color}"></span>
-      <div class="grow"><b class="subj-ink" style="--c:${sub.color};color:${sub.color}">${esc(subjectName(sub))}</b><small class="pup-line"><bdi>${esc(u.title)}</bdi>${midDot()}${esc(u.type)}${DB.lang==='ar'?'، ':midDot()}${D(u.date)}</small></div>
-      <span class="chip chip-gray num">${pRel(u.date)}</span>
-    </div>`; }).join(''):emptyState(t('pNoUpcoming'),icon('calendar',{size:24}));
+    /* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6): the shared row: the leaf of its day, its own name, how near it is, the subject with its colour, the kind. Was: the subject as the title, and «‹name› · ‹kind›، ‹date›» in grey under it, the nearness in a chip */
+    return rowItem({cls:'pup',day:u.date,t:ownSp(u.title),facts:[nearFact(u.date),`<span class="rw-i"><span class="subj-dot subj-mark" style="--c:${sub.color};background:${sub.color}"></span><span>${esc(subjectName(sub))}</span></span>`,rowFact('clipboard',esc(u.type))]}); }).join(''):emptyState(t('pNoUpcoming'),icon('calendar',{size:24}));
   // --- (d) RECENT UPDATES (communication feed): no action on a row until the parent homework pass gives it a real destination (Q12, F2), real read state, no fake sends ---
   // 2026-11-23 PA (DECISIONS-PA §1 stage 2 (e); Q31): an unread row carries a visually hidden «غير مقروء» / "unread" (ntfUnread, .msg-vh — the
   // gated attachCSS class, only used) after its text, so the tint and the bold title are no longer the only sign; text only (the row stays a
@@ -9061,10 +9149,9 @@ function perfBlock(c){
      under the card's head. Was: none */
   const commOther=perf.recentComms.some(m=>{ const d=txtDir(m.title); return !!d&&d!==(DB.lang==='ar'?'rtl':'ltr'); });
   // 2026-12-14 PO2 (DECISIONS-PO2 §5, PO2-D10; owner Q298 (a); Appendix S P-9): pRel's slot takes «،» in Arabic on every row. Was: ' · '
-  const commRows=perf.recentComms.length?perf.recentComms.map(m=>`<div class="row-item pcomm ${m.read?'':'unread'}">
-      <span class="pcomm-ic">${icon(m.ic,{size:16})}</span>
-      <div class="grow"><b><bdi>${esc(m.title)}</bdi></b><small>${esc(m.kind)}${midDot()}${esc(m.from)}${DB.lang==='ar'?'، ':midDot()}${pRel(m.date)}</small>${m.event?`<small class="ev-meet">${esc(schoolEventLine(m.event))}</small>`:''}</div>${m.read?'':`<span class="msg-vh">${t('ntfUnread')}</span>`}
-    </div>`).join(''):emptyState(t('pNoComms'),icon('message',{size:24}));
+  // 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6): the shared row, as «الإشعارات» draws the same notice: its title, who, the kind, the day with its word, an event's day, hours and place in ink. Was: «‹kind› · ‹who›، ‹when›» in grey under the title
+  const commRows=perf.recentComms.length?perf.recentComms.map(m=>rowItem({cls:`pcomm${m.read?'':' unread'}`,ic:m.ic,isNew:m.read?'':t('ntfUnread'),t:ownSp(m.title),facts:[...(m.event?eventFacts(m.event):[]),
+      rowFact(m.stub==='admin'?'school':'who',`<bdi>${esc(m.from)}</bdi>`),esc(m.kind),onDay(m.ic==='message'||m.stub==='teacher'?'pnCame':'pnPosted',m.date,m.time)]})).join(''):emptyState(t('pNoComms'),icon('message',{size:24}));
   // --- (e) ACADEMIC PROGRESS: per-subject BARS in FIXED subject colours + neutral deltas (gate (a) real:
   //     subjects carry prevScore). Weakest subject marked by a NEUTRAL "أضعف مادة" tag (label, not colour) —
   //     among the subjects that HAVE marks only: a subject with none has no figure to be weakest by (session C
@@ -9095,8 +9182,8 @@ function perfBlock(c){
   // --- (h) weakest subject → REAL conversation with that subject's teacher (no fake send; back returns here) ---
   // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S P-4): «،» before the score in Arabic («العلوم، ٥٩٫٠٠٪»). Was: ' · '
   const weakSub=weak?Q.sub(weak.colorKey):null;
-  const weakAction=weak?`<div class="card card-pad" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem">
-      <div style="display:flex;align-items:center;gap:.6rem">
+  const weakAction=weak?`<div class="card card-pad pweak">
+      <div class="pweak-s">
         <span class="subj-dot subj-mark" style="--c:${weakSub.color};background:${weakSub.color}"></span>
         <div><div class="muted tiny">${t('pWeakSubject')}</div><b>${esc(weak.name)}${DB.lang==='ar'?'، ':' · '}<span class="num">${pct2(weak.score)}</span></b> <span class="chip chip-gray">${esc(Q.gradeWord(weak.score))}</span></div>
       </div>
@@ -9140,24 +9227,25 @@ function perfBlock(c){
       <div class="pai-head"><div class="pai-title">${t('pAiTitle')}</div>${ai.available?'':`<span class="pai-soon">${t('pAiSoon')}</span>`}</div>
     </div>
   </div>`;
+  // 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6): the two lists of rows beside one another on a wide screen (.rw-w). Was: one under the other, each across the whole page
   return `
     ${snap}
-    <div class="card" style="margin-bottom:1.2rem">
+    <div class="rw-w" style="margin-bottom:1.2rem"><div class="card">
       <div class="card-h"><h3>${t('pUpcoming')}</h3>${sampleBand()}</div>
-      <div class="list">${upRows}</div>
+      <div>${upRows}</div>
     </div>
-    <div class="card" style="margin-bottom:1.2rem">
+    <div class="card">
       <div class="card-h"><h3>${t('pComms')}</h3>${sampleBand()}</div>
-      ${commOther?`<p class="small muted pcomm-lang">${t('pCommsLangNote')}</p>`:''}<div class="list">${commRows}</div>
-    </div>
-    <div class="card" style="margin-bottom:1.2rem">
+      ${commOther?`<p class="small muted pcomm-lang">${t('pCommsLangNote')}</p>`:''}<div>${commRows}</div>
+    </div></div>
+    <div class="${weak?'pweak-w':''}"${weak?'':' style="margin-bottom:1.2rem"'}><div class="card">
       <div class="card-h"><h3>${t('pProgress')}</h3>${sampleBand()}</div>
       <div class="card-pad">
         ${perf.fullyMarked?'':`<div class="muted tiny grade-cov">${icon('info',{size:13})} ${t('pCoverageNote')}</div>`}
         <div class="psubj-list">${barRows}</div>
       </div>
     </div>
-    ${weakAction}
+    ${weakAction}</div>
     ${showTrend?`<div class="card" style="margin-bottom:1.2rem">
       <div class="card-h"><h3>${t('pTrend')}</h3>${sampleBand()}</div>
       <div class="card-pad">${trendChart}</div>
@@ -9272,27 +9360,17 @@ function parentExams(){
      Was: the title's English twin, no wrap.
      2026-12-14 PO2 (DECISIONS-PO2 §3; owner Q269 (a), Q294 (a), Q317 (a)): the title's attribute (ownAt) and the topic's <bdi> in both
      languages; the topic's lang is ownAt's (only when its language differs from the screen's). Was: English only; lang="ar" always. */
-  const left=e=>{ const sub=Q.sub(e.subjectId), tp=e.topic&&e.topic.ar;
-    return `<span class="subj-dot${sub?' subj-mark':''}" style="${sub?`--c:${sub.color};`:''}background:${sub?sub.color:'var(--muted)'}"></span>
-      <div class="pexr-t"><b${ownAt(bi(e.title))}>${esc(bi(e.title))}</b>
-        <div class="small muted">${sub?esc(subjectName(sub)):''}${tp?`${midDot()}<bdi${ownAt(tp)}>${esc(tp)}</bdi>`:''}</div></div>
-      <span class="chip chip-gray">${examTypeLbl(e.type)}</span>`; };
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6; owner: "a date without a word"): the shared row (rowItem), as on the student's page: an exam that is coming has the leaf of its day and how near it is in bold; one that was held the day it was held, and the mark in
+     large figures at the end; then the subject with its topic, the kind, and for one that is coming its length and total marks. Was: the date alone at the row's far end, and the length and the total in grey under it */
+  const about=e=>{ const sub=Q.sub(e.subjectId), tp=e.topic&&e.topic.ar;
+    return [`<span class="rw-i"><span class="subj-dot${sub?' subj-mark':''}" style="${sub?`--c:${sub.color};`:''}background:${sub?sub.color:'var(--muted)'}"></span><span class="ex-sub">${sub?esc(subjectName(sub)):''}${tp?`${midDot()}<bdi${ownAt(tp)}>${esc(tp)}</bdi>`:''}</span></span>`,rowFact('clipboard',examTypeLbl(e.type))]; };
   /* 2026-11-23 PA (DECISIONS-PA §1 stage 1 (h); Q48, PA-1) — an upcoming exam has no mark, so its line names the maximum as the exam's total
      marks (examTotalMarks, {n} = N(e.max)): «المدة: ٢٠ دقيقة · الدرجة الكلية: ٢٠» / "Duration: 20 min · Total marks: 20". No score is shown
      that the data does not hold. Was: «· الدرجة: ٢٠» / "· Score: 20" (the score key and the maximum), read as the child's score. */
   /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.3; Q266 (a), PO1-D10): PA-5, the duration through countNoun(…,'minute'). Was: ${N(e.duration)} ${t('examMinutes')}. */
-  const upRow=e=>`<div class="pexr">${left(e)}
-      <div class="pexr-d">
-        <div class="num" style="font-weight:800">${D(e.date)}</div>
-        <div class="tiny muted num">${t('examDuration')}: ${countNoun(e.duration,'minute')}${midDot()}${t('examTotalMarks').replace('{n}',N(e.max))}</div>
-      </div></div>`;
+  const upRow=e=>rowItem({cls:'pexr',day:e.date,t:ownSp(bi(e.title)),facts:[nearFact(e.date),...about(e),rowFact('clock',`${t('examDuration')}: <span class="num">${countNoun(e.duration,'minute')}</span>`),`<span class="num">${t('examTotalMarks').replace('{n}',N(e.max))}</span>`]});
   /* a held exam with no mark yet (e5 — session C part C2a) says so instead of printing «undefined/١٠» */
-  const resRow=e=>`<div class="pexr">${left(e)}
-      <div class="pexr-d">
-        ${e.mark!=null?`<div class="num" style="font-weight:800;font-size:1.1rem">${N(e.mark)}<span class="muted" style="font-size:.8rem">/${N(e.max)}</span></div>`
-          :`<div class="muted" style="font-weight:700;font-size:.85rem">${t('pNotRecorded')}</div>`}
-        <div class="tiny muted num">${D(e.date)}</div>
-      </div></div>`;
+  const resRow=e=>rowItem({cls:'pexr',ic:'percent',t:ownSp(bi(e.title)),facts:[...about(e),`<span class="num">${t('exHeld').replace('{d}',dayText(e.date))}</span>`],end:e.mark!=null?rowMark(t('pnMark'),`${N(e.mark)}/${N(e.max)}`):`<b class="rw-none">${t('pNotRecorded')}</b>`});
   /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §1) — the footer under the two cards: sample data, and what the connected platform does (no later delivery). */
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §1; Q264): the two card heads take «label: n» («الامتحانات القادمة: ٢», «نتائج الامتحانات: ٣»),
      SC1's form. Was: «‹label› — ‹n›» */
@@ -9318,15 +9396,14 @@ function parentExams(){
 /* 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q18): this page's «رجوع» (both, the page's and its empty state's) goes through navBack('children') — back through history when the entry just below is «أبنائي», else «أبنائي» opens as before (§nav). Was: setView('children'). Backend: none — per-device view. */
 function parentPerformance(){
   const kids=Q.myChildren(DB.currentUser.id);
-  if(!kids.length) return `<button class="cvx-back" onclick="navBack('children')">${backInline()} ${t('cvBack')}</button><div class="page-head" style="margin-top:.8rem"><div><h1>${icon('chart',{size:24})} ${t('pPerformance')}</h1></div></div>${emptyState(t('pNoChildren'),icon('users',{size:24}))}`;
+  if(!kids.length) return `${pgBack({label:APP.pgName('children'),go:`navBack('children')`,cls:'cvx-back'})}<div class="page-head"><div><h1>${icon('chart',{size:24})} ${t('pPerformance')}</h1></div></div>${emptyState(t('pNoChildren'),icon('users',{size:24}))}`;
   let cid=DB.ui.childId; if(!kids.find(c=>c.id===cid)) cid=kids[0].id;
   const c=Q.child(cid);
   const perf=Q.childPerformance(cid);
   const picker=kids.length>1?`<div class="seg" role="group">${kids.map(k=>`<button class="${k.id===cid?'on':''}" onclick="DB.ui.childId='${k.id}';render()">${esc(childName(k))}</button>`).join('')}</div>`:'';
   return `
-    ${breadcrumb([{label:t('pChildren'),view:'children'},{label:perf.studentName}])}
-    <button class="cvx-back" onclick="navBack('children')">${backInline()} ${t('cvBack')}</button>
-    <div class="page-head" style="margin-top:.8rem"><div><h1>${icon('chart',{size:24})} ${esc(perf.studentName)}</h1><p class="muted">${esc(perf.classSection)}</p></div>${picker}</div>
+    ${pgBack({label:APP.pgName('children'),go:`navBack('children')`,cls:'cvx-back'})}${breadcrumb([{label:t('pChildren'),view:'children'},{label:perf.studentName}])}
+    <div class="page-head"><div><h1>${icon('chart',{size:24})} ${esc(perf.studentName)}</h1><p class="muted">${esc(perf.classSection)}</p></div>${picker}</div>
     ${perfBlock(c)}`;
 }
 
@@ -9341,23 +9418,15 @@ function parentSubjectDetail(){
   let cid=DB.ui.childId; if(!kids.find(c=>c.id===cid)) cid=kids.length?kids[0].id:null;
   const c=cid?Q.child(cid):null;
   const d=c?Q.subjectDetail(cid,DB.ui.subjectKey):null;
-  if(!d) return `<button class="cvx-back" onclick="navBack('performance')">${backInline()} ${t('cvBack')}</button>${emptyState(t('psNoAssessments'),icon('chart',{size:24}))}`;
+  if(!d) return `${pgBack({label:APP.pgName('performance'),go:`navBack('performance')`,cls:'cvx-back'})}${emptyState(t('psNoAssessments'),icon('chart',{size:24}))}`;
   const sub=Q.sub(d.subjectKey);
   /* §grades: the ↑/↓ chip and the «مقارنةً بالفترة السابقة» line are GONE — both were
      score − prevScore against a seeded `prev` with no previous period behind it.
      «راسل معلّم المادة» lives HERE, not in the teacher-note card (session C part C2a, owner Q8): a subject without a note
      (Fatima's Islamic Education — no teacher, so no note) still offers it, and pMsgTeacher gives the neutral
      «لا يوجد معلّم مرتبط…» notice there. */
-  const header=`<div class="card card-pad" style="margin-bottom:1.2rem">
-    <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-      <span class="subj-dot subj-mark" style="--c:${sub.color};background:${sub.color};width:14px;height:14px"></span>
-      <h2 class="subj-ink" style="--c:${sub.color};margin:0;color:${sub.color}">${esc(d.name)}</h2>
-      <span class="chip chip-gray num" style="margin-inline-start:auto">${d.score!=null?pct2(d.score):t('pNotRecorded')}</span>
-      ${d.score!=null?`<span class="chip chip-gray">${esc(Q.gradeWord(d.score))}</span>`:''}
-    </div>
-    <div style="margin:.7rem 0"><button class="btn btn-ghost btn-sm" onclick="pMsgTeacher('${cid}','${d.subjectKey}','subjectDetail')">${icon('message',{size:14})} ${t('pMsgSubjectTeacher',pSubjTeacherG(c,d.subjectKey))}</button></div>
-    ${sampleBand()}
-  </div>`;
+  /* 2026-12-26 CLEAR (CL-D47): the button stands in the page's head. Was: a card across the page with the subject's name (the title above it), its mark (the title of the card under it) and this button */
+  const msgBtn=`<button class="btn btn-ghost btn-sm" onclick="pMsgTeacher('${cid}','${d.subjectKey}','subjectDetail')">${icon('message',{size:14})} ${t('pMsgSubjectTeacher',pSubjTeacherG(c,d.subjectKey))}</button>`;
   // التقييمات — past (graded tasks + marked exam results) and upcoming, from Q.subjectDetail (the SAME recent/upcoming/exams the pages use)
   /* 2026-11-26 PV (DECISIONS-PV §1 stage 4 (a), (c); Q66, Q72): a row's name is the teacher's, as written — in English it keeps its
      own direction and aligns with the page (dir="auto", .tw-own); an upcoming row reads "kind · when" under its name (PA-8). The
@@ -9372,14 +9441,11 @@ function parentSubjectDetail(){
   /* 2026-12-14 PO2 (PO2-D20; the guard builder's finding): tw is a default parameter (map passes three arguments, so the fourth is
      always its default), which keeps the concise arrow body of BEFORE, so the unchanged template lines below keep their lexical
      state for the guard's pin. Was (PO2's first form): a block body with a local const tw. */
-  const assessRow=(a,_i,_l,tw=' class="tw-own"'+ownAt(a.type))=>`<div class="row-item${a.exam?' notif-exam':''}" style="position:relative">
-      <span class="ps-aic">${icon(a.exam?'clipboard':'book',{size:16})}</span>
-      <div class="grow"><b${tw}>${esc(a.type)}</b><small>${a.upcoming?`${a.kind&&!a.exam?esc(a.kind)+(DB.lang==='ar'?'، ':' · '):''}${pRel(a.date)}`:D(a.date,true)}</small></div>
-      ${a.exam?`<span class="chip chip-gray">${t('exam')}</span>`:''}
-      ${a.upcoming?'':`<span class="chip chip-gray num">${a.score!=null?pct2(a.score):'—'}</span>`}
-    </div>`;
-  const pastHtml=d.past.length?`<h4 class="ps-sub">${t('psPast')}</h4><div class="list">${d.past.map(assessRow).join('')}</div>`:'';
-  const upHtml=d.upcoming.length?`<h4 class="ps-sub">${t('psUpcoming')}</h4><div class="list">${d.upcoming.map(assessRow).join('')}</div>`:'';
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6): the shared row: one that is coming has the leaf of its day and how near it is; a past one the day it was, and its mark in large figures at the end; the kind. Was: a grey line («اختبار قصير، غداً», or the date alone) and the mark in a chip */
+  const assessRow=a=>rowItem({cls:`passess${a.exam?' exam':''}`,...(a.upcoming?{day:a.date}:{ic:'percent'}),t:ownSp(a.type),facts:[a.upcoming?nearFact(a.date):onDay(a.exam?'exHeld':'pnWasDue',a.date),a.exam?rowFact('clipboard',t('exam')):a.upcoming&&a.kind?rowFact('clipboard',esc(a.kind)):''],
+    end:a.upcoming?'':rowMark(t('pnMark'),a.score!=null?pct2(a.score):'—')});
+  const pastHtml=d.past.length?`<h4 class="ps-sub">${t('psPast')}</h4><div class="ps-rows">${d.past.map(assessRow).join('')}</div>`:'';
+  const upHtml=d.upcoming.length?`<h4 class="ps-sub">${t('psUpcoming')}</h4><div class="ps-rows">${d.upcoming.map(assessRow).join('')}</div>`:'';
   const assessBody=(d.past.length||d.upcoming.length)?`${upHtml}${pastHtml}`:emptyState(t('psNoAssessments'),icon('clipboard',{size:24}));
   const assess=`<div class="card" style="margin-bottom:1.2rem"><div class="card-h"><h3>${icon('clipboard',{size:18})} ${t('psAssessments')}</h3></div><div class="card-pad">${assessBody}</div></div>`;
   // ملاحظة المعلّم — NEUTRAL card, NEW teacher-authored sample field (backend integration point)
@@ -9414,17 +9480,16 @@ function parentSubjectDetail(){
       <td class="num">${b.hasMarks&&b.average!=null?pct2(b.average*b.effectiveWeight/100):'—'}</td>
     </tr>`).join('');
   const wgCard=`<div class="card" style="margin-bottom:1.2rem">
-    <div class="card-h"><h3>${icon('percent',{size:18})} ${t('gradeCurrent')}: <span class="num" style="font-weight:800">${wg.current!=null?pct2(wg.current):t('pNotRecorded')}</span>${wg.current!=null?` <span class="chip chip-gray">${esc(Q.gradeWord(wg.current))}</span>`:''}</h3>${sampleBand()}</div>
+    <div class="card-h"><h2>${icon('percent',{size:18})} ${t('gradeCurrent')}: <span class="num" style="font-weight:800">${wg.current!=null?pct2(wg.current):t('pNotRecorded')}</span>${wg.current!=null?` <span class="chip chip-gray">${esc(Q.gradeWord(wg.current))}</span>`:''}</h2>${sampleBand()}</div>
     <div class="card-pad">
       <table class="wg-t"><thead><tr><th>${t('wgCategory')}</th><th>${t('wgWeight')}</th><th>${t('wgMarked')}</th><th>${t('wgAvg')}</th><th>${t('wgContribution')}</th></tr></thead><tbody>${wgRows}</tbody></table>
       ${anyEmpty?`<div class="tiny muted" style="margin-top:.45rem">${t('wgRedistNote')}</div>`:''}
       <div class="tiny muted" style="margin-top:.3rem">${t('wgCurrentNote')}</div>
     </div></div>`;
   return `
-    ${breadcrumb([{label:t('pChildren'),view:'children'},{label:childName(c),view:'performance'},{label:d.name}])}
-    <button class="cvx-back" onclick="navBack('performance')">${backInline()} ${t('cvBack')}</button>
-    <div class="page-head" style="margin-top:.8rem"><div><h1 class="subj-ink" style="--c:${sub.color};color:${sub.color}">${esc(d.name)}</h1><p class="muted">${esc(childName(c))}${midDot()}${esc(className(c))}</p></div></div>
-    ${header}${wgCard}${assess}${comment}${areas}`;
+    ${pgBack({label:APP.pgName('performance'),go:`navBack('performance')`,cls:'cvx-back'})}${breadcrumb([{label:t('pChildren'),view:'children'},{label:childName(c),view:'performance'},{label:d.name}])}
+    <div class="page-head"><div><h1 class="subj-ink" style="--c:${sub.color};color:${sub.color}">${esc(d.name)}</h1><p class="muted">${esc(childName(c))}${midDot()}${esc(className(c))}</p></div>${msgBtn}</div>
+    ${wgCard}${assess}${comment}${areas}`;
 }
 
 /* ---- screen 3: الرسائل (messages; view id 'communication') ---- */
@@ -9450,16 +9515,19 @@ function cvGroupSort(a,b){ const ua=a.unread>0?1:0, ub=b.unread>0?1:0; if(ua!==u
   if(a.lastDate!==b.lastDate)return (a.lastDate||'')<(b.lastDate||'')?1:-1; return (b.lastTime??-1)-(a.lastTime??-1); }
 /* one announcement card on the dark-teal board — READ-ONLY school broadcast (no thread, no reply). */
 /* 2026-12-25 (DECISIONS-PRINCIPAL §6; owner, the principal's answer): a school event says when and where it is: its day, its hours and its place, under its title, on the board, in the notifications and in
-   «آخر المستجدّات», as the school's own row does (COV-D22). '' for every other row. Was: the title and the day it was sent. Backend: the announcement's own fields */
-function schoolEventLine(v){ return v?[D(v.date,true),Number.isFinite(v.endMin)?clockRange(v.startMin,v.endMin):clockText(v.startMin),bi({ar:v.place,en:v.placeEn||v.place})].join(DB.lang==='ar'?'، ':', '):''; }
+   «آخر المستجدّات», as the school's own row does (COV-D22). '' for every other row. Backend: the announcement's own fields
+   2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6; the lead's points on this part): two facts of the shared row in the three places, «الموعد اليوم، ٥:٠٠ – ٧:٠٠ م» in bold, then the place with its pin; leaf: a calendar leaf beside it holds the day, so the words only say how near it is («اليوم، …»);
+   a past one «كان ‹اليوم›». Was: one line on the board and in «آخر المستجدّات», «الأحد، ١٤ يونيو ٢٠٢٦، ٥:٠٠ – ٧:٠٠ م، القاعة الكبرى» on that very day (schoolEventLine) */
+function eventFacts(v,leaf){ const h=Number.isFinite(v.endMin)?clockRange(v.startMin,v.endMin):clockText(v.startMin), s=DB.lang==='ar'?'، ':', ', b=x=>`<span class="rw-i b"><span class="num">${x}</span></span>`;
+  return [v.date<TODAY?wasOn(v.date,s+h):b(leaf?capFirst(dayAway(v.date))+s+h:t('pIsOn').replace('{d}',dayNear(v.date))+s+h),rowFact('place',esc(bi({ar:v.place,en:v.placeEn||v.place})))]; }
 function phubAnnCard(a){
   return `<div class="phub-ann">
     <div class="phub-ann-top">
       <span class="phub-ann-chip">${icon(a.ic||'megaphone',{size:13})} ${esc(a.kind)}</span>
-      <span class="phub-ann-date num">${D(a.date)}</span>
+      <span class="phub-ann-date num">${t('pnAnnOn').replace('{d}',dayText(a.date))}</span>
     </div>
     <div class="phub-ann-title">${esc(a.title)}</div>
-    ${a.event?`<div class="phub-ann-date" style="white-space:normal">${esc(schoolEventLine(a.event))}</div>`:''}
+    ${a.event?`<div class="rw-f">${eventFacts(a.event).join(' ')}</div>`:''}
   </div>`;
 }
 /* one teacher card in the per-child directory: initials avatar + name + subject role + last-message
@@ -9470,12 +9538,15 @@ function phubAnnCard(a){
 /* 2026-11-26 PV (DECISIONS-PV §1 stage 4 (a); Q66): in English the preview box keeps its text's own direction (dir="auto") and
    aligns with the page (.tw-own), so a message written in Arabic is cut at its own end; a "You " prefix keeps the box left to
    right (Q71). The Arabic markup is unchanged. Was: no dir. */
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §4, CL-D32): the day of a conversation's last message with the word that says what it is, on the hub's card and on the side row: «وصلت ١٢ يونيو», «أُرسلت ١٢ يونيو» the parent's own of the sample, «كُتبت ٩:٤٠ ص» one written here, which the demo does
+   not send. Was: D(), «١٢ يونيو ٢٠٢٦» alone */
+function cvWhen(cv){ return cv.lastDate?msgWhen(cv.lastDate,!cv.lastMine?'came':cv.lastPending?'wrote':'sent',cv.lastTime>=0?clockText(cv.lastTime):''):''; }
 function phubTeacherCard(cv){
   const has=!!cv.lastBody||!!cv.lastDeleted||!!(cv.lastAtt&&cv.lastAtt.length), off=cvOffRow(cv);
   /* «أنت:» exactly when the last message is yours; the not-sent glyph sits right after it so the
      CSS ellipsis can never swallow it. A withdrawn message previews as its placeholder text. */
   const prev = has ? `${cv.lastMine?t('cvYou')+' ':''}${cv.lastMine&&cv.lastPending&&!cv.lastDeleted?msgNotSentIcon()+' ':''}${cv.lastDeleted?esc(t('msgDeleted')):cv.lastBody?esc(cv.lastBody):msgAttPreview(cv.lastAtt)}` : off ? esc(off.why) : t('pcHubStart');
-  const ts = cv.lastDate ? D(cv.lastDate) : '';
+  const ts = cvWhen(cv);
   /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form P, PO2-D6, site P-a1; owner Q269 (a), Q294 (a), Q317 (a)): the box in both languages. An own
      message: the prefix (with the not-sent glyph) and the body as two flex children (.pv-two), the body with its own direction (ownAt
      of the stored text), the box dir="auto" (it resolves by the prefix, the page's side) and .tw-own; any other preview: the box takes
@@ -9527,7 +9598,7 @@ function parentComm(){
       <div class="phub-tgrid">${cards.map(phubTeacherCard).join('')||`<div class="cvx-emptyrow muted">${t('cvNoConv')}</div>`}</div>
     </section>`;
   }).join('');
-  return `<div class="page-head"><div><h1>${icon('message',{size:24})} ${t('messages')}</h1><p class="muted">${t('pCommLead')}</p></div>${msgPickBtn()}${sampleBand()}</div>
+  return `<div class="page-head phub-head"><div><h1>${icon('message',{size:24})} ${t('messages')}</h1><p class="muted">${t('pCommLead')}</p></div>${msgPickBtn()}${sampleBand()}</div>
     ${board}
     <h2 class="phub-dir-h">${icon('teacher',{size:20})} ${t('pcHubDirectory')}</h2>
     <div class="cv-notice">${icon('info',{size:16})} ${t('cvBackendNotice')}</div>
@@ -9571,7 +9642,7 @@ function cvRailRow(cv,activeKey){
   return `<button class="cvx-row${cv.key===activeKey?' is-active':''}${cv.unread?' is-unread':''}"${off?' aria-disabled="true"':''} onclick="cvRailOpen('${cv.key}')">
     ${cvRowAvatar(cv,true)}
     <span class="cvx-main">
-      <span class="cvx-r1"><span class="cvx-name">${esc(cv.name)}</span>${cv.lastDate?`<span class="cvx-ts num">${D(cv.lastDate)}</span>`:''}</span>
+      <span class="cvx-r1"><span class="cvx-name">${esc(cv.name)}</span>${cv.lastDate?`<span class="cvx-ts num">${cvWhen(cv)}</span>`:''}</span>
       <span class="cvx-role">${esc(cvRole(cv))}${child?`${midDot()}<span class="cvx-rchild">${DB.lang==='ar'?esc(childName(child)):'\u2068'+esc(childName(child))+'\u2069'}</span>`:''}</span>
       ${pvBox}
     </span>
@@ -9598,7 +9669,8 @@ function parentThread(){
   const bubbles=msgBubbles(Q.msgRows(cv.key),{name:cv.name,av:cvRowAvatar(cv)}) || `<div class="cv-empty muted">${t('cvNoMessages')}</div>`;
   // 2026-11-23 PA (DECISIONS-PA §1 stage 2 (c); Q29): the box (#cv-input) is named by msgBox («اكتب رسالة» / "Type a message"), as the student's
   // #msgInput (ST stage 2); the placeholder stays typeMessage. Was: named by its placeholder only.
-  return `${breadcrumb([{label:t('messages'),view:'communication'},{label:t('pThread')}])}
+  const back=(DB.ui.threadReturn&&DB.ui.threadReturn.view)||'communication';
+  return `${pgBack({label:APP.pgName(back),go:'pThreadBack()'})}${breadcrumb([{label:t('messages'),view:'communication'},{label:t('pThread')}])}
     <div class="msg-layout cv-thread chatx chatx-open">
       ${cvRail(cv.key)}
       <div style="display:flex;flex-direction:column;min-height:0">
@@ -9728,37 +9800,26 @@ function pcNote(id){ return DB.ui.commNote&&DB.ui.commNoteId===id?`<div class="p
    distinct icon + a SUBTLE muted tint class. NOT loud rainbow; icons carry the distinction. */
 function catMeta(it){
   const k=(it&&it.kind&&it.kind.en)||'';
-  if(/workshop/i.test(k)) return {ic:'clipboard',cls:'pcat-workshop'};
-  if(/communit|service/i.test(k)) return {ic:'megaphone',cls:'pcat-service'};
-  return {ic:'users',cls:'pcat-meeting'};
+  if(/workshop/i.test(k)) return {ic:'clipboard'};
+  if(/communit|service/i.test(k)) return {ic:'megaphone'};
+  return {ic:'users'}; // 2026-12-26 CLEAR (CL-D47): the icon alone; the kind's pill and its colour went with the page's second mention of the kind
 }
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6, CL-D32): the shared row: the leaf of its day, the title, the hours in bold ink, how near it is, the place, the kind, the text under them, and «سجّل اهتمامك» at the end; a past one has its kind's sign and «كان ‹اليوم›». «بيانات
+   تجريبية» stands once, in the page's head. Was: a card with the kind on a chip, the title, a band «الخميس، ١٨ يونيو ٢٠٢٦، ٨:٠٠ صباحاً – ١٢:٠٠ ظهراً · بعد ٤ أيام», the place, the text and the button, one under another, the demo's mark on each */
 function councilCard(it,past){
-  const cm=catMeta(it);
-  /* 2026-12-25 COVER (the owner's item 7): the card says the meeting's hour beside its day, as its page does. Was: the day alone */
-  /* 2026-12-11 PO1 fix 3 (po1-review-words-2 N4): the .pcl-cd countdown stands mid-line, after «·»: calCountday(it.date,true) keeps pRel's words. Was: calCountday(it.date) */
-  return `<div class="card card-pad pcl-card ${cm.cls}${past?' pcl-past':''}" onclick="pcOpen('${it.id}')" role="button" tabindex="0">
-      <div class="pcl-top">
-        <span class="pcl-cat">${icon(cm.ic,{size:13})} ${esc(bi(it.kind))}</span>
-      </div>
-      <b class="pcl-title">${esc(bi(it.title))}</b>
-      <div class="pcl-when"><span>${icon('calendar',{size:15})}</span><b class="num">${esc(D(it.date,true))}${it.time?(DB.lang==='ar'?'، ':', ')+esc(bi(it.time)):''}</b><span class="pcl-cd num">· ${esc(calCountday(it.date,true))}</span></div>
-      ${it.location?`<div class="tiny muted pcl-meta"><span>${icon('building',{size:13})} ${esc(bi(it.location))}</span></div>`:''}
-      <p class="small muted pcl-body">${esc(bi(it.body))}</p>
-      <div class="pcl-foot">
-        ${sampleBand()}
-        ${past?'':`<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();pcInterest('${it.id}')">${t('pInterest')}</button>`}
-      </div>
-      ${past?'':pcNote(it.id)}
-    </div>`;
+  const cm=catMeta(it), hrs=it.time?`<span class="num">${esc(bi(it.time))}</span>`:'';
+  return `<div class="pcl-card${past?' pcl-past':''}" onclick="pcOpen('${it.id}')" role="button" tabindex="0">${rowItem({...(past?{ic:cm.ic}:{day:it.date}),t:ownSp(bi(it.title)),
+      facts:[past?wasOn(it.date):'',hrs?rowFact(past?'clock':'time',hrs):'',past?'':`<span class="num">${capFirst(dayAway(it.date))}</span>`,it.location?rowFact('place',esc(bi(it.location))):'',rowFact(cm.ic,esc(bi(it.kind)))],
+      n:esc(bi(it.body)),end:past?'':endBtn(t('pInterest'),`pcInterest('${it.id}')`,'',1)})}${past?'':pcNote(it.id)}</div>`;
 }
 function parentCouncil(){
   const items=Q.parentCouncil(DB.currentUser.id).slice().sort((a,b)=>a.date<b.date?-1:(a.date>b.date?1:0));
   const upcoming=items.filter(it=>it.date>=TODAY);
   const past=items.filter(it=>it.date<TODAY).reverse(); // most-recent past first
   const upSec=`<div class="pcl-group-h"><h2>${icon('calendar',{size:18})} ${t('pcUpcoming')}</h2></div>
-    ${upcoming.length?`<div class="grid g2">${upcoming.map(it=>councilCard(it,false)).join('')}</div>`:emptyState(t('pcNoUpcoming'),icon('building',{size:24}))}`;
+    ${upcoming.length?`<div class="card">${upcoming.map(it=>councilCard(it,false)).join('')}</div>`:emptyState(t('pcNoUpcoming'),icon('building',{size:24}))}`;
   const pastSec=past.length?`<div class="pcl-group-h pcl-group-sec"><h3>${t('pcPast')}</h3></div>
-    <div class="grid g2">${past.map(it=>councilCard(it,true)).join('')}</div>`:'';
+    <div class="card">${past.map(it=>councilCard(it,true)).join('')}</div>`:'';
   return `<div class="page-head"><div><h1>${icon('building',{size:24})} ${t('pCouncil')}</h1><p class="muted">${t('pCouncilLead')}</p></div>${sampleBand()}</div>
     ${upSec}${pastSec}`;
 }
@@ -9767,30 +9828,27 @@ function parentCouncil(){
 /* 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q18): this page's «رجوع» (both, the page's and its empty state's) goes through navBack('council') — back through history when the entry just below is the council list, else the council list opens as before (§nav). Was: setView('council'). Backend: none — per-device view. */
 function parentCouncilDetail(){
   const it=Q.parentCouncilItem(DB.ui.councilId);
-  if(!it) return `<button class="cvx-back" onclick="navBack('council')">${backInline()} ${t('cvBack')}</button>${emptyState(t('pNoCouncil'),icon('building',{size:24}))}`;
-  const cm=catMeta(it);
-  const catRow=`<div class="pcl-cat-row"><span class="pcl-cat ${cm.cls}">${icon(cm.ic,{size:14})} ${esc(bi(it.kind))}</span></div>`;
+  if(!it) return `${pgBack({label:APP.pgName('council'),go:`navBack('council')`,cls:'cvx-back'})}${emptyState(t('pNoCouncil'),icon('building',{size:24}))}`;
+  const kind=bi(it.kind), said=bi(it.title).toLowerCase().includes(kind.toLowerCase()); // 2026-12-26 CLEAR (CL-D47): the kind once, under the title, and not where the title says it («اجتماع مجلس أولياء الأمور»). Was: in the title, under it and in a pill
   // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S P-6): «،» after the date in Arabic («الأحد، ٢١ يونيو ٢٠٢٦، بعد ٧ أيام»).
-  // P-5, the council card's .pcl-cd, is a divider and keeps its dot (PO2-D10). Was: ' · '
-  const hero=`<div class="card card-pad pact-hero"><span class="pact-hero-ic">${icon('calendar',{size:22})}</span><div><div class="muted tiny">${t('pcDate')}</div><b class="pact-hero-v num">${esc(D(it.date,true))}${DB.lang==='ar'?'، ':' · '}${esc(calCountday(it.date,true))}</b></div></div>`; // 2026-12-11 PO1 fix 3 (po1-review-words-2 N4): the countdown stands mid-line, after «·»: calCountday(it.date,true) keeps pRel's words. Was: calCountday(it.date)
+  // Was: ' · '
+  const hero=`<div class="card card-pad pact-hero"><span class="pact-hero-ic">${icon('calendar',{size:22})}</span><div><div class="muted tiny">${t('pcDate')}</div><b class="pact-hero-v num">${dayText(it.date)}${DB.lang==='ar'?'، ':' · '}${esc(calCountday(it.date,true))}</b></div></div>`; // 2026-12-11 PO1 fix 3 (po1-review-words-2 N4): the countdown stands mid-line, after «·»: calCountday(it.date,true) keeps pRel's words. Was: calCountday(it.date)
   const block=(ic,label,val)=>`<div class="card card-pad pact-block"><span class="pact-block-ic">${icon(ic,{size:18})}</span><div><div class="muted tiny">${label}</div><b>${val}</b></div></div>`;
-  const infoGrid=`<div class="pact-info-grid">
+  /* 2026-12-26 CLEAR (CL-D47): the day, the hours and the place in one row; under it what it is about with «سجّل اهتمامك», beside the agenda. Was: the day alone across the page, then the text, the agenda and the button, each a bar */
+  const infoGrid=`<div class="pact-info-grid">${hero}
     ${it.time?block('clock',t('pcTime'),`<span class="num">${esc(bi(it.time))}</span>`):''}
-    ${it.location?block('building',t('pcLocation'),esc(bi(it.location))):''}
+    ${it.location?block('mapPin',t('pcLocation'),esc(bi(it.location))):''}
   </div>`;
-  const desc=`<div class="card card-pad" style="margin-top:1.2rem"><p class="small muted" style="margin:0">${esc(bi(it.body))}</p></div>`;
-  const agenda=(it.agenda&&it.agenda.length)?`<div class="card" style="margin-top:1.2rem"><div class="card-h"><h3>${icon('clipboard',{size:18})} ${t('pcAgenda')}</h3></div>
+  const agenda=(it.agenda&&it.agenda.length)?`<div class="card"><div class="card-h"><h3>${icon('clipboard',{size:18})} ${t('pcAgenda')}</h3></div>
     <div class="card-pad"><ol class="pcl-agenda">${it.agenda.map(a=>`<li>${esc(bi(a))}</li>`).join('')}</ol></div></div>`:'';
-  const action=it.date<TODAY?'':`<div class="card card-pad" style="margin-top:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
-    ${sampleBand()}
+  const ask=it.date<TODAY?'':`
     <button class="btn btn-primary btn-sm" onclick="pcInterest('${it.id}')">${icon('users',{size:14})} ${t('pInterest')}</button>
-    ${pcNote(it.id)}
-  </div>`; // 2026-12-24 PO5 (B-16; Q289 (a)): no button on a past meeting; the note under the button pressed. Was: on every item, and the note at the head of the page
+    ${pcNote(it.id)}`;
+  const about=`<div class="card card-pad pcl-about"><p class="small">${esc(bi(it.body))}</p>${ask}</div>`; // 2026-12-24 PO5 (B-16; Q289 (a)): no button on a past meeting; the note under the button pressed. Was: on every item, and the note at the head of the page
   return `
-    ${breadcrumb([{label:t('pCouncilShort'),view:'council'},{label:bi(it.title)}])}
-    <button class="cvx-back" onclick="navBack('council')">${backInline()} ${t('cvBack')}</button>
-    <div class="page-head" style="margin-top:.8rem"><div><h1>${icon('building',{size:24})} ${esc(bi(it.title))}</h1><p class="muted">${esc(bi(it.kind))}</p></div>${sampleBand()}</div>
-    ${catRow}${hero}${infoGrid}${desc}${agenda}${action}`;
+    ${pgBack({label:APP.pgName('council'),go:`navBack('council')`,cls:'cvx-back'})}${breadcrumb([{label:t('pCouncilShort'),view:'council'},{label:bi(it.title)}])}
+    <div class="page-head"><div><h1>${icon('building',{size:24})} ${esc(bi(it.title))}</h1>${said?'':`<p class="muted">${esc(kind)}</p>`}</div>${sampleBand()}</div>
+    ${infoGrid}<div class="rw-w" style="margin-top:1.2rem">${about}${agenda}</div>`;
 }
 
 /* ---- screen 5: الأنشطة (activities) — read-only sample ---- */
@@ -9810,7 +9868,7 @@ function parentActivities(){
       <div class="pact-sched"><span class="pact-line-ic">${icon('clock',{size:15})}</span><b>${esc(bi(a.schedule))}</b></div>
       <div class="small muted pact-meta">
         <span>${icon('teacher',{size:13})} ${esc(bi(a.supervisor))}</span>
-        ${a.location?`<span>${icon('building',{size:13})} ${esc(bi(a.location))}</span>`:''}
+        ${a.location?`<span>${icon('mapPin',{size:13})} ${esc(bi(a.location))}</span>`:''}
         <span>${icon('users',{size:13})} ${seatsText(a.id)}</span>
       </div>
     </button>`;
@@ -9837,7 +9895,7 @@ function parentActivities(){
       <div class="tiny muted pact-meta">
         ${multiSch&&a.school&&a.school.id?`<span>${icon('building',{size:12})} ${esc(childSchoolLine(a,true))}</span>`:''}
         <span>${icon('teacher',{size:12})} ${esc(bi(a.supervisor))}</span>
-        <span>${icon('clock',{size:12})} ${esc(bi(a.schedule))}</span>
+        <span>${icon('clock',{size:12})} <b>${esc(bi(a.schedule))}</b></span>
         <span>${icon('users',{size:12})} ${seatsText(a.id)}</span>
       </div>
     </button>`;
@@ -9855,30 +9913,31 @@ function pactOpen(id){ DB.ui.actId=id; setView('activity'); }
 /* 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q18): this page's «رجوع» (both, the page's and its empty state's) goes through navBack('activities') — back through history when the entry just below is the activities list, else the activities list opens as before (§nav). Was: setView('activities'). Backend: none — per-device view. */
 function parentActivity(){
   const a=Q.parentActivity(DB.ui.actId);
-  if(!a) return `<button class="cvx-back" onclick="navBack('activities')">${backInline()} ${t('cvBack')}</button>${emptyState(t('pNoActs'),icon('party',{size:24}))}`;
+  if(!a) return `${pgBack({label:APP.pgName('activities'),go:`navBack('activities')`,cls:'cvx-back'})}${emptyState(t('pNoActs'),icon('party',{size:24}))}`;
   const kids=Q.activityChildren(a.id), evs=Q.parentActivityEvents(a.id);
   // a) WHICH CHILD — prominent chip(s) at the top, in that child's color (same chip as الرسائل thread)
   const kidChips=kids.length?`<div class="pact-detail-kids">${kids.map(c=>`<span class="cvx-childchip" style="--cc:${childColor(c)}">${childAvatar(c,24)} ${esc(childName(c))}</span>`).join('')}</div>`:'';
   // b) SCHEDULE = HERO block (parent's key drop-off/pickup info) — teal-accented, prominent
   const hero=`<div class="card card-pad pact-hero"><span class="pact-hero-ic">${icon('clock',{size:22})}</span><div><div class="muted tiny">${t('actSchedule')}</div><b class="pact-hero-v">${esc(bi(a.schedule))}</b></div></div>`;
   // c) supervisor + location + category·seats as DISTINCT blocks (teal icon chips) — not a flat stack
+  const block=(ic,label,val)=>`<div class="card card-pad pact-block"><span class="pact-block-ic">${icon(ic,{size:18})}</span><div><div class="muted tiny">${label}</div><b>${val}</b></div></div>`;
   // 2026-12-14 PO2 (DECISIONS-PO2 §5, PO2-D10; owner Q298 (a); Appendix S P-8): the seats' slot (a figure for 3 seats and more) takes «،»
   // in Arabic on every club. Was: ' · '
-  const block=(ic,label,val)=>`<div class="card card-pad pact-block"><span class="pact-block-ic">${icon(ic,{size:18})}</span><div><div class="muted tiny">${label}</div><b>${val}</b></div></div>`;
-  const infoGrid=`<div class="pact-info-grid">
+  // 2026-12-26 CLEAR (CL-D47): the hours are the first of the row's blocks, the place has the pin, the category stands once, in its block. Was: the hours alone across the page; a building; the category under the title too
+  const infoGrid=`<div class="pact-info-grid">${hero}
     ${block('teacher',t('actSupervisor'),esc(bi(a.supervisor)))}
-    ${a.location?block('building',t('actLocation'),esc(bi(a.location))):''}
+    ${a.location?block('mapPin',t('actLocation'),esc(bi(a.location))):''}
     ${block('users',t('actCategory'),`${esc(bi(a.category))}${DB.lang==='ar'?'، ':' · '}${seatsText(a.id)}`)}
   </div>`;
   // d) upcoming activity events (vs TODAY) — SAME source as the family calendar (consistency); honest empty
-  const evRow=e=>`<div class="row-item"><span class="ps-aic">${icon('calendar',{size:16})}</span><div class="grow"><b>${esc(e.title)}</b><small>${esc(D(e.date,true))}</small>${meetSmall(e)}</div><span class="chip chip-gray fcal-cd">${esc(calCountday(e.date))}</span></div>`;
+  // 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §6): the shared row: the leaf of its day, how near it is, when and where to meet. Was: a bare date in grey, the meeting under it, the nearness in a chip
+  const evRow=e=>{ const x=meetText(e); return rowItem({cls:'pact-evt',day:e.date,t:ownSp(e.title),facts:x?[`<span class="ev-meet">${rowFact('time',t('evMeetAt').replace('{t}',()=>clockText(e.meetMin)))}<span class="vh">${DB.lang==='ar'?'،':','}</span> ${rowFact('place',esc(typeof e.meetPlace==='string'?e.meetPlace:bi(e.meetPlace)))}</span>`,`<span class="num">${capFirst(dayAway(e.date))}</span>`]:[nearFact(e.date)]}); }; // 2026-12-26 CLEAR (CL-D47): the hour in bold and the place with the pin, heard as one sentence. Was: «اللقاء ٨:٣٠ ص، البوابة الرئيسية», one grey fact
   const events=`<div class="card" style="margin-top:1.2rem"><div class="card-h"><h3>${icon('calendar',{size:18})} ${t('actUpcomingEvents')}</h3></div>
-    <div class="card-pad">${evs.length?`<div class="list">${evs.map(evRow).join('')}</div>`:emptyState(t('actNoEvents'),icon('calendar',{size:24}))}${sampleBand()}</div></div>`;
+    ${evs.length?`<div>${evs.map(evRow).join('')}</div>`:`<div class="card-pad">${emptyState(t('actNoEvents'),icon('calendar',{size:24}))}</div>`}<div class="card-pad" style="padding-top:.4rem">${sampleBand()}</div></div>`;
   return `
-    ${breadcrumb([{label:t('pActivities'),view:'activities'},{label:bi(a.name)}])}
-    <button class="cvx-back" onclick="navBack('activities')">${backInline()} ${t('cvBack')}</button>
-    <div class="page-head" style="margin-top:.8rem"><div><h1>${icon('party',{size:24})} ${esc(bi(a.name))}</h1><p class="muted">${esc(bi(a.category))}</p></div><div style="display:flex;gap:.4rem;flex-wrap:wrap">${sampleBand(t('pReadOnly'))}${sampleBand()}</div></div>
-    ${kidChips}${hero}${infoGrid}${events}`;
+    ${pgBack({label:APP.pgName('activities'),go:`navBack('activities')`,cls:'cvx-back'})}${breadcrumb([{label:t('pActivities'),view:'activities'},{label:bi(a.name)}])}
+    <div class="page-head"><div><h1>${icon('party',{size:24})} ${esc(bi(a.name))}</h1></div><div class="pact-marks">${sampleBand(t('pReadOnly'))}${sampleBand()}</div></div>
+    ${kidChips}${infoGrid}${events}`;
 }
 
 /* ---- التقويم العائلي — month grid + day detail. Reads ONLY via Q.familyCalendar (never storage).
@@ -10091,7 +10150,7 @@ function calSchoolOf(e){ if(!e||!e.schoolId||!DB.currentUser) return null; const
    2026-12-11 PO1 fix 3 (DECISIONS-PO1 §6; small-items §8.1, the district's DI1 rule, Q205 (a): a chip's text starts with a capital;
    po1-review-words-2 N4): calCountday(iso, mid). A chip (no mid: the club page's events card and the calendar's rows, .fcal-cd) starts
    its English with a capital ("In 6 days", the district's chip); mid true where the countdown stands mid-line, after «·» (the council
-   card's .pcl-cd and the council page's date), keeps pRel's words as they are ("· in 6 days", "· Today"); the Arabic and a far date's
+   page's date), keeps pRel's words as they are ("· in 6 days", "· Today"); the Arabic and a far date's
    D(iso) unchanged. Was: calCountday(iso), pRel's words everywhere (a chip read "in 6 days") */
 function calCountday(iso,mid){ const k=dDiff(iso); if(k===null) return D(iso); const s=pRel(iso); return mid||DB.lang==='ar'?s:s.charAt(0).toUpperCase()+s.slice(1); }
 function calShift(delta){ let {y,m}=DB.ui.calYM; m+=delta; if(m<1){m=12;y--;} else if(m>12){m=1;y++;} DB.ui.calYM={y,m}; render(); }
@@ -10126,6 +10185,23 @@ function pnPriority(n){
   if(!n.read&&(n.kind==='announcement'||n.kind==='comment'||n.kind==='event')) return 'important';
   return 'info';
 }
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §3; owner: "«يحتاج انتباهك» … «مواعيد قادمة», the nearest first … «للعلم»"): the page's three groups. pnPriority stays what the filter «مهم» picks by.
+     need  an absence, a message or a teacher's request not read yet, in the list's own order (the absences first, then the newest)
+     soon  an assessment or a school event of today or after, the nearest first; on one day those without an hour first
+     info  the rest, the newest first
+   Backend: none (a grouping of the page's own rows). Was: «مهم» and «للعلم» by pnPriority, all by the notice's date */
+function pnGroup(n){ const ev=n.event&&n.event.date;
+  if(n.kind==='attendance'||(!n.read&&!ev&&(n.kind==='comment'||n.stub==='teacher'))) return 'need';
+  return (n.kind==='assessment'&&n.date>=TODAY)||(ev&&ev>=TODAY)?'soon':'info'; }
+const pnDay=n=>n.event?n.event.date:n.date, pnMin=n=>n.event?n.event.startMin:-1;
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §1): how near a day is, in bold ink (dayAway's word, a capital first in English), x after it (an event's hours); and the day inside a sentence: «اليوم», else dayText, with the hour where there is one */
+const capFirst=w=>w[0].toUpperCase()+w.slice(1);
+/* 2026-12-26 CLEAR (DECISIONS-CLEAR §1; owner: "On a phone it stays at the row's end; only a filled button goes under the text"): the quiet button of a row's end. On a phone the first word of its name is drawn and the others stay in its spoken name (.bt-more): «عرض»,
+   «الرد», «سجّل»; whole: a short name drawn as it is («في التقويم»: «التقويم» alone is also an assessment's word) */
+function endBtn(name,go,ic,whole){ const i=whole?-1:name.indexOf(' '); return `<button type="button" class="btn btn-ghost btn-sm" onclick="event.stopPropagation();${go}">${ic?icon(ic,{size:13})+' ':''}<span>${i<0?esc(name):`${esc(name.slice(0,i))}<span class="bt-more">${esc(name.slice(i))}</span>`}</span></button>`; }
+function nearFact(iso,x){ return `<span class="rw-i b"><span class="num">${capFirst(dayAway(iso))}${x?(DB.lang==='ar'?'، ':', ')+x:''}</span></span>`; }
+function wasOn(iso,x){ return `<span class="num">${t('pWasOn').replace('{d}',dayText(iso))}${x||''}</span>`; } // an event or a meeting whose day has passed
+function onDay(k,iso,time){ return `<span class="num">${t(k).replace('{d}',()=>(iso===TODAY?rowW('today').toLowerCase():dayText(iso))+(time?(DB.lang==='ar'?'، ':', ')+clockOf(time):''))}</span>`; }
 /* §r2: «التقييمات» sits next to «غير المقروء» because the two are the أبنائي pills' destinations. */
 const PN_FILTERS=[['all','fcalAll'],['unread','pnUnread'],['assess','pnAssessments'],['important','priorityImportant'],['ann','pnAnnouncements'],['grade','pnGrades'],['att','pnAttendance']];
 const PN_KIND_IC={announcement:'megaphone',comment:'message',event:'calendar',grade:'percent',assessment:'book',attendance:'alert'};
@@ -10162,50 +10238,41 @@ function parentNotifications(){
   const list=all.filter(n=>pnMatch(n,f)).filter(n=>!kidFilter||n.childId===kidFilter);
   const chipBar=kid?`<div class="pn-chipbar"><button type="button" class="pn-chip" id="pn-chip" aria-label="${esc(t('pnClearChildAria'))}" onclick="pnClearChild()">${childAvatar(kid,22)} ${esc(childName(kid))} ${icon('x',{size:14})}</button></div>`:'';
   const filterRow=`<div class="seg seg-wrap" role="group">${PN_FILTERS.map(([k,lbl])=>`<button id="pnf-${k}" class="${f===k?'on':''}" onclick="pnFilter('${k}')">${t(lbl)}${k==='unread'&&unreadTotal?`<span class="ubadge num">${N(unreadTotal)}</span>`:''}</button>`).join('')}</div>`;
-  const groups={important:[],info:[]};
-  list.forEach(n=>groups[pnPriority(n)].push(n));
+  const groups={need:[],soon:[],info:[]};
+  list.forEach(n=>groups[pnGroup(n)].push(n));
+  const kidAt=n=>n.kind==='attendance'&&!n.recorded?Q.myChildren(DB.currentUser.id).findIndex(c=>c.id===n.childId):n.recorded?-1:99; groups.need.sort((a,b)=>kidAt(a)-kidAt(b)); // the absences in the children's own order, then the messages as they came
+  groups.soon.sort((a,b)=>pnDay(a)<pnDay(b)?-1:pnDay(a)>pnDay(b)?1:pnMin(a)-pnMin(b));
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §1, §3; the owner's picture): the shared row. First which child, on every row; then who wrote it, the subject and the kind; a day always with its word. An appointment has the leaf of its day and how near it is in bold (an event
+     its hours too, its place, and under them who announced it and when); a mark the work's name, and the mark in large figures at the end. Every stored text keeps its own direction (ownSp). Was: the kind of notice as the title («درجة جديدة», «تنبيه غياب»), chips of
+     the subject and the child beside it, and the text and a bare date in grey under it */
   const card=n=>{
-    const sub=n.subjectKey?Q.sub(n.subjectKey):null;
-    /* 2026-12-16 PO3 (DECISIONS-PO3 Appendix A, A-15; owner Q281 (b), Q318 (a)): the tile is neutral (.notif .ni draws --gray-soft and
-       --ink-2), so the tile's span carries no inline style and the accent local goes (the tile was its only reader). Was:
-       const accent=sub?sub.color:(n.kind==='attendance'?'var(--muted)':'var(--brand)');
-       <span class="ni" style="background:color-mix(in srgb,${accent} 15%,var(--surface));color:${accent}">${icon(ic,{size:16})}</span> */
-    const ic=n.exam?'clipboard':PN_KIND_IC[n.kind];
-    const child=Q.child(n.childId);
+    const sub=n.subjectKey?Q.sub(n.subjectKey):null, child=Q.child(n.childId), who=nBody(n), subName=sub?subjectName(sub):'';
     let action='';
-    if(n.recorded) action=`<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();connectOpen('${n.childId}','${n.id}')">${icon('chart',{size:13})} ${t('pViewPerf')}</button> ${connectBtn()}`; // 2026-12-25 PO5 (DECISIONS-PO5 §11; Q469 (a)): a kept absence opens the attendance and carries the clearing. Was: none
-    else if(n.kind==='grade'||n.kind==='attendance') action=`<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();pnOpenPerf('${n.childId}')">${icon('chart',{size:13})} ${t('pViewPerf')}</button>`;
-    else if(n.kind==='assessment') action=`<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();pnOpenCal('${n.date}')">${icon('calendar',{size:13})} ${t('pnInCalendar')}</button>`;
-    else if(n.kind==='comment') action=`<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();pOpenTeacherConv('${n.childId}','${n.teacherId||''}','notifs')">${icon('message',{size:13})} ${t('pnReply',kitGenderOf(SAMPLE,n.teacherId||null))}</button>`;
+    if(n.recorded) action=endBtn(t('pViewPerf'),`connectOpen('${n.childId}','${n.id}')`,'chart',1); // 2026-12-25 PO5 (DECISIONS-PO5 §11; Q469 (a)): a kept absence opens the attendance and carries the clearing (in the row's small line since CLEAR: one button at the end). Was: none
+    else if(n.kind==='grade') action=`<button type="button" class="pn-mk" aria-label="${esc([t('pViewPerf'),nTitle(n),child?childName(child):'',`${t('pnMark')} ${pct2(n.pct)}`].filter(Boolean).join(DB.lang==='ar'?'، ':', '))}" onclick="event.stopPropagation();pnOpenPerf('${n.childId}')">${rowMark(t('pnMark'),pct2(n.pct))}${chevronInline()}</button>`; // 2026-12-26 CLEAR: the mark is the way in, as in the student's rows. Was: the mark, and «عرض الأداء» beside it
+    else if(n.kind==='attendance') action=endBtn(t('pViewPerf'),`pnOpenPerf('${n.childId}')`,'chart',1);
+    else if(n.kind==='assessment') action=endBtn(t('pnInCalendar'),`pnOpenCal('${n.date}')`,'calendar',1);
+    else if(n.kind==='comment') action=endBtn(t('pnReply',kitGenderOf(SAMPLE,n.teacherId||null)),`pOpenTeacherConv('${n.childId}','${n.teacherId||''}','notifs')`,'message');
     const clickable=(n.markable&&!n.read);
     /* 2026-11-23 PA (DECISIONS-PA §1 stage 2 (f); Q32, Q33) — an unread row that marks itself read on a click and holds no control of its own is
        a keyboard button too (role=button, tabindex 0; Enter and Space do what a click does, its own click: pnRead), as the student's and the
        teacher's rows (T-08); a row with its own control («الرد على المعلّم», «عرض الأداء», «في التقويم») keeps the click only, so no control
-       sits inside a control. Every unread row carries a visually hidden «غير مقروء» / "unread" (ntfUnread; .msg-vh, the gated attachCSS class,
-       only used) just after its dot, a direct child of the row, outside its title, chips and lines, so the row's text is unchanged. No
-       chevron (the row opens nothing); nothing is marked on a visit (Q33). Was: a div with onclick only, not reachable by keyboard, the dot
-       unspoken. */
-    // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S P-7): the date line «١٠ يونيو ٢٠٢٦، ٤:٣٠ م» in Arabic. Was: ' · '
+       sits inside a control. Every unread row carries a visually hidden «غير مقروء» / "unread" (ntfUnread) beside its dot, in its title (2026-12-26 CLEAR: the shared row's; was a direct child of the row). No
+       chevron (the row opens nothing); nothing is marked on a visit (Q33). */
     const kbd=clickable&&!action?` role="button" tabindex="0" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}"`:'';
-    return `<div class="notif${!n.read?' unread':''}${n.exam?' notif-exam':''}"${kbd} ${clickable?`onclick="pnRead('${n.childId}','${n.id}')" style="cursor:pointer"`:''}>
-      <span class="ni">${icon(ic,{size:16})}</span>
-      <div style="flex:1;min-width:0">
-        <div class="pn-top"><b style="font-size:.92rem"><bdi>${esc(nTitle(n))}</bdi></b>
-          ${sub?`<span class="chip subj-ink subj-ink-t" style="--c:${sub.color};background:color-mix(in srgb,${sub.color} 13%,var(--surface));color:${sub.color};font-size:.66rem">${esc(subjectName(sub))}</span>`:''}
-          ${n.exam?`<span class="chip chip-gray" style="font-size:.66rem">${t('exam')}</span>`:''}
-          ${child?`<span class="pn-child">${childAvatar(child,20)}<span>${esc(childName(child))}</span></span>`:''}</div>
-        <div class="small muted">${esc(nBody(n))}</div>
-        ${n.event?`<div class="small muted">${esc(schoolEventLine(n.event))}</div>`:''}
-        <div class="tiny faint num">${D(n.date)}${n.time?(DB.lang==='ar'?'، ':' · ')+clockOf(n.time):''}</div>
-        ${action?`<div class="pn-act${n.recorded?' cn-two':''}">${action}</div>`:''}</div>
-      ${!n.read?`<span class="unread-dot"></span><span class="msg-vh">${t('ntfUnread')}</span>`:''}</div>`;
+    const facts=[child?`<span class="rw-i pn-child">${childAvatar(child,20)}<span>${esc(childName(child))}</span></span>`:''], ev=n.event, subF=sub&&!who.includes(subName)?rowFact('sub',esc(subName)):'';
+    let ic=PN_KIND_IC[n.kind], day='', small='';
+    if(ev){ small=onDay('pnTold',n.date,n.time).replace('{w}',()=>esc(who)); if(ev.date>=TODAY) day=ev.date; facts.push(...eventFacts(ev,true)); }
+    else if(n.kind==='assessment'){ if(n.date>=TODAY) day=n.date; facts.push(n.date>=TODAY?nearFact(n.date):onDay(n.exam?'exHeld':'pnWasDue',n.date),subF,n.typ?rowFact('clipboard',esc(n.typ)):''); }
+    else if(n.recorded) small=`<span>${esc(who)}</span> ${connectBtn()}`;
+    else if(n.kind==='attendance') facts.push(`<span class="num">${t('pnAsOf')}</span>`);
+    else facts.push(who?rowFact(n.stub==='admin'?'school':'who',`<bdi>${esc(who)}</bdi>`):'',subF,onDay(n.kind==='grade'?'pnWasDue':n.kind==='comment'||n.stub==='teacher'?'pnCame':'pnPosted',n.date,n.time));
+    return rowItem({day,ic,cls:`notif${n.read?'':' unread'}`,at:`${kbd}${clickable?` onclick="pnRead('${n.childId}','${n.id}')" style="cursor:pointer"`:''}`,isNew:n.read?'':t('ntfUnread'),t:ownSp(nTitle(n)),facts,n:small,
+      end:action?`<span class="pn-act">${action}</span>`:''});
   };
-  /* §sweep-r2: the third element of each entry used to be a colour ('var(--amber)' / 'var(--green)')
-     injected inline onto .ng-h and a .ng-dot. Both are gone — the icon and the word say «مهم» and
-     «للعلم» without asking the reader to decode a hue. */
-  const meta={important:[icon('bell',{size:14}),t('priorityImportant')],info:[icon('check',{size:14}),t('priorityInfo')]};
+  const meta={need:['alert','pnNeed'],soon:['calendar','pnSoon'],info:['check','priorityInfo']};
   const section=key=>{ const g=groups[key]; if(!g.length)return ''; const[ic,lbl]=meta[key];
-    return `<div class="notif-group"><div class="ng-h">${ic} ${lbl} <span class="cnt num">${N(g.length)}</span></div>
+    return `<div class="notif-group"><div class="ng-h">${icon(ic,{size:14})} ${t(lbl)} <span class="cnt num">${N(g.length)}</span></div>
       <div class="card">${g.map(card).join('')}</div></div>`; };
   /* 2026-12-14 PO2 (DECISIONS-PO2 §6; owner Q262 (b), Q299 (a); survey A §C.2 place 3): ntfOther, a post or message of the page's WHOLE
      list (all, not the filtered rows: Q299 (a)) in the other language than the screen (txtDir of the title as shown): a `comment` row
@@ -10214,7 +10281,7 @@ function parentNotifications(){
   const ntfOther=all.some(n=>(n.kind==='comment'||n.kind==='announcement'||n.kind==='event')&&(d=>!!d&&d!==(DB.lang==='ar'?'rtl':'ltr'))(txtDir(nTitle(n))));
   const head=`<div class="page-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap">
       <div><h1>${icon('bell',{size:24})} ${t('notifications')}</h1><p class="muted">${t('pNotifLead')}</p>${ntfOther?`<p class="small muted ntf-lang">${t('ntfLangNote')}</p>`:''}</div>
-      <div style="display:flex;align-items:center;gap:.6rem">${sampleBand()}${unreadTotal?`<button class="btn btn-ghost btn-sm" onclick="pnMarkAll()">${t('markAllRead')}</button>`:''}</div></div>`;
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.6rem">${sampleBand()}${unreadTotal?`<button class="btn btn-ghost btn-sm" onclick="pnMarkAll()">${t('markAllRead')}</button>`:''}</div></div>`;
   /* §r2: with a child filter on, the generic «لا إشعارات جديدة» would be a lie — the other child may
      well have some. Name the child instead. */
   // 2026-11-20 P11c (DECISIONS-P11c §1; plan §8 parent, Notifications 8627): the child as shown (childName), isolated with
@@ -10222,17 +10289,17 @@ function parentNotifications(){
   /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §6.3; S2-36): the note (honest, below) speaks of the whole page, which the page head's one sample band marks:
      no row carries a «بيانات تجريبية» tag. Was: «العناصر الموسومة «بيانات تجريبية» أمثلة على …» / "“Sample”-marked items illustrate …". */
   const emptyMsg=kid?`${t('pnNoneForChild')} ${DB.lang==='ar'?childName(kid):'\u2068'+childName(kid)+'\u2069'}`:t('noNotifications');
-  const bodyHtml=list.length?`${section('important')}${section('info')}`:`<div class="card"><div class="empty"><span class="ic">${icon('bell',{size:18})}</span>${esc(emptyMsg)}</div></div>`;
+  const bodyHtml=list.length?`${section('need')}${section('soon')}${section('info')}`:`<div class="card"><div class="empty"><span class="ic">${icon('bell',{size:18})}</span>${esc(emptyMsg)}</div></div>`;
   /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §14; Q268 (a)): a row's time (the card, above) is clockOf's 12-hour form «٤:٣٠ م». Was: N(n.time) */
   /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §1): the lead says what reaches you on the connected platform and that the demo receives no live
      notices (was «… ما سيصلك … عند ربط المنصة … — لا يوجد تسليم مباشر بعد.»); the same shape as the student's lead. */
-  const honest=list.some(n=>n.markable)?`<p class="tiny muted" style="margin:-.3rem 0 1rem;line-height:1.6">${DB.lang==='ar'?'عناصر هذه الصفحة بيانات تجريبية: أمثلة على ما يصلك في المنصة المتصلة من معلّمي أبنائك وإدارة المدرسة (بثّ المعلّم، إعلانات)؛ النسخة التجريبية لا تستقبل إشعارات حيّة'+(list.some(n=>n.recorded)?'، عدا ما يسجّله المعلّم على هذا المتصفّح':'')+'.':'The items on this page are sample data: they illustrate what your children’s teachers and the school send you on the connected platform (teacher broadcasts, announcements); the demo receives no live notices'+(list.some(n=>n.recorded)?', except what the teacher records in this browser':'')+'.'}</p>`:''; // 2026-12-25 PO5 (DECISIONS-PO5 §11): the exception, while one stands. Was: the sentence without it
-  return `${head}${honest}<div style="margin-bottom:1.1rem">${chipBar}${filterRow}</div>${bodyHtml}`;
+  const honest=list.some(n=>n.markable)?`<p class="tiny muted" style="line-height:1.6">${DB.lang==='ar'?'عناصر هذه الصفحة بيانات تجريبية: أمثلة على ما يصلك في المنصة المتصلة من معلّمي أبنائك وإدارة المدرسة (بثّ المعلّم، إعلانات)؛ النسخة التجريبية لا تستقبل إشعارات حيّة'+(list.some(n=>n.recorded)?'، عدا ما يسجّله المعلّم على هذا المتصفّح':'')+'.':'The items on this page are sample data: they illustrate what your children’s teachers and the school send you on the connected platform (teacher broadcasts, announcements); the demo receives no live notices'+(list.some(n=>n.recorded)?', except what the teacher records in this browser':'')+'.'}</p>`:''; // 2026-12-25 PO5 (DECISIONS-PO5 §11): the exception, while one stands. Was: the sentence without it
+  return `${head}<div style="margin-bottom:1.1rem">${chipBar}${filterRow}</div>${bodyHtml}${honest}`; // 2026-12-26 CLEAR (DECISIONS-CLEAR §6): the sentence on the sample data stands under the last row. Was: between the head and the filters
 }
 function pnFilter(v){ DB.ui.notifFilter=v; render(); }
 /* §r2: the أبنائي pills' destination. navTo (not setView) so the page scrolls to the top — arriving
    from a scrolled أبنائي with setView would leave the arrival chip below the fold. */
-function pnOpenChild(cid,f){ DB.ui.pnChild=cid; DB.ui.notifFilter=f; navTo('notifs'); }
+function pnOpenChild(cid,f){ pairOnce(); DB.ui.pnChild=cid; DB.ui.notifFilter=f; setView('notifs'); window.scrollTo(0,0); } // 2026-12-26 CLEAR (DECISIONS-CLEAR §5): a press inside a page, so its way back is that page. Was: navTo, the menu's
 /* Clearing returns focus to the active filter button via render()'s existing _focusEl hook —
    render() replaces the whole DOM, so without this a keyboard user is dropped at document start. */
 function pnClearChild(){ DB.ui.pnChild=null; DB.ui._focusEl='pnf-'+(DB.ui.notifFilter||'all'); render(); }
@@ -10365,6 +10432,8 @@ const APP={
      The messages item is «الرسائل» / Messages everywhere (the `messages` key, as in student.html); its view id
      stays 'communication' — the tools address it by that id. */
   bottomTabs:[['children','users','pChildren'],['calendar','calendar','calendar'],['notifs','bell','notifications'],['communication','message','messages'],['activities','party','pActivities']],
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the first page, a page's name in the way back, how it is reached */
+  pgFirst:()=>DB.view==='dashboard'?'dashboard':'children', pgAbove:()=>parentBanner(), pgName:v=>v==='feChildFile'?t('feFile',feG(feChildOf())):t(APP.navLabel[v]||v), pgGo:v=>`navBack('${v}')`,
   portal:()=>parentPortal(), portalName:()=>t('pPortal'),
   sub:(u)=>(DB.lang==='ar'?'وليّ أمر':'Guardian'),
   demo:{id:'p1',email:'badr@'+mailDomain(),get label(){ return t('pParent'); },ic:icon('users',{size:16})},
