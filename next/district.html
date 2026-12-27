@@ -134,7 +134,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 .rw-i{display:inline-flex;align-items:flex-start;gap:.35rem;min-width:0;max-width:100%;overflow-wrap:break-word}
 .rw-i svg{flex:none;width:15px;height:15px;margin-top:.32em;color:var(--muted)}
 .rw-i.b{font-weight:800;color:var(--ink)}.rw-i.b .num{white-space:nowrap}@media(max-width:400px){.rw-i.b .num{white-space:normal}}
-.rw-n{margin:0;font-size:.82rem;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word;max-width:100%}
+.rw-n{white-space:pre-line;margin:0;font-size:.82rem;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word;max-width:100%}
 .rw-t,.rw-i,.rw-n{text-wrap:pretty} /* no word or letter alone on its last line («شعبة أ») */
 .rw-e{flex:none;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-inline-start:auto}
 .rw .btn,.rw .chip,.rw .dir-tag{max-width:100%;white-space:normal}.rw .chip,.rw .dir-tag{flex-shrink:1}
@@ -182,6 +182,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
   .modal :is(.modal-acts,.modal-actions){flex-wrap:wrap!important}
 }}
 /* ===== §row end ===== */
+@media(max-width:860px){.shell.has-btab :is(.rw,.rw button){scroll-margin-block-end:5.5rem}} /* 2026-12-27 CLEAR (CL-D52): a row a page comes back to, and its button, stand clear of the bar at a phone's foot, as the teacher's pages do by their own room there */
 /* 2026-12-26 CLEAR (CL-D48): words at double size, this portal's own layouts (the rule for every page stands in §row) */
 .shell:has(.chatx) .content:has(.dc2){overflow-y:auto} /* the conversations scroll with their page when it is too short for them */
 @container page (max-width:15rem){
@@ -1292,6 +1293,7 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
 .fe-pw-2{display:block;font-weight:400}
 .fe-pw-act{margin:1.2rem 0 0}
 .fe-pw-act .btn{scroll-margin-block:5rem}
+@media(max-width:760px){[data-fe-page="feTransfer"]{padding-block-end:4rem}} /* 2026-12-27 CLEAR (CL-D52): room under the last card, so that on a phone the step just taken can rise above the notice at the window's foot (feClear) */
 .fe-pw-trail{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
 .fe-pw-trail li{position:relative;min-width:0;padding-inline-start:1.5rem}
 .fe-pw-trail li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:10px;height:10px;border-radius:50%;background:var(--brand)}
@@ -8575,7 +8577,7 @@ function navLand(d,was,left){ if(!DB.currentUser) return; const vw=was!==DB.view
    • navFirst: back onto this sign-in's first screen (NAV.g + 1); ask = show the notice once it is re-applied; navStay when the
      browser could not step there. navAsk: the notice (the parent's, below). navLeaveGo: «مغادرة».
    • navShow: a page the browser brings back from its cache onto the guard, or onto an older entry, steps onto the first screen. */
-function navStay(){ const s=history.state, p=navLife(s)?s.pos:NAV.pos, f=Object.assign({},NAV.stack[0]||navSnap(),{app:'dis',sid:NAV.sid,depth:0,pos:p+1}); delete f.guard; delete f.out;
+function navStay(){ const s=history.state, p=navLife(s)||navDeadOf(s)?s.pos:NAV.pos, f=Object.assign({},NAV.stack[0]||navSnap(),{app:'dis',sid:NAV.sid,depth:0,pos:p+1}); delete f.guard; delete f.out;
   try{ history.replaceState({app:'dis',sid:NAV.sid,guard:true,pos:p},''); history.pushState(f,''); }catch(e){} NAV.g=p; navAt(p+1); NAV.stack=[f]; navApply(f); }
 function navLife(s){ return !!(s&&s.app==='dis'&&typeof s.sid==='string'&&s.sid.indexOf(NAV.pid+'.')===0&&typeof s.pos==='number'); }
 function navAt(p){ const s=history.state; if(s&&s.app==='dis'&&s.sid===NAV.sid&&s.pos===p){ NAV.pos=NAV.top=p; return true; } return false; }
@@ -8590,6 +8592,7 @@ function navAsk(){ if(!NAV.ask) return; NAV.ask=false; if(!DB.currentUser) retur
 function navLeaveGo(){ MODAL=null; render(); navLeave(NAV.pos); }
 function navShow(e){ if(!e.persisted) return; const s=history.state; NAV.ask=false;
   if(DB.currentUser&&!signinHeld('district',DB.currentUser.id)){ if(navLife(s)) NAV.pos=s.pos; logout(true); return; } // 2026-12-24 PO5 (PO5-D27): this tab has signed the person out since, or begun afresh, or let somebody else in here: the page signs its own person out. Was: it stood signed in
+  if(DB.currentUser&&navDeadOf(s)){ const b=NAV.base; NAV.leaving=false; NAV.deadAt=null; if(b&&navPidOf(b)===navPidOf(s)) navFirst(s.pos-b.pos,false); else navStay(); return; } // 2026-12-27 CLEAR (CL-D53): the browser's own copy of a page that was refreshed comes back standing on the page before the refresh: its first screen again, with the guard under it, so that the leave notice still asks. Was: nothing, and a change was left without the notice
   if(!navLife(s)) return; NAV.pos=s.pos;
   if(navOnGuard(s)&&NAV.top===s.pos) return; // 2026-12-24 PO5 (PO5-D7): the guard with the first screen on it and no entry of this page above: it stays. Was: a step forward, onto the page the person had just left
   if(DB.currentUser&&!(s.sid===NAV.sid&&!s.guard)) navFirst(s.pos,false); }
@@ -8626,8 +8629,8 @@ function navRearm(){ const s=history.state; if(!navOnGuard(s)) return; const f=O
   try{ history.pushState(f,''); }catch(e){} if(navAt(s.pos+1)){ NAV.g=s.pos; NAV.depth=0; NAV.stack=[f]; } }
 /* entries an EARLIER page life of this address left in the tab (a reload, or a load of the same address), the parent's with PV's fix:
    • navDeadOf: an entry of an earlier page life (this portal's state, another pid). navPidOf: its pid.
-   • navDeadPop: a BACK onto one steps past the whole of that life in one traversal (history.go(−(pos + 1))), or, when nothing lies below
-     it, after 300 ms to that life's first entry; a FORWARD onto one moves nothing (direction: its pos against NAV.deadAt, else NAV.base,
+   • navDeadPop: a BACK onto one steps past the whole of that life in two (to its first entry, then one step out of it), and stays on that
+     first entry when nothing lies below; a FORWARD onto one moves nothing (direction: its pos against NAV.deadAt, else NAV.base,
      the entry this page was reloaded onto, read at load). A back that JUMPS past the guard onto an entry of NAV.base's life while this page
      changed something comes back to the first screen WITH the notice and keeps the trail (navFirst(s.pos − NAV.base.pos, …): the reload
      trap fixed); a jump into a life two reloads back still falls to navStay — the first screen with no notice (the known limit, Q122 (a)). */
@@ -8641,10 +8644,7 @@ function navDeadPop(s){ const pid=navPidOf(s), b=NAV.base;
   if(DB.currentUser&&navChanged()&&!NAV.leaving){ // jumped past the guard with a change on the page; 2026-12-24 FE stage 3: navChanged(). Was: SESSION_CHANGED
     if(b&&navPidOf(b)===pid){ navFirst(s.pos-b.pos,navBefore()>0); return; } // NAV.base's life — the first screen with the notice, the trail kept (above)
     navStay(); NAV.ask=navBefore()>0; navAsk(); return; } // an older life: the known limit (above)
-  NAV.leaving=true; const at=pid+'#'+s.pos;
-  try{ history.go(-(s.pos+1)); }catch(e){}
-  setTimeout(()=>{ const h=history.state; if(!(navDeadOf(h)&&navPidOf(h)+'#'+h.pos===at)||!(s.pos>0)) return; // it stepped (or the page is gone), or already at the bottom
-    try{ history.go(-s.pos); }catch(e){} },300); }
+  NAV.leaving=true; try{ history.go(s.pos>0?-s.pos:-1); }catch(e){} } // 2026-12-27 CLEAR (CL-D53): that life's first entry, then one step out from it. Was: out in one step, and 300 ms later its first entry when nothing had moved: a page below that opened slower than that was stepped past too
 /* the popstate handler, the parent's navPop: an entry of this sign-in re-applies its screen (navApply) and shows the notice when navFirst
    asked for it — unless «رجوع» has already drawn it (NAV.skip); the guard, or an entry of an earlier sign-in, is a step out of the portal; an
    entry of an earlier page life is navDeadPop's; while signed out nothing is drawn */
@@ -8709,6 +8709,8 @@ function setSession(role,id,kept){ // 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner
   if(kept){ toast(t('signinKept'),'info',6000); return true; } // 2026-12-24 PO5: the one line after a refresh. Was: none
   toast(DB.lang==='ar'?t('welcome')+' '+u.name:t('welcome')+' \u2068'+personName(u)+'\u2069'); return true;
 }
+/* 2026-12-27 PO5 (plan-PO5 6.2, J5; Q449 (a)): the portal's one sign-out control, in each form a page draws it. A sign-out is drawn here and nowhere else, so its icon has one place and one direction (tools/icondir.mjs counts them). Was: the markup typed at each place */
+function signOutBtn(form){ const n=t('logout'), [cls,at,size,words]={menu:['acct-item danger',' role="menuitem"',18,`<span>${n}</span>`],bar:['x',` title="${n}" aria-label="${n}"`,16,''],set:['btn btn-ghost btn-sm dset-logout-btn','',14,' '+n]}[form]; return `<button class="${cls}"${at} onclick="logout()">${icon('logout',{size})}${words}</button>`; }
 /* 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (f); Q232 (a); plan-DI3 §1.3): a sign-out resets the trail (navReset, §nav) — the notice
    closes; every NAV_UI item (the school, the conversation and its return, the filters, sorts, the analysis, the compare set, the
    calendar, the review's filter, the circulars' kind and scope), every layer (the palette, the map popup, the picker, the report sheet,
@@ -8891,7 +8893,7 @@ function appShell(body){
         <div class="acct-id"><b>${esc(personName(u))}</b><small>${esc(feRoleWord(u))}</small></div>
         <button class="acct-item" role="menuitem" aria-label="${esc(t({light:'dThemeToLight',dark:'dThemeToDark',system:'dThemeToSystem'}[themeNext]))}" onclick="setTheme(nextTheme(DB.ui.theme,systemDark()))">${icon({light:'sun',dark:'moon',system:'monitor'}[themeNext],{size:18})}<span>${t({light:'switchLight',dark:'switchDark',system:'dThemeSystem'}[themeNext])}</span></button>
         <button class="acct-item" role="menuitem" lang="${DB.lang==='ar'?'en':'ar'}" onclick="toggleLang()">${icon('globe',{size:18})}<span>${DB.lang==='ar'?'English':'العربية'}</span></button>
-        <button class="acct-item danger" role="menuitem" onclick="logout()">${icon('logout',{size:18})}<span>${t('logout')}</span></button>
+        ${signOutBtn('menu')}
       </div>`:''}
     </div>`;
   /* 2026-12-05 DI2 (DECISIONS-DI2 §1 stage 3 (a); Q223 (a); A-28): the phone tab bar is a named landmark (the teacher's tabBarA11y,
@@ -8926,7 +8928,7 @@ function appShell(body){
       <div class="sb-foot">${footLink}<div class="sb-user">
         <span class="av" style="${avStyle(u.id)}">${esc(initials(personName(u)))}</span>
         <div style="flex:1;min-width:0"><b>${esc(personName(u))}</b><small>${esc(feRoleWord(u))}</small></div>
-        <button class="x" title="${t('logout')}" aria-label="${t('logout')}" onclick="logout()">${icon('logout',{size:16})}</button>
+        ${signOutBtn('bar')}
       </div></div>
     </aside>
     <div class="main">
@@ -10133,7 +10135,7 @@ function districtSettings(){
   /* WORKING logout — clearly separated, NEUTRAL styling; calls the existing logout() */
   const logoutCard=`<div class="card card-pad dset-logout" style="margin-top:1.4rem">
       <div class="dset-grow" style="display:flex;flex-direction:column;gap:.1rem;min-width:0"><b>${t('logout')}</b><small class="muted">${t('dSetLogoutNote')}</small></div>
-      <button class="btn btn-ghost btn-sm dset-logout-btn" onclick="logout()">${icon('logout',{size:14})} ${t('logout')}</button>
+      ${signOutBtn('set')}
     </div>`;
   /* READ-ONLY district-scope context — grounds the officer in their remit.
      District name = existing DB.config; count = COMPUTED (Q.districtSummary), Arabic-Indic via N().
@@ -10929,12 +10931,13 @@ function fePwWaitFirst(rows,open){ const by=(k,up)=>(a,b)=>a[k]===b[k]?0:(a[k]<b
    review, L1. Was: the least move at every width, and the step just taken stood under the notice) */
 function fePwDone(id,msg){ feOnePress(); render(); const x=document.getElementById(id);
   if(x){ if(/^H[1-3]$/.test(x.tagName)) dLand(x); else x.focus({preventScroll:true}); }
-  toast(msg,'info',6000); if(x) feClear(x,[...((x.closest('section')||x).querySelectorAll('.fe-pw-trail li'))].pop()); }
+  toast(msg,'info',6000); if(x){ const T=(x.closest('section')||x).querySelectorAll('.fe-pw-trail li'); feClear(x,[...(T.length?T:document.querySelectorAll('#main .fe-pw-trail li'))].pop()); } } // 2026-12-27 CLEAR (CL-D52): the trail of the page when the focus is on the next step's button, in a card of its own. Was: the trail in the card in focus alone
 /* what an act changed stands whole in the window and clear of the notice just drawn: on a phone in the window's middle, on a wide screen by the
-   least move, and in the middle where the notice would lie over it (seen: the part to read, when it is not the one in focus) */
+   least move; at both, what is to be read stands in the middle where the notice would lie over it (seen: the part to read, when it is not the one in focus) */
 function feClear(x,seen){ const on=seen||x, n=[...document.querySelectorAll('#toasts .toast')].pop(), k=drawerNarrow();
-  x.scrollIntoView({block:k?'center':'nearest'}); if(k||!n) return; on.scrollIntoView({block:'nearest'});
-  const a=on.getBoundingClientRect(), b=n.getBoundingClientRect(); if(a.bottom>b.top-16&&a.left<b.right&&a.right>b.left) on.scrollIntoView({block:'center'}); }
+  x.scrollIntoView({block:k?'center':'nearest'}); if(!n) return; if(!k) on.scrollIntoView({block:'nearest'}); // 2026-12-27 CLEAR (CL-D52): on a phone too the part to read leaves the notice. Was: a phone returned here
+  const a=on.getBoundingClientRect(), b=n.getBoundingClientRect(); if(a.bottom>b.top-16&&a.left<b.right&&a.right>b.left) on.scrollIntoView({block:'center'});
+  if(on!==x&&x.getBoundingClientRect().top<64) x.scrollIntoView({block:'start'}); } // and with large words what has the focus stays in the window, under the top bar
 
 /* ---- D3-2 «تعديل البيانات الرسمية»: the official amendment notices of the district's students, each with the field, the two values and its
    state; the one waiting holds «اعتماد التعديل» (D3-3, amendApprove). Approved in this session, the value stands in the student's file here

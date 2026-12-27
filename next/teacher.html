@@ -152,7 +152,7 @@ a{color:var(--brand);text-decoration:none}
 .rw-i{display:inline-flex;align-items:flex-start;gap:.35rem;min-width:0;max-width:100%;overflow-wrap:break-word}
 .rw-i svg{flex:none;width:15px;height:15px;margin-top:.32em;color:var(--muted)}
 .rw-i.b{font-weight:800;color:var(--ink)}.rw-i.b .num{white-space:nowrap}@media(max-width:400px){.rw-i.b .num{white-space:normal}}
-.rw-n{margin:0;font-size:.82rem;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word;max-width:100%}
+.rw-n{white-space:pre-line;margin:0;font-size:.82rem;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word;max-width:100%}
 .rw-t,.rw-i,.rw-n{text-wrap:pretty} /* no word or letter alone on its last line («شعبة أ») */
 .rw-e{flex:none;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-inline-start:auto}
 .rw .btn,.rw .chip,.rw .dir-tag{max-width:100%;white-space:normal}.rw .chip,.rw .dir-tag{flex-shrink:1}
@@ -1813,7 +1813,7 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 .pg-day{display:flex;align-items:center;gap:.9rem;min-width:0}
 .mn-2 .mn-who{display:grid}.dept-w>.dept-p:last-child{grid-column:1/-1}@media(min-width:900px){.dept-w:has(>[data-own="dept"] .rw+.rw+.rw){grid-template-rows:auto 1fr}.dept-w:has(>[data-own="dept"] .rw+.rw+.rw)>[data-own="dept"]{grid-column:2;grid-row:1/3}.dept-w:has(>[data-own="dept"] .rw+.rw+.rw)>.dept-p:last-child{grid-column:1}} /* 2026-12-26 CLEAR (CL-D47): beside three covers or more the department's teachers stand under its tasks. Was: an empty side there */
 @media(min-width:900px){.mn-2{grid-template-columns:minmax(0,2fr) minmax(16rem,1fr)}.grp-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
-.own-p .num{white-space:nowrap}
+.own-p .num{white-space:nowrap}.own-p .rw-n .num{white-space:normal}
 .own-p .fe-sec:first-child{border-top:0}
 .mn-who{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;font-size:.9rem;line-height:1.7}
 .mn-ag{margin:0;padding-inline-start:1.3rem;display:grid;gap:.35rem;font-size:.9rem;line-height:1.7;overflow-wrap:anywhere}
@@ -6603,6 +6603,8 @@ function setSession(role,id,kept){ // 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner
   toast(DB.lang==='ar'?'مرحباً '+u.name:'Welcome \u2068'+personName(u)+'\u2069'); return true;
 }
 
+/* 2026-12-27 PO5 (plan-PO5 6.2, J5; Q449 (a)): the portal's one sign-out control, in each form a page draws it. A sign-out is drawn here and nowhere else, so its icon has one place and one direction (tools/icondir.mjs counts them). Was: the markup typed at each place */
+function signOutBtn(form){ const n=t('logout'), [cls,at,size,words]={bar:['x',` title="${n}" aria-label="${n}"`,16,'']}[form]; return `<button class="${cls}"${at} onclick="logout()">${icon('logout',{size})}${words}</button>`; }
 function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ msgComposeReset(); feSignOut(); DB.ui.msgBcDraft=''; DB.ui.msgFrom=null; Object.keys(SIGN_HERE).forEach(k=>{ delete SIGN_HERE[k]; }); DB.currentUser=null; Object.keys(ACK_HERE).forEach(k=>{ delete ACK_HERE[k]; }); connectApply(); DB.tchRead=[]; NTF.uid=null; NTF.ids=new Set(); Object.assign(DB.ui,{covRow:null,attClass:null,attDate:TODAY,wkSun:null,wkDay:null,wkView:null,mnOpen:null,mvOpen:null,grp:null});/* 2026-12-25 (DECISIONS-PRINCIPAL §5): + the visit and the students' list he had open; his signatures and his department's covers go with connectMine. 2026-12-25 (DECISIONS-LAST MN-2): + mnOpen, the minutes he had open; what the entry says of his leave goes with connectMine. 2026-12-25 COVER (T-4): his covers, duties and confirmations leave the page, with the marks kept in this browser, which of his notices he has read, and the lesson, the register and the week he had open. Was: none */ DB.view='dashboard'; DB.ui.pgFrom=null; DB.ui.sbOpen=false; navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // the drawer never survives a sign-out; 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6; T-07): nor a broadcast draft, nor (§4.7) msgOpenPersonFrom's origin. Backend: none — per-device view. 2026-11-13 teacher pass P7 (DECISIONS-P7 §2; owner: back never leaves the portal): navOut — inside the ⏻ tap the current entry becomes a signed-out guard with the sign-in screen above it (§nav). Backend: none — per-device view. 2026-12-23 FE stage 2: feSignOut: nor what a head typed on the department's pages (§fe)
 
 function me(){
@@ -8961,7 +8963,7 @@ function navApply(st){
 /* the first screen pushed again (no step forward was possible, or an entry not of this sign-in) */
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §5) — the entry it stands on becomes this sign-in's guard (NAV.g), so a back from
    the first screen meets the guard again. Backend: none — per-device view. */
-function navStay(){ const s=history.state, p=navLife(s)?s.pos:NAV.pos, f=Object.assign({},NAV.stack[0]||navSnap(),{app:'tch',sid:NAV.sid,depth:0,pos:p+1}); delete f.guard; delete f.out;
+function navStay(){ const s=history.state, p=navLife(s)||navDeadOf(s)?s.pos:NAV.pos, f=Object.assign({},NAV.stack[0]||navSnap(),{app:'tch',sid:NAV.sid,depth:0,pos:p+1}); delete f.guard; delete f.out;
   try{ history.replaceState({app:'tch',sid:NAV.sid,guard:true,pos:p},''); history.pushState(f,''); }catch(e){} NAV.g=p; navAt(p+1); NAV.stack=[f]; navApply(f); }
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §5; owner: the guard protects work, it does not trap people) — the guard's helpers
    (the §nav note above). Backend: none — per-device view.
@@ -8985,6 +8987,7 @@ function navAsk(){ if(!NAV.ask) return; NAV.ask=false; if(!DB.currentUser) retur
 function navLeaveGo(){ MODAL=null; render(); navLeave(NAV.pos); }
 function navShow(e){ if(!e.persisted) return; const s=history.state; NAV.ask=false;
   if(DB.currentUser&&!signinHeld('teacher',DB.currentUser.id)){ if(navLife(s)) NAV.pos=s.pos; logout(true); return; } // 2026-12-24 PO5 (PO5-D27): this tab has signed the person out since, or begun afresh, or let somebody else in here: the page signs its own person out. Was: it stood signed in
+  if(DB.currentUser&&navDeadOf(s)){ const b=NAV.base; NAV.leaving=false; NAV.deadAt=null; if(b&&navPidOf(b)===navPidOf(s)) navFirst(s.pos-b.pos,false); else navStay(); return; } // 2026-12-27 CLEAR (CL-D53): the browser's own copy of a page that was refreshed comes back standing on the page before the refresh: its first screen again, with the guard under it, so that the leave notice still asks. Was: nothing, and a change was left without the notice
   if(!navLife(s)) return; NAV.pos=s.pos;
   if(navOnGuard(s)&&NAV.top===s.pos) return; // 2026-12-24 PO5 (PO5-D7): the guard with the first screen on it and no entry of this page above: it stays. Was: a step forward, onto the page the person had just left
   if(DB.currentUser&&!(s.sid===NAV.sid&&!s.guard)) navFirst(s.pos,false); }
@@ -9012,10 +9015,9 @@ function navMarkFlush(){ const a=document.activeElement; if(!(DB.currentUser&&a&
    state (navLife false), and before this fix navPop fell through to navStay, so a back that should leave never could.
    Those entries show nothing of their own (that life's screens went with its data), so:
    • navDeadOf: an entry of an earlier page life (this portal's state, another pid).
-   • navDeadPop: a BACK onto one steps past the whole of that life in one traversal (history.go(−(pos + 1))) — to whatever
-     came before it, or onto a still older life, which steps on the same way; when nothing lies below it the browser cannot
-     step, and after a short wait the back goes to that life's first entry (the bottom of the tab; the next back is the
-     browser's own). A FORWARD onto one (an entry the reloaded life left above the reloaded entry, before the first sign-in
+   • navDeadPop: a BACK onto one steps past the whole of that life in two (to its first entry, then one step out of it): to whatever came
+     before it, or onto a still older life, which steps on the same way; when nothing lies below, it stays on that first entry (the next
+     back is the browser's own). A FORWARD onto one (an entry the reloaded life left above the reloaded entry, before the first sign-in
      drops them, or a step up from the bottom) moves nothing. Direction: the entry's pos against the last dead entry stood on
      (NAV.deadAt), else against the reloaded entry (NAV.base, read at load); an entry of another, older life is always below.
      The reloaded entry itself (this page's first entry before a sign-in rewrites it) is this page's own: nothing moves.
@@ -9045,10 +9047,7 @@ function navDeadPop(s){ const pid=navPidOf(s), b=NAV.base;
   if(DB.currentUser&&navChanged()&&!NAV.leaving){ // jumped past the guard with a change on the page (2026-12-23 FE stage 2: navChanged. Was: SESSION_CHANGED)
     if(b&&navPidOf(b)===pid){ navFirst(s.pos-b.pos,navBefore()>0); return; } // 2026-11-26 PV (DECISIONS-PV §1 stage 3; Q22): NAV.base's life — the first screen with the notice, the trail kept (above)
     navStay(); NAV.ask=navBefore()>0; navAsk(); return; } // an older life: the known limit (above)
-  NAV.leaving=true; const at=pid+'#'+s.pos;
-  try{ history.go(-(s.pos+1)); }catch(e){}
-  setTimeout(()=>{ const h=history.state; if(!(navDeadOf(h)&&navPidOf(h)+'#'+h.pos===at)||!(s.pos>0)) return; // it stepped (or the page is gone), or already at the bottom
-    try{ history.go(-s.pos); }catch(e){} },300); }
+  NAV.leaving=true; try{ history.go(s.pos>0?-s.pos:-1); }catch(e){} } // 2026-12-27 CLEAR (CL-D53): that life's first entry, then one step out from it. Was: out in one step, and 300 ms later its first entry when nothing had moved: a page below that opened slower than that was stepped past too
 function navPop(e){
   navMarkFlush(); // 2026-11-13 teacher pass P8 review (DECISIONS-P8 §5): a typed mark counts before the back is read. Backend: none — per-device view.
   const st=e.state, life=navLife(st), back=life&&st.pos<NAV.pos; if(life){ NAV.pos=st.pos; NAV.deadAt=null; NAV.leaving=false; }
@@ -10854,7 +10853,7 @@ function appShell(body){
       <div class="sb-foot"><div class="sb-user">
         <span class="av" style="${avStyle(u.id)}">${esc(initials(personName(u)))}</span>
         <div style="flex:1;min-width:0"><b>${esc(personName(u))}</b><small>${esc(APP.sub(u))}</small></div>
-        <button class="x" title="${t('logout')}" aria-label="${t('logout')}" onclick="logout()">${icon('logout',{size:16})}</button>
+        ${signOutBtn('bar')}
       </div></div>
     </aside>
     <div class="main">
