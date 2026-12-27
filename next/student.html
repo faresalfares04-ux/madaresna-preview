@@ -162,8 +162,8 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 @media(max-width:560px){.rw-e>.btn-ghost{max-width:7.2rem}.rw{padding:.85rem .95rem;gap:.55rem .75rem}.rw-leaf,.rw-ic{align-self:flex-start}.rw:has(>.rw-e>.btn-primary)>.rw-m{flex-basis:max(8rem,100% - 3.85rem)}.rw:has(>.rw-e>.btn-primary)>.rw-e{margin-inline-start:clamp(0rem,(100% - 12rem)*999,3.85rem);flex:0 1 auto}}
 @media(max-width:860px),(pointer:coarse){.rw-e .btn,.pg-back{min-height:44px}}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-/* the way back: one button, one place, above the title of every page but the portal's first (D) */
-.pg-back{scroll-margin-top:5rem;display:flex;width:fit-content;max-width:100%;white-space:normal;text-align:start;align-items:center;gap:.35rem;margin-block-end:.8rem}.pg-back+nav{margin-block:-.2rem .7rem}
+/* the way back: one button, one place, above the title of a page that has one (pgMenus) */
+.pg-back{scroll-margin-top:5rem;display:flex;width:fit-content;max-width:100%;white-space:normal;text-align:start;align-items:center;gap:.35rem;margin-block-end:.8rem}
 @media print{.pg-back{display:none}}
 @media(max-width:760px){.shell:has(.chatx-open) .pg-back{display:none}} /* an open conversation fills a phone: its own way back stands in its head */
 /* words at double size (a phone whose browser enlarges the page, or a browser that enlarges the words alone): when the page, or a dialog, is too narrow for its words, a line wraps, a layout in columns stands in one, a table scrolls inside its
@@ -699,12 +699,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
 .page-head h1{font-size:1.6rem}
 .list{display:flex;flex-direction:column}
-/* ===== feedback round 3: breadcrumbs, subject cards, attendance cal, timetable, notif priority, mobile ===== */
-.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem;font-size:.84rem;margin-bottom:.5rem}
-.crumb{background:none;border:0;color:var(--ink-2);cursor:pointer;font:inherit;font-weight:600;padding:.1rem .2rem;border-radius:6px}
-.crumb:hover{color:var(--brand-ink)} /* 2026-12-25 (CO-2): the ink, on the page's grey. Was: var(--brand) */
-.crumb-sep{color:var(--muted);opacity:1}
-.crumb-cur{color:var(--ink);font-weight:800;padding-inline:.2rem} /* 2026-12-24 PO5 (A-30): the gap after its arrow, as the others have, on both sides: a title of the other language turns its own start round. Was: none */
+/* ===== feedback round 3: subject cards, attendance cal, timetable, notif priority, mobile ===== */
 .hero{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
 /* 2026-12-25 (DECISIONS-LAST CO-4; owner A5): the banner's button is white with a dark teal word, in both themes: 6.04:1 at rest, 5.38 hovered, 4.92 pressed. It stands above the banner's pale circle (.hero::after),
    which would pale the word (4.90, 4.42, 4.08); its keyboard ring is white, as on the parent's board (the general ring is --brand, which the banner begins with). Was: white on a thin white fill (3.12 in light, 3.82
@@ -1083,7 +1078,6 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 @media(max-width:480px){
   .att-summary{grid-template-columns:1fr}
   .acal-day{font-size:.8rem;border-radius:8px}
-  .crumbs{font-size:.78rem}
   .hero-cta{width:100%;justify-content:center}
 }
 /* ===== ADMIN ENTERPRISE UPGRADE ===== */
@@ -1142,18 +1136,15 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
   body:has(.shell.has-btab):not(:has(.mpick-bg)) .toast-wrap{bottom:calc(max(54px + env(safe-area-inset-bottom),var(--btab-h,0px)) + .8rem)}
 }
 /* ===== phone: an open conversation is the whole screen =====
-   The conversation header is the ONLY header — the app bar, the page heading and the
-   breadcrumb step aside, and the tab bar comes back the moment you go back to the list.
+   The conversation header is the ONLY header — the app bar and the page heading
+   step aside, and the tab bar comes back the moment you go back to the list.
    Placed at the END of the sheet on purpose: .shell.has-btab .content{padding-bottom:5rem}
    lives in a later media block, and equal-specificity rules resolve by SOURCE ORDER. */
 @media(max-width:760px){
   .shell:has(.chatx-open) .topbar{display:none}
   .shell:has(.chatx-open) .content{padding:0}
-  .shell:has(.chatx-open) .page-head,.shell:has(.chatx-open) .crumbs{display:none}
+  .shell:has(.chatx-open) .page-head{display:none}
   .shell.has-btab:has(.chatx-open) .btab{display:none}
-  /* at full bleed a banner's rounded corners hang off the screen edge, so the top
-     advisory becomes a band too. !important because parent's banner is inline-styled. */
-  .shell:has(.chatx-open) .content>:first-child{border-radius:0!important;border-inline-width:0!important;margin-inline:0!important}
   .chatx-open{border:0;border-radius:0}
   .chat-back{display:inline-flex}
 }
@@ -1396,8 +1387,6 @@ div.day-sheet-row{cursor:default}
 }
 /* ===== §back · §home · §a11y — student pass 2, session 2 (2026-10-05) ============================================
    Appended at the END of the sheet like session 1's block above, so source order wins over equal-specificity rules. */
-/* BUILD 5 — the detail pages' top row: «رجوع» (the chat's own .chat-back look — that rule stays display:none outside
-   the phone chat and no messaging rule is edited; .det-back shows it at every width) then the breadcrumb */
 /* BUILD 8 — a recent-activity row is a button that opens its assignment */
 /* 2026-12-26 CLEAR (DECISIONS-CLEAR §3): the row is the shared one (.rw), a button here. Was: a tile, the kind and the title, and the mark or the note's words under it in grey */
 .timeline-item{width:100%;text-align:start;font:inherit;color:inherit;background:none;border:0;cursor:pointer;transition:background var(--t)}
@@ -1735,7 +1724,7 @@ const T = {
      2026-12-11 PO1 fix 3 (DECISIONS-PO1 §17; po1-review-words-2 B1): corrected: search stays, with main 30a2527's words, because the phone top bar's title reads
      it too (APP.navLabel's search:'search', drawn by .tb-page on the search view); only the heading moved to searchHead. Was: "search removed (freed: its one
      reader was this heading). Was: search:{ar:'بحث…',en:'Search…'}", and no search line. */
-  searchBack:{ar:'نتائج البحث',en:'Search results'}, // 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the results' name in the way back
+  searchBack:{ar:'نتائج البحث',en:'Search results'}, // 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the results' name
   searchHead:{ar:'نتائج البحث عن «{q}»',en:'Results for “{q}”'},
   subject:{ar:'المادة',en:'Subject'},
   stage:{ar:'المرحلة',en:'Stage'},
@@ -2182,9 +2171,8 @@ const T = {
   skipToContent:{ar:'تخطَّ إلى المحتوى',en:'Skip to content'},
   tabBarA11y:{ar:'التنقّل السريع',en:'Quick navigation'},
   // 2026-12-14 PO2 (DECISIONS-PO2 §7; owner Q273 (a), Q306 (a)): the account button's name «قائمة الحساب: ‹الاسم›» / "Account menu:
-  // ‹name›" (acctMenuA11y) and the breadcrumb's name (crumbsA11y, the teacher's key). Was: no keys
+  // ‹name›" (acctMenuA11y). Was: no keys
   acctMenuA11y:{ar:'قائمة الحساب',en:'Account menu'},
-  crumbsA11y:{ar:'مسار الصفحة',en:'Breadcrumb'},
   prevMonth:{ar:'الشهر السابق',en:'Previous month'},
   nextMonth:{ar:'الشهر التالي',en:'Next month'},
   /* §tasks + §calendar — pass 2 (2026-10-05): ONE status vocabulary (Q.taskStatus), day words, the phone calendar */
@@ -7069,7 +7057,7 @@ function brandMark(){ return '<svg viewBox="0 0 480 480" aria-hidden="true" focu
      rowFact(k, html)  one fact with its icon: time (the one in bold ink), place, who, sub, cls, day, school; any other k is an icon's own name
      rowMark(word, v)  a mark in large figures, with its word
      rowItem(o)        {day or ic, t (the first line), facts: [html], n (a small last line), end (a button or a mark), isNew (the unread word: a dot and the word for a reader), id, fk, cls, at (more attributes), tag, h (a heading's tag)}
-     pgBack(to, fk)    the way back above a page's title: to = {label, go, cls (the class a page's own one had)}: «العودة إلى ‹label›»
+     pgBack(to, fk)    the way back above a page's title: to = {v (the page it leads to; none for a page's own list), label, go, cls (the class a page's own one had)}: «العودة إلى ‹label›»; nothing where pgMenus says so
    Backend: none (presentational). */
 const ROW_W={today:['اليوم','Today'],tomorrow:['غداً','Tomorrow'],yesterday:['أمس','Yesterday'],after:['بعد {n}','in {n}'],before:['قبل {n}','{n} ago'],back:['العودة إلى','Back to'],came:['وصلت','Received'],sent:['أُرسلت','Sent'],wrote:['كُتبت','Written']};
 const ROW_I={time:'clock',place:'mapPin',who:'user',sub:'book',cls:'building',school:'building',day:'calendar'};
@@ -7086,15 +7074,17 @@ function rowMark(word,v){ return `<span class="rw-mk"><small>${word}</small> <b 
 function rowItem(o){ const g=o.tag||'div', h=o.h||'b', L=(o.facts||[]).filter(Boolean);
   return `<${g} class="rw${o.cls?' '+o.cls:''}"${o.id?` id="${o.id}"`:''}${o.fk?` data-fk="${o.fk}"`:''}${o.at||''}>${o.day?rowLeaf(o.day):`<span class="rw-ic" aria-hidden="true">${icon(o.ic,{size:20})}</span>`}
     <div class="rw-m"><${h} class="rw-t">${o.isNew?`<span class="rw-dot"></span><span class="vh">${o.isNew} </span>`:''}${o.t}</${h}>${L.length?`<div class="rw-f">${L.join(' ')}</div>`:''}${o.n?`<p class="rw-n">${o.n}</p>`:''}</div>${o.end?`<div class="rw-e">${o.end}</div>`:''}</${g}>`; }
-function pgBack(to,fk){ return `<button type="button" class="btn btn-ghost btn-sm${to.cls?' '+to.cls:''} pg-back no-print" data-fk="${fk||'pg:back'}" onclick="${to.go}">${backInline()} <span>${rowW('back')} ${esc(to.label)}</span></button>`; }
-/* the way back of every page but the account's first (DECISIONS-CLEAR §5). The page he came from is DB.ui.pgFrom, one of the page's items (NAV_UI), so the browser's back and forward bring each page back with its own; null: from the menu or by a way
-   back, so the first page (or the page above a detail, APP.pgUp). pgLeave: setView's, before the page changes; PG_HOW says how ('menu', 'back', or '' for a press inside a page). pgBackPut: the drawn page with the button first, above its title;
-   a page that draws its own (pgBack in it) keeps it, so never two. */
+/* 2026-12-27 (the owner's words of 27 December, A; DECISIONS-CLEAR §5): who came from the menu goes home from the menu. pgMenus: a page of the signed-in account's menu (APP.pgMenu, the entries its menu draws) that would lead to another page of that
+   menu, however he came, holds no way back; pgBack draws nothing there. Every other page keeps it: a page outside the menu, a page of the menu that leads to one, and a page's own list (no v). The browser's back is as it was. Was: a button on every page but the first */
+function pgMenus(v){ const m=APP.pgMenu(); return v!==DB.view&&m.includes(v)&&m.includes(DB.view); }
+function pgBack(to,fk){ return to.v&&pgMenus(to.v)?'':`<button type="button" class="btn btn-ghost btn-sm${to.cls?' '+to.cls:''} pg-back no-print" data-fk="${fk||'pg:back'}" onclick="${to.go}">${backInline()} <span>${rowW('back')} ${esc(to.label)}</span></button>`; }
+/* the page he came from is DB.ui.pgFrom, one of the page's items (NAV_UI), so the browser's back and forward bring each page back with its own; null: from the menu or by a way back, so the first page (or the page above a detail, APP.pgUp).
+   pgLeave: setView's, before the page changes; PG_HOW says how ('menu', 'back', or '' for a press inside a page). pgBackPut: the drawn page with the button first, above its title, where pgBack draws one; a page that draws its own (pgBack in it)
+   keeps it, so never two. */
 let PG_HOW='';
 function pgLeave(v){ if(PG_HOW==='menu') DB.ui.pgFrom=null; else if(v!==DB.view) DB.ui.pgFrom=PG_HOW?null:DB.view; PG_HOW=''; }
 function pgOrigin(){ const f=DB.ui.pgFrom, v=DB.view; return f&&f!==v?f:(APP.pgUp&&APP.pgUp[v])||APP.pgFirst(); }
-function pgBackPut(body){ if(DB.view===APP.pgFirst()||body.includes(' pg-back')) return body;
-  const f=pgOrigin(), k=APP.pgAbove?APP.pgAbove():'', i=k&&body.startsWith(k)?k.length:0; return body.slice(0,i)+pgBack({label:APP.pgName(f),go:APP.pgGo(f)})+body.slice(i); }
+function pgBackPut(body){ if(DB.view===APP.pgFirst()||body.includes(' pg-back')) return body; const f=pgOrigin(); return pgBack({v:f,label:APP.pgName(f),go:APP.pgGo(f)})+body; }
 /* ===== §row functions end ===== */
 /* directional chevron that mirrors with locale */
 function chevronInline(){ return icon('forward'); } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): through ICON_DIR, the same path bytes in each language. Was: Arabic the left path written out, English icon('chevron')
@@ -7821,27 +7811,10 @@ function taskPill(ts,opt){
   return `<span class="st ${TS_CLASS[ts.state]}" data-state="${ts.state}">${esc(ts.state==='late'&&o.late?t(o.late):taskWord(ts))}</span>${mark}`;
 }
 
-function breadcrumb(trail){ // trail: [{label, view?, go?}] — go = the crumb's own action, e.g. "openGradeSubject('sub_math')"
-  /* ‹ and › are Bidi_Mirrored: the browser already flips them in an RTL run,
-     so a DB.lang ternary flips them a SECOND time and the glyph never mirrors
-     (measured: both languages pointed the same way). Emit the LTR-correct
-     character once and let the bidi algorithm do the mirroring. */
-  const sep=' › ';
-  /* 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.10; owner Q306 (a)): the nav is named (crumbsA11y: «مسار الصفحة» / "Breadcrumb"),
-     the current crumb carries aria-current="page", the separator is aria-hidden (it was read aloud). Was: none of the three */
-  return `<nav class="crumbs" aria-label="${esc(t('crumbsA11y'))}">${trail.map((c,i)=>{
-    const last=i===trail.length-1;
-    return last?`<span class="crumb-cur tw-own" aria-current="page"${ownAt(c.label)}>${esc(c.label)}</span>` // 2026-12-14 PO2 (DECISIONS-PO2 §3 form E1, site S-n; owner Q269 (a), Q294 (a)): the current crumb (a task's title) keeps its own direction on the page's side (ownAt, .tw-own: a flex item). Was: <span class="crumb-cur"> with no dir
-      :`<button class="crumb" onclick="${c.go||`setView('${c.view||'dashboard'}')`}">${esc(c.label)}</button><span class="crumb-sep" aria-hidden="true">${sep}</span>`;
-  }).join('')}</nav>`;
-}
-
 /* BUILD 5 — «رجوع» at the top of a detail page, in the chat's own back-control look: it returns to the screen the page
    was opened from (same view, month, picked day and scroll — §nav), or to the page above it (APP.pgUp) when it was opened from none.
-   detNav = the page's top: the way back, the breadcrumb under it.
-   2026-12-26 CLEAR (DECISIONS-CLEAR §5): the one way back of every page (pgBack), which names the page it leads to. Was: «رجوع» in the chat's look, the breadcrumb beside it in one row */
-function detBack(){ const f=pgOrigin(); return pgBack({label:APP.pgName(f),go:APP.pgGo(f),cls:'det-back'}); }
-function detNav(trail){ return detBack()+(trail?breadcrumb(trail):''); }
+   2026-12-26 CLEAR (DECISIONS-CLEAR §5): the one way back (pgBack), which names the page it leads to. 2026-12-27 (the owner, A 3): no path line under it. Was: detNav, the way back and the breadcrumb */
+function detBack(){ const f=pgOrigin(); return pgBack({v:f,label:APP.pgName(f),go:APP.pgGo(f),cls:'det-back'}); }
 
 function greeting(){
   const h=Math.floor(NOW_MIN/60); // the app clock's hour (meta.clock: 09:35 → «صباح الخير»)
@@ -7933,9 +7906,9 @@ function donutFigure(p,opts){
 }
 
 function openAssignment(aId){ setView('assignment',{openAssignment:aId}); }
+/* 2026-12-27 (DECISIONS-CLEAR §5, CL-D58): one subject's grades and one club stand in the way back by their own title, so it never reads as a page of the menu. Was: «العودة إلى الدرجات», «العودة إلى الأنشطة» */
+function stuPgTitle(v){ if(v==='gradeSubject'){ const s=Q.sub(DB.ui.gradeSubject); return s?subjectName(s):''; } if(v==='activity'){ const a=Q.activity(DB.ui.openActivity); return a?(DB.lang==='ar'?a.name:(a.en||a.name)):''; } return ''; }
 function openActivity(id){ setView('activity',{openActivity:id}); }
-/* a subject's grades page — also the assignment breadcrumb's subject step (BUILD 5) */
-function openGradeSubject(id){ setView('gradeSubject',{gradeSubject:id}); }
 /* WRITE-THEN-REFLECT: call A.* (write), then render() so the view RE-READS fresh state via Q.*.
    Never mutate-and-paint in one breath — keeps the handler valid if A.* becomes async later. */
 /* Plain-text clash sentence (used by toast textContent). For the inline detail note see actConflictNote. */
@@ -8663,8 +8636,8 @@ const APP={
   navBadge:{messages:()=>Q.unreadMessages(DB.currentUser.id)},
   activeMap:{dashboard:['search'],assignments:['assignment'],grades:['gradeSubject'],subjects:['subject'],activities:['activity']},
   bottomTabs:[['dashboard','dashboard','home'],['assignments','clipboard','assignments'],['grades','award','grades'],['timetable','clock','timetable'],['messages','message','messages']],
-  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the first page, a page's name in the way back, how it is reached, the page above a detail */
-  pgFirst:()=>'dashboard', pgName:v=>t({assignment:'assignment',subject:'subject',search:'searchBack'}[v]||APP.navLabel[v]||v), pgGo:v=>`navBack('${v}')`, pgUp:{assignment:'assignments',gradeSubject:'grades',subject:'subjects',activity:'activities'},
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the menu's pages (2026-12-27), the first page, a page's name in the way back, how it is reached, the page above a detail */
+  pgMenu:()=>APP.nav.map(n=>n[0]), pgFirst:()=>'dashboard', pgName:v=>stuPgTitle(v)||t({assignment:'assignment',subject:'subject',search:'searchBack'}[v]||APP.navLabel[v]||v), pgGo:v=>`navBack('${v}')`, pgUp:{assignment:'assignments',gradeSubject:'grades',subject:'subjects',activity:'activities'},
   portal:()=>studentPortal(), portalName:()=>t('studentPortal'),
   /* the sidebar + account-menu line under the name. BUILD 8: «شعبة» and its letter ("Section A") are joined by a
      no-break space (U+00A0), so a narrow column wraps before them and never between them. */
@@ -9197,7 +9170,7 @@ function stuActivities(s){
 }
 function stuActivity(s){
   const a=Q.activity(DB.ui.openActivity);
-  if(!a)return `${detNav()}${emptyState()}`;
+  if(!a)return `${detBack()}${emptyState()}`;
   const enrolled=a.enrolled, seats=Q.activitySeatsLeft(a.id);
   const closed=!enrolled && kitClubOpen(SAMPLE,a.id,s.id); // session F part F5: the card's state here too — Back after another student's session never reaches an enabled «تسجيل»
   const name=DB.lang==='ar'?a.name:(a.en||a.name);
@@ -9237,7 +9210,7 @@ function stuActivity(s){
   // name as shown (personName), in <bdi> inside the sentence in English; the Arabic line is unchanged (review F1). Was:
   // a.supervisor, the kit's Arabic copy, bare.
   return `
-  ${detNav([{label:t('activities'),view:'activities'},{label:name}])}
+  ${detBack()}
   <div class="card detail act-detail" style="margin-top:.8rem">
     <div class="detail-head">
       <span class="avatar act-avatar">${icon('party',{size:22})}</span>
@@ -9407,7 +9380,7 @@ function stuGradeSubject(s){
   }).join('');
   // 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 student, Grades): «معلّم المادة: <name>» takes the name as shown (personName), in
   // <bdi> inside the sentence in English («—» guard kept); the Arabic line is unchanged (review F1). Was: the Arabic name, bare.
-  return `${detNav([{label:t('grades'),view:'grades'},{label:subjectName(sub)}])}
+  return `${detBack()}
     <div class="card detail" style="margin-top:.8rem;--c:${sub.color}">
       <div class="detail-head subj-edge" style="--c:${sub.color}">
         <span class="avatar" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface));width:50px;height:50px;font-size:1.4rem">${sub.icon}</span>
@@ -9540,7 +9513,7 @@ function stuSubject(s){
   }).join('');
   // 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 student, Subjects): «معلّم المادة: <name>» takes the name as shown (personName), in
   // <bdi> inside the sentence in English («—» guard kept); the Arabic line is unchanged (review F1). Was: the Arabic name, bare.
-  return `${detNav([{label:t('subjects'),view:'subjects'},{label:subjectName(sub)}])}
+  return `${detBack()}
     <div class="card detail" style="margin-top:.8rem;--c:${sub.color}">
       <div class="detail-head subj-edge" style="--c:${sub.color}">
         <span class="avatar subj-ink" style="background:color-mix(in srgb,${sub.color} 14%,var(--surface));color:${sub.color};width:50px;height:50px">${icon('book',{size:24})}</span>
@@ -9715,7 +9688,7 @@ function swRenderAttach(){ const inp=document.getElementById('sw_file'), box=doc
 // take dir="auto". Was: no dir
 function stuAssignment(s){
   const a=DB.assignments.find(x=>x.id===DB.ui.openAssignment);
-  if(!a||a.classId!==s.classId)return `${detNav()}${emptyState()}`;
+  if(!a||a.classId!==s.classId)return `${detBack()}${emptyState()}`;
   const sub=Q.sub(a.subjectId), cls=Q.cls(a.classId);
   const tid=(cls.subjects.find(x=>x.subjectId===a.subjectId)||{}).teacherId;
   /* BUILD 4 — every state on this page reads Q.taskStatus. An upload task shows the upload area; once its date has
@@ -9772,7 +9745,7 @@ function stuAssignment(s){
   // 2026-11-21 ST (DECISIONS-ST §1, stage 3; Q31) — a comment's avatar takes avStyle(c.by||'t'): the fill, plus the dark ink where it reads
   // better (avInk; the fallback 't' is the green hue, white 3.38:1 → dark 5.67). Was: style="background:${avColor(c.by||'t')};…".
   return `
-  ${detNav([{label:t('assignments'),view:'assignments'},{label:subjectName(sub),go:`openGradeSubject('${a.subjectId}')`},{label:a.title}])}
+  ${detBack()}
   <div class="card detail" style="margin-top:.8rem;--c:${sub.color}">
     <div class="detail-head subj-edge" style="--c:${sub.color}">
       <span class="avatar" style="background:color-mix(in srgb,${sub.color} 18%,var(--surface));width:50px;height:50px;font-size:1.3rem">${sub.icon}</span>

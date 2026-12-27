@@ -161,8 +161,8 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 @media(max-width:560px){.rw-e>.btn-ghost{max-width:7.2rem}.rw{padding:.85rem .95rem;gap:.55rem .75rem}.rw-leaf,.rw-ic{align-self:flex-start}.rw:has(>.rw-e>.btn-primary)>.rw-m{flex-basis:max(8rem,100% - 3.85rem)}.rw:has(>.rw-e>.btn-primary)>.rw-e{margin-inline-start:clamp(0rem,(100% - 12rem)*999,3.85rem);flex:0 1 auto}}
 @media(max-width:860px),(pointer:coarse){.rw-e .btn,.pg-back{min-height:44px}}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-/* the way back: one button, one place, above the title of every page but the portal's first (D) */
-.pg-back{scroll-margin-top:5rem;display:flex;width:fit-content;max-width:100%;white-space:normal;text-align:start;align-items:center;gap:.35rem;margin-block-end:.8rem}.pg-back+nav{margin-block:-.2rem .7rem}
+/* the way back: one button, one place, above the title of a page that has one (pgMenus) */
+.pg-back{scroll-margin-top:5rem;display:flex;width:fit-content;max-width:100%;white-space:normal;text-align:start;align-items:center;gap:.35rem;margin-block-end:.8rem}
 @media print{.pg-back{display:none}}
 @media(max-width:760px){.shell:has(.chatx-open) .pg-back{display:none}} /* an open conversation fills a phone: its own way back stands in its head */
 /* words at double size (a phone whose browser enlarges the page, or a browser that enlarges the words alone): when the page, or a dialog, is too narrow for its words, a line wraps, a layout in columns stands in one, a table scrolls inside its
@@ -577,12 +577,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .set-row:last-child{border-bottom:0}
 @media(max-width:900px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.kpi-row{grid-template-columns:1fr 1fr}}
-/* ===== feedback round 3: breadcrumbs, subject cards, attendance cal, timetable, notif priority, mobile ===== */
-.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem;font-size:.84rem;margin-bottom:.5rem}
-.crumb{background:none;border:0;color:var(--ink-2);cursor:pointer;font:inherit;font-weight:600;padding:.1rem .2rem;border-radius:6px}
-.crumb:hover{color:var(--brand-ink)} /* 2026-12-25 (CO-2): the ink, on the page's grey. Was: var(--brand) */
-.crumb-sep{color:var(--muted);opacity:1}
-.crumb-cur{color:var(--ink);font-weight:800;padding-inline:.2rem} /* 2026-12-24 PO5 (A-30): the gap after its arrow, as the others have, on both sides: a title of the other language turns its own start round. Was: none */
+/* ===== feedback round 3: subject cards, attendance cal, timetable, notif priority, mobile ===== */
 /* --- grades: subject cards --- */
 .trend{font-size:.82rem;font-weight:700}
 /* curriculum: subject → unit → lesson → materials */
@@ -832,12 +827,9 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .fe-scr{table-layout:fixed}
 .fe-scr th:first-child{width:40%}
 @media(max-width:760px){.fe-iss .btn,.fe-tools .btn{min-height:44px}}
-/* 2026-12-23 FE stage 2, the review (finding 5): on a phone «رجوع» (the refusal's too), the crumbs above it and the child switcher are targets
-   of 44 px too, on FE's pages alone; «أبنائي», a short word, is made wide enough by padding its margin takes back, so nothing moves. Was: 31,
-   22 and 31 px high, «أبنائي» 29 px wide */
+/* 2026-12-23 FE stage 2, the review (finding 5): on a phone «رجوع» (the refusal's too) and the child switcher are targets of 44 px too, on
+   FE's pages alone. Was: 31 px high */
 @media(max-width:760px){
-  [data-fe-page] .crumb{display:inline-flex;align-items:center;min-height:44px}
-  [data-fe-page] .crumb:first-child{padding-inline:calc(.2rem + 8px);margin-inline:-8px}
   [data-fe-page] .fe-head .seg button{min-height:44px}}
 /* 2026-12-23 FE stage 2, the review (finding 4, here too): the control a back gives the focus to (feBack) stands clear of the top bar and the
    tab bar, for the browser's own scroll to a focused control reads this margin. Was: on a phone it could stand under the tab bar, as the
@@ -1233,7 +1225,6 @@ html[dir="ltr"] :is(input,textarea)[dir="auto"]{text-align:left}
 }
 @media(max-width:480px){
   .kpi-row{grid-template-columns:1fr}
-  .crumbs{font-size:.78rem}
 }
 /* ===== ADMIN ENTERPRISE UPGRADE ===== */
 .lic{display:inline-block;vertical-align:-.18em;flex-shrink:0}
@@ -1307,19 +1298,16 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
   body:has(.shell.has-btab):not(:has(.mpick-bg)) .toast-wrap{bottom:calc(max(54px + env(safe-area-inset-bottom),var(--btab-h,0px)) + .8rem)}
 }
 /* ===== phone: an open conversation is the whole screen =====
-   The conversation header is the ONLY header — the app bar, the page heading and the
-   breadcrumb step aside, and the tab bar comes back the moment you go back to the list.
+   The conversation header is the ONLY header — the app bar and the page heading
+   step aside, and the tab bar comes back the moment you go back to the list.
    Placed at the END of the sheet on purpose: .shell.has-btab .content{padding-bottom:5rem}
    lives in a later media block, and equal-specificity rules resolve by SOURCE ORDER. */
 @media(max-width:760px){
   .shell:has(.chatx-open) .topbar{display:none}
   .shell:has(.chatx-open) .content{padding:0}
-  .shell:has(.chatx-open) .page-head,.shell:has(.chatx-open) .crumbs{display:none}
+  .shell:has(.chatx-open) .page-head{display:none}
   .shell.has-btab:has(.chatx-open) .btab{display:none}
   .shell:has(.chatx-open) .content>.cv-notice{margin:0;border-radius:0;border-inline-width:0}
-  /* at full bleed a banner's rounded corners hang off the screen edge, so the top
-     advisory becomes a band too. !important because parent's banner is inline-styled. */
-  .shell:has(.chatx-open) .content>:first-child{border-radius:0!important;border-inline-width:0!important;margin-inline:0!important}
   .chatx-open{border:0;border-radius:0}
   .cv-thread{grid-template-columns:1fr}
   .cvx-rail{display:none}
@@ -5868,7 +5856,7 @@ function brandMark(){ return '<svg viewBox="0 0 480 480" aria-hidden="true" focu
      rowFact(k, html)  one fact with its icon: time (the one in bold ink), place, who, sub, cls, day, school; any other k is an icon's own name
      rowMark(word, v)  a mark in large figures, with its word
      rowItem(o)        {day or ic, t (the first line), facts: [html], n (a small last line), end (a button or a mark), isNew (the unread word: a dot and the word for a reader), id, fk, cls, at (more attributes), tag, h (a heading's tag)}
-     pgBack(to, fk)    the way back above a page's title: to = {label, go, cls (the class a page's own one had)}: «العودة إلى ‹label›»
+     pgBack(to, fk)    the way back above a page's title: to = {v (the page it leads to; none for a page's own list), label, go, cls (the class a page's own one had)}: «العودة إلى ‹label›»; nothing where pgMenus says so
    Backend: none (presentational). */
 const ROW_W={today:['اليوم','Today'],tomorrow:['غداً','Tomorrow'],yesterday:['أمس','Yesterday'],after:['بعد {n}','in {n}'],before:['قبل {n}','{n} ago'],back:['العودة إلى','Back to'],came:['وصلت','Received'],sent:['أُرسلت','Sent'],wrote:['كُتبت','Written']};
 const ROW_I={time:'clock',place:'mapPin',who:'user',sub:'book',cls:'building',school:'building',day:'calendar'};
@@ -5885,15 +5873,17 @@ function rowMark(word,v){ return `<span class="rw-mk"><small>${word}</small> <b 
 function rowItem(o){ const g=o.tag||'div', h=o.h||'b', L=(o.facts||[]).filter(Boolean);
   return `<${g} class="rw${o.cls?' '+o.cls:''}"${o.id?` id="${o.id}"`:''}${o.fk?` data-fk="${o.fk}"`:''}${o.at||''}>${o.day?rowLeaf(o.day):`<span class="rw-ic" aria-hidden="true">${icon(o.ic,{size:20})}</span>`}
     <div class="rw-m"><${h} class="rw-t">${o.isNew?`<span class="rw-dot"></span><span class="vh">${o.isNew} </span>`:''}${o.t}</${h}>${L.length?`<div class="rw-f">${L.join(' ')}</div>`:''}${o.n?`<p class="rw-n">${o.n}</p>`:''}</div>${o.end?`<div class="rw-e">${o.end}</div>`:''}</${g}>`; }
-function pgBack(to,fk){ return `<button type="button" class="btn btn-ghost btn-sm${to.cls?' '+to.cls:''} pg-back no-print" data-fk="${fk||'pg:back'}" onclick="${to.go}">${backInline()} <span>${rowW('back')} ${esc(to.label)}</span></button>`; }
-/* the way back of every page but the account's first (DECISIONS-CLEAR §5). The page he came from is DB.ui.pgFrom, one of the page's items (NAV_UI), so the browser's back and forward bring each page back with its own; null: from the menu or by a way
-   back, so the first page (or the page above a detail, APP.pgUp). pgLeave: setView's, before the page changes; PG_HOW says how ('menu', 'back', or '' for a press inside a page). pgBackPut: the drawn page with the button first, above its title;
-   a page that draws its own (pgBack in it) keeps it, so never two. */
+/* 2026-12-27 (the owner's words of 27 December, A; DECISIONS-CLEAR §5): who came from the menu goes home from the menu. pgMenus: a page of the signed-in account's menu (APP.pgMenu, the entries its menu draws) that would lead to another page of that
+   menu, however he came, holds no way back; pgBack draws nothing there. Every other page keeps it: a page outside the menu, a page of the menu that leads to one, and a page's own list (no v). The browser's back is as it was. Was: a button on every page but the first */
+function pgMenus(v){ const m=APP.pgMenu(); return v!==DB.view&&m.includes(v)&&m.includes(DB.view); }
+function pgBack(to,fk){ return to.v&&pgMenus(to.v)?'':`<button type="button" class="btn btn-ghost btn-sm${to.cls?' '+to.cls:''} pg-back no-print" data-fk="${fk||'pg:back'}" onclick="${to.go}">${backInline()} <span>${rowW('back')} ${esc(to.label)}</span></button>`; }
+/* the page he came from is DB.ui.pgFrom, one of the page's items (NAV_UI), so the browser's back and forward bring each page back with its own; null: from the menu or by a way back, so the first page (or the page above a detail, APP.pgUp).
+   pgLeave: setView's, before the page changes; PG_HOW says how ('menu', 'back', or '' for a press inside a page). pgBackPut: the drawn page with the button first, above its title, where pgBack draws one; a page that draws its own (pgBack in it)
+   keeps it, so never two. */
 let PG_HOW='';
 function pgLeave(v){ if(PG_HOW==='menu') DB.ui.pgFrom=null; else if(v!==DB.view) DB.ui.pgFrom=PG_HOW?null:DB.view; PG_HOW=''; }
 function pgOrigin(){ const f=DB.ui.pgFrom, v=DB.view; return f&&f!==v?f:(APP.pgUp&&APP.pgUp[v])||APP.pgFirst(); }
-function pgBackPut(body){ if(DB.view===APP.pgFirst()||body.includes(' pg-back')) return body;
-  const f=pgOrigin(), k=APP.pgAbove?APP.pgAbove():'', i=k&&body.startsWith(k)?k.length:0; return body.slice(0,i)+pgBack({label:APP.pgName(f),go:APP.pgGo(f)})+body.slice(i); }
+function pgBackPut(body){ if(DB.view===APP.pgFirst()||body.includes(' pg-back')) return body; const f=pgOrigin(); return pgBack({v:f,label:APP.pgName(f),go:APP.pgGo(f)})+body; }
 /* ===== §row functions end ===== */
 /* directional chevron that mirrors with locale */
 function chevronInline(){ return icon('forward'); } // 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): through ICON_DIR, the same path bytes in each language. Was: Arabic the left path written out, English icon('chevron')
@@ -5974,7 +5964,6 @@ function closeModal(){ pairOnce(); const ask=!!(MODAL&&MODAL.desc), back=MODAL&&
    • «رجوع» (navBack, the teacher's; Q18): when the entry just below is that page, it is re-applied at once and history.back() moves the
      browser onto it (that popstate is then skipped: NAV.skip); otherwise the page opens as a new entry. All nine in-page «رجوع» go
      through it — the conversation's through pThreadBack, which keeps restoring the notifications page's child filter and stage 2's focus.
-     The crumbs open their page as a new entry (setView; Q21, as the student's Q23).
    • Opening a conversation is a push (the thread is its own view); a back or forward onto a conversation's entry lands in it
      (msgThreadArrive, stage 2's arrival). A dialog, the account menu, the drawer, «رسالة جديدة» and its query, and the report sheet never
      survive a back (navApply); render() already closes the message menu, the «واجب» picker, the attachment panel and the viewer.
@@ -6463,21 +6452,6 @@ function personName(p){ return !p ? '' : DB.lang==='ar' ? (p.name||'') : kitPers
 const NAME_SPLIT=/<\!--[^]*?--\>|<(\/?)(svg|select|textarea|title|style|script)\b(?:"[^"]*"|'[^']*'|[^>"'])*>|<(?:"[^"]*"|'[^']*'|[^>"'])*>|[^<]+/g;
 function namesWhole(html){ if(DB.lang==='ar'||!html.includes('Al-')) return html; let off=0;
   return html.replace(NAME_SPLIT,(m,end,tag)=>{ if(tag) off+=end?-1:1; return m[0]==='<'||off||!/\bAl-[A-Z]/.test(m)?m:'<n-n>'+m.replace(/\bAl-[A-Z][A-Za-z]*/g,'<n-w>$&</n-w>')+'</n-n>'; }); }
-
-function breadcrumb(trail){ // trail: [{label, view?}]
-  /* ‹ and › are Bidi_Mirrored: the browser already flips them in an RTL run,
-     so a DB.lang ternary flips them a SECOND time and the glyph never mirrors
-     (measured: both languages pointed the same way). Emit the LTR-correct
-     character once and let the bidi algorithm do the mirroring. */
-  const sep=' › ';
-  /* 2026-12-14 PO2 (DECISIONS-PO2 §7; survey B §B.10; owner Q306 (a)): the nav is named (crumbsA11y: «مسار الصفحة» / "Breadcrumb"),
-     the current crumb carries aria-current="page", the separator is aria-hidden (it was read aloud). Was: none of the three */
-  return `<nav class="crumbs" aria-label="${esc(t('crumbsA11y'))}">${trail.map((c,i)=>{
-    const last=i===trail.length-1;
-    return last?`<span class="crumb-cur" aria-current="page">${esc(c.label)}</span>`
-      :`<button class="crumb" onclick="setView('${c.view||'dashboard'}')">${esc(c.label)}</button><span class="crumb-sep" aria-hidden="true">${sep}</span>`;
-  }).join('')}</nav>`;
-}
 
 function firstName(n){return String(n||'').replace(/^أ\.\s*/,'').split(/\s+/)[0];}
 
@@ -6969,9 +6943,8 @@ Object.assign(T,{
   pHeroPt3:{ar:'تواصل مع المعلّمين والإدارة',en:'Reach teachers & administration'},
   menuA11y:{ar:'القائمة',en:'Menu'},
   // 2026-12-14 PO2 (DECISIONS-PO2 §7; owner Q273 (a), Q306 (a)): the account button's name «قائمة الحساب: ‹الاسم›» / "Account menu:
-  // ‹name›" (acctMenuA11y) and the breadcrumb's name (crumbsA11y), the student's and the teacher's keys. Was: no keys
+  // ‹name›" (acctMenuA11y), the student's key. Was: no keys
   acctMenuA11y:{ar:'قائمة الحساب',en:'Account menu'},
-  crumbsA11y:{ar:'مسار الصفحة',en:'Breadcrumb'},
   // 2026-12-14 PO2 (DECISIONS-PO2 §8; survey B §C.3): the skip link's words and the tab bar's name, the teacher's keys. Was: none
   skipToContent:{ar:'تخطَّ إلى المحتوى',en:'Skip to content'},
   tabBarA11y:{ar:'التنقّل السريع',en:'Quick navigation'},
@@ -8614,10 +8587,9 @@ const FE_KIND={studentCivilId:'feKStudentCivil',birthCertificate:'feKBirth',phot
 /* the child's gender for the words that name the student beside her name (FE-D6): 'f' for a girl, from the shared block's student
    record (DB.children carries none); a general heading passes nothing */
 function feG(sid){ const s=SAMPLE.students.find(x=>x.id===sid); return s&&s.gender==='f'?'f':''; }
-/* a document's kind as words (the crumb, the page's title), as markup (the row, the page's h1, the choice), and as a spoken name's
+/* a document's kind as markup (the row, the page's h1, the choice), and as a spoken name's
    part (feDocSay: a comma before the guardian's name, so a spoken name «عرض: ‹الوثيقة›» never holds two colons, the owner's item E2
    applied everywhere) */
-function feDocText(d,g){ const k=t(FE_KIND[d.kind]||'feKStudentCivil',g); return d.kind==='guardianCivilId'?k+': '+personName(fePerson(d.guardianId)):k; }
 function feDocHtml(d,g){ const k=esc(t(FE_KIND[d.kind]||'feKStudentCivil',g)); return d.kind==='guardianCivilId'?k+': '+feName(fePerson(d.guardianId)):k; }
 function feDocSay(d,g){ const k=t(FE_KIND[d.kind]||'feKStudentCivil',g); return d.kind==='guardianCivilId'?k+(DB.lang==='ar'?'، ':', ')+personName(fePerson(d.guardianId)):k; }
 /* each refusal reason of the two writes its own words (the review): perm, a refusal; pending, a copy of that document already
@@ -8627,11 +8599,9 @@ function feWhy(r){ return t(FE_WHY[r&&r.reason]||'feInvalid'); }
 function feChip(d){ return `<span class="chip chip-gray">${t(d.state==='pending'?'feWaitVerify':d.state==='expired'?'feExpired':'feOnFile')}</span>`; }
 /* the child the pages show: DB.ui.childId when it is of the family, the first child when none is chosen; null (the refusal) otherwise */
 function feChildOf(){ const kids=feFamily(), c=DB.ui.childId; return c==null?(kids[0]||null):(kids.includes(c)?c:null); }
-function feRefused(v,title){ return `<div data-fe-refused="${v}">${pgBack({label:APP.pgName('children'),go:`navBack('children')`,cls:'cvx-back'})}
+function feRefused(v,title){ return `<div data-fe-refused="${v}">${pgBack({v:'children',label:APP.pgName('children'),go:`navBack('children')`,cls:'cvx-back'})}
     <div class="page-head fe-head"><div><h1>${esc(title)}</h1></div></div>
     <p class="fe-refuse">${icon('info',{size:16})}<span>${t('feRefusedPage')}</span></p></div>`; }
-function feCrumbs(cid,name,last){ return last==null?breadcrumb([{label:t('pChildren'),view:'children'},{label:name}])
-  :breadcrumb([{label:t('pChildren'),view:'children'},{label:name,view:'feChildFile'},{label:last}]).replace("setView('feChildFile')",`feOpenFile('${cid}')`); }
 function feHead(name,h1,sub,g){ return `<div class="page-head fe-head"><div><p class="fe-eyebrow">${t('feFile',g)}${h1?` · <bdi>${esc(name)}</bdi>`:''}</p>
     <h1${h1?'':' class="fe-h1i"'}>${h1||`${icon('idCard',{size:24})} <bdi>${esc(name)}</bdi>`}</h1>${sub||''}</div>${h1?'':feKidSwitch()}</div>`; }
 function feKidSwitch(){ const kids=feFamily(), cid=feChildOf(); if(kids.length<2) return '';
@@ -8641,7 +8611,7 @@ const feLog=()=>`<p class="fe-log">${icon('info',{size:16})}<span>${esc(t('feLog
 /* 2026-12-23 FE stage 2, the review (finding 11): a quick pair of presses acts once. The first press draws another page, so the second falls
    on whatever stands there now. feOnePress(), called by a move as it acts, drops that second press wherever it lands, on an older screen's
    control too. It is called by every move of these pages: the card's link to the file (feOpenFile: the other child, or the renewed copy's
-   page), «إرسال نسخة مجدّدة» (feOpenRenew: «رجوع», the crumbs), «تحديث العنوان ووسائل التواصل» (feOpenUpdate: «رجوع», in a window as short as
+   page), «إرسال نسخة مجدّدة» (feOpenRenew: «رجوع»), «تحديث العنوان ووسائل التواصل» (feOpenUpdate: «رجوع», in a window as short as
    a phone's with the browser's bars, 553 to 664 high), «عرض» of a document (feOpenDoc, feOpenIssued), «رجوع» and «إلغاء» (feBack: the
    file's own «رجوع», «أبنائي») and the print button (a second print). The browser counts the presses of a pair in event.detail (a key gives
    0, a new press 1), whatever the time between them, so a counted one is the second of a pair for one second only; a finger's is known by
@@ -8676,7 +8646,7 @@ function feOpenUpdate(){ feOnePress(); const d=feUpdFor(feChildOf()); if(d) d.er
 function feFocus(fk){ const b=fk&&document.querySelector(`[data-fe-fk="${fk}"]`); if(b&&drawerVis(b)) b.focus(); else drawerArrive(); }
 function feBack(to,fk){ feOnePress(); if(to==='feChildFile') DB.ui.feDoc=null; feClearErr(); navBack(to); feFocus(fk); }
 /* a form's error belongs to that visit: cleared on the way out («رجوع», «إلغاء», a send), and by the router whenever another page is
-   drawn (feLeave: the crumbs, the menu, the browser's back), so the browser's forward never draws an old error again (the review) */
+   drawn (feLeave: the menu, the browser's back), so the browser's forward never draws an old error again (the review) */
 function feClearErr(){ if(DB.ui.feRenewErr) DB.ui.feRenewErr=false; if(DB.ui.feUpd&&DB.ui.feUpd.err) DB.ui.feUpd.err=null; }
 function feLeave(){ if(DB.view!=='feRenew'&&DB.ui.feRenewErr) DB.ui.feRenewErr=false; if(DB.view!=='feUpdate'&&DB.ui.feUpd&&DB.ui.feUpd.err) DB.ui.feUpd.err=null; }
 /* the sign-out (logout): FE's screen state goes (the owner's Q393 note): the update form's typed values, the document shown, the
@@ -8747,13 +8717,13 @@ function feChildFileView(){
       <button type="button" class="btn btn-ghost btn-sm" data-fe-fk="update" onclick="feOpenUpdate()">${t('feUpdateBtn')}</button></div>
     <div class="card-pad"><dl class="fe-dl">${a?addrDl(a):`<div><dt>${t('feAddress')}</dt><dd>${feMiss()}</dd></div>`}
       ${(cs.length?cs.slice(0,2):[null]).map((x,i)=>`<div${i?'':' class="fe-c1"'}><dt>${phl(i)}</dt><dd>${phone(x)}</dd></div>`).join('')}</dl>${pend}</div></section>`;
-  return `<div data-fe-page="feChildFile">${pgBack({label:APP.pgName('children'),go:`feBack('children','file-${cid}')`,cls:'cvx-back'})}${feCrumbs(cid,name)}
+  return `<div data-fe-page="feChildFile">${pgBack({v:'children',label:APP.pgName('children'),go:`feBack('children','file-${cid}')`,cls:'cvx-back'})}
     ${feHead(name,null,sub,g)}${feLog()}${p1}${p2}${p3}${p4}</div>`;
 }
 /* ---- a document placeholder opened, as a page (G1-3): the labelled tile, its state, the logging line; no realistic image ---- */
 function feDocPage(cid,c,name,d,g){
   const tall=d.kind==='birthCertificate', pic=d.kind==='photo'&&c?childAvatar(c,96):icon(tall?'reports':'idCard',{size:48,stroke:1.5});
-  return `<div data-fe-page="feChildFile">${pgBack({label:APP.pgName('feChildFile'),go:`feBack('feChildFile','doc-${d.id}')`,cls:'cvx-back'})}${feCrumbs(cid,name,feDocText(d,g))}
+  return `<div data-fe-page="feChildFile">${pgBack({v:'feChildFile',label:APP.pgName('feChildFile'),go:`feBack('feChildFile','doc-${d.id}')`,cls:'cvx-back'})}
     ${feHead(name,feDocHtml(d,g),'',g)}${feLog()}
     <section class="card card-pad"><div class="fe-tile${tall?' fe-tall':''}">${pic}<b>${feDocHtml(d,g)}</b><span>${t('fePlaceholder')}</span></div>
       <div class="fe-doc"><div class="fe-doc-id"><div class="fe-sub">${feT('feFiledOn',{d:feDay(d.date)})}</div>
@@ -8789,7 +8759,7 @@ function feIssuedHtml(L){ const sep=DB.lang==='ar'?'، ':', ';
 function feIssuedView(){
   const id=DB.ui.feIssued, r=feCan('feDocView',id)?Q.feDocument(id):null; if(!r||!r.ok) return feRefused('feDocView',t('feIssuedDocs'));
   const d=r.doc, cid=d.studentId, c=Q.child(cid), name=c?childName(c):'', title=feDocTitle(d.kind);
-  return `<div data-fe-page="feDocView"><div class="no-print">${pgBack({label:APP.pgName('feChildFile'),go:`feBack('feChildFile','issued-${d.id}')`,cls:'cvx-back'})}${feCrumbs(cid,name,title)}
+  return `<div data-fe-page="feDocView"><div class="no-print">${pgBack({v:'feChildFile',label:APP.pgName('feChildFile'),go:`feBack('feChildFile','issued-${d.id}')`,cls:'cvx-back'})}
     ${feHead(name,esc(title),'',feG(cid))}
     <div class="fe-tools"><button type="button" class="btn btn-primary fe-send" data-fe-fk="print" onclick="feOnePress();docPrint()">${icon('printer',{size:16})} ${t('fePrint')}</button><span class="chip chip-gray">${t('feStIssued')}</span></div></div>
     ${feSheet(d)}</div>`;
@@ -8845,7 +8815,7 @@ function feRenewView(){
         ${err?`<p class="fe-err" id="fe_rn_err" role="alert">${icon('alert',{size:14})}<span>${t('feRequired')}</span></p>`:''}</fieldset>
       <div class="fe-acts"><button type="button" class="btn btn-primary fe-send" onclick="feRenewSend()">${t('send')}</button>
         <button type="button" class="btn btn-ghost" onclick="feBack('feChildFile','renew')">${t('cancel')}</button></div>`:`<p class="fe-line">${t(P.docs.length?'feAllWaiting':'feNoDocs')}</p>`;
-  return `<div data-fe-page="feRenew">${pgBack({label:APP.pgName('feChildFile'),go:`feBack('feChildFile','renew')`,cls:'cvx-back'})}${feCrumbs(cid,name,t('feRenewBtn'))}
+  return `<div data-fe-page="feRenew">${pgBack({v:'feChildFile',label:APP.pgName('feChildFile'),go:`feBack('feChildFile','renew')`,cls:'cvx-back'})}
     ${feHead(name,esc(t('feRenewBtn')),'',g)}
     <section class="card card-pad fe-form">${form}</section></div>`;
 }
@@ -8880,7 +8850,7 @@ function feUpdateView(){
   const f=(k,lab,attrs)=>`<div class="field"><label for="fe_u_${k}">${lab}</label><input class="inp fe-inp" id="fe_u_${k}" value="${esc(d.v[k])}" ${attrs} autocomplete="off" oninput="feUpdIn('${k}',this.value)"${E[k]?` aria-invalid="true" aria-describedby="fe_u_${k}_err"`:''}>
       ${E[k]?`<p class="fe-err" id="fe_u_${k}_err">${icon('alert',{size:14})}<span>${t(E[k])}</span></p>`:''}</div>`;
   const NUM=`inputmode="numeric" dir="ltr" style="text-align:${DB.lang==='ar'?'right':'start'}"`; // 2026-12-23 FE stage 1, the image review (D9): in Arabic the block, street and house numbers start at the right, under their labels, as the portals' other short numbers; the phone fields keep the left. Was: text-align:start, the left in both languages
-  return `<div data-fe-page="feUpdate">${pgBack({label:APP.pgName('feChildFile'),go:`feBack('feChildFile','update')`,cls:'cvx-back'})}${feCrumbs(cid,name,t('feUpdateBtn'))}
+  return `<div data-fe-page="feUpdate">${pgBack({v:'feChildFile',label:APP.pgName('feChildFile'),go:`feBack('feChildFile','update')`,cls:'cvx-back'})}
     ${feHead(name,esc(t('feUpdateBtn')),'',feG(cid))}
     <section class="card card-pad fe-form"><p class="fe-log">${icon('info',{size:16})}<span>${t('feUpdateLine')}</span></p>
       ${f('area',t('feArea'),'dir="auto"')}
@@ -9392,18 +9362,18 @@ function parentExams(){
 }
 
 /* ---- child performance page — NOT a sidebar tab. Entry is ONLY عرض الأداء in أبنائي (sets DB.ui.childId).
-   Back button + breadcrumb return to أبنائي (same pattern as other detail pages). The in-page switcher
+   The back button returns to أبنائي (same pattern as other detail pages). The in-page switcher
    is a convenience, not the entry point. ---- */
 /* 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q18): this page's «رجوع» (both, the page's and its empty state's) goes through navBack('children') — back through history when the entry just below is «أبنائي», else «أبنائي» opens as before (§nav). Was: setView('children'). Backend: none — per-device view. */
 function parentPerformance(){
   const kids=Q.myChildren(DB.currentUser.id);
-  if(!kids.length) return `${pgBack({label:APP.pgName('children'),go:`navBack('children')`,cls:'cvx-back'})}<div class="page-head"><div><h1>${icon('chart',{size:24})} ${t('pPerformance')}</h1></div></div>${emptyState(t('pNoChildren'),icon('users',{size:24}))}`;
+  if(!kids.length) return `${pgBack({v:'children',label:APP.pgName('children'),go:`navBack('children')`,cls:'cvx-back'})}<div class="page-head"><div><h1>${icon('chart',{size:24})} ${t('pPerformance')}</h1></div></div>${emptyState(t('pNoChildren'),icon('users',{size:24}))}`;
   let cid=DB.ui.childId; if(!kids.find(c=>c.id===cid)) cid=kids[0].id;
   const c=Q.child(cid);
   const perf=Q.childPerformance(cid);
   const picker=kids.length>1?`<div class="seg" role="group">${kids.map(k=>`<button class="${k.id===cid?'on':''}" onclick="DB.ui.childId='${k.id}';render()">${esc(childName(k))}</button>`).join('')}</div>`:'';
   return `
-    ${pgBack({label:APP.pgName('children'),go:`navBack('children')`,cls:'cvx-back'})}${breadcrumb([{label:t('pChildren'),view:'children'},{label:perf.studentName}])}
+    ${pgBack({v:'children',label:APP.pgName('children'),go:`navBack('children')`,cls:'cvx-back'})}
     <div class="page-head"><div><h1>${icon('chart',{size:24})} ${esc(perf.studentName)}</h1><p class="muted">${esc(perf.classSection)}</p></div>${picker}</div>
     ${perfBlock(c)}`;
 }
@@ -9419,7 +9389,7 @@ function parentSubjectDetail(){
   let cid=DB.ui.childId; if(!kids.find(c=>c.id===cid)) cid=kids.length?kids[0].id:null;
   const c=cid?Q.child(cid):null;
   const d=c?Q.subjectDetail(cid,DB.ui.subjectKey):null;
-  if(!d) return `${pgBack({label:APP.pgName('performance'),go:`navBack('performance')`,cls:'cvx-back'})}${emptyState(t('psNoAssessments'),icon('chart',{size:24}))}`;
+  if(!d) return `${pgBack({v:'performance',label:APP.pgName('performance'),go:`navBack('performance')`,cls:'cvx-back'})}${emptyState(t('psNoAssessments'),icon('chart',{size:24}))}`;
   const sub=Q.sub(d.subjectKey);
   /* §grades: the ↑/↓ chip and the «مقارنةً بالفترة السابقة» line are GONE — both were
      score − prevScore against a seeded `prev` with no previous period behind it.
@@ -9488,7 +9458,7 @@ function parentSubjectDetail(){
       <div class="tiny muted" style="margin-top:.3rem">${t('wgCurrentNote')}</div>
     </div></div>`;
   return `
-    ${pgBack({label:APP.pgName('performance'),go:`navBack('performance')`,cls:'cvx-back'})}${breadcrumb([{label:t('pChildren'),view:'children'},{label:childName(c),view:'performance'},{label:d.name}])}
+    ${pgBack({v:'performance',label:APP.pgName('performance'),go:`navBack('performance')`,cls:'cvx-back'})}
     <div class="page-head"><div><h1 class="subj-ink" style="--c:${sub.color};color:${sub.color}">${esc(d.name)}</h1><p class="muted">${esc(childName(c))}${midDot()}${esc(className(c))}</p></div>${msgBtn}</div>
     ${wgCard}${assess}${comment}${areas}`;
 }
@@ -9613,8 +9583,7 @@ function hubAllAnnouncements(){ DB.ui.notifFilter='ann'; setView('notifs'); }
    Incoming bubbles = .them (read state already consumed on open); the guardian's own messages from the block are
    delivered (.me — session D part D2); this session's OWN sends = .me.pending (NEUTRAL dashed bubble + "قيد الإرسال ·
    غير مُسلَّمة") — never the delivered brand bubble.
-   Header has a REAL, always-visible back button (the canonical chevron + رجوع) — the breadcrumb stays
-   as secondary context but is no longer the only back affordance (fixes the desktop breadcrumb-only defect). */
+   Header has a REAL, always-visible back button (the canonical chevron + رجوع). */
 /* laptop-only conversation rail for the thread view. Reads the SAME Q.parentConversations
    the hub reads (teacher conversations only, matching the hub exactly) — no new store, no
    new Q.*, no new A.*. */
@@ -9671,7 +9640,7 @@ function parentThread(){
   // 2026-11-23 PA (DECISIONS-PA §1 stage 2 (c); Q29): the box (#cv-input) is named by msgBox («اكتب رسالة» / "Type a message"), as the student's
   // #msgInput (ST stage 2); the placeholder stays typeMessage. Was: named by its placeholder only.
   const back=(DB.ui.threadReturn&&DB.ui.threadReturn.view)||'communication';
-  return `${pgBack({label:APP.pgName(back),go:'pThreadBack()'})}${breadcrumb([{label:t('messages'),view:'communication'},{label:t('pThread')}])}
+  return `${pgBack({v:back,label:APP.pgName(back),go:'pThreadBack()'})}
     <div class="msg-layout cv-thread chatx chatx-open">
       ${cvRail(cv.key)}
       <div style="display:flex;flex-direction:column;min-height:0">
@@ -9825,11 +9794,11 @@ function parentCouncil(){
     ${upSec}${pastSec}`;
 }
 /* council item detail — full practical info for attending (date+countdown, TIME, LOCATION, description,
-   agenda) + the honest سجّل اهتمامك action. Canonical back: breadcrumb + the cvx-back button (backBtn() was removed in F2). */
+   agenda) + the honest سجّل اهتمامك action. The way back: pgBack. */
 /* 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q18): this page's «رجوع» (both, the page's and its empty state's) goes through navBack('council') — back through history when the entry just below is the council list, else the council list opens as before (§nav). Was: setView('council'). Backend: none — per-device view. */
 function parentCouncilDetail(){
   const it=Q.parentCouncilItem(DB.ui.councilId);
-  if(!it) return `${pgBack({label:APP.pgName('council'),go:`navBack('council')`,cls:'cvx-back'})}${emptyState(t('pNoCouncil'),icon('building',{size:24}))}`;
+  if(!it) return `${pgBack({v:'council',label:APP.pgName('council'),go:`navBack('council')`,cls:'cvx-back'})}${emptyState(t('pNoCouncil'),icon('building',{size:24}))}`;
   const kind=bi(it.kind), said=bi(it.title).toLowerCase().includes(kind.toLowerCase()); // 2026-12-26 CLEAR (CL-D47): the kind once, under the title, and not where the title says it («اجتماع مجلس أولياء الأمور»). Was: in the title, under it and in a pill
   // 2026-12-14 PO2 (DECISIONS-PO2 §5; owner Q298 (a); Appendix S P-6): «،» after the date in Arabic («الأحد، ٢١ يونيو ٢٠٢٦، بعد ٧ أيام»).
   // Was: ' · '
@@ -9847,7 +9816,7 @@ function parentCouncilDetail(){
     ${pcNote(it.id)}`;
   const about=`<div class="card card-pad pcl-about"><p class="small">${esc(bi(it.body))}</p>${ask}</div>`; // 2026-12-24 PO5 (B-16; Q289 (a)): no button on a past meeting; the note under the button pressed. Was: on every item, and the note at the head of the page
   return `
-    ${pgBack({label:APP.pgName('council'),go:`navBack('council')`,cls:'cvx-back'})}${breadcrumb([{label:t('pCouncilShort'),view:'council'},{label:bi(it.title)}])}
+    ${pgBack({v:'council',label:APP.pgName('council'),go:`navBack('council')`,cls:'cvx-back'})}
     <div class="page-head"><div><h1>${icon('building',{size:24})} ${esc(bi(it.title))}</h1>${said?'':`<p class="muted">${esc(kind)}</p>`}</div>${sampleBand()}</div>
     ${infoGrid}<div class="rw-w" style="margin-top:1.2rem">${about}${agenda}</div>`;
 }
@@ -9914,7 +9883,7 @@ function pactOpen(id){ DB.ui.actId=id; setView('activity'); }
 /* 2026-11-23 PA (DECISIONS-PA §1 stage 4; Q18): this page's «رجوع» (both, the page's and its empty state's) goes through navBack('activities') — back through history when the entry just below is the activities list, else the activities list opens as before (§nav). Was: setView('activities'). Backend: none — per-device view. */
 function parentActivity(){
   const a=Q.parentActivity(DB.ui.actId);
-  if(!a) return `${pgBack({label:APP.pgName('activities'),go:`navBack('activities')`,cls:'cvx-back'})}${emptyState(t('pNoActs'),icon('party',{size:24}))}`;
+  if(!a) return `${pgBack({v:'activities',label:APP.pgName('activities'),go:`navBack('activities')`,cls:'cvx-back'})}${emptyState(t('pNoActs'),icon('party',{size:24}))}`;
   const kids=Q.activityChildren(a.id), evs=Q.parentActivityEvents(a.id);
   // a) WHICH CHILD — prominent chip(s) at the top, in that child's color (same chip as الرسائل thread)
   const kidChips=kids.length?`<div class="pact-detail-kids">${kids.map(c=>`<span class="cvx-childchip" style="--cc:${childColor(c)}">${childAvatar(c,24)} ${esc(childName(c))}</span>`).join('')}</div>`:'';
@@ -9936,7 +9905,7 @@ function parentActivity(){
   const events=`<div class="card" style="margin-top:1.2rem"><div class="card-h"><h3>${icon('calendar',{size:18})} ${t('actUpcomingEvents')}</h3></div>
     ${evs.length?`<div>${evs.map(evRow).join('')}</div>`:`<div class="card-pad">${emptyState(t('actNoEvents'),icon('calendar',{size:24}))}</div>`}<div class="card-pad" style="padding-top:.4rem">${sampleBand()}</div></div>`;
   return `
-    ${pgBack({label:APP.pgName('activities'),go:`navBack('activities')`,cls:'cvx-back'})}${breadcrumb([{label:t('pActivities'),view:'activities'},{label:bi(a.name)}])}
+    ${pgBack({v:'activities',label:APP.pgName('activities'),go:`navBack('activities')`,cls:'cvx-back'})}
     <div class="page-head"><div><h1>${icon('party',{size:24})} ${esc(bi(a.name))}</h1></div><div class="pact-marks">${sampleBand(t('pReadOnly'))}${sampleBand()}</div></div>
     ${kidChips}${infoGrid}${events}`;
 }
@@ -10361,7 +10330,7 @@ function parentSettings(){
     ${prefs}${logoutCard}${roadmap}</div>`;
 }
 
-/* ---- router (banner is prepended to every screen) ---- */
+/* ---- router (the demo's band stands on the first page alone, below) ---- */
 function parentPortal(){
   if(DB.view!=='council'&&DB.view!=='councilItem') DB.ui.commNote=false; // 2026-12-25 PO5 (the fresh review of stage B): the note belongs to the council's meetings. Was: it stood on the notifications page and a subject's too
   /* §r2: the child filter is scoped to a visit to الإشعارات. Leaving the page clears it, so reaching
@@ -10397,7 +10366,7 @@ function parentPortal(){
        أبنائي as before. Was: case 'children': default: body=parentChildren(); break; */
     case 'children': default: body=/^fe[A-Z][A-Za-z0-9]*$/.test(DB.view)?feRefused(DB.view,t('feRefusedPage')):parentChildren(); break; // أبنائي is home (also catches login's 'dashboard')
   }
-  return parentBanner()+body;
+  return (DB.view===APP.pgFirst()?parentBanner():'')+body; // 2026-12-27 (the owner, B): the demo's band on the page he lands on after signing in, alone. Was: above every page
 }
 
 /* ===== GUARDIAN APP CONFIG ===== */
@@ -10433,8 +10402,8 @@ const APP={
      The messages item is «الرسائل» / Messages everywhere (the `messages` key, as in student.html); its view id
      stays 'communication' — the tools address it by that id. */
   bottomTabs:[['children','users','pChildren'],['calendar','calendar','calendar'],['notifs','bell','notifications'],['communication','message','messages'],['activities','party','pActivities']],
-  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the first page, a page's name in the way back, how it is reached */
-  pgFirst:()=>DB.view==='dashboard'?'dashboard':'children', pgAbove:()=>parentBanner(), pgName:v=>v==='feChildFile'?t('feFile',feG(feChildOf())):t(APP.navLabel[v]||v), pgGo:v=>`navBack('${v}')`,
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the menu's pages (2026-12-27; «أبنائي» has two names in the code), the first page, a page's name in the way back, how it is reached */
+  pgMenu:()=>['dashboard'].concat(APP.nav.map(n=>n[0])), pgFirst:()=>DB.view==='dashboard'?'dashboard':'children', pgName:v=>v==='feChildFile'?t('feFile',feG(feChildOf())):v==='councilItem'&&Q.parentCouncilItem(DB.ui.councilId)?bi(Q.parentCouncilItem(DB.ui.councilId).title):t(APP.navLabel[v]||v), pgGo:v=>`navBack('${v}')`,
   portal:()=>parentPortal(), portalName:()=>t('pPortal'),
   sub:(u)=>(DB.lang==='ar'?'وليّ أمر':'Guardian'),
   demo:{id:'p1',email:'badr@'+mailDomain(),get label(){ return t('pParent'); },ic:icon('users',{size:16})},

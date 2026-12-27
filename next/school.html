@@ -142,8 +142,8 @@ a{color:var(--brand);text-decoration:none}
 @media(max-width:560px){.rw-e>.btn-ghost{max-width:7.2rem}.rw{padding:.85rem .95rem;gap:.55rem .75rem}.rw-leaf,.rw-ic{align-self:flex-start}.rw:has(>.rw-e>.btn-primary)>.rw-m{flex-basis:max(8rem,100% - 3.85rem)}.rw:has(>.rw-e>.btn-primary)>.rw-e{margin-inline-start:clamp(0rem,(100% - 12rem)*999,3.85rem);flex:0 1 auto}}
 @media(max-width:860px),(pointer:coarse){.rw-e .btn,.pg-back{min-height:44px}}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-/* the way back: one button, one place, above the title of every page but the portal's first (D) */
-.pg-back{scroll-margin-top:5rem;display:flex;width:fit-content;max-width:100%;white-space:normal;text-align:start;align-items:center;gap:.35rem;margin-block-end:.8rem}.pg-back+nav{margin-block:-.2rem .7rem}
+/* the way back: one button, one place, above the title of a page that has one (pgMenus) */
+.pg-back{scroll-margin-top:5rem;display:flex;width:fit-content;max-width:100%;white-space:normal;text-align:start;align-items:center;gap:.35rem;margin-block-end:.8rem}
 @media print{.pg-back{display:none}}
 @media(max-width:760px){.shell:has(.chatx-open) .pg-back{display:none}} /* an open conversation fills a phone: its own way back stands in its head */
 /* words at double size (a phone whose browser enlarges the page, or a browser that enlarges the words alone): when the page, or a dialog, is too narrow for its words, a line wraps, a layout in columns stands in one, a table scrolls inside its
@@ -1326,7 +1326,7 @@ table.tt .time{text-align:center;font-weight:800}
    «التسجيل والتعديل مقصوران …» line (.mn-bar), the two review sections' notes (.mrv-sec-h), and the report card's side list of students (.rep-side,
    no fill of its own; chosen or under the pointer it is on a tint, so it covers those states too — it replaces SC1-D4's
    .rep-side:is(:hover,.on) .muted). The rules drawn only on --bg change in place (.page-head p, .auth-card .lead, .demo-tray .dt-h,
-   .dash-sub, .cls-sub, .dir-tab, .acx-info, .cov-day, .cur-foot-lbl, .crumb). The --bg token is unchanged. Was: none (--muted). */
+   .dash-sub, .cls-sub, .dir-tab, .acx-info, .cov-day, .cur-foot-lbl). The --bg token is unchanged. Was: none (--muted). */
 .dir-cov.muted,.st-count.muted,.lv-foot.muted,.wl-foot.muted,.mn-bar .muted,.mrv-sec-h .muted,.rep-side .muted{color:var(--ink-2)}
 /* 2026-11-28 SC1 (DECISIONS-SC1 §13 SC1-D4; Q151 (a); WCAG 1.4.3) — text dimmed with opacity. Exempt and kept: .tt-opt.off (a teacher who
    cannot be picked, a subject awaiting a teacher: a div with no handler, cursor not-allowed — an inactive choice). Fixed, as content:
@@ -2669,7 +2669,7 @@ const T = {
      that person's gender (arF). Then the school's own: approving, a disagreement, a nomination, the view-only lines, the tasks, the grade in a
      leader's own staff file, the audit log's two labels (FE-D25: nobody named and no step). {n} is a name, {g} a grade's word, {s} a subject
      or the next step, {d} a day. The factors, their groups and the four grade words are the data's (evalForms). Was: none */
-  feEvalNav:{ar:'تقييم الكفاءة',en:'Competence evaluation'},
+  feEvalNav:{ar:'تقييم الكفاءة',en:'Competence evaluation'}, bkDoc:{ar:'الوثيقة',en:'Document'}, bkEval:{ar:'التقييم',en:'Evaluation'}, // 2026-12-27 (DECISIONS-CLEAR CL-D58): the last two name one document and one evaluation in the way back
   feEvalOf:{ar:'تقييم الكفاءة: {n}',en:'Competence evaluation: {n}'},
   feEvalEnter:{ar:'إدخال التقييم',en:'Enter the evaluation'},
   feEvalView:{ar:'عرض التقييم',en:'View the evaluation'},
@@ -8725,7 +8725,7 @@ function brandMark(){ return '<svg viewBox="0 0 480 480" aria-hidden="true" focu
      rowFact(k, html)  one fact with its icon: time (the one in bold ink), place, who, sub, cls, day, school; any other k is an icon's own name
      rowMark(word, v)  a mark in large figures, with its word
      rowItem(o)        {day or ic, t (the first line), facts: [html], n (a small last line), end (a button or a mark), isNew (the unread word: a dot and the word for a reader), id, fk, cls, at (more attributes), tag, h (a heading's tag)}
-     pgBack(to, fk)    the way back above a page's title: to = {label, go, cls (the class a page's own one had)}: «العودة إلى ‹label›»
+     pgBack(to, fk)    the way back above a page's title: to = {v (the page it leads to; none for a page's own list), label, go, cls (the class a page's own one had)}: «العودة إلى ‹label›»; nothing where pgMenus says so
    Backend: none (presentational). */
 const ROW_W={today:['اليوم','Today'],tomorrow:['غداً','Tomorrow'],yesterday:['أمس','Yesterday'],after:['بعد {n}','in {n}'],before:['قبل {n}','{n} ago'],back:['العودة إلى','Back to'],came:['وصلت','Received'],sent:['أُرسلت','Sent'],wrote:['كُتبت','Written']};
 const ROW_I={time:'clock',place:'mapPin',who:'user',sub:'book',cls:'building',school:'building',day:'calendar'};
@@ -8742,15 +8742,17 @@ function rowMark(word,v){ return `<span class="rw-mk"><small>${word}</small> <b 
 function rowItem(o){ const g=o.tag||'div', h=o.h||'b', L=(o.facts||[]).filter(Boolean);
   return `<${g} class="rw${o.cls?' '+o.cls:''}"${o.id?` id="${o.id}"`:''}${o.fk?` data-fk="${o.fk}"`:''}${o.at||''}>${o.day?rowLeaf(o.day):`<span class="rw-ic" aria-hidden="true">${icon(o.ic,{size:20})}</span>`}
     <div class="rw-m"><${h} class="rw-t">${o.isNew?`<span class="rw-dot"></span><span class="vh">${o.isNew} </span>`:''}${o.t}</${h}>${L.length?`<div class="rw-f">${L.join(' ')}</div>`:''}${o.n?`<p class="rw-n">${o.n}</p>`:''}</div>${o.end?`<div class="rw-e">${o.end}</div>`:''}</${g}>`; }
-function pgBack(to,fk){ return `<button type="button" class="btn btn-ghost btn-sm${to.cls?' '+to.cls:''} pg-back no-print" data-fk="${fk||'pg:back'}" onclick="${to.go}">${backInline()} <span>${rowW('back')} ${esc(to.label)}</span></button>`; }
-/* the way back of every page but the account's first (DECISIONS-CLEAR §5). The page he came from is DB.ui.pgFrom, one of the page's items (NAV_UI), so the browser's back and forward bring each page back with its own; null: from the menu or by a way
-   back, so the first page (or the page above a detail, APP.pgUp). pgLeave: setView's, before the page changes; PG_HOW says how ('menu', 'back', or '' for a press inside a page). pgBackPut: the drawn page with the button first, above its title;
-   a page that draws its own (pgBack in it) keeps it, so never two. */
+/* 2026-12-27 (the owner's words of 27 December, A; DECISIONS-CLEAR §5): who came from the menu goes home from the menu. pgMenus: a page of the signed-in account's menu (APP.pgMenu, the entries its menu draws) that would lead to another page of that
+   menu, however he came, holds no way back; pgBack draws nothing there. Every other page keeps it: a page outside the menu, a page of the menu that leads to one, and a page's own list (no v). The browser's back is as it was. Was: a button on every page but the first */
+function pgMenus(v){ const m=APP.pgMenu(); return v!==DB.view&&m.includes(v)&&m.includes(DB.view); }
+function pgBack(to,fk){ return to.v&&pgMenus(to.v)?'':`<button type="button" class="btn btn-ghost btn-sm${to.cls?' '+to.cls:''} pg-back no-print" data-fk="${fk||'pg:back'}" onclick="${to.go}">${backInline()} <span>${rowW('back')} ${esc(to.label)}</span></button>`; }
+/* the page he came from is DB.ui.pgFrom, one of the page's items (NAV_UI), so the browser's back and forward bring each page back with its own; null: from the menu or by a way back, so the first page (or the page above a detail, APP.pgUp).
+   pgLeave: setView's, before the page changes; PG_HOW says how ('menu', 'back', or '' for a press inside a page). pgBackPut: the drawn page with the button first, above its title, where pgBack draws one; a page that draws its own (pgBack in it)
+   keeps it, so never two. */
 let PG_HOW='';
 function pgLeave(v){ if(PG_HOW==='menu') DB.ui.pgFrom=null; else if(v!==DB.view) DB.ui.pgFrom=PG_HOW?null:DB.view; PG_HOW=''; }
 function pgOrigin(){ const f=DB.ui.pgFrom, v=DB.view; return f&&f!==v?f:(APP.pgUp&&APP.pgUp[v])||APP.pgFirst(); }
-function pgBackPut(body){ if(DB.view===APP.pgFirst()||body.includes(' pg-back')) return body;
-  const f=pgOrigin(), k=APP.pgAbove?APP.pgAbove():'', i=k&&body.startsWith(k)?k.length:0; return body.slice(0,i)+pgBack({label:APP.pgName(f),go:APP.pgGo(f)})+body.slice(i); }
+function pgBackPut(body){ if(DB.view===APP.pgFirst()||body.includes(' pg-back')) return body; const f=pgOrigin(); return pgBack({v:f,label:APP.pgName(f),go:APP.pgGo(f)})+body; }
 /* ===== §row functions end ===== */
 /* ===== §timetable cells, the function (CLEAR B): one block of a week's table =====
    o: {t (the first line, HTML), s (the line under it), c (the subject's colour, from the data: a lesson), ic (an icon's name: a duty, a club, an event), w (a word on it: «الآن», «التالية», «بديل»), on (that word is «الآن»), q (quiet: he is
@@ -9124,8 +9126,8 @@ const APP={
   ],
   navLabel:{dashboard:'dashboard',users:'users',staff:'staffAffairs',leave:'leaveAdmin',duty:'dutyRoster',minutes:'minutesTitle',workload:'workload',accounts:'accounts',classes:'classes',schedules:'schedules',coverage:'coverage',curriculum:'curriculum',reports:'reports',analytics:'analytics',notifications:'notifications',announcements:'announcements',msgreview:'msgReviewTitle',settings:'settings',feTasks:'feTasks',feFiles:'feFiles',feDocs:'feDocsNav',feFile:'feFileWord',feDocView:'feDocsNav',feEvals:'feEvalNav',feEval:'feEvalNav',feNoms:'feNomsNav'}, // 2026-12-24 FE stage 3: + feEvals, feEval and feNoms, so the tab names the page here too, never the person an evaluation is about. 2026-12-24 (the school's recheck, 1): + feFile and feDocView, so the browser's tab and its list of earlier pages name the page, never the student; every account of the school signs in on the same tab. Was: the page's h1, the student's name or a paper's title. 2026-12-20 FE stage 1: + feTasks, feFiles. 2026-12-23 FE stage 2: + feDocs, by its own key (the key feDocs names the documents of a student's file)
   activeMap:{feFiles:['feFile'],feDocs:['feDocView'],feEvals:['feEval']}, // 2026-12-24 FE stage 3: one evaluation lights «تقييم الكفاءة». 2026-12-20 FE stage 1 (Appendix C §2.2): a student's file lights «ملفات الطلبة». Was: {}. 2026-12-23 FE stage 2: a document lights «الوثائق والشهادات»
-  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the first page, a page's name in the way back, how it is reached */
-  pgFirst:()=>feLanding(), pgName:v=>t(APP.navLabel[v]||v), pgGo:v=>`feBack('${v}',{})`,
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the menu's pages (2026-12-27), the first page, a page's name in the way back, how it is reached */
+  pgMenu:()=>feNavGroups(APP.navGroups).flatMap(g=>g.items), pgFirst:()=>feLanding(), pgName:v=>t({feDocView:'bkDoc',feEval:'bkEval'}[v]||APP.navLabel[v]||v), pgGo:v=>`feBack('${v}',{})`,
   portal:()=>adminPortal(), portalName:()=>t('adminPortal'),
   sub:(u)=>(u.titleK?t(u.titleK,genderOf(u.id)):u.title), // 2026-12-20 FE stage 1 (DECISIONS-FE §4.1, Q405 (a)): the role word under the name follows the person's gender («مديرة المدرسة»); ad1's admTitle has no arF, so it reads as before. Was: t(u.titleK)
   demo:{id:'ad1',email:'admin@'+mailDomain(),get label(){ return t('admin'); },ic:icon('shield',{size:15})}, // 2026-11-28 SC1 (DECISIONS-SC1 §1 stage 4 (a); A-5, A-7, B-9, Q147 (a)): the demo chip's mark, the teacher's form (its icon at 15). Was: ic:'🛡️'
@@ -12903,7 +12905,7 @@ function feDemoChips(){ const demo=APP.demo, mark=`<span class="av" style="${avS
    its own, so its h1 is the line itself, as the district's refusal form. Was: every name but feTasks and feFiles took «ملف الطالب» */
 function feRefused(view){ const title=view==='feTasks'?t('feTasks'):view==='feFiles'?t('feFiles'):view==='feFile'?t('feFileWord'):view==='feDocs'||view==='feDocView'?t('feDocsNav'):view==='feEvals'||view==='feEval'?t('feEvalNav'):view==='feNoms'?t('feNomsNav'):t('feNoPage'), to=feLanding(); // 2026-12-24 FE stage 3: + the evaluations' two views and the nominations, by the page's name. // 2026-12-23 FE stage 2: + the two document views, by the page's name
   return `<div data-fe-refused="${view}">
-    ${pgBack({label:APP.pgName(to),go:APP.pgGo(to)},'fe:refused:back')}
+    ${pgBack({v:to,label:APP.pgName(to),go:APP.pgGo(to)},'fe:refused:back')}
     <div class="page-head"><div><h1>${esc(title)}</h1></div></div>
     <div class="card card-pad"><p>${t('feNoPage')}</p></div></div>`; }
 /* «مهامي» (S1-3): the role's stage-1 tasks as links, each with what waits for the account. 2026-12-23 FE stage 2 (S2-7): the documents' tasks
@@ -12967,7 +12969,7 @@ function feFilesView(){
 /* one student's file (S1-5): the back, the head, the logging line, the four parts, all open (C-3) */
 function feFileView(){
   if(!feCan('feFile')) return feRefused('feFile');
-  const sid=DB.ui.feSel, back=pgBack({label:t('feFiles'),go:'feBackFiles()'},'fe:back');
+  const sid=DB.ui.feSel, back=pgBack({v:'feFiles',label:t('feFiles'),go:'feBackFiles()'},'fe:back');
   if(!sid||!feCan('feFile',sid)) return feRefused('feFile'); // no student, or one outside the school or unknown (Appendix B, B-7): the refusal form, as the parent's. Was: an empty file page
   const st=Q.stu(sid), gs=genderOf(sid), cls=Q.cls(st.classId), P=Q.feFilePart(sid,'personal'), A=Q.feFilePart(sid,'academic'), H=Q.feFilePart(sid,'health'), C=Q.feFilePart(sid,'contacts');
   const kv=(k,v)=>`<div><span class="fe-k">${k}</span><span class="fe-v">${v}</span></div>`, en=DB.lang!=='ar', p=P.personal||{};
@@ -13066,7 +13068,7 @@ function feDocumentView(){
   if(!feCan('feDocView')) return feRefused('feDocView');
   const id=DB.ui.feDocSel, r=id&&feCan('feDocView',id)?Q.feDocument(id):null; if(!r||!r.ok) return feRefused('feDocView');
   const d=r.doc, st=Q.stu(d.studentId), sec=d.sectionId?feSecName(d.sectionId):clsLabel((Q.cls(st.classId)||{}).name||''), g=genderOf(st.id), step=d.state==='prepared', may=step&&feCan('feIssueDoc',id);
-  return `<div data-fe-page="feDocView">${pgBack({label:DB.ui.feDocFrom==='feFile'?t('feFileWord',g):t('feDocsNav'),go:'feBackDoc()'},'fe:back')}
+  return `<div data-fe-page="feDocView">${pgBack({v:DB.ui.feDocFrom==='feFile'?'feFile':'feDocs',label:DB.ui.feDocFrom==='feFile'?t('feFileWord',g):t('feDocsNav'),go:'feBackDoc()'},'fe:back')}
     <div class="page-head no-print"><div><h1>${esc(feDocTitle(d.kind))}</h1><p>${nameBdi(personName(st))}${sec?` · ${esc(sec)}`:''}</p></div><span class="dash-demo">${t('demoData')}</span></div>
     <div class="fe-tools no-print">${may?`<button class="btn btn-primary" data-fk="fe:docstep:${id}" aria-label="${esc(actName('feIssue',feDocTitle(d.kind)+feSep()+personName(st)))}" onclick="modalConfirm('docIssue','${id}')">${t('feIssue')}</button>`:''}<button class="btn ${may?'btn-ghost':'btn-primary'}" data-fk="fe:print" onclick="feOnePress();docPrint()">${icon('printer',{size:16})} ${t('fePrint')}</button><span class="dir-tag">${t(FE_DOC_ST[d.state])}</span></div>
     ${step&&!may?`<p class="fe-line fe-lead no-print">${t('feDeputyLine')}</p>`:''}
@@ -13225,7 +13227,7 @@ function feEvalView(){
   const nm=esc(nameIso(personName(feStaffOf(e.personId)))), btn=(cls,k,go)=>`<button class="btn ${cls}" data-fk="fe:ev:${k}" aria-label="${esc(t(k))}: ${nm}" onclick="${go}">${t(k)}</button>`;
   const tools=due?btn('btn-primary','feEvalApprove',`modalConfirm('evalApprove','${id}')`)+btn('btn-ghost','feEvalDispute',`feDisagreeOpen('${id}')`):!form&&e.step==='enter'&&mine('feEnterEval')?btn('btn-primary','feEvalEnter',`feOpenEntry('${id}',DB.ui.feEvalFrom)`):'';
   const see=feCan('feApproveEval')?'':e.step==='approve'&&e.approver==='principal'?'feEvalSeeApprove':e.step==='enter'&&e.enterer==='principal'?'feEvalSeeEnter':'';
-  return `<div data-fe-page="feEval">${pgBack({label:t(DB.ui.feEvalFrom==='feTasks'?'feTasks':'feEvalNav'),go:'feEvalBack()'},'fe:back')}
+  return `<div data-fe-page="feEval">${pgBack({v:DB.ui.feEvalFrom==='feTasks'?'feTasks':'feEvals',label:t(DB.ui.feEvalFrom==='feTasks'?'feTasks':'feEvalNav'),go:'feEvalBack()'},'fe:back')}
     <div class="page-head"><div><h1>${t('feEvalOf').replace('{n}',()=>feEvName(e.personId))}</h1><p>${esc(feEvPost(e))}${feSep()}${feEvYear()}</p></div><span class="dash-demo">${t('demoData')}</span></div>
     ${tools?`<div class="fe-tools">${tools}</div>`:''}${see?`<p class="fe-line fe-lead">${t(see)}</p>`:''}
     ${body}</div>`; }

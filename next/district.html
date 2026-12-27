@@ -145,8 +145,8 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 @media(max-width:560px){.rw-e>.btn-ghost{max-width:7.2rem}.rw{padding:.85rem .95rem;gap:.55rem .75rem}.rw-leaf,.rw-ic{align-self:flex-start}.rw:has(>.rw-e>.btn-primary)>.rw-m{flex-basis:max(8rem,100% - 3.85rem)}.rw:has(>.rw-e>.btn-primary)>.rw-e{margin-inline-start:clamp(0rem,(100% - 12rem)*999,3.85rem);flex:0 1 auto}}
 @media(max-width:860px),(pointer:coarse){.rw-e .btn,.pg-back{min-height:44px}}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-/* the way back: one button, one place, above the title of every page but the portal's first (D) */
-.pg-back{scroll-margin-top:5rem;display:flex;width:fit-content;max-width:100%;white-space:normal;text-align:start;align-items:center;gap:.35rem;margin-block-end:.8rem}.pg-back+nav{margin-block:-.2rem .7rem}
+/* the way back: one button, one place, above the title of a page that has one (pgMenus) */
+.pg-back{scroll-margin-top:5rem;display:flex;width:fit-content;max-width:100%;white-space:normal;text-align:start;align-items:center;gap:.35rem;margin-block-end:.8rem}
 @media print{.pg-back{display:none}}
 @media(max-width:760px){.shell:has(.chatx-open) .pg-back{display:none}} /* an open conversation fills a phone: its own way back stands in its head */
 /* words at double size (a phone whose browser enlarges the page, or a browser that enlarges the words alone): when the page, or a dialog, is too narrow for its words, a line wraps, a layout in columns stands in one, a table scrolls inside its
@@ -1133,8 +1133,8 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
   .seg button:focus-visible,button.fcal-cell:focus-visible{z-index:1}
 }
 /* ===== phone: an open conversation is the whole screen =====
-   The conversation header is the ONLY header — the app bar, the page heading and the
-   breadcrumb step aside, and the tab bar comes back the moment you go back to the list.
+   The conversation header is the ONLY header — the app bar and the page heading
+   step aside, and the tab bar comes back the moment you go back to the list.
    Placed at the END of the sheet on purpose: .shell.has-btab .content{padding-bottom:5rem}
    lives in a later media block, and equal-specificity rules resolve by SOURCE ORDER. */
 @media(max-width:760px){
@@ -1143,9 +1143,6 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
   .shell:has(.chatx-open) .page-head{display:none}
   .shell.has-btab:has(.chatx-open) .btab{display:none}
   .shell:has(.chatx-open) .content>.cv-notice{margin:0;border-radius:0;border-inline-width:0}
-  /* at full bleed a banner's rounded corners hang off the screen edge, so the top
-     advisory becomes a band too. !important because parent's banner is inline-styled. */
-  .shell:has(.chatx-open) .content>:first-child{border-radius:0!important;border-inline-width:0!important;margin-inline:0!important}
   .chatx-open{border:0;border-radius:0}
 }
 @media print{.sidebar,.topbar,.btab,.no-print{display:none!important}.content{padding:0;max-width:none}.card{box-shadow:none}}
@@ -5340,7 +5337,7 @@ function brandMark(){ return '<svg viewBox="0 0 480 480" aria-hidden="true" focu
      rowFact(k, html)  one fact with its icon: time (the one in bold ink), place, who, sub, cls, day, school; any other k is an icon's own name
      rowMark(word, v)  a mark in large figures, with its word
      rowItem(o)        {day or ic, t (the first line), facts: [html], n (a small last line), end (a button or a mark), isNew (the unread word: a dot and the word for a reader), id, fk, cls, at (more attributes), tag, h (a heading's tag)}
-     pgBack(to, fk)    the way back above a page's title: to = {label, go, cls (the class a page's own one had)}: «العودة إلى ‹label›»
+     pgBack(to, fk)    the way back above a page's title: to = {v (the page it leads to; none for a page's own list), label, go, cls (the class a page's own one had)}: «العودة إلى ‹label›»; nothing where pgMenus says so
    Backend: none (presentational). */
 const ROW_W={today:['اليوم','Today'],tomorrow:['غداً','Tomorrow'],yesterday:['أمس','Yesterday'],after:['بعد {n}','in {n}'],before:['قبل {n}','{n} ago'],back:['العودة إلى','Back to'],came:['وصلت','Received'],sent:['أُرسلت','Sent'],wrote:['كُتبت','Written']};
 const ROW_I={time:'clock',place:'mapPin',who:'user',sub:'book',cls:'building',school:'building',day:'calendar'};
@@ -5357,15 +5354,17 @@ function rowMark(word,v){ return `<span class="rw-mk"><small>${word}</small> <b 
 function rowItem(o){ const g=o.tag||'div', h=o.h||'b', L=(o.facts||[]).filter(Boolean);
   return `<${g} class="rw${o.cls?' '+o.cls:''}"${o.id?` id="${o.id}"`:''}${o.fk?` data-fk="${o.fk}"`:''}${o.at||''}>${o.day?rowLeaf(o.day):`<span class="rw-ic" aria-hidden="true">${icon(o.ic,{size:20})}</span>`}
     <div class="rw-m"><${h} class="rw-t">${o.isNew?`<span class="rw-dot"></span><span class="vh">${o.isNew} </span>`:''}${o.t}</${h}>${L.length?`<div class="rw-f">${L.join(' ')}</div>`:''}${o.n?`<p class="rw-n">${o.n}</p>`:''}</div>${o.end?`<div class="rw-e">${o.end}</div>`:''}</${g}>`; }
-function pgBack(to,fk){ return `<button type="button" class="btn btn-ghost btn-sm${to.cls?' '+to.cls:''} pg-back no-print" data-fk="${fk||'pg:back'}" onclick="${to.go}">${backInline()} <span>${rowW('back')} ${esc(to.label)}</span></button>`; }
-/* the way back of every page but the account's first (DECISIONS-CLEAR §5). The page he came from is DB.ui.pgFrom, one of the page's items (NAV_UI), so the browser's back and forward bring each page back with its own; null: from the menu or by a way
-   back, so the first page (or the page above a detail, APP.pgUp). pgLeave: setView's, before the page changes; PG_HOW says how ('menu', 'back', or '' for a press inside a page). pgBackPut: the drawn page with the button first, above its title;
-   a page that draws its own (pgBack in it) keeps it, so never two. */
+/* 2026-12-27 (the owner's words of 27 December, A; DECISIONS-CLEAR §5): who came from the menu goes home from the menu. pgMenus: a page of the signed-in account's menu (APP.pgMenu, the entries its menu draws) that would lead to another page of that
+   menu, however he came, holds no way back; pgBack draws nothing there. Every other page keeps it: a page outside the menu, a page of the menu that leads to one, and a page's own list (no v). The browser's back is as it was. Was: a button on every page but the first */
+function pgMenus(v){ const m=APP.pgMenu(); return v!==DB.view&&m.includes(v)&&m.includes(DB.view); }
+function pgBack(to,fk){ return to.v&&pgMenus(to.v)?'':`<button type="button" class="btn btn-ghost btn-sm${to.cls?' '+to.cls:''} pg-back no-print" data-fk="${fk||'pg:back'}" onclick="${to.go}">${backInline()} <span>${rowW('back')} ${esc(to.label)}</span></button>`; }
+/* the page he came from is DB.ui.pgFrom, one of the page's items (NAV_UI), so the browser's back and forward bring each page back with its own; null: from the menu or by a way back, so the first page (or the page above a detail, APP.pgUp).
+   pgLeave: setView's, before the page changes; PG_HOW says how ('menu', 'back', or '' for a press inside a page). pgBackPut: the drawn page with the button first, above its title, where pgBack draws one; a page that draws its own (pgBack in it)
+   keeps it, so never two. */
 let PG_HOW='';
 function pgLeave(v){ if(PG_HOW==='menu') DB.ui.pgFrom=null; else if(v!==DB.view) DB.ui.pgFrom=PG_HOW?null:DB.view; PG_HOW=''; }
 function pgOrigin(){ const f=DB.ui.pgFrom, v=DB.view; return f&&f!==v?f:(APP.pgUp&&APP.pgUp[v])||APP.pgFirst(); }
-function pgBackPut(body){ if(DB.view===APP.pgFirst()||body.includes(' pg-back')) return body;
-  const f=pgOrigin(), k=APP.pgAbove?APP.pgAbove():'', i=k&&body.startsWith(k)?k.length:0; return body.slice(0,i)+pgBack({label:APP.pgName(f),go:APP.pgGo(f)})+body.slice(i); }
+function pgBackPut(body){ if(DB.view===APP.pgFirst()||body.includes(' pg-back')) return body; const f=pgOrigin(); return pgBack({v:f,label:APP.pgName(f),go:APP.pgGo(f)})+body; }
 /* ===== §row functions end ===== */
 
 /* ---------- chrome control helpers ---------- */
@@ -9122,7 +9121,7 @@ function districtOverview(){
     </div>
   </div>`;
 
-  return districtBanner()+`
+  return `
     <div class="page-head"><div>
       <div class="eyebrow">${esc(districtName)}</div>
       <h1>${t('overview')}</h1>
@@ -9151,7 +9150,7 @@ function districtOverview(){
    a chip-brand chip holding dSoonChip's words after the h1's box (inside .page-head), and an h3 holding dSoonTitle's words after the
    card's icon */
 function districtPlaceholder(){
-  return districtBanner()+`
+  return `
     <div class="page-head"><div>
       <h1>${esc(APP.navLabel[DB.view]?t(APP.navLabel[DB.view]):t('dSoonTitle'))}</h1>
     </div></div>
@@ -9294,7 +9293,7 @@ function districtSchools(){
     </button>`;
   }).join('')}</div>` : emptyState(t('dNoSchools'));
 
-  return districtBanner()+`
+  return `
     <div class="page-head"><div>
       <div class="eyebrow">${esc(districtName)}</div>
       <h1>${t('schools')}</h1>
@@ -9312,7 +9311,7 @@ function districtSchoolDetail(){
   if(!s){ DB.view='schools'; return districtSchools(); }
   const sup=feSupSubject(); // 2026-12-20 FE stage 1 (DECISIONS-FE §4.1, §5.1; owner Q426 (a); Appendix C D1-6): a technical supervisor's school page holds his subject's row alone (no «الأدنى» flag, which ranks the subjects), with the line feSupLine, and no conversation button (Q431 (a)). The director's page as before. Was: none
   const c=s.typeColor;
-  const back=pgBack({label:t('schools'),go:`navBack('schools')`,cls:'cvx-back'}); // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (b); Q255 (a)): «دليل المدارس» goes through navBack (§nav), the parent's form for every «رجوع» — back through history when the entry just below is the directory (its filter, sort and scroll as left), otherwise the directory opens as a new entry; its words and look unchanged. Was: onclick="setView('schools')" (always a new screen). Backend: none — per-device view.
+  const back=pgBack({v:'schools',label:t('schools'),go:`navBack('schools')`,cls:'cvx-back'}); // 2026-12-06 DI3 (DECISIONS-DI3 §1 stage 1 (b); Q255 (a)): «دليل المدارس» goes through navBack (§nav), the parent's form for every «رجوع» — back through history when the entry just below is the directory (its filter, sort and scroll as left), otherwise the directory opens as a new entry; its words and look unchanged. Was: onclick="setView('schools')" (always a new screen). Backend: none — per-device view.
 
   const stats=`<div class="dov-stats">
     ${statCard(icon('award',{size:22}),'var(--brand-soft)','var(--brand)',pct2(s.overall)||'—',t('dPerformance'))}
@@ -9370,7 +9369,7 @@ function districtSchoolDetail(){
     <div class="pad">${lineChartSVG(s.trend, DB.lang==='ar'?TREND_LABELS.ar:TREND_LABELS.en, t('dSchoolTrend'))}</div>
   </div>`;
 
-  return districtBanner()+`
+  return `
     ${back}
     <div class="page-head"><div>
       <div class="eyebrow"><span class="dtype-chip" style="--tc:${c};--tk:${typeInk(s.type)}">${icon(typeMeta(s.type).ic,{size:13})} ${esc(s.typeName)}</span> ${schoolGenderTag(s)}</div>
@@ -9530,7 +9529,7 @@ function districtAnalysis(){
     body=picker+finding+rank+trend;
   }
 
-  return districtBanner()+`
+  return `
     <div class="page-head"><div>
       <div class="eyebrow">${esc(districtName)}</div>
       <h1>${t('analysis')}</h1>
@@ -9651,7 +9650,7 @@ function districtCompare(){
     </div></div></div>${d.schools.filter(m=>m.counted).map(m=>`<p class="d-few">${esc(DB.lang==='ar'?m.name:m.en)}: ${t('dDemoFew')}</p>`).join('')}`;
   }
 
-  return districtBanner()+`
+  return `
     <div class="page-head"><div>
       <div class="eyebrow">${esc(districtName)}</div>
       <h1>${t('compare')}</h1>
@@ -9761,7 +9760,7 @@ function districtCalendar(){
   // 2026-12-03 DI1 (DECISIONS-DI1 §1 stage 6 (f); owner Q213 (a); A-21, B-15): the month buttons draw the chrome's SVG chevrons, backInline() for
   // the previous month (it points right in Arabic, left in English) and chevronInline() for the next; their names dcalPrevM / dcalNextM stay.
   // Was: the text glyphs U+2039 / U+203A.
-  return districtBanner()+`
+  return `
     <div class="page-head"><div>
       <div class="eyebrow">${esc(districtName)}</div>
       <h1>${icon('calendar',{size:24})} ${t('calendar')}</h1>
@@ -10014,7 +10013,7 @@ function districtComm(){
   const threadPane=`<div class="dc2-thread">${hasSel
     ? `<div class="msg-layout cv-thread">${dcChat(cv, mBack)}</div>`
     : `<div class="msg-layout cv-thread dc2-emptywrap">${emptyState(t('dcSelectConv'),icon('message',{size:28}))}</div>`}</div>`;
-  return districtBanner()+`
+  return `
     <div class="page-head"><div>
       <div class="eyebrow">${esc(districtName)}</div>
       <h1>${icon('message',{size:24})} ${t('communication')}</h1>
@@ -10032,7 +10031,7 @@ function districtThread(){
   if(!cv){ DB.view='communication'; return districtComm(); }
   const back=`<button class="cvx-back" onclick="dcBack()">${backInline()} ${t('dcBack')}</button>`;
   const to=(DB.ui.threadReturn&&DB.ui.threadReturn.view)||'communication';
-  return districtBanner()+pgBack({label:APP.pgName(to),go:'dcBack()'})+`<div class="msg-layout cv-thread chatx chatx-open">${dcChat(cv, back)}</div>`;
+  return pgBack({v:to,label:APP.pgName(to),go:'dcBack()'})+`<div class="msg-layout cv-thread chatx chatx-open">${dcChat(cv, back)}</div>`;
 }
 /* a circular's scope tag(s) in its row's dir-tags: 'all' → all schools; 'type' → "<type> schools" — ONE grey chip
    (neutral, name never colour). 2026-10-23 session D part D4 (DECISIONS-D4 §7): 'list' (a circular to named schools —
@@ -10096,7 +10095,7 @@ function districtReports(){
       <button class="btn btn-primary" data-fk="circ:issue" onclick="dcIssue()">${icon('send',{size:16})} ${isNotice?t('dcPublishBtn'):t('dcIssueBtn')}</button>
     </div>
   </div>`;
-  return districtBanner()+`
+  return `
     <div class="page-head"><div>
       <div class="eyebrow">${esc(districtName)}</div>
       <h1>${icon('megaphone',{size:24})} ${t('circulars')}</h1>
@@ -10148,7 +10147,7 @@ function districtSettings(){
   const scopeLine=`<div class="dset-scope">${icon('building',{size:15})}<span class="dset-scope-rows"><span><span class="dset-scope-l">${t('dSetScope')}:</span> ${esc(districtName)}</span><span><span class="dset-scope-l">${t('dTypeSchools')}:</span> <span class="num">${N(schoolCount)}</span></span></span></div>`;
   /* HONEST future signal — ONE muted line (not cards, no dead-looking controls) */
   const soonLine=`<p class="dset-soonline"><span class="dset-soonline-l">${t('dSoon')}:</span> ${t('dSetAccount')} · ${t('dSetNotif')}</p>`;
-  return districtBanner()+`<div class="dset">
+  return `<div class="dset">
     <div class="page-head"><div>
       <div class="eyebrow">${esc(districtName)}</div>
       <h1>${icon('settings',{size:24})} ${t('settings')}</h1>
@@ -10230,7 +10229,7 @@ function districtReportReview(){
         <div class="drv-ctx"><div class="drv-k">${t('drvCopy')}</div>${(r.context||[]).map(x=>drvCtx(x,false)).join('')}${drvCtx(r.msg,true)}</div>
         <div class="drv-act">${act}</div>
       </div></div>`; }).join('')||`<div class="pad">${emptyState(t('drvNone'),icon('shield',{size:24}))}</div>`;
-  return districtBanner()+`
+  return `
     <div class="page-head"><div>
       <div class="eyebrow">${esc(districtName)}</div>
       <h1>${icon('shield',{size:24})} ${t('dReportReview')}</h1>
@@ -10562,8 +10561,8 @@ function feHead(title,lead,eyebrow,noBand){ const cfg=DB.config;
 /* the refusal form (Appendix B §5 line 3; Appendix C §2.10): a back to the account's landing page, the page's h1, the sentence; nothing
    of the view is read or drawn */
 function feRefusedPage(v){ const land=feLanding(), lbl=feViewLabel(v);
-  return districtBanner()+`<div class="fe-refused" data-fe-refused="${esc(v)}">
-    ${pgBack({label:feViewLabel(land),go:`navBack('${land}')`,cls:'cvx-back'})}
+  return `<div class="fe-refused" data-fe-refused="${esc(v)}">
+    ${pgBack({v:land,label:feViewLabel(land),go:`navBack('${land}')`,cls:'cvx-back'})}
     <div class="page-head"><div><h1>${esc(lbl||t('feRefused'))}</h1></div></div>
     <div class="card">${emptyState(t('feRefused'),icon('shield',{size:26}))}</div>
   </div>`; }
@@ -10611,7 +10610,7 @@ function feTaskLinks(p){
     {ic:'fileText',title:t('feTaskIssue'),sub:t('feTaskIssueSub'),go:`navTo('feStudents',1)`}]; // 2026-12-23 FE stage 2 (D2-6): the documents' task, to the list whose files hold the two actions. Was: the files alone
   return []; }
 function feTasksPage(){ const rows=feTaskList().map(k=>`<button class="fe-task" onclick="feOnePress();${k.go}"><span class="fe-task-ic">${icon(k.ic,{size:18})}</span><span class="fe-task-main"><b>${esc(k.title)}</b> <small>${esc(k.n?t('feWaitingYou')+': '+N(k.n):k.sub)}</small></span><span class="fe-chev">${chevronInline()}</span></button>`).join('');
-  return districtBanner()+`<div data-fe-page="feTasks">${feHead(esc(t('feTasks')),esc(feRoleWord(me())),null,true)}
+  return `<div data-fe-page="feTasks">${feHead(esc(t('feTasks')),esc(feRoleWord(me())),null,true)}
     <div class="card">${rows?`<div class="fe-tasks">${rows}</div>`:emptyState(t('feNothing'),icon('clipboard',{size:26}))}</div>
   </div>`; }
 /* «طلبة المنطقة» (D1-4): the district's students by school, a search (either spelling) and a school filter; each row opens the file */
@@ -10632,7 +10631,7 @@ function feStudentsPage(){ const r=Q.feFileList(); if(!r.ok) return feRefusedPag
   const chip=(id,label)=>`<button class="dsch-chip${sch===id?' on':''}" aria-pressed="${sch===id}" data-fk="fe:sch:${id}" onclick="feStuSchool('${id}')">${label}</button>`;
   const chips=`<div class="dsch-chips" role="group" aria-label="${esc(t('feSchoolGroup'))}">${chip('all',esc(t('feAllSchools')))}${ord.map(id=>chip(id,esc(feSchoolName(id)))).join('')}</div>`;
   const search=`<div class="dsrch-field">${icon('search',{size:16})}<input class="dsrch-inp" id="fe-stu-q" type="text" dir="auto" value="${esc(DB.ui.feStuQuery||'')}" placeholder="${esc(t('feSearch'))}" aria-label="${esc(t('feSearch'))}" autocomplete="off" spellcheck="false" data-fk="fe:stu:q" oninput="feStuInput(this.value)"></div>`;
-  return districtBanner()+`<div data-fe-page="feStudents">${feHead(esc(t('feStudents')),esc(t('feStudentsLead')))}
+  return `<div data-fe-page="feStudents">${feHead(esc(t('feStudents')),esc(t('feStudentsLead')))}
     <div class="fe-tools">${search}${chips}</div>
     <span class="msg-vh" id="fe-stu-st" role="status" aria-live="polite"></span>
     <div id="fe-stu-list">${feStuList(r.rows,sch)}</div>
@@ -10692,8 +10691,8 @@ function feStudentFilePage(){ const L=Q.feFileList(); if(!L.ok) return feRefused
     return `<span class="fe-mask" dir="ltr">${esc(N(x.phone.h))}XXXX${esc(N(x.phone.t))}</span>${g?`${ar?'':' '}<small>${ar?'،':'·'} <bdi>${esc(personName(g))}</bdi></small>`:''}`; };
   const p4=dl([['feArea',val(ar?ad.area:ad.areaEn)],['feBlock',ad.block!=null?esc(N(ad.block)):feNone()],['feStreet',ad.street!=null?esc(N(ad.street)):feNone()],['feHouse',ad.house!=null?esc(N(ad.house)):feNone()],
     ['feContact1',ph(cs[0]),'fe-c1'],['feContact2',ph(cs[1])]]); // 2026-12-23 FE stage 1, the image review (D13): the first number begins a line (fe-c1), so the second stands beside it. Was: the first at the end of the address's line, the second alone under «المنطقة»
-  return districtBanner()+`<div data-fe-page="feStudentFile">
-    ${pgBack({label:t('feStudents'),go:`navBack('feStudents')`,cls:'cvx-back'})}
+  return `<div data-fe-page="feStudentFile">
+    ${pgBack({v:'feStudents',label:t('feStudents'),go:`navBack('feStudents')`,cls:'cvx-back'})}
     ${feHead(`<bdi>${esc(nm)}</bdi>`,esc([feSchoolName(row.schoolId),feGradeName(row.gradeLevelId)].filter(Boolean).join(' · ')),t('feStudentFile',sg))}
     ${feIssueActs(id)}
     <p class="fe-log">${icon('shield',{size:15})}<span>${t('feLogLine')}</span></p>
@@ -10776,8 +10775,8 @@ function feIssuePage(row){ const x=DB.ui.feIssue, sid=row.studentId, sg=dcGender
       <p class="fe-note">${t('feTransferLine',sg)}</p>`
     :`<div class="field"><span class="fe-lbl" id="fe_lang">${t('feDocLang')}</span><div class="seg" role="group" aria-labelledby="fe_lang">${lang('ar')}${lang('en')}</div></div>`;
   const doc=feDocSays({kind:x.kind,studentId:sid,districtId:SAMPLE.districts[0].id,lang:x.lang,toSchoolId:x.to});
-  return districtBanner()+`<div data-fe-page="feStudentFile">
-    ${pgBack({label:t('feStudentFile',sg),go:`feBackFile('${sid}','fe:issue:${x.kind}')`,cls:'cvx-back'})}
+  return `<div data-fe-page="feStudentFile">
+    ${pgBack({v:'feStudentFile',label:t('feStudentFile',sg),go:`feBackFile('${sid}','fe:issue:${x.kind}')`,cls:'cvx-back'})}
     ${feDocHead(t(tc?'feIssueTransfer':'feIssueTranscript'),sid)}
     <div class="card fe-part fe-pick"><div class="pad">${field}<div class="fe-acts"><button type="button" class="btn btn-primary" data-fk="fe:issue:go" onclick="feIssueGo()">${t('feIssue')}</button>
       <button type="button" class="btn btn-ghost" onclick="feBackFile('${sid}','fe:issue:${x.kind}')">${t('cancel')}</button></div></div></div>
@@ -10814,8 +10813,7 @@ function feAskYes(){ const f=MODAL&&MODAL.from; if(!f) return; const c=FE_ASK[f[
 /* one issued document as a page (D2-4), read only: the back to its student's file, the head, «طباعة أو حفظ PDF» (docPrint: the sheet alone)
    and its state, then the sheet */
 function feIssuedPage(){ const r=Q.feDocument(DB.ui.feIssued); if(!r.ok) return feRefusedPage('feDocView'); const d=r.doc;
-  return `<div data-fe-page="feDocView"><div class="no-print">${districtBanner()}
-    ${pgBack({label:t('feStudentFile',dcGenderOf(d.studentId)),go:`feBackFile('${d.studentId}','fe:issued:${d.id}')`,cls:'cvx-back'})}
+  return `<div data-fe-page="feDocView"><div class="no-print">${pgBack({v:'feStudentFile',label:t('feStudentFile',dcGenderOf(d.studentId)),go:`feBackFile('${d.studentId}','fe:issued:${d.id}')`,cls:'cvx-back'})}
     ${feDocHead(feDocTitle(d.kind),d.studentId)}
     <div class="fe-acts"><button class="btn btn-primary" data-fk="fe:print" onclick="feOnePress();docPrint()">${icon('printer',{size:16})} ${t('fePrint')}</button><span class="chip chip-gray">${t('feStIssued')}</span></div></div>
     ${feSheet(d)}</div>`; }
@@ -10953,7 +10951,7 @@ function feAmendPage(){ const q=Q.feAmendments(); if(!q.ok) return feRefusedPage
         ${fePwDl([[t(wait?'feAmdFrom':'feAmdWas'),feAmdVal(x,'from')],[t('feAmdTo'),feAmdVal(x,'to')]])}
         <p class="fe-pw-l fe-pw-act">${feFill(t('feAmdOn'),{d:fePwDay(x.requestedAt)})}</p>${wait?'':`<p class="fe-pw-l">${feFill(t('feAmdBy'),{name:fePwName(x.decidedById),d:fePwDay(x.decidedAt)})}</p>${fePwSes(x)}`}
         ${wait?`<div class="fe-acts fe-pw-act"><button class="btn btn-primary" data-fk="fe:amd:${x.id}" aria-label="${esc(actName('feAmdGo',feAmdWord(x.field)+feSep()+personName(st))+no[i])}" onclick="feAsk('amendApprove','${x.id}')">${t('feAmdGo')}</button></div>`:''}</div></section>`; };
-  return districtBanner()+`<div data-fe-page="feAmend">${feHead(esc(t('feAmend')),esc(t('feAmdLine')))}
+  return `<div data-fe-page="feAmend">${feHead(esc(t('feAmend')),esc(t('feAmdLine')))}
     ${rows.length?`<div class="fe-amds">${rows.map(card).join('')}</div>`:`<div class="card">${emptyState(t('feAmdNone'),icon('layers',{size:26}))}</div>`}
   </div>`; }
 /* D3-26: a notice waiting, in the student's own file beside the data it would change; «عرض» opens the notices */
@@ -10970,7 +10968,7 @@ function feRegistrationPage(){ const q=Q.feRegistration(); if(!q.ok) return feRe
     return `<section class="card fe-part"><div class="card-h"><h2 class="fe-h2" id="fe-reg${i}">${icon('building',{size:18})} ${esc(t('feYear').replace('{y}',N(y)))}</h2></div><div class="pad">
       <table class="fe-tbl fe-tbl1 fe-pw-t fe-pw-reg fe-pw-stack" role="table" aria-labelledby="fe-reg${i}"><thead role="rowgroup"><tr role="row">${['feRegSchool','feRegStage','feRegPlaces','feRegIn','feRegPut'].map(col).join('')}</tr></thead>
       <tbody role="rowgroup">${rows.map(x=>`<tr role="row"><th scope="row" role="rowheader">${esc(feSchoolName(x.schoolId))}</th><td class="fe-pw-stage" role="cell">${esc(feRowName('stages',x.stageId,DB.lang))}</td>${fig('feRegPlaces',x.places)}${fig('feRegIn',x.registered)}${fig('feRegPut',x.placed)}</tr>`).join('')}</tbody></table></div></section>`; };
-  return districtBanner()+`<div data-fe-page="feRegistration">${feHead(esc(t('feRegistration')),esc(t('feRegLine')))}
+  return `<div data-fe-page="feRegistration">${feHead(esc(t('feRegistration')),esc(t('feRegLine')))}
     ${years.length?years.map(year).join(''):`<div class="card">${emptyState('',icon('building',{size:26}))}</div>`}
   </div>`; }
 
@@ -10987,7 +10985,7 @@ function feStaffingPage(){ const q=Q.feStaffing(); if(!q.ok) return feRefusedPag
   const has=schs.filter(id=>q.rows.some(x=>x.schoolId===id)), none=has.length?schs.filter(id=>!has.includes(id)):[];
   const cards=!has.length?`<div class="card">${emptyState('',icon('users',{size:26}))}</div>`:sup?card(sup,feSubName(sup),'book','feRegSchool',q.rows.slice().sort((a,b)=>schs.indexOf(a.schoolId)-schs.indexOf(b.schoolId)),x=>feSchoolName(x.schoolId))
     :has.map(id=>card(id,feSchoolName(id),'building','feColSubject',q.rows.filter(x=>x.schoolId===id).sort((a,b)=>subs.indexOf(a.subjectId)-subs.indexOf(b.subjectId)),x=>feSubName(x.subjectId))).join('');
-  return districtBanner()+`<div data-fe-page="feStaffing">${feHead(esc(t('feStaffing')),esc(t('feYear').replace('{y}',N(year)))+fePwSup())}
+  return `<div data-fe-page="feStaffing">${feHead(esc(t('feStaffing')),esc(t('feYear').replace('{y}',N(year)))+fePwSup())}
     <div class="${sup||!has.length?'fe-pw-one':'fe-pw-grid'}">${cards}</div>${none.length?`<p class="fe-pw-foot">${feFill(t('feStfNone'),{s:none.map(x=>fePwWhole(feSchoolName(x))).join(feSep())})}</p>`:''}
   </div>`; }
 
@@ -11001,7 +10999,7 @@ function feTransfersPage(){ const q=Q.feTransfers(); if(!q.ok) return feRefusedP
     return rowItem({tag:'li',ic:'swap',h:'h2',cls:open?'':'rw-q',t:`${t('feTrfOf').replace('{name}',()=>fePwWhole(nm))} <span class="chip chip-gray">${feTrfStep(x)}</span>`,
       facts:[`<span class="rw-i b">${icon('building',{size:15})}<span>${path(fePwWhole).replace(/ (?=<bdi)/g,'&nbsp;')}</span></span>`,rowFact('sub',esc(feSubName(x.subjectId))),rowFact('who',esc(feTrfBy(x))),rowFact('day',feFill(t('feTrfAskedOn'),{d:`<span class="num">${dayText(String(x.requestedAt).slice(0,10))}</span>`}))],
       end:`<button type="button" class="btn btn-ghost btn-sm" data-fk="fe:trf:${x.id}" aria-label="${esc([t('feTrfSee').replace('{name}',()=>nm),feSubName(x.subjectId),feTrfBy(x),path(String),feTrfStep(x)].join(feSep()))}" onclick="feOpenTransfer('${x.id}')">${t('feView')} ${chevronInline()}</button>`}); };
-  return districtBanner()+`<div data-fe-page="feTransfers">${feHead(esc(t('feTransfers')),'')}
+  return `<div data-fe-page="feTransfers">${feHead(esc(t('feTransfers')),'')}
     <div class="card">${rows.length?`<ul class="fe-pw-list" role="list">${rows.map(row).join('')}</ul>`:emptyState(t('feTrfNone'),icon('swap',{size:26}))}</div>
   </div>`; }
 /* the opener (an arrival: the heading takes the focus) and the back, to the row it was opened from, inside the window */
@@ -11015,8 +11013,8 @@ function feTransferPage(){ const q=Q.feTransfers(), x=q.ok?q.rows.find(r=>r.id==
   const step=(w,by,at,more)=>`<li><b>${w}</b><span class="fe-pw-l">${by}${feSep()}${fePwDay(at)}</span>${more||''}</li>`;
   const note=x.decisionNote?`<p class="fe-pw-l">${t('feTrfNote')}: <span class="fe-pw-ink"${ownAt(x.decisionNote)}>${esc(x.decisionNote)}</span></p>`:'';
   const trail=step(t('feTrfCard'),esc(feTrfBy(x)),x.requestedAt)+(x.proposedAt?step(t('feTrfDid'),fePwName(x.proposedById),x.proposedAt):'')+(x.decidedAt?step(feTrfStep(x),fePwName(x.decidedById),x.decidedAt,note):'');
-  return districtBanner()+`<div data-fe-page="feTransfer">
-    ${pgBack({label:t('feTransfers'),go:`feBackTransfers('${x.id}')`,cls:'cvx-back'})}
+  return `<div data-fe-page="feTransfer">
+    ${pgBack({v:'feTransfers',label:t('feTransfers'),go:`feBackTransfers('${x.id}')`,cls:'cvx-back'})}
     ${feHead(t('feTrfOf').replace('{name}',()=>`<bdi>${esc(nm)}</bdi>`),`${esc(feSubName(x.subjectId))} · ${esc(feTrfBy(x))}`,t('feTransfers'))}
     <section class="card fe-part" aria-labelledby="fe-trf-h1"><div class="card-h fe-pw-h"><h2 class="fe-h2" id="fe-trf-h1">${icon('swap',{size:18})} ${t('feTrfFacts')}</h2><span class="chip chip-gray">${feTrfStep(x)}</span></div>
       <div class="pad">${fePwDl([[t('feTrfFrom'),esc(feSchoolName(x.fromSchoolId))],[t('feTrfTo'),esc(feSchoolName(x.toSchoolId))],[t('feTrfWhy'),`<span class="fe-pw-own"${ownAt(x.reason)}>${esc(x.reason)}</span>`,'fe-pw-full']],'fe-pw-way')}${acts?`<div class="fe-acts fe-pw-act">${acts}</div>`:''}</div></section>
@@ -11031,7 +11029,7 @@ function feActHead(p){ const h=p&&(SAMPLE.posts||[]).find(x=>x.post==='head'&&x.
 function feActRole(id,sub){ return t('feActRole',dcGenderOf(id)).replace('{s}',()=>feSubName(sub)); }
 function feActingPage(){ const q=Q.feActing(); if(!q.ok) return feRefusedPage('feActing');
   const ord={current:0,ahead:1,ended:2}, rows=q.rows.sort((a,b)=>ord[a.state]-ord[b.state]||(a.from===b.from?0:a.from<b.from?1:-1));
-  return districtBanner()+`<div data-fe-page="feActing">${feHead(esc(t('feActing')),'')}
+  return `<div data-fe-page="feActing">${feHead(esc(t('feActing')),'')}
     <div class="fe-acts"><button class="btn btn-primary" data-fk="fe:form:acting" onclick="fePwFormOpen('acting')">${t('feActNew')}</button></div>
     <div class="card">${rows.length?`<ul class="fe-pw-list" role="list">${rows.map(x=>rowItem({tag:'li',id:'fe-act-'+x.id,at:' tabindex="-1"',day:x.from,h:'h2',cls:x.state==='ended'?'rw-q':'',t:`${esc(feActRole(x.personId,x.subjectId))}: ${fePwName(x.personId)} <span class="chip chip-gray">${t(({current:'feActCur',ahead:'feActAhead',ended:'feActEnd'})[x.state])}</span>`,
         facts:[rowFact('school',esc(feSchoolName(x.schoolId))),rowFact('day',feFill(t('feActSpan'),{a:`<span class="num">${dayText(x.from)}</span>`,b:`<span class="num">${dayText(x.to)}</span>`}))],n:x.session?t('fePwSes'):''})).join('')}</ul>`:emptyState(t('feActNone'),icon('calendar',{size:26}))}</div>
@@ -11042,7 +11040,7 @@ function feActingPage(){ const q=Q.feActing(); if(!q.ok) return feRefusedPage('f
    2026-12-26 CLEAR (CL-D47): a visit is past, so its day stands once, in «كانت الزيارة ‹اليوم›», under the visits' own sign. Was: the day's leaf beside the same day ---- */
 function feSupVisitsPage(){ const q=Q.feSupVisits(); if(!q.ok) return feRefusedPage('feSupVisits');
   const sup=!!feSupSubject(), rows=q.rows.reverse().sort((a,b)=>a.date===b.date?0:a.date<b.date?1:-1); // of one day, the later recorded first
-  return districtBanner()+`<div data-fe-page="feSupVisits">${feHead(esc(t('feSupVisits')),fePwSup())}
+  return `<div data-fe-page="feSupVisits">${feHead(esc(t('feSupVisits')),fePwSup())}
     ${sup?`<div class="fe-acts"><button class="btn btn-primary" data-fk="fe:form:visit" onclick="fePwFormOpen('visit')">${t('feVisNew')}</button></div>`:''}
     <div class="card">${rows.length?`<ul class="fe-pw-list" role="list">${rows.map(x=>rowItem({tag:'li',id:'fe-vis-'+x.id,at:' tabindex="-1"',ic:'mapPin',h:'h2',t:feFill(t('feVisOf'),{name:fePwName(x.teacherId)}),
         facts:[rowFact('day',feFill(t('feVisOn'),{d:`<span class="num">${dayText(x.date)}</span>`})),rowFact('school',esc(feSchoolName(x.schoolId))),sup?'':rowFact('who',`${fePwName(x.supervisorId)}${feSep()}${esc(t('feRoleSupervisor',dcGenderOf(x.supervisorId)).replace('{s}',()=>feSubName(x.subjectId)))}`)],
@@ -11212,7 +11210,7 @@ function feCpLead(){ const s=feSupSubject(); return esc(t('feYear').replace('{y}
 
 /* ---- D3-14 «بانتظار الرأي الفني»: the evaluations of the supervisor's own subject that wait for the opinion ---- */
 function feOpinionsPage(){ const q=Q.feOpinionQueue(); if(!q.ok) return feRefusedPage('feOpinions'); const who=feCpNames(q.rows);
-  return districtBanner()+`<div data-fe-page="feOpinions">${feHead(esc(t('feOpinions')),feCpLead())}
+  return `<div data-fe-page="feOpinions">${feHead(esc(t('feOpinions')),feCpLead())}
     <div class="card">${q.rows.length?`<ul class="fe-cp-list" role="list">${q.rows.map(x=>rowItem({tag:'li',ic:'fileText',h:'h2',t:`${esc(t('feOpAsk'))}: ${feCpNm(x.personId)}`,facts:[feCpRoleF(x.personId),rowFact('school',esc(feSchoolName(x.schoolId)))],end:feCpRowEnd(x.id,x.step,'feOpinions',who[x.id])})).join('')}</ul>`:emptyState(t('feNothing'),icon('inbox',{size:26}))}</div>
   </div>`; }
 
@@ -11220,7 +11218,7 @@ function feOpinionsPage(){ const q=Q.feOpinionQueue(); if(!q.ok) return feRefuse
    approves (D3-20), two steps (Q430 (a)) ---- */
 function feLeaderEvalsPage(){ const q=Q.feLeaderEvals(); if(!q.ok) return feRefusedPage('feLeaderEvals'); const who=feCpNames(q.rows), has=(DB.schools||[]).filter(s=>q.rows.some(x=>x.schoolId===s.id));
   const rec=x=>rowItem({tag:'li',ic:'user',h:'h3',t:`${feCpNm(x.personId)} <span class="chip chip-gray">${feCpStep(x)[0]}</span>`,facts:[`<span>${esc(feCpRole(x.personId))}</span>`],n:x.session?t('feCpSes'):'',end:feCpRowEnd(x.id,x.step,'feLeaderEvals',who[x.id])});
-  return districtBanner()+`<div data-fe-page="feLeaderEvals">${feHead(esc(t('feLeaderEvals')),feCpLead())}
+  return `<div data-fe-page="feLeaderEvals">${feHead(esc(t('feLeaderEvals')),feCpLead())}
     ${has.length?has.map(s=>`<section class="card fe-grp" aria-labelledby="fe-cp-l-${s.id}"><div class="card-h"><h2 class="fe-h2" id="fe-cp-l-${s.id}">${icon('building',{size:18})} ${esc(feSchoolName(s.id))}</h2></div>
       <ul class="fe-cp-list" role="list">${q.rows.filter(x=>x.schoolId===s.id).map(rec).join('')}</ul></section>`).join('')+feCpOthers(has):`<div class="card">${emptyState(t('feCpNone'),icon('shield',{size:26}))}</div>`}
   </div>`; }
@@ -11243,7 +11241,7 @@ function feReportsPage(){ const q=Q.feEvalList(); if(!q.ok) return feRefusedPage
       <tbody role="rowgroup">${rows.map(row).join('')}</tbody></table></div></section>`; };
   const bad=q.rows.filter(x=>x.disagreement), no=x=>rowItem({tag:'li',ic:'alert',h:'h3',t:feCpNm(x.personId),facts:[`<span>${esc(feCpRole(x.personId))}</span>`,rowFact('school',esc(feSchoolName(x.schoolId))),rowFact('who',esc(t('feEvByDispute').replace('{n}',()=>feCpWho(x.disagreement.byId))))],
       n:`<b>${t('feEvDisputeWhy')}:</b> <span class="tw-own"${ownAt(x.disagreement.text)}>${esc(x.disagreement.text)}</span>${x.session?`<br>${t('feCpSes')}`:''}`});
-  return districtBanner()+`<div data-fe-page="feReports">${feHead(esc(t('feReports')),feCpLead())}
+  return `<div data-fe-page="feReports">${feHead(esc(t('feReports')),feCpLead())}
     ${has.length?has.map(school).join('')+(bad.length?`<section class="card fe-part" aria-labelledby="fe-cp-bad"><div class="card-h"><h2 class="fe-h2" id="fe-cp-bad">${icon('alert',{size:18})} ${t('feCpNoList')}</h2></div><ul class="fe-cp-list" role="list">${bad.map(no).join('')}</ul></section>`:'')+feCpOthers(has):`<div class="card">${emptyState(t('feCpNone'),icon('scale',{size:26}))}</div>`}
   </div>`; }
 
@@ -11253,7 +11251,7 @@ function feNomsPage(){ const q=Q.feNominations(); if(!q.ok) return feRefusedPage
       <div class="pad"><div class="rw-f">${feCpRoleF(x.personId)} ${rowFact('school',esc(feSchoolName(x.schoolId)))}</div>
         ${x.note?`<dl class="fe-dl"><div class="fe-cp-full"><dt>${t('feCpNomNote')}</dt><dd>${feCpOwn(x.note)}</dd></div></dl>`:''}${feCpSes(x)}
         ${open(x)?`<div class="fe-cp-do">${feCpBtn('feCpNomOk','nom:'+x.id,who[x.id],`feAsk('nomApprove','${x.id}')`,'btn-primary')}</div>`:''}</div></section>`;
-  return districtBanner()+`<div data-fe-page="feNoms">${feHead(esc(t('feNoms')),feCpLead())}
+  return `<div data-fe-page="feNoms">${feHead(esc(t('feNoms')),feCpLead())}
     ${rows.length?rows.map(card).join(''):`<div class="card">${emptyState(t('feCpNoNoms'),icon('award',{size:26}))}</div>`}
   </div>`; }
 
@@ -11267,8 +11265,8 @@ function feEvalPage(){ const id=DB.ui.feEvalSel, r=Q.feEval(id); if(!r.ok) retur
   const e=r.eval, form=DB.ui.feEvalForm?(feCpOpen('feEnterEval',id)?'entry':feCpOpen('feAddOpinion',id)?'opinion':''):'', at=id+'/'+form, d=form?feCpDraft(id):null;
   if(d&&(RENDERED_VIEW!=='feEval'||FE_CP_AT!==at)) d.err=null; FE_CP_AT=at;
   const from=feCpFrom(), up=form&&feCpUnder(id)?'feEval':from, who=personName(feCpPerson(e.personId));
-  return districtBanner()+`<div data-fe-page="feEval"${form?' onkeyup="feCpSee(event)"':''}>
-    ${pgBack({label:feViewLabel(up),go:`feCpBack()`,cls:'cvx-back'})}
+  return `<div data-fe-page="feEval"${form?' onkeyup="feCpSee(event)"':''}>
+    ${pgBack({v:up,label:feViewLabel(up),go:`feCpBack()`,cls:'cvx-back'})}
     ${feHead(feCpSaid('feEvalOf',{n:feCpBare(e.personId)}),`${feCpWhole(feCpRole(e.personId))} · ${feCpWhole(feSchoolName(e.schoolId))} <span class="fe-cp-2">${esc(t('feYear').replace('{y}',N(DB.config.academicYear)))}</span>`)}
     ${form==='entry'?feCpEntry(r,d):form==='opinion'?feCpOpinion(r,d):feCpSheet(r,from,who)}
   </div>`; }
@@ -11383,7 +11381,9 @@ function feTasksEvals(p){ const n=(q,f)=>q.ok?q.rows.filter(f).length:0;
     {ic:'award',title:t('feNoms'),n:n(Q.feNominations(),x=>x.state==='waiting'),go:`navTo('feNoms',1)`}]; }
 /* ===== FE stage 3, the district's evaluations end ===== */
 
-function districtPortal(){
+/* 2026-12-27 (the owner, B): the demo's band stands on the page the account lands on after signing in, alone. Was: at the head of every page */
+function districtPortal(){ return (DB.view===APP.pgFirst()?districtBanner():'')+districtPage(); }
+function districtPage(){
   if(!feCanView(DB.view)) return feRefusedPage(DB.view); // 2026-12-20 FE stage 1 (DECISIONS-FE §4.3; Appendix B §3, §5): a view the account may not open draws the refusal form, before anything of the view is read. Was: none
   switch(DB.view){
     case 'feTasks': return feTasksPage(); // 2026-12-20 FE stage 1 (Appendix B §3): the district's three FE views of stage 1
@@ -11436,8 +11436,8 @@ const APP={
      unread conversations (the «غير مقروء» tab's set). Was: none. Backend: none — per-device view over Q.districtConversations. */
   navBadge:{communication:()=>Q.districtConversations().filter(dcIsUnread).length},
   bottomTabs:[['overview','dashboard'],['schools','building'],['analysis','chart'],['compare','scale'],['settings','settings']],
-  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the first page, a page's name in the way back, how it is reached, what stands above every title (the banner) */
-  pgFirst:()=>feLanding(), pgName:v=>feViewLabel(v), pgGo:v=>`navBack('${v}')`, pgAbove:()=>districtBanner(),
+  /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the first page, a page's name in the way back, how it is reached; 2026-12-27: the menu's pages */
+  pgMenu:()=>feMenu().groups.flatMap(g=>g.items).concat(APP.navFoot), pgFirst:()=>feLanding(), pgName:v=>v==='feTransfer'?t('feTrfCard'):feViewLabel(v), pgGo:v=>`navBack('${v}')`,
   portal:()=>districtPortal(),
   /* the quick sign-in reads the officer's record (session D part D2 — never a second literal of the name): the name and
      the username behind the e-mail come from the block through the §sample loader (DB.officers)
