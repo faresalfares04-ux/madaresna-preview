@@ -13227,10 +13227,13 @@ function feEvalView(){
   const nm=esc(nameIso(personName(feStaffOf(e.personId)))), btn=(cls,k,go)=>`<button class="btn ${cls}" data-fk="fe:ev:${k}" aria-label="${esc(t(k))}: ${nm}" onclick="${go}">${t(k)}</button>`;
   const tools=due?btn('btn-primary','feEvalApprove',`modalConfirm('evalApprove','${id}')`)+btn('btn-ghost','feEvalDispute',`feDisagreeOpen('${id}')`):!form&&e.step==='enter'&&mine('feEnterEval')?btn('btn-primary','feEvalEnter',`feOpenEntry('${id}',DB.ui.feEvalFrom)`):'';
   const see=feCan('feApproveEval')?'':e.step==='approve'&&e.approver==='principal'?'feEvalSeeApprove':e.step==='enter'&&e.enterer==='principal'?'feEvalSeeEnter':'';
-  return `<div data-fe-page="feEval">${pgBack({v:DB.ui.feEvalFrom==='feTasks'?'feTasks':'feEvals',label:t(DB.ui.feEvalFrom==='feTasks'?'feTasks':'feEvalNav'),go:'feEvalBack()'},'fe:back')}
+  return `<div data-fe-page="feEval"${form?' onkeyup="feCpSee(event)"':''}>${pgBack({v:DB.ui.feEvalFrom==='feTasks'?'feTasks':'feEvals',label:t(DB.ui.feEvalFrom==='feTasks'?'feTasks':'feEvalNav'),go:'feEvalBack()'},'fe:back')}
     <div class="page-head"><div><h1>${t('feEvalOf').replace('{n}',()=>feEvName(e.personId))}</h1><p>${esc(feEvPost(e))}${feSep()}${feEvYear()}</p></div><span class="dash-demo">${t('demoData')}</span></div>
     ${tools?`<div class="fe-tools">${tools}</div>`:''}${see?`<p class="fe-line fe-lead">${t(see)}</p>`:''}
     ${body}</div>`; }
+/* 2026-12-28 (DECISIONS-CLEAR CL-D62; the owner), the district's own line: a text field reached by Tab: a browser brings only the field's caret into
+   view, so the foot of a phone's window cut the reasons' box; the whole field comes. Was: none here */
+function feCpSee(e){ if(e.key==='Tab'&&e.target.tagName==='TEXTAREA') e.target.scrollIntoView({block:'nearest'}); }
 /* the entry form's one listener (the shared block calls it by name): a choice or a letter is kept; the page is drawn again only when a part's
    line goes with its choice, or when the reasons' field comes or goes (render puts the focus back on the choice, by its id). The reasons' own
    line goes as soon as something is written, in place (feErrOff), so nothing moves under the person typing (2026-12-24, the fresh review of the

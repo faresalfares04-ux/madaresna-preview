@@ -2287,7 +2287,7 @@ const T = {
      {doc} is the document, {file} is feStudentFile in the student's gender. Was: none */
   feTaskIssue:{ar:'إصدار بيانات الدرجات وشهادات الانتقال',en:'Issue transcripts and transfer certificates'},
   feTaskIssueSub:{ar:'تُصدر من ملف الطالب',en:'Issued from the student’s file'},
-  feDocView:{ar:'الوثائق الصادرة',en:'Issued documents'},
+  feDocView:{ar:'الوثائق الصادرة',en:'Issued documents'}, bkDoc:{ar:'الوثيقة',en:'Document'}, // 2026-12-28 (DECISIONS-CLEAR CL-D61; the owner): one document in the way back, as at the school. Was: «العودة إلى الوثائق الصادرة»
   feNoIssued:{ar:'لا وثائق صادرة',en:'No issued documents'},
   feReportCard:{ar:'كشف درجات الفصل الدراسي الأول',en:'First term report card'},
   feExcellence:{ar:'شهادة تفوّق',en:'Certificate of excellence'},
@@ -10599,7 +10599,9 @@ function feOneKey(a){ const stop=e=>{ if((e.key==='Enter'||e.key===' ')&&(e.repe
    holds none in stage 1 and says so */
 /* 2026-12-24 FE stage 3 (D3-1; Appendix C C-25; plans/features/STAGE-3.md §3): what waits for the account comes first (feTasksPowers, feTasksEvals:
    each builder's, in its own section): a row with n, the count of what is waiting, reads «بانتظارك: ‹n›»; one with nothing waiting is not
-   listed. Then the links it had. Was: the links alone */
+   listed. Then the links it had. Was: the links alone.
+   2026-12-28 (DECISIONS-CLEAR CL-D60; the owner): the director's page carries the small «بيانات تجريبية» mark, as every other page does; the
+   accounts that land on this page have the demo's notice above it, which says it. Was: no mark on any of the four */
 function feTaskList(){ const p=fePost(); return p?feTasksPowers(p).concat(feTasksEvals(p)).filter(k=>k.n>0).concat(feTaskLinks(p)):[]; }
 function feTaskLinks(p){
   if(p.post==='supervisor'){ const s=feSubName(p.subjectId), id=p.subjectId;
@@ -10610,7 +10612,7 @@ function feTaskLinks(p){
     {ic:'fileText',title:t('feTaskIssue'),sub:t('feTaskIssueSub'),go:`navTo('feStudents',1)`}]; // 2026-12-23 FE stage 2 (D2-6): the documents' task, to the list whose files hold the two actions. Was: the files alone
   return []; }
 function feTasksPage(){ const rows=feTaskList().map(k=>`<button class="fe-task" onclick="feOnePress();${k.go}"><span class="fe-task-ic">${icon(k.ic,{size:18})}</span><span class="fe-task-main"><b>${esc(k.title)}</b> <small>${esc(k.n?t('feWaitingYou')+': '+N(k.n):k.sub)}</small></span><span class="fe-chev">${chevronInline()}</span></button>`).join('');
-  return `<div data-fe-page="feTasks">${feHead(esc(t('feTasks')),esc(feRoleWord(me())),null,true)}
+  return `<div data-fe-page="feTasks">${feHead(esc(t('feTasks')),esc(feRoleWord(me())),null,feLanding()==='feTasks')}
     <div class="card">${rows?`<div class="fe-tasks">${rows}</div>`:emptyState(t('feNothing'),icon('clipboard',{size:26}))}</div>
   </div>`; }
 /* «طلبة المنطقة» (D1-4): the district's students by school, a search (either spelling) and a school filter; each row opens the file */
@@ -11437,7 +11439,7 @@ const APP={
   navBadge:{communication:()=>Q.districtConversations().filter(dcIsUnread).length},
   bottomTabs:[['overview','dashboard'],['schools','building'],['analysis','chart'],['compare','scale'],['settings','settings']],
   /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the first page, a page's name in the way back, how it is reached; 2026-12-27: the menu's pages */
-  pgMenu:()=>feMenu().groups.flatMap(g=>g.items).concat(APP.navFoot), pgFirst:()=>feLanding(), pgName:v=>v==='feTransfer'?t('feTrfCard'):feViewLabel(v), pgGo:v=>`navBack('${v}')`,
+  pgMenu:()=>feMenu().groups.flatMap(g=>g.items).concat(APP.navFoot), pgFirst:()=>feLanding(), pgName:v=>v==='feTransfer'?t('feTrfCard'):v==='feDocView'?t('bkDoc'):feViewLabel(v), pgGo:v=>`navBack('${v}')`,
   portal:()=>districtPortal(),
   /* the quick sign-in reads the officer's record (session D part D2 — never a second literal of the name): the name and
      the username behind the e-mail come from the block through the §sample loader (DB.officers)
