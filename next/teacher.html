@@ -364,19 +364,6 @@ button.tc{cursor:pointer}button.tc:hover{border-color:var(--e)}button.tc:focus-v
 .btn-ghost:disabled:hover{border-color:var(--line);color:var(--ink-2);background:var(--surface)}
 
 /* ============ APP SHELL ============ */
-.shell{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
-.sidebar{background:var(--surface);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;
-   position:sticky;top:0;height:100vh;z-index:40}
-.sb-brand{display:flex;align-items:center;gap:.7rem;padding:1.25rem 1.25rem 1rem}
-.sb-brand b{font-family:var(--dis);font-size:1.1rem;font-weight:800;display:block;line-height:1.1}
-.sb-brand small{color:var(--muted);font-size:.74rem}
-.sb-nav{flex:1;overflow-y:auto;padding:.5rem .7rem;display:flex;flex-direction:column;gap:2px}
-.sb-sec{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;padding:.9rem .8rem .35rem}
-.sb-grp{display:flex;flex-direction:column;gap:2px}
-.sb-grp+.sb-grp{margin-top:.75rem} /* 2026-12-24 FE stage 3 (T3-4; the fresh review, L2): the last group, which has no heading, stands apart. Was: 2px, as inside a group */
-.sb-link{display:flex;align-items:center;gap:.75rem;padding:.62rem .8rem;border-radius:11px;color:var(--ink-2);
-   font-weight:600;font-size:.92rem;transition:background var(--t),color var(--t);position:relative;width:100%;text-align:start}
-.sb-link .ic{font-size:1.12rem;width:22px;text-align:center;flex-shrink:0}
 .lic{flex-shrink:0;vertical-align:middle}
 /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q364 (a), Q365 (a), Q366 (a), Q368 (a)): the one direction rule's mirror.
    icon() gives the class lic-flip to every name the gated block §directional icons marks 'flip' in ICON_DIR, and in Arabic
@@ -384,28 +371,11 @@ button.tc{cursor:pointer}button.tc:hover{border-color:var(--e)}button.tc:focus-v
    instead of replacing it. Was: in the student, the teacher, the parent and the district one rule keyed on the sign-out
    handler's exact text, mirrored by transform (P10 §4d); in the school none. Backend: none (presentational). */
 html[dir="rtl"] svg.lic-flip{scale:-1 1}
-.sb-link:hover{background:var(--gray-soft);color:var(--ink)}
-.sb-link.on{background:var(--brand-soft);color:var(--brand)}
-/* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-103) — the active link's bar rounds the side that faces the link (logical radii), in both directions;
-   it was rounded on the right, the window edge in Arabic. Backend: none — presentational. */
-.sb-link.on::before{content:"";position:absolute;inset-inline-start:-.7rem;top:50%;transform:translateY(-50%);
-   width:4px;height:60%;background:var(--brand);border-radius:0;border-start-end-radius:4px;border-end-end-radius:4px}
-/* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-23) — the count's ink is --on-brand: white in light (4.83:1), #0B0F1A in dark (6.92; white 2.77) */
-.sb-link .pill{margin-inline-start:auto;background:var(--red);color:var(--on-brand);font-size:.68rem;font-weight:800;
-   min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
-.sb-foot{padding:.8rem;border-top:1px solid var(--line)}
-/* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-104) — the user row no longer lights up on hover: only its ⏻ does something, and the row looked
-   clickable (its hover-only subject-line rule, P6, goes with it). Backend: none — presentational. */
-.sb-user{display:flex;align-items:center;gap:.6rem;padding:.55rem;border-radius:12px}
-.sb-user .av{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0}
-.sb-user b{font-size:.86rem;display:block;line-height:1.2;overflow-wrap:anywhere} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-1; owner Q373 (a), Q453): the signed-in name takes a second line. Was: one line, cut with dots (and the dots under its last Arabic letter cut away) */
-.sb-user small{color:var(--muted);font-size:.74rem}
 
 /* ============ MAIN / TOPBAR ============ */
 .main{display:flex;flex-direction:column;min-width:0}
 .topbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;padding:.85rem 1.6rem;
    background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.burger{display:none;width:40px;height:40px;border-radius:11px;background:var(--gray-soft)}
 .topbar h2{font-size:1.15rem}
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-24; P6 review) — the 2 px --brand focus ring (see .inp:focus) */
 .topbar-actions{display:flex;align-items:center;gap:.5rem;margin-inline-start:auto}
@@ -416,6 +386,85 @@ html[dir="rtl"] svg.lic-flip{scale:-1 1}
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-23) — the count's ink is --on-brand (dark 6.92:1; white was 2.77) */
 .icon-btn .cnt{position:absolute;top:-5px;inset-inline-end:-4px;background:var(--red);color:var(--on-brand);font-size:.62rem;font-weight:800;line-height:1;
    min-width:17px;height:17px;border-radius:999px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--surface)} /* 2026-12-24 PO5 (A-2; owner Q372 (a)): line-height 1, so the digit stands in the badge's middle. Was: the page's own, and the digit cut at its foot */
+/* ===== §doors (css): the side menu's doors, the tabs above the page, a phone's bar, the account menu (2026-12-28 NAV, DECISIONS-NAV §2; the same block in all five portals) ===== */
+.shell{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
+.sidebar{background:var(--surface);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:40}
+.sb-brand{display:flex;align-items:center;gap:.7rem;padding:1.1rem 1.1rem .9rem}
+.sb-brand b{font-family:var(--dis);font-size:1.1rem;font-weight:800;display:block;line-height:1.1}
+.sb-brand small{color:var(--muted);font-size:.74rem}
+.sb-nav{flex:1;overflow-y:auto;padding:.4rem .6rem;display:flex;flex-direction:column;gap:.3rem}
+.sb-link{position:relative;flex:none;display:flex;align-items:center;gap:.7rem;width:100%;min-height:54px;padding:.45rem .6rem;border:0;border-radius:14px;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer;transition:background var(--t),color var(--t)}
+.sb-ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--gray-soft);color:var(--ink-2);transition:background var(--t),color var(--t)}
+.sb-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.sb-link .lbl{font-size:.92rem;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.sb-in{overflow-wrap:anywhere;font-size:.74rem;font-weight:600;line-height:1.45;color:var(--muted)}
+.sb-link:hover{background:var(--gray-soft)}
+.sb-link:hover .sb-in,.sb-link.on .sb-in{color:var(--ink-2)}
+.sb-link:hover .sb-ic{background:var(--surface)}
+.sb-link.on,.sb-link.on:hover{background:var(--brand-soft);color:var(--brand-ink,var(--brand))}
+.sb-link.on .sb-ic,.sb-link.on:hover .sb-ic{background:var(--brand);color:var(--on-brand)}
+.sb-foot{padding:.6rem;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:.3rem}
+.sb-user{display:flex;align-items:center;gap:.7rem;padding:.45rem .6rem}
+.sb-user .av{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem;flex:none}
+.sb-user b{font-size:.86rem;display:block;line-height:1.2;overflow-wrap:anywhere}
+.sb-user small{color:var(--muted);font-size:.74rem}
+/* the counts: red what is unread, quiet the work that waits */
+.sb-link .pill,.ntab .pill,.acct-item .pill,.btab-badge,.acct-btn .cnt{box-sizing:border-box;flex:none;min-width:21px;height:21px;padding:0 .35rem;border-radius:999px;display:inline-grid;place-items:center;background:var(--red);color:var(--on-brand);font-size:.72rem;font-weight:800;line-height:1}
+.sb-link .pill.quiet,.ntab .pill.quiet,.acct-item .pill.quiet,.btab-badge.quiet,.acct-btn .cnt.quiet{background:var(--surface);color:var(--ink-2);border:1px solid var(--field-edge,var(--muted))}
+.acct-item .pill{margin-inline-start:auto}
+/* the row of tabs: the open tab in the portal's colour with its line; it goes up with the page */
+.ntabs{background:var(--surface);border-bottom:1px solid var(--line)}
+.ntabs-in{max-width:1240px;margin:0 auto;padding:0 .7rem;display:flex;flex-wrap:wrap}
+.ntab{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-width:44px;min-height:52px;padding:0 .9rem;border:0;background:none;color:var(--ink-2);font:inherit;font-size:.9rem;font-weight:700;text-align:center;cursor:pointer;transition:color var(--t)}
+.ntab:hover{color:var(--ink)}
+.ntab.on{color:var(--brand-ink,var(--brand))}
+.ntab.on::after{content:"";position:absolute;inset-inline:.6rem;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--brand)}
+.ntab:focus-visible{outline-offset:-4px;border-radius:10px}
+.nt-s{display:none}
+.tb-door{display:none;flex:1;min-width:0;font-family:var(--dis);font-weight:800;font-size:1.05rem;overflow-wrap:anywhere}
+.btab{display:none}
+/* the account button and its menu */
+.acct{position:relative}
+.acct-btn{position:relative;display:flex;align-items:center;gap:.3rem;min-height:44px;padding-block:.2rem;padding-inline:.3rem .55rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);cursor:pointer}
+.acct-btn:hover,.acct-btn.on,.topbar .icon-btn.on{border-color:var(--brand)}
+.acct-btn .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.78rem;font-weight:700}
+.acct-btn .cnt{position:absolute;top:-6px;inset-inline-end:-4px}
+.acct-pop{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:60;box-sizing:border-box;width:max-content;min-width:236px;max-width:min(20rem,calc(100vw - 2rem));max-height:calc(100dvh - 5.5rem);overflow-y:auto;padding:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-3);animation:fadeUp .15s ease}
+.acct-id{padding:.5rem .6rem .6rem;border-bottom:1px solid var(--line);margin-bottom:.3rem}
+.acct-id b{display:block;font-size:.9rem}
+.acct-id small{display:block;color:var(--muted);font-size:.78rem}
+.acct-item{display:flex;align-items:center;gap:.6rem;width:100%;min-height:44px;padding:.5rem .6rem;border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;text-align:start;cursor:pointer}
+.acct-item:hover{background:var(--gray-soft)}
+.acct-item.on{background:var(--brand-soft);color:var(--brand-ink,var(--brand))}
+.scrim.transparent{position:fixed;inset:0;background:transparent;z-index:29}
+@media(max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .topbar{padding-block:.45rem}
+  .tb-door{display:block}
+  .ntabs-in{padding:0 .3rem}
+  .ntab{flex:1 1 auto;min-height:48px;padding:0 .45rem}
+  .btab{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .btab-item{position:relative;flex:1 1 0;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.2rem 0;border:0;background:none;color:var(--muted);font:inherit;font-size:min(.7rem,3.05vw);font-weight:700;cursor:pointer}
+  .btab-ic{position:relative;display:grid;place-items:center;width:min(3.4rem,56px);height:28px;border-radius:999px;transition:background var(--t)}
+  .btab-l{max-width:100%;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+  .btab-item.on{color:var(--brand-ink,var(--brand))}
+  .btab-item.on .btab-ic{background:var(--brand-soft)}
+  .btab-item:focus-visible{outline-offset:-3px;border-radius:10px}
+  .btab-badge{position:absolute;top:-5px;inset-inline-end:-5px;font-size:min(.72rem,12px)}
+  .shell.has-btab .content{padding-bottom:calc(5.4rem + env(safe-area-inset-bottom))}
+  html:has(.shell.has-btab){scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
+  body:has(.shell.has-btab):not(:has(.mpick-bg)) .toast-wrap{bottom:calc(max(56px + env(safe-area-inset-bottom),var(--btab-h,0px)) + .8rem)}
+}
+@media(max-width:760px){
+  .nt-f{display:none}.nt-s{display:inline}
+  .ntab{font-size:.84rem}
+  .shell:has(.chatx-open) :is(.btab,.ntabs){display:none}
+  html:has(.shell.has-btab .chatx-open){scroll-padding-bottom:0}
+}
+@media(forced-colors:active){.ntab.on::after,.sb-link.on .sb-ic,.btab-item.on .btab-ic{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media print{.btab,.ntabs{display:none!important}}
+/* ===== §doors (css) end ===== */
 .content{padding:1.8rem 1.6rem;max-width:1240px;width:100%;margin:0 auto;animation:fadeUp .3s ease}
 .page-head{margin-bottom:1.5rem}
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-26; Q21a per element) — the page subtitle sits on --bg, where light --muted is 4.45:1 — --ink-2 (9.67; dark 12.5) */
@@ -722,7 +771,7 @@ input:not(.mpick-s input):not(.msg-edit-in)::placeholder,textarea:not(.mrep-ta):
 @media(max-width:1080px){.msg3{grid-template-columns:280px 1fr}.msg-ctx{display:none}}
 /* 760, not 720: the shell switched to the drawer at 760 when this was written, and a 41px band where the list
    sat beside the thread with no back button was a dead end. Since 2026-10-07 (§one navigation per width) the
-   drawer starts at 860; at 761–860 the page is full width and the list still sits beside the thread, so this
+   bar at the foot starts at 860; at 761–860 the page is full width and the list still sits beside the thread, so this
    stays at 760. */
 @media(max-width:760px){.msg3{grid-template-columns:1fr}.msg-list.hide-m{display:none}}
 
@@ -778,7 +827,6 @@ input:not(.mpick-s input):not(.msg-edit-in)::placeholder,textarea:not(.mrep-ta):
 n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)): an English family name keeps to one line at its hyphen (namesWhole). Was: none */
 .toast-wrap{position:fixed;bottom:1.4rem;inset-inline-end:1.4rem;z-index:220;display:flex;flex-direction:column;gap:.6rem;pointer-events:none}
 /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-33; owner Q453 (a)): while the menu is open over the page, a notice that stands lies under it and its dim layer, so the menu's sign-out is never covered. Was: above it. Backend: none. */
-@media(max-width:860px){body:has(.sidebar.open) .toast-wrap{z-index:38}body:has(.shell.has-btab .sidebar.open) .toast-wrap{z-index:54}}
 .toast{background:var(--ink);color:var(--surface);padding:.8rem 1.1rem;border-radius:12px;box-shadow:var(--sh-3);
    font-weight:600;font-size:.9rem;animation:slideIn .3s ease;display:flex;align-items:center;gap:.5rem;max-width:340px}
 .toast.ok::before{content:"✓";display:grid;place-items:center;width:22px;height:22px;background:var(--green);color:#fff;border-radius:50%;font-size:.8rem;animation:checkPop .4s ease}
@@ -794,32 +842,15 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 [data-theme="dark"] .toast.ok::before{background:var(--green-soft);color:var(--green)}
 [data-theme="dark"] .toast.err::before{background:var(--red-soft);color:var(--red)}
 
-.scrim{display:none}
 
 /* ============ RESPONSIVE ============ */
 @media(max-width:1080px){
    .g3{grid-template-columns:repeat(2,1fr)}
   .auth{grid-template-columns:1fr} .auth-art{display:none}
 }
-/* §one navigation per width (2026-10-07): at 860px and below the sidebar becomes the drawer behind the menu button —
-   the same breakpoint in all five portals (the tab bar's, where a portal has one). These rules moved here unchanged
-   from the 760px block below, which keeps the phone-only layout. The CLOSED drawer is visibility:hidden — out of the
-   Tab order and the accessibility tree — switched on only after the .25s slide-out; .open shows it at once.
-   Reduced motion: the global rule drops both transitions.
-   §drawer (2026-10-07, round 2): the drawer is now opened and closed IN PLACE (one <aside>, no render()), so the
-   slide finally plays both ways — .25s ease-out from the start side; the dim layer fades out (.scrim.out) and is then
-   removed. Reduced motion: still the global rule — static. */
+/* the bar at a phone's foot and the side menu change places at 860 px (2026-10-07; the drawer went 2026-12-28 NAV: §doors above) */
 @media(max-width:860px){
-  .shell{grid-template-columns:1fr}
-  .sidebar{position:fixed;inset-inline-start:0;top:0;width:280px;transform:translateX(-110%);transition:transform .25s ease-out;box-shadow:var(--sh-3)}
-  html[dir="rtl"] .sidebar{transform:translateX(110%)}
-  .sidebar.open{transform:none!important}
-  .scrim{display:block;position:fixed;inset:0;background:rgba(15,23,42,.4);z-index:39;animation:fadeIn .2s}
-  .burger{display:grid;place-items:center}
-  .sidebar{visibility:hidden;transition:transform .25s ease-out,visibility 0s linear .25s}
-  .sidebar.open{visibility:visible;transition-delay:0s}
-  .scrim.out{opacity:0;pointer-events:none;animation:none;transition:opacity .2s ease-out} /* §drawer: the dim layer fading away as the drawer closes; removed after */
-  .content :is(h1,h2,h3)[tabindex="-1"]:focus{outline:none} /* §drawer: the new page's heading, focused after a page is chosen from the drawer, is a landing point, not a control — no ring */
+  .content :is(h1,h2,h3)[tabindex="-1"]:focus{outline:none} /* the new page's heading, focused after a page is chosen from the menu, is a landing point, not a control — no ring */
 }
 @media(max-width:760px){
   .g3,.g2{grid-template-columns:1fr}
@@ -1451,48 +1482,10 @@ button.ctl:not([aria-disabled="true"]):hover{border-color:var(--brand);color:var
   /* detail meta wraps */
   .detail-head{flex-wrap:wrap}.detail-meta{gap:.7rem;font-size:.82rem}
 }
-@media(max-width:480px){
-}
-/* ===== 2026-11-13 teacher pass P7 (DECISIONS-P7 §1; T-55, Q13 A) — the bottom tab bar, student.html's .btab pattern =====
-   Five tabs (APP.bottomTabs, drawn by appShell): «الرئيسية» · «الحضور» · «التصحيح» · «الرسائل» · «المزيد». Shown at 860 px
-   and below only (the one breakpoint); fixed to the bottom over the safe area. The page bottom gets the bar's height plus
-   the safe area, so the last row, the messages typing box (761–860; at 760 and below an open conversation is the whole
-   screen and the bar steps aside, rule below) and every page foot end above it; dialogs, sheets and overlays are drawn
-   over it (z 90 and up). The open drawer and its dim layer sit above the bar (60 / 55, as student.html), so the
-   account row and ⏻ stay reachable and the bar cannot be tapped behind them. Each item is at least 44 px tall.
-   Badges hang off the icon (inset-inline-end: the LEFT in Arabic, the right in English):
-   .btab-unread = the sidebar's unread pill (--red fill, --on-brand ink: light 4.83:1, dark 6.92 — P6);
-   .btab-todo = a to-do count, NEVER red (owner): the neutral .mchip-n look of the «التصحيح» pill's count (--ink-2 on
-   --gray-soft: light 9.1:1, dark 10.7) edged with --field-edge (light 3.26:1, dark 3.27 on --surface) so the shape reads.
-   Labels: --muted at rest (light 4.76:1, dark 6.9 on --surface), --brand when on. Backend: none — per-device view. */
-.btab{display:none}
-.btab-item{flex:1;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.45rem 0;background:none;border:0;color:var(--muted);font:inherit;font-size:.66rem;font-weight:700;cursor:pointer}
-.btab-item.on{color:var(--brand)}
 /* 2026-11-13 teacher pass P7 review (DECISIONS-P7 §1; T-55; WCAG 1.4.1) — the lit tab is not told by colour alone (violet against
    the resting slate is 1.06:1 in dark, 1.49 light): a 3 px --brand bar on its top edge (7.1:1 light, 6.52 dark on --surface).
    Its focus ring is drawn inside (the item ends at the screen's foot, where an outside ring loses its lower edge).
    student.html's .btab has the same colour-only lit tab — for the student, parent and district passes. Backend: none — per-device view. */
-.btab-item{position:relative}
-.btab-item.on::before{content:"";position:absolute;top:0;inset-inline:calc(50% - 14px);height:3px;border-radius:0 0 3px 3px;background:var(--brand)}
-.btab-item:focus-visible{outline-offset:-3px}
-.btab-ic{position:relative;display:inline-flex}
-.btab-badge{position:absolute;top:-4px;inset-inline-end:-8px;box-sizing:border-box;min-width:16px;height:16px;padding:0 4px;border-radius:999px;display:inline-grid;place-items:center;font-size:.71rem;font-weight:800;line-height:1;box-shadow:0 0 0 2px var(--surface)}
-.btab-badge.btab-unread{background:var(--red);color:var(--on-brand)}
-.btab-badge.btab-todo{background:var(--gray-soft);color:var(--ink-2);border:1px solid var(--field-edge);padding:0 3px}
-@media(max-width:860px){
-  .shell.has-btab .btab{display:flex;position:fixed;inset-inline:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
-  .shell.has-btab .content{padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
-  .shell.has-btab .sidebar.open{z-index:60}
-  .shell.has-btab .scrim{z-index:55}
-  /* 2026-11-13 teacher pass P7 review (DECISIONS-P7 §1; T-55; WCAG 2.4.11) — a control reached by the keyboard is scrolled
-     out from under the fixed bar (the page's scroll padding is the bar's room). Backend: none — per-device view. */
-  html:has(.shell.has-btab){scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
-  /* 2026-11-13 teacher pass P7 review (DECISIONS-P7 §1; T-55) — a notice (.toast-wrap) sits above the bar, so for its 2.6 s
-     it never hides the five tabs and their counts; while a sheet is open the §attachments rule (the top edge, 760 px and
-     below) applies instead — :not(:has(.mpick-bg)), so the two never meet. Backend: none — per-device view. */
-  body:has(.shell.has-btab):not(:has(.mpick-bg)) .toast-wrap{bottom:calc(54px + .8rem + env(safe-area-inset-bottom))}
-}
-@media(max-width:760px){html:has(.shell.has-btab .chatx-open){scroll-padding-bottom:0}} /* the open conversation fills the screen and the bar steps aside (rule at the end of the sheet): no room kept for it. Backend: none — per-device view. */
 /* ===== 2026-11-13 teacher pass P7 (DECISIONS-P7 §3; T-40, T-41 + the REPORT-P4 / P5 / P6 lists) — touch targets =====
    At 860 px and below (the one breakpoint) or on a coarse pointer, every control a teacher taps all day is at least
    44 px: min-height / min-width only, so no box shrinks and a wider-than-44 control keeps its width.
@@ -1504,7 +1497,7 @@ button.ctl:not([aria-disabled="true"]):hover{border-color:var(--brand);color:var
    · the pill bars (.seg buttons, .seg-group .seg), the broadcast audience (.mseg), every chip button (button.mchip: the
      home's, coursework's, messages', the announcement filter and the dialog's section chips; the quiet sample tag is a
      span and keeps its size) and the gradebook's current-weight toggle (.gb-wg, «٥٩٫٠٠٪ ▾»);
-   · the chrome (T-41): the menu button (.burger), the topbar icons and the dialog ✕ (.icon-btn), .btn-icon, ✕ / ⏻ (.x: .sb-user .x, the
+   · the chrome (T-41): the topbar icons and the dialog ✕ (.icon-btn), .btn-icon, ✕ / ⏻ (.x: .sb-user .x, the
      AI and broadcast heads), the chat's «رجوع» (.chat-back, 40 px), the sign-in links (.auth .link, 21 px), «تذكّرني»
      (.auth .check, 22 px) and the demo chips (42 px);
    · a material's name button (.mr-name: the subject page's download / study-aid rows, whose row is already 44 tall from
@@ -1521,7 +1514,7 @@ button.ctl:not([aria-disabled="true"]):hover{border-color:var(--brand);color:var
   :not(.mr-act)>.btn-sm+.btn-danger.btn-sm{margin-inline-start:5px}
   .seg button,.mseg,button.mchip,.gb-wg{min-height:44px}
   button.mchip,.mseg{min-width:44px;justify-content:center}
-  .burger,.icon-btn,.x{min-width:44px;min-height:44px}
+  .icon-btn,.x{min-width:44px;min-height:44px}
   .chat-back,.demo-chip,.mr-name{min-height:44px}
   .auth .link,.auth .check{display:inline-flex;align-items:center;min-height:44px}
   .auth .link{min-width:44px;justify-content:center}
@@ -1704,7 +1697,6 @@ html[dir="rtl"] .gb-wrap>table.gb>thead>tr>th.gb-avg::before,html[dir="rtl"] .gb
   .shell:has(.chatx-open) .topbar{display:none}
   .shell:has(.chatx-open) .content{padding:0}
   .shell:has(.chatx-open) .page-head{display:none}
-  .shell.has-btab:has(.chatx-open) .btab{display:none}
   .chatx-open{border:0;border-radius:0}
   .chat-back{display:inline-flex}
 }
@@ -1820,7 +1812,6 @@ html[lang="ar"] .mn-ag{list-style-type:arabic-indic}
 .sheet-names .hl-n{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .3rem;max-width:100%;margin-inline-end:.8rem}
 .hl-i+.hl-i{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--line-2)}
 .hl-i h4{font-size:1rem;line-height:1.6}.hl-i dl{margin:0}.hl-i dt{margin-top:.55rem;font-size:.82rem;font-weight:700;line-height:1.6;color:var(--ink-2)}.hl-i dd{margin:.1rem 0 0;font-size:.94rem;line-height:1.8;overflow-wrap:anywhere}
-.sb-link .pill.pill-n{background:var(--gray-soft);color:var(--ink-2);border:1px solid var(--field-edge);padding:0 4px}
 @media(max-width:860px),(pointer:coarse){.hl-b,.own-p .btn{min-height:44px}.hl-b{align-items:center;padding-block:.35rem}.hl-b .lic{margin-top:0}}
 .fe-pairs>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1rem 1rem;padding:.7rem 0;border-bottom:1px solid var(--line-2)}
 .fe-pairs>div:first-child{padding-top:0}
@@ -1961,7 +1952,7 @@ html[lang="ar"] .mn-ag{list-style-type:arabic-indic}
    • The skip link «تخطَّ إلى المحتوى» (.skip-link) is the page's first Tab stop, off screen until it has focus; Enter puts focus
      on the page's main heading (skipToMain). It is fixed, so the .shell grid gives it no cell.
    • A heading focused as a landing point (tabindex -1 only while focused: an arrival, the skip link, a closed dialog's
-     fallback) draws no ring at EVERY width: the top-level copy of the §drawer rule, which applies at 860 px and below only.
+     fallback) draws no ring at EVERY width: the top-level copy of the §doors rule, which applies at 860 px and below only.
      #main likewise, when a page has no heading; the activation card's own heading too.
    • .still (T-110): a redraw of the view already on screen does not replay the page's entry fade (.content fadeUp) nor the
      bubbles' slide (slideIn; msgBubbles is not touched); a dialog redrawn while it stays open keeps still too (dlgAfterDraw).
@@ -2229,9 +2220,6 @@ const T = {
   takeAtt:{ar:'تسجيل الحضور',en:'Take Attendance'},
   studentsOverview:{ar:'متابعة الطلبة',en:'Students Overview'},
   announcements:{ar:'الإعلانات',en:'Announcements'},
-  navTeaching:{ar:'التدريس اليومي',en:'Daily teaching'},
-  navClasses:{ar:'الصفوف والمنهج',en:'Classes & curriculum'},
-  navComms:{ar:'التواصل',en:'Communication'},
   users:{ar:'إدارة المستخدمين',en:'User Management'},
   curriculum:{ar:'المنهج الدراسي',en:'Curriculum'},
   reports:{ar:'كشوف الدرجات',en:'Report Cards'},
@@ -2939,6 +2927,7 @@ const T = {
   heroPt2:{ar:'تسجيل حضور سريع',en:'Fast attendance taking'},
   heroPt3:{ar:'تحليلات أداء الطلبة',en:'Student performance analytics'},
   menuA11y:{ar:'القائمة',en:'Menu'},
+  acctMenuA11y:{ar:'قائمة الحساب',en:'Account menu'}, // 2026-12-28 NAV: the account button, as in the other three portals
   missingSub:{ar:'تسليمات ناقصة',en:'Missing submissions'},
   recentlySubmitted:{ar:'سُلِّم حديثاً',en:'Recently submitted'},
   academicYear:{ar:'العام الدراسي',en:'Academic year'},
@@ -3021,14 +3010,6 @@ const T = {
   cnSaveNote:{ar:'تحفظ النسخة التجريبية كل اختيار عند اختياره، لهذه الجلسة فقط، ولا تُبلغ أولياء الأمور، عدا ما يذكره السطر تحت السجلّ؛ في المنصة المتصلة يُبلَّغون بالغياب والتأخّر.',en:'The demo keeps each choice as you make it, for this session only, and tells no guardian, except as the line under the register says; on the connected platform guardians are told of absences and lateness.'},
   attNotYet:{ar:'لم يُسجَّل',en:'Not recorded'},
   attSaveNote:{ar:'تحفظ النسخة التجريبية كل اختيار عند اختياره، لهذه الجلسة فقط، ولا تُبلغ أولياء الأمور؛ في المنصة المتصلة يُبلَّغون بالغياب والتأخّر.',en:'The demo keeps each choice as you make it, for this session only, and tells no guardian; on the connected platform guardians are told of absences and lateness.'}, // 2026-11-15 font part (DECISIONS-FONT §1; owner answer 2026-11-15, manual A-18: guardians hear of an absence or lateness only): was «… في المنصة المتصلة يُبلَّغون.» / "… guardians are told."
-  /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §1; T-55, Q13 A): the phone tab bar's five labels (APP.bottomTabs). «التصحيح»
-     opens «الواجبات والامتحانات» on its «التصحيح» pill and is named as the pill is (grading); «المزيد» opens the drawer.
-     Backend: none — per-device view strings. */
-  btabHome:{ar:'الرئيسية',en:'Home'},
-  btabAtt:{ar:'الحضور',en:'Attendance'},
-  btabMark:{ar:'التصحيح',en:'Grading'},
-  btabMsgs:{ar:'الرسائل',en:'Messages'},
-  btabMore:{ar:'المزيد',en:'More'},
   /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-44, T-05, T-08) — the skip link (appShell); the spoken name of every dialog's ✕
      (the modal, the AI scan and the flashcards; the broadcast window keeps msgAttClose, the same words); the flashcard's hint
      (aiFlip replaces aiFlipHint, which said nothing of the keyboard). */
@@ -3057,7 +3038,6 @@ const T = {
      notification (إشعار) is masculine, unreadWord is feminine. */
   ntfUnread:{ar:'غير مقروء',en:'Unread'},
   todoWord:{ar:'للتصحيح',en:'To grade'},
-  tabBarA11y:{ar:'التنقّل السريع',en:'Quick navigation'},
   phSections:{ar:'الشعب',en:'Sections'},
   attHeadN:{ar:'السجلات المأخوذة',en:'Registers taken'},
   annHeadN:{ar:'إعلانات صفوفك',en:'Announcements in your classes'},
@@ -3105,7 +3085,6 @@ const T = {
   /* 2026-12-23 FE stage 2 (Appendix C §2.2, §2.8, §2.11, T2-3 to T2-8): the head of department's area: the menu's group and its four
      pages, their heads and lists, the visit's form, and «تأكيد», the designed dialog's word where its action has none of its own
      (the school's). feHeadView follows the head's gender. Was: none. */
-  feNavDept:{ar:'القسم',en:'Department'},
   feNavMine:{ar:'قسمي',en:'My department'},
   feNavSubject:{ar:'المادة في المدرسة',en:'Subject across the school'},
   feVisitTo:{ar:'زيارة صفّية',en:'Classroom visit'},
@@ -5732,7 +5711,7 @@ const DB={
   lang:'ar',
   currentUser:null,
   view:'dashboard',
-  ui:{pgFrom:null,msgMenu:null,msgMenuConfirm:false,msgEdit:null,msgEditDrop:null,msgCompose:{},msgPick:false,msgPickQ:'',msgReport:null,role:'student',sbOpen:false,theme:'light',calMonth:TODAY.slice(0,7),calView:'month',openAssignment:null,openThread:null,notifReadAt:'2000-01-01',q:'',searchOpen:false,gbClass:null,gbSubject:null,attClass:null,attDate:TODAY,repStudent:null,annClass:null,hwClass:null,userTab:'students',gradeQueue:null,settingsTab:'general',cwTab:'assignments',attPulse:null,msgDraft:null,msgFilter:'all',msgNew:false,msgSection:null,msgAudience:'both',msgQ:'',backTo:null,dashSec:null,subjectFocus:null,cwSec:null,cwStatus:null,openExam:null,gbBreak:null,tdDone:false,tdPlan:{},tdFollowAll:false,msgBcDraft:'',msgFrom:null}, // 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6, §4.7): msgBcDraft (the broadcast draft) and msgFrom (msgOpenPersonFrom's origin) start here, so they exist before the first sign-in writes them. Backend: none — per-device view.
+  ui:{pgFrom:null,msgMenu:null,msgMenuConfirm:false,msgEdit:null,msgEditDrop:null,msgCompose:{},msgPick:false,msgPickQ:'',msgReport:null,role:'student',theme:'light',calMonth:TODAY.slice(0,7),calView:'month',openAssignment:null,openThread:null,notifReadAt:'2000-01-01',q:'',searchOpen:false,gbClass:null,gbSubject:null,attClass:null,attDate:TODAY,repStudent:null,annClass:null,hwClass:null,userTab:'students',gradeQueue:null,settingsTab:'general',cwTab:'assignments',attPulse:null,msgDraft:null,msgFilter:'all',msgNew:false,msgSection:null,msgAudience:'both',msgQ:'',backTo:null,dashSec:null,subjectFocus:null,cwSec:null,cwStatus:null,openExam:null,gbBreak:null,tdDone:false,tdPlan:{},tdFollowAll:false,msgBcDraft:'',msgFrom:null}, // 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6, §4.7): msgBcDraft (the broadcast draft) and msgFrom (msgOpenPersonFrom's origin) start here, so they exist before the first sign-in writes them. Backend: none — per-device view.
   /* the coursework and the exams come from the §sample loader (session C part C2a): these keys stay as empty
      placeholders so the store keeps its key order */
   assignments:[],
@@ -6591,8 +6570,8 @@ function setSession(role,id,kept){ // 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner
 }
 
 /* 2026-12-27 PO5 (plan-PO5 6.2, J5; Q449 (a)): the portal's one sign-out control, in each form a page draws it. A sign-out is drawn here and nowhere else, so its icon has one place and one direction (tools/icondir.mjs counts them). Was: the markup typed at each place */
-function signOutBtn(form){ const n=t('logout'), [cls,at,size,words]={bar:['x',` title="${n}" aria-label="${n}"`,16,'']}[form]; return `<button class="${cls}"${at} onclick="logout()">${icon('logout',{size})}${words}</button>`; }
-function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ msgComposeReset(); feSignOut(); DB.ui.msgBcDraft=''; DB.ui.msgFrom=null; Object.keys(SIGN_HERE).forEach(k=>{ delete SIGN_HERE[k]; }); DB.currentUser=null; Object.keys(ACK_HERE).forEach(k=>{ delete ACK_HERE[k]; }); connectApply(); DB.tchRead=[]; NTF.uid=null; NTF.ids=new Set(); Object.assign(DB.ui,{covRow:null,attClass:null,attDate:TODAY,wkSun:null,wkDay:null,wkView:null,mnOpen:null,mvOpen:null,grp:null});/* 2026-12-25 (DECISIONS-PRINCIPAL §5): + the visit and the students' list he had open; his signatures and his department's covers go with connectMine. 2026-12-25 (DECISIONS-LAST MN-2): + mnOpen, the minutes he had open; what the entry says of his leave goes with connectMine. 2026-12-25 COVER (T-4): his covers, duties and confirmations leave the page, with the marks kept in this browser, which of his notices he has read, and the lesson, the register and the week he had open. Was: none */ DB.view='dashboard'; DB.ui.pgFrom=null; DB.ui.sbOpen=false; navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // the drawer never survives a sign-out; 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6; T-07): nor a broadcast draft, nor (§4.7) msgOpenPersonFrom's origin. Backend: none — per-device view. 2026-11-13 teacher pass P7 (DECISIONS-P7 §2; owner: back never leaves the portal): navOut — inside the ⏻ tap the current entry becomes a signed-out guard with the sign-in screen above it (§nav). Backend: none — per-device view. 2026-12-23 FE stage 2: feSignOut: nor what a head typed on the department's pages (§fe)
+function signOutBtn(form){ const n=t('logout'), [cls,at,size,words]={menu:['acct-item danger',' role="menuitem"',18,`<span>${n}</span>`],bar:['x',` title="${n}" aria-label="${n}"`,16,'']}[form]; return `<button class="${cls}"${at} onclick="logout()">${icon('logout',{size})}${words}</button>`; }
+function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ msgComposeReset(); feSignOut(); DB.ui.msgBcDraft=''; DB.ui.msgFrom=null; Object.keys(SIGN_HERE).forEach(k=>{ delete SIGN_HERE[k]; }); DB.currentUser=null; Object.keys(ACK_HERE).forEach(k=>{ delete ACK_HERE[k]; }); connectApply(); DB.tchRead=[]; NTF.uid=null; NTF.ids=new Set(); Object.assign(DB.ui,{covRow:null,attClass:null,attDate:TODAY,wkSun:null,wkDay:null,wkView:null,mnOpen:null,mvOpen:null,grp:null});/* 2026-12-25 (DECISIONS-PRINCIPAL §5): + the visit and the students' list he had open; his signatures and his department's covers go with connectMine. 2026-12-25 (DECISIONS-LAST MN-2): + mnOpen, the minutes he had open; what the entry says of his leave goes with connectMine. 2026-12-25 COVER (T-4): his covers, duties and confirmations leave the page, with the marks kept in this browser, which of his notices he has read, and the lesson, the register and the week he had open. Was: none */ DB.view='dashboard'; DB.ui.pgFrom=null; DB.ui.acctMenu=false; navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // the drawer never survives a sign-out; 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6; T-07): nor a broadcast draft, nor (§4.7) msgOpenPersonFrom's origin. Backend: none — per-device view. 2026-11-13 teacher pass P7 (DECISIONS-P7 §2; owner: back never leaves the portal): navOut — inside the ⏻ tap the current entry becomes a signed-out guard with the sign-in screen above it (§nav). Backend: none — per-device view. 2026-12-23 FE stage 2: feSignOut: nor what a head typed on the department's pages (§fe)
 
 function me(){
   const cu=DB.currentUser; if(!cu)return null;
@@ -8668,7 +8647,7 @@ function downloadAssignmentMaterialAt(asgId,mi){
    Every «…@domain» address and placeholder on the sign-in and activation screens uses it. */
 function mailDomain(){ const s=(SAMPLE.schools||[]).find(x=>x.id===SAMPLE.meta.demoSchoolId); return s&&s.emailDomain||''; }
 
-function toast(msg,kind,ms){
+function toast(msg,kind,ms){ toastLift();
   const w=document.getElementById('toasts');
   const el=document.createElement('div');
   el.className='toast '+(kind||'ok'); el.innerHTML=namesWhole(esc(msg));
@@ -8807,24 +8786,26 @@ document.addEventListener('keydown',dlgKey);
 
 /* 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.2; T-76): every way to another page resets the announcements list's section
    filter (DB.ui.annClass → null), so only a class card's «الإعلانات» (which sets it, then goDeep) opens the list filtered;
-   the sidebar, the drawer, the home and a back from elsewhere arrive on «كل الشُعب». Backend: none — per-device view.
+   the menu, the home and a back from elsewhere arrive on «كل الشُعب». Backend: none — per-device view.
    2026-11-13 teacher pass P7 review (DECISIONS-P7 §2 names annClass among the items a back re-applies): the browser's back
    and forward — and «رجوع» through navBack — RETURN to the list as it was left, so they re-apply its filter from the
    history entry (navApply); a «رجوع» that opens the list anew, and every other way in, still resets it here. Backend: none — per-device view. */
+/* the part of «الواجبات والامتحانات» on the screen: the tab that is lit (2026-12-28 NAV) */
+function cwPart(){ return ['exams','grading'].includes(DB.ui.cwTab)?DB.ui.cwTab:'assignments'; }
 /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §1, §2; T-55) — setView normalises the legacy 'grading' route («الواجبات والامتحانات»
    on its «التصحيح» pill: view 'coursework' + DB.ui.cwTab), so no route re-forces a pill; and a NEW screen (navKey) becomes one
    history entry (navPush, §nav below): the screen being left is saved as it was last drawn (navCur), the new one is added.
    The page scroll is still kept as before (only navTo, tdGo and covOpen move to the top). Backend: none — per-device view. */
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-05, T-44) — setView clears MODAL (a dialog never follows the teacher to
    another page), and a NEW screen (the view, or the item it shows, changed; or navTo's arrival, which clears RENDERED_VIEW)
-   puts focus on its main heading through drawerArrive (the §drawer block is only called) when no layer is open above the
+   puts focus on its main heading through drawerArrive (§doors) when no layer is open above the
    page — so focus no longer falls to BODY and the next Tab goes into the page, not to «الرئيسية». A caller that moves focus
    afterwards (openAssignment's mark field, tdJump, a thread's composer) keeps the last word. Backend: none — per-device view. */
 function setView(v){
-  if(v==='grading'){ v='coursework'; DB.ui.cwTab='grading'; }
+  if(['assignments','exams','grading'].includes(v)){ DB.ui.cwTab=v; v='coursework'; } // 2026-12-28 NAV: the page's three parts are tabs of their door, each an entry of its own. Was: 'grading' alone
   if(v==='myLeave'||v==='myMinutes') v='myFile'; // 2026-12-25 (DECISIONS-PRINCIPAL PR-T1): the two pages are one, «ملفي». Was: a page each
   const leaving=navCur(), was=RENDERED_VIEW; MODAL=null;
-  if(v!=='announcements') DB.ui.annClass=null; if(v!=='messages') DB.ui.msgFrom=null; pgLeave(v); DB.view=v; DB.ui.sbOpen=false;
+  if(v!=='announcements') DB.ui.annClass=null; if(v!=='messages') DB.ui.msgFrom=null; pgLeave(v); DB.view=v; DB.ui.acctMenu=false;
   const next=navSnap(), moved=navKey(next)!==navKey(leaving);
   if(DB.currentUser&&NAV.cur&&moved) navPush(leaving,next);
   render();
@@ -8832,7 +8813,7 @@ function setView(v){
 /* 2026-11-10 teacher pass P2 fix (DECISIONS-P2 §3, §4; T-51; Q23 A): a nav tap is always an ARRIVAL — RENDERED_VIEW is
    cleared first, so a tap on the page already shown («تسجيل الحضور» again) resets it like any entry (date TODAY, default
    section) and render() keeps no focus key across it (as on any arrival). teacher.html only. Backend: none — per-device view. */
-function navTo(v){ pairOnce(); const d=drawerSnap(); RENDERED_VIEW=null; DB.ui.msgFrom=null; PG_HOW='menu'; setView(v); window.scrollTo(0,0); drawerAfterNav(d); if(d) msgPhoneArrive(); } // 2026-11-13 teacher pass P9 (DECISIONS-P9 §7.4): drawerAfterNav's second arrival is followed the same way. NAV-TAB clicks only — resets PAGE scroll; deep-links (goDeep/openAssignment) and backBtn keep setView untouched; 2026-11-12 teacher pass P4 (DECISIONS-P4 §4.7): a tab click is a fresh arrival, so msgOpenPersonFrom's origin is forgotten even on Messages itself. Backend: none — per-device view.
+function navTo(v){ pairOnce(); RENDERED_VIEW=null; DB.ui.msgFrom=null; PG_HOW='menu'; setView(v); window.scrollTo(0,0); } // 2026-11-13 teacher pass P9 (DECISIONS-P9 §7.4): NAV-TAB clicks only — resets PAGE scroll; deep-links (goDeep/openAssignment) and backBtn keep setView untouched; 2026-11-12 teacher pass P4 (DECISIONS-P4 §4.7): a tab click is a fresh arrival, so msgOpenPersonFrom's origin is forgotten even on Messages itself. Backend: none — per-device view.
 /* ===== §nav — 2026-11-13 teacher pass P7 (DECISIONS-P7 §2; owner: plan.md P7 addition and §I) — browser history for this
    single-page app, ported from student.html §nav (pass 2, BUILD 5). Measured 2026-11-13: teacher.html had no history
    handling, so the browser's back (and a phone's back gesture) left the portal and lost what the session had posted.
@@ -8865,7 +8846,7 @@ function navTo(v){ pairOnce(); const d=drawerSnap(); RENDERED_VIEW=null; DB.ui.m
      on that guard and steps forward again (navPop), and any other entry of this page life reached while signed out pushes
      the sign-in screen again — the old trail is never walked (no dead backs) and the portal is never left. Before any
      sign-in in this page life a back behaves as the browser's own (nothing was posted). Backend: none — per-device view.
-   • A dialog, a sheet, the drawer, the account menu, the AI overlay or the broadcast window never survives a back
+   • A dialog, a sheet, the account menu, the AI overlay or the broadcast window never survives a back
      (navLayersClose). P2's render focus keeping is untouched (a back that changes the view is an arrival); the attendance
      page keeps the restored section and date (NAV.back skips its entry reset).
    • 2026-11-13 teacher pass P8 (DECISIONS-P8 §5; owner: the guard protects work, it does not trap people; plan.md §I as
@@ -8904,7 +8885,7 @@ function navSnap(){ const o={app:'tch',sid:NAV.sid,view:DB.view,scrollY:Math.rou
   if(o.view==='messages'&&o.msgFrom){ o.msgThread=DB.ui.openThread||null; o.msgTo=navClone(DB.ui.msgDraft)||null; } // 2026-11-13 teacher pass P7 review (DECISIONS-P7 §2): a conversation opened from a page is part of that screen (ids only). Backend: none — per-device view.
   return o; }
 /* which screen a snapshot shows: the view + its item (two snapshots with the same key are the same screen) */
-function navKey(s){ const r=s.repStudent, it={assignment:s.openAssignment,examResults:s.openExam,subject:s.subject,gradebook:[s.gbClass,s.gbSubject,s.gbBreak].join('/'),studentsOverview:r?r.studentId+'/'+r.sectionId:'',coverLesson:s.covRow,feEvalEnter:s.feEvalSel,myMinute:s.mnOpen,myVisit:s.mvOpen,groupList:s.grp?s.grp.kind+'/'+s.grp.id:'',myWeek:s.wkView||''}[s.view]; // 2026-12-25 (DECISIONS-PRINCIPAL PR-T3, PR-T7): + a visit's report, a list of students. 2026-12-25 (DECISIONS-LAST MN-2): + the minutes open
+function navKey(s){ const r=s.repStudent, it={coursework:s.cwTab||'assignments',assignment:s.openAssignment,examResults:s.openExam,subject:s.subject,gradebook:[s.gbClass,s.gbSubject,s.gbBreak].join('/'),studentsOverview:r?r.studentId+'/'+r.sectionId:'',coverLesson:s.covRow,feEvalEnter:s.feEvalSel,myMinute:s.mnOpen,myVisit:s.mvOpen,groupList:s.grp?s.grp.kind+'/'+s.grp.id:'',myWeek:s.wkView||''}[s.view]; // 2026-12-25 (DECISIONS-PRINCIPAL PR-T3, PR-T7): + a visit's report, a list of students. 2026-12-25 (DECISIONS-LAST MN-2): + the minutes open
   return s.view+'|'+(it==null?'':it); }
 /* the screen on show as it was last drawn, with the scroll of this moment */
 function navCur(){ return Object.assign({},NAV.cur||navSnap(),{scrollY:Math.round(window.scrollY||0)}); }
@@ -8928,25 +8909,24 @@ function navPush(leaving,next){ pairOnce(); const s0=history.state, onG=navOnGua
   const st=history.state; if(!(st&&st.app==='tch'&&st.sid===next.sid&&st.depth===next.depth)){ if(onG&&navAt(leaving.pos)){ NAV.g=s0.pos; NAV.stack=[leaving]; } return; } // the browser refused the entry (its rate limit on state changes): the mirror stays true to the history
   if(onG) NAV.g=s0.pos;
   NAV.pos=NAV.top=next.pos; NAV.stack.length=NAV.depth; NAV.stack.push(leaving,next); NAV.depth++; NAV.skip=null; }
-/* what never survives a back: the dialog (MODAL), the AI overlay and its cards, the drawer, the account menu, «رسالة جديدة»,
+/* what never survives a back: the dialog (MODAL), the AI overlay and its cards, the account menu, «رسالة جديدة»,
    the report sheet, the broadcast window (closed as its ✕ does). The message menu and the attachment layers close in render(). */
 function navLayersClose(){
-  if(AISCAN.open) aiScanClose(); AIVIEW=null; MODAL=null; DB.ui.sbOpen=false; DB.ui.acctMenu=false;
+  if(AISCAN.open) aiScanClose(); AIVIEW=null; MODAL=null; DB.ui.acctMenu=false;
   DB.ui.msgPick=false; DB.ui.msgPickQ=''; DB.ui.msgReport=null; DB.ui.msgReportReason=''; DB.ui.msgReportNote='';
   if(DB.ui.msgNew){ DB.ui.msgNew=false; DB.ui.msgBcDraft=''; } }
-/* re-apply a snapshot: the screen, its items and its scroll (an open drawer slides out over it, as from the drawer) */
+/* re-apply a snapshot: the screen, its items and its scroll */
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-44) — a back, a forward or a «رجوع» that changes the view is an arrival too:
-   focus goes to the new page's main heading (drawerArrive; with the drawer open, drawerAfterNav does it). Backend: none — per-device view. */
+   focus goes to the new page's main heading (drawerArrive). Backend: none — per-device view. */
 function navApply(st){
-  const d=drawerSnap(), was=DB.view, ev=feOpenId(); navLayersClose(); // 2026-12-25 (DECISIONS-LAST MN-2). Was: ev=DB.ui.feEvalSel
+  const was=DB.view, at=doorAt(), ev=feOpenId(); navLayersClose(); // 2026-12-25 (DECISIONS-LAST MN-2). Was: ev=DB.ui.feEvalSel
   if(DB.view==='messages'&&DB.ui.msgFrom){ DB.ui.openThread=null; DB.ui.msgDraft=null; } // leaving a conversation opened from a page closes it (msgBackFrom)
   DB.view=st.view==='myLeave'||st.view==='myMinutes'?'myFile':st.view; NAV_UI.forEach(k=>{ if(k in st) DB.ui[k]=navClone(st[k]); }); NAV.depth=st.depth||0;
   if(st.view==='messages'&&st.msgFrom&&('msgThread' in st)){ DB.ui.openThread=st.msgThread; DB.ui.msgDraft=navClone(st.msgTo); } // 2026-11-13 teacher pass P7 review (DECISIONS-P7 §2): the conversation opened from a page comes back with it. Backend: none — per-device view.
   NAV.back=true; try{ render(); }finally{ NAV.back=false; }
   const y=st.scrollY||0; window.scrollTo(0,y); if(NAV.cur) NAV.cur.scrollY=y; if(NAV.stack[NAV.depth]) NAV.stack[NAV.depth].scrollY=y; // 2026-11-13 teacher pass P7 review: render's navDrawn took the scroll BEFORE this scrollTo — the entry keeps its own, so «رجوع» and the browser's back agree even when the next step comes within navSync's 150 ms. Backend: none — per-device view.
-  drawerAfterNav(d);
-  if(!d&&was!==DB.view&&DB.currentUser&&!drawerAbove()&&!feBackOn(was,ev)) drawerArrive(); // 2026-12-24 FE stage 3 (the fresh review, W5): from an evaluation back to «قسمي», the focus is on that teacher's button (feBackOn). Was: the heading
-  if(d||(was!==DB.view&&DB.currentUser&&!drawerAbove())) msgPhoneArrive(); } // 2026-11-13 teacher pass P9 (DECISIONS-P9 §7.4): a back or forward onto Messages with a phone conversation open lands in it too. Backend: none — per-device view.
+  if((was!==DB.view||at!==doorAt())&&DB.currentUser&&!drawerAbove()&&!feBackOn(was,ev)) drawerArrive(); // 2026-12-29 NAV: «الواجبات», «الامتحانات» and «التصحيح» are one view and three pages, so a back between them is an arrival too. Was: the view alone. 2026-12-24 FE stage 3 (the fresh review, W5): from an evaluation back to «قسمي», the focus is on that teacher's button (feBackOn). Was: the heading
+  if(was!==DB.view&&DB.currentUser&&!drawerAbove()) msgPhoneArrive(); } // 2026-11-13 teacher pass P9 (DECISIONS-P9 §7.4): a back or forward onto Messages with a phone conversation open lands in it too. Backend: none — per-device view.
 /* the first screen pushed again (no step forward was possible, or an entry not of this sign-in) */
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §5) — the entry it stands on becomes this sign-in's guard (NAV.g), so a back from
    the first screen meets the guard again. Backend: none — per-device view. */
@@ -9061,76 +9041,100 @@ function navBack(fallback){ pairOnce();
   const p=NAV.depth>0?NAV.stack[NAV.depth-1]:null;
   if(DB.currentUser&&p&&p.view===fallback){ NAV.skip={depth:p.depth,key:navKey(p)}; navApply(p); try{ history.back(); }catch(e){} return; }
   const was=DB.view, ev=feOpenId(); PG_HOW='back'; setView(fallback); feBackOn(was,ev); } // 2026-12-25 (DECISIONS-LAST MN-2). Was: ev=DB.ui.feEvalSel
-/* ===== §drawer — the menu drawer at 860px and below (2026-10-07; the same block in all five portals) ===============
-   ☰ opens and closes the drawer IN PLACE: the class flips on the same <aside> and nothing is re-rendered, so the .25s
-   ease-out slide plays both ways from the start side (right in Arabic, left in English) and the drawer's markup is
-   the same before and after. render() still draws the drawer from DB.ui.sbOpen, so any later render keeps the state.
-   Open: the link list starts at the top, focus moves to the first link, ☰ reports aria-expanded="true". Closed
-   (Escape, the dim layer, ☰): the drawer slides out — inert while it does — the dim layer fades, focus returns to ☰.
-   While it is open on a narrow screen, Tab and Shift+Tab stay inside it and focus arriving from anywhere else is
-   brought back, but a layer drawn above it (a dialog, the modal, the ⌘K palette, the AI overlay) keeps the keyboard.
-   A page chosen from the drawer (or student's browser Back) re-renders the page; the new drawer then slides out from
-   the same scroll position and focus goes to the new page's main heading, so a screen reader announces where you
-   arrived. Crossing 860px either way closes it at once. Reduced motion: the CSS is static and nothing here waits for
-   an animation to end. Backend: none — DB.ui.sbOpen is per-device view state, never sent to a server; no Q/A seam,
-   no clock. */
+/* ===== §doors: five doors, their tabs and the account menu (2026-12-28 NAV, DECISIONS-NAV §2; the same block in all five portals) =====
+   An account has at most five doors: in the side menu on a laptop, in a bar at the foot of the screen at 860 px and below. The pages of the open
+   door are tabs in one row above the page. What is opened rarely, the foot, stands at the foot of the side menu and inside the account menu.
+   Everything is drawn from ONE list, DOORS (above APP): a door {id, icon, ar, en, arS, enS, pages, foot}, a page {v, ar, en, arS, enS, arIn, enIn, icon}.
+   v is the page's view id; S the short name (a phone), In the word in the small line under the door ('' leaves it out); each falls back to the one before it.
+   What the portal says of itself, in APP: doors() the account's list; doorHas(v) whether the account may open the page (the rule of the page itself: the
+   list gives no right); viewPage() the menu page on the screen when it is not DB.view; doorOf() the page an inner screen belongs to when
+   activeMap does not say it; navBadge {v: the count}, navWord {v: the count's word}, navQuiet [v: a count of work, never red]; themeWords;
+   tabsIn() a row of tabs of its own (one child of the parent). Backend: none. Doors are per-device view: the server gives an account its rows. */
 const DRAWER_MQ=window.matchMedia?window.matchMedia('(max-width:860px)'):null;
-let DRAWER_T=0, DRAWER_I=0; // pending: the dim layer's removal after its fade, the end of the closing drawer's inert slide
 function drawerNarrow(){ return !!(DRAWER_MQ&&DRAWER_MQ.matches); }
 function drawerReduced(){ return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
 function drawerVis(x){ return x.checkVisibility?x.checkVisibility({checkVisibilityCSS:true}):x.offsetParent!==null; }
-function drawerStops(sb){ return [...sb.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(drawerVis); }
-/* a layer drawn above the drawer handles its own keys: dialogs, the modal, the AI overlay, the broadcast overlay,
-   the message menu's catcher / phone scrim */
+/* a layer drawn above the page handles its own keys: dialogs, the modal, the AI overlay, the broadcast overlay, the message menu's catcher / phone scrim */
 function drawerAbove(){ return !!document.querySelector('[aria-modal="true"],.modal-bg,.ai-ov,.msg-overlay,.msg-catch,.msg-scrim'); }
-function drawerOwns(){ return !!(DB.ui.sbOpen&&drawerNarrow()&&document.getElementById('sidebar')&&!drawerAbove()); }
 function drawerGo(el){ if(!el) return; el.focus({preventScroll:true}); if(el.scrollIntoView) el.scrollIntoView({block:'nearest'}); }
-/* the dim layer sits right before the <aside>, exactly where appShell draws it */
-function drawerScrim(on,instant){ const sb=document.getElementById('sidebar'); if(!sb) return;
-  let s=sb.previousElementSibling; if(!(s&&s.matches('.scrim:not(.transparent)'))) s=null;
-  clearTimeout(DRAWER_T);
-  if(on){ if(!s){ s=document.createElement('div'); s.className='scrim'; s.setAttribute('onclick','drawerClose()'); sb.before(s); } s.classList.remove('out'); }
-  else if(s){ if(instant||drawerReduced()) s.remove(); else { s.classList.add('out'); DRAWER_T=setTimeout(()=>s.remove(),220); } } }
-function drawerSet(open,o={}){ const sb=document.getElementById('sidebar'), bu=document.querySelector('.topbar .burger');
-  DB.ui.sbOpen=open; if(!sb) return;
-  if(open&&typeof msgLayerClose==='function'){ msgLayerClose(); if(typeof msgAttClose==='function') msgAttClose(); } // what render() did on open
-  void sb.offsetWidth; // a just-rendered <aside> gets a "before" style, so it can still slide
-  clearTimeout(DRAWER_I); sb.inert=false;
-  if(open&&!o.keepScroll){ const n=sb.querySelector('.sb-nav'); if(n) n.scrollTop=0; }
-  sb.classList.toggle('open',open); drawerScrim(open,o.instant);
-  if(!open&&!o.instant&&!drawerReduced()){ sb.inert=true; DRAWER_I=setTimeout(()=>{ sb.inert=false; },260); }
-  if(bu) bu.setAttribute('aria-expanded',open?'true':'false');
-  if(o.keepFocus) return;
-  if(open){ const f=drawerStops(sb)[0]; if(f) f.focus({preventScroll:true}); }
-  else if(bu&&bu.offsetParent!==null) bu.focus({preventScroll:true}); }
-function drawerToggle(){ if(!DB.ui.sbOpen&&DB.ui.acctMenu){ DB.ui.acctMenu=false; render(); } drawerSet(!DB.ui.sbOpen); } // one pop-out at a time: ☰ closes an open account menu first
-function drawerClose(){ drawerSet(false); }
-/* navTo (and student's Back) take a snapshot before the view changes and hand it to drawerAfterNav after render() */
-function drawerSnap(){ const n=document.querySelector('#sidebar .sb-nav'); return DB.ui.sbOpen&&drawerNarrow()?{y:n?n.scrollTop:0}:null; }
-/* the new page's main heading — the first visible h1, else h2, else h3 in .content — takes focus (tabindex only
-   while it has it); with no heading, ☰ — or, when ☰ is hidden (a phone conversation hides the top bar), the page's
-   first control */
+/* the new page's main heading (the first visible h1, else h2, else h3 in .content) takes focus, tabindex only while it has it; with no heading,
+   the page's first control */
 function drawerArrive(){ const h=['h1','h2','h3'].map(s=>[...document.querySelectorAll('.content '+s)].find(drawerVis)).find(Boolean);
-  if(!h){ const bu=document.querySelector('.topbar .burger');
-    const x=(bu&&bu.offsetParent!==null)?bu:[...document.querySelectorAll('.content a[href],.content button:not([disabled]),.content input,.content select,.content textarea,.content [tabindex]:not([tabindex="-1"])')].find(drawerVis);
+  if(!h){ const x=[...document.querySelectorAll('.content a[href],.content button:not([disabled]),.content input,.content select,.content textarea,.content [tabindex]:not([tabindex="-1"])')].find(drawerVis);
     if(x) x.focus({preventScroll:true}); return; }
   h.setAttribute('tabindex','-1'); h.addEventListener('blur',()=>h.removeAttribute('tabindex'),{once:true}); h.focus({preventScroll:true}); }
-/* render() drew the new page with the drawer closed; put it back open with no transition, then let it slide out */
-function drawerAfterNav(d){ if(!d) return; const sb=document.getElementById('sidebar');
-  if(sb){ const n=sb.querySelector('.sb-nav'); if(n) n.scrollTop=d.y;
-    if(!drawerReduced()){ sb.setAttribute('style','transition:none'); sb.classList.add('open'); void sb.offsetWidth; sb.removeAttribute('style'); } }
-  drawerSet(false,{keepFocus:true}); drawerArrive(); }
-function drawerKey(e){ if(!drawerOwns()||e.defaultPrevented) return;
-  const sb=document.getElementById('sidebar'), a=document.activeElement, inside=sb.contains(a);
-  if(e.key==='Escape'){ e.preventDefault(); drawerClose(); return; }
-  if(e.key!=='Tab') return; const L=drawerStops(sb); if(!L.length) return; const first=L[0], last=L[L.length-1];
-  if(!inside){ e.preventDefault(); drawerGo(e.shiftKey?last:first); }
-  else if(e.shiftKey&&a===first){ e.preventDefault(); drawerGo(last); }
-  else if(!e.shiftKey&&a===last){ e.preventDefault(); drawerGo(first); } }
-function drawerFocusIn(e){ if(!drawerOwns()) return; const sb=document.getElementById('sidebar'); if(!sb.contains(e.target)) drawerGo(drawerStops(sb)[0]); }
-document.addEventListener('keydown',drawerKey);
-document.addEventListener('focusin',drawerFocusIn);
-if(DRAWER_MQ){ const w=()=>{ if(DB.ui.sbOpen) drawerSet(false,{keepFocus:true,instant:true}); }; DRAWER_MQ.addEventListener?DRAWER_MQ.addEventListener('change',w):DRAWER_MQ.addListener(w); }
+/* a name of the list: 'full', 'short' (a phone) or 'in' (the small line) */
+function doorWord(x,form){ const ar=DB.lang==='ar', full=ar?x.ar:x.en, short=(ar?x.arS:x.enS)||full; return form==='full'?full:form==='in'?(ar?x.arIn:x.enIn)??short:short; }
+function doorList(){ return APP.doors().map(d=>Object.assign({},d,{pages:d.pages.filter(p=>APP.doorHas(p.v))})).filter(d=>d.pages.length); }
+function doorViews(){ return doorList().flatMap(d=>d.pages.map(p=>p.v)); }
+/* the page of the menu the screen shows, and the one it belongs to (an inner page: the one it was opened under) */
+function doorPage(){ return (APP.viewPage&&APP.viewPage())||DB.view; }
+function doorAt(){ const v=doorPage(); return doorViews().includes(v)?v:(APP.doorOf&&APP.doorOf())||Object.keys(APP.activeMap).find(k=>APP.activeMap[k].includes(v))||v; }
+function doorOpen(){ const at=doorAt(); return doorList().find(d=>d.pages.some(p=>p.v===at))||null; }
+function doorTitle(){ const d=doorOpen(), k=APP.navLabel[DB.view]; return d?doorWord(d,'full'):k?t(k):''; }
+/* the counts of some pages together: how many, in words, and whether all of them are work that waits (never red) */
+function doorCount(pages){ const L=pages.map(p=>({n:APP.navBadge&&APP.navBadge[p.v]?APP.navBadge[p.v]():0,w:(APP.navWord||{})[p.v]||'unreadWord',q:(APP.navQuiet||[]).includes(p.v)})).filter(x=>x.n);
+  return {n:L.reduce((a,x)=>a+x.n,0), quiet:L.every(x=>x.q), say:L.map(x=>`${t(x.w)}: ${N(x.n)}`).join(DB.lang==='ar'?'، ':', ')}; }
+function doorNum(pages,cls){ const c=doorCount(pages); return c.n?`<span class="vh">${DB.lang==='ar'?'،':','} ${esc(c.say)}</span><span class="${cls}${c.quiet?' quiet':''} num" aria-hidden="true">${N(c.n)}</span>`:''; }
+/* a door of the side menu; the small line leaves out what the door's own name already says; the foot has none */
+function doorSide(d){ const at=doorAt(), on=d.pages.some(p=>p.v===at), full=doorWord(d,'full'), low=full.toLowerCase();
+  const inside=d.pages.length>1&&!d.foot?d.pages.map(p=>doorWord(p,'in')).filter(w=>w&&!low.includes(w.toLowerCase())):[];
+  return `<button type="button" class="sb-link${on?' on':''}" data-door="${d.id}" data-fk="door:${d.id}"${on?` aria-current="${d.pages.length===1&&doorPage()===at?'page':'true'}"`:''} onclick="navTo('${d.pages[0].v}')"><span class="sb-ic" aria-hidden="true">${icon(d.icon,{size:20})}</span><span class="sb-tx"><span class="lbl">${esc(full)}</span>${inside.length?`<span class="sb-in" aria-hidden="true">${esc(inside.join(DB.lang==='ar'?'، ':', '))}</span>`:''}</span>${doorNum(d.pages,'pill')}</button>`; }
+function doorAside(){ const u=me(), nm=personName(u), L=doorList(); return `<aside id="sidebar" class="sidebar">
+      <div class="sb-brand"><div class="mark" aria-hidden="true">${brandMark()}</div><div><b>${t('appName')}</b><small>${esc(APP.portalName())}</small></div></div>
+      <nav class="sb-nav" aria-label="${esc(t('menuA11y'))}">${L.filter(d=>!d.foot).map(doorSide).join('')}</nav>
+      <div class="sb-foot">${L.filter(d=>d.foot).map(doorSide).join('')}<div class="sb-user">
+        <span class="av" style="${avStyle(u.id)}" aria-hidden="true">${esc(initials(nm))}</span>
+        <div style="flex:1;min-width:0"><b>${esc(nm)}</b><small>${esc(APP.sub(u))}</small></div>
+        ${signOutBtn('bar')}
+      </div></div>
+    </aside>`; }
+/* the row of tabs above the page: the open door's pages, or the portal's own row (APP.tabsIn); a door with one page has none */
+function doorTabs(){ const own=APP.tabsIn&&APP.tabsIn(), d=own?null:doorOpen(), at=own?own.at:doorAt(), shown=own?(own.inner?'':at):doorPage(), L=own?own.pages:d&&d.pages.length>1?d.pages:null; if(!L) return '';
+  return `<nav class="ntabs" aria-label="${esc(own?own.label:doorWord(d,'full'))}"><div class="ntabs-in">${L.map(p=>{ const on=p.v===at, f=doorWord(p,'full'), s=doorWord(p,'short');
+    return `<button type="button" class="ntab${on?' on':''}" data-view="${p.v}" data-fk="tab:${p.v}"${on?` aria-current="${shown===at?'page':'true'}"`:''} onclick="${p.go||`navTo('${p.v}')`}">${f===s?`<span class="lbl">${esc(f)}</span>`:`<span class="lbl nt-f">${esc(f)}</span><span class="lbl nt-s">${esc(s)}</span>`}${doorNum([p],'pill')}</button>`; }).join('')}</div></nav>`; }
+/* the bar at the foot of a phone's screen */
+function doorBar(){ const at=doorAt(); return `<nav class="btab" aria-label="${esc(t('menuA11y'))}">${doorList().filter(d=>!d.foot).map(d=>{ const on=d.pages.some(p=>p.v===at), c=doorCount(d.pages);
+    return `<button type="button" class="btab-item${on?' on':''}" data-door="${d.id}" data-fk="bar:${d.id}"${on?` aria-current="${d.pages.length===1&&doorPage()===at?'page':'true'}"`:''} onclick="navTo('${d.pages[0].v}')"><span class="btab-ic">${icon(d.icon,{size:20})}${c.n?`<span class="btab-badge${c.quiet?' quiet':''} num" aria-hidden="true">${N(c.n)}</span>`:''}</span><span class="btab-l">${esc(doorWord(d,'short'))}</span>${c.n?`<span class="vh">${DB.lang==='ar'?'،':','} ${esc(c.say)}</span>`:''}</button>`; }).join('')}</nav>`; }
+/* the account button, in the same corner of the five portals, and its menu: the name and the role, the foot's pages, the theme, the language, the sign-out */
+function acctMenuHtml(){ const u=me(), nm=personName(u), foot=doorList().filter(d=>d.foot).flatMap(d=>d.pages.map(p=>Object.assign({icon:d.icon},p))), c=doorCount(foot), at=doorAt(), open=!!DB.ui.acctMenu, next=nextTheme(DB.ui.theme,systemDark()), name=t('acctMenuA11y')+': '+nm;
+  return `<div class="acct"><button type="button" class="acct-btn${foot.some(p=>p.v===at)?' on':''}" data-fk="top:acct" onclick="acctToggle()" aria-haspopup="true" aria-expanded="${open}" aria-label="${esc(c.n?name+(DB.lang==='ar'?'، ':', ')+c.say:name)}"><span class="av" style="${avStyle(u.id)}">${esc(initials(nm))}</span>${icon('chevronDown',{size:14})}${c.n?`<span class="cnt num${c.quiet?' quiet':''}" aria-hidden="true">${N(c.n)}</span>`:''}</button>
+    ${open?`<div class="acct-pop" role="menu" aria-label="${esc(t('acctMenuA11y'))}"><div class="acct-id"><b>${esc(nm)}</b><small>${esc(APP.sub(u))}</small></div>
+      ${foot.map(p=>`<button type="button" class="acct-item${p.v===at?' on':''}" role="menuitem" data-view="${p.v}" data-fk="acct:${p.v}"${p.v===at?' aria-current="true"':''} onclick="navTo('${p.v}')">${icon(p.icon,{size:18})}<span>${esc(doorWord(p,'full'))}</span>${doorNum([p],'pill')}</button>`).join('')}
+      <button type="button" class="acct-item" role="menuitem" data-fk="acct:theme" onclick="toggleTheme()">${icon({light:'sun',dark:'moon',system:'monitor'}[next],{size:18})}<span>${t(APP.themeWords[next])}</span></button>
+      <button type="button" class="acct-item" role="menuitem" data-fk="acct:lang" lang="${DB.lang==='ar'?'en':'ar'}" onclick="toggleLang()">${icon('globe',{size:18})}<span>${DB.lang==='ar'?'English':'العربية'}</span></button>
+      ${signOutBtn('menu')}</div>`:''}</div>`; }
+/* on a low laptop window the side menu scrolls, and every render draws it again: menuTop reads its scroll before that; menuPut puts it back and
+   brings the open door inside the menu by the least move */
+function menuTop(){ const n=document.querySelector('#sidebar .sb-nav'); return n?n.scrollTop:0; }
+function menuPut(y){ const n=document.querySelector('#sidebar .sb-nav'), on=n&&n.querySelector('.sb-link.on'); if(!n||drawerNarrow()) return; n.scrollTop=y;
+  if(on){ const a=n.getBoundingClientRect(), b=on.getBoundingClientRect(); if(b.top<a.top) n.scrollTop-=a.top-b.top+8; else if(b.bottom>a.bottom) n.scrollTop+=b.bottom-a.bottom+8; } }
+/* how high the bar stands at a phone's foot, for the short notice that comes above it (0 when none is drawn) */
+function toastLift(){ const b=document.querySelector('.btab'); document.documentElement.style.setProperty('--btab-h',(b?b.offsetHeight:0)+'px'); }
+/* ===== §doors end ===== */
+/* ===== §account menu — keyboard (2026-10-07; since 2026-12-28 NAV the same block in all five portals) =====================
+   Opening the menu moves focus to its first item; ↑ / ↓ move between the items (wrapping), Home / End jump to the
+   first / last; Escape closes it and returns focus to the account button; Tab leaves it — closed — for the next control
+   after the account button (Shift+Tab: the button itself). Choosing theme or language re-renders the
+   page and keeps the menu open, so focus goes back to the same item. The menu closes after navigating (setView) and
+   on sign-out (logout). Any dialog above keeps the keyboard first. Backend: none — DB.ui.acctMenu
+   is per-device view state, never sent to a server; no Q/A seam. */
+function acctItems(){ return [...document.querySelectorAll('.acct-pop [role="menuitem"]')]; }
+function acctToggle(){ DB.ui.acctMenu=!DB.ui.acctMenu; render(); const x=DB.ui.acctMenu?acctItems()[0]:document.querySelector('.acct-btn'); if(x) x.focus({preventScroll:true}); }
+function acctClose(){ DB.ui.acctMenu=false; render(); const b=document.querySelector('.acct-btn'); if(b) b.focus({preventScroll:true}); }
+function acctKey(e){ if(!DB.ui.acctMenu||e.defaultPrevented||drawerAbove()) return;
+  if(e.key==='Escape'){ e.preventDefault(); acctClose(); return; }
+  const L=acctItems(), i=L.indexOf(document.activeElement); if(i<0) return;
+  if(e.key==='Tab'){ e.preventDefault(); acctLeave(e.shiftKey); return; }
+  const k={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:L.length-1}[e.key]; if(k===undefined) return;
+  e.preventDefault(); L[(k+L.length)%L.length].focus(); }
+function acctLeave(back){ DB.ui.acctMenu=false; render(); const b=document.querySelector('.acct-btn'); if(!b) return;
+  const all=[...document.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(drawerVis);
+  const k=all.indexOf(b), x=(back||k<0)?b:(all[k+1]||b); x.focus({preventScroll:true}); }
+function acctReturn(e){ const it=e.target.closest&&e.target.closest('.acct-pop [role="menuitem"]'); if(!it) return; const i=acctItems().indexOf(it);
+  setTimeout(()=>{ if(DB.ui.acctMenu){ const x=acctItems()[i]; if(x) x.focus({preventScroll:true}); } },0); }
+document.addEventListener('keydown',acctKey);
+document.addEventListener('click',acctReturn,true);
 
 /* ---------- language persistence ----------
    Per device. The six files share one origin, so ONE key carries the choice
@@ -9415,7 +9419,7 @@ function keptAcks(){ return connectOn()&&DB.currentUser?connectAcks(SAMPLE,{teac
 function connectKeptLine(w){ const {moved,acked,signed}=w||{moved:STAFF_MOVED,acked:!!keptAcks().length}, L=(moved||acked?[t(!acked?'covKeptLine':moved?'covBothLine':'covAckLine')]:[]).concat(signed?[t('signLine')]:[]); if(!L.length) return ''; // 2026-12-25 (DECISIONS-PRINCIPAL PR-T4): signed: «ملفي» holds a signature that this browser keeps. Was: the two
   return `<div class="cn-line"><span>${esc(L.join(' '))}</span><button type="button" class="btn btn-ghost btn-sm" data-fk="cn:clear" onclick="connectAsk()">${t('cnClear')}</button></div>`; }
 function connectDo(){ const ok=connectWipe(); if(ok) [ACK_HERE,SIGN_HERE].forEach(o=>Object.keys(o).forEach(k=>{ delete o[k]; })); connectApply(); closeModal(); if(ok) toast(t('cnDone'),'info'); } // 2026-12-25 COVER: the session's confirmations go too. Was: the entry alone
-function connectBusy(){ return !!MODAL||drawerAbove()||!!DB.ui.sbOpen||!!DB.ui.acctMenu||writingOn(); }
+function connectBusy(){ return !!MODAL||drawerAbove()||!!DB.ui.acctMenu||writingOn(); }
 function connectState(){ return JSON.stringify([STAFF_MOVED,DB.connect,DB.tchDept,DB.tchSigned,LV_KEPT,DB.tchAbsences,DB.tchCoverage,DB.tchDuty,DB.tchOff,DB.tchAcks]); }
 /* what the week of the signed-in teacher holds, in one order: his absences, the lessons he gives or takes, his duties. The others' rows are left out: they leave the page with the first record kept
    for anybody, and nothing of his has moved then (COVER's strict review) */
@@ -9528,10 +9532,10 @@ const ICONS={ // 2026-12-26 CLEAR: + mapPin, user (the row's facts), the drawing
   chevron:'<path d="m9 18 6-6-6-6"/>',
   /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix B; owner Q368 (a)): the chevron pair, drawn by name through ICON_DIR (Arabic draws the
      other entry): the paths chevronInline() and backInline() drew before PO4. Was: chevron, and a left path written out in the helpers */
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
   forward:'<path d="m9 18 6-6-6-6"/>',
   back:'<path d="m15 18-6-6 6-6"/>',
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>', // 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-104): Lucide "log-out" — ⏻ in the sidebar's user row (student.html's and district.html's own path). Backend: none — presentational.
-  menu:'<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>', // 2026-11-13 teacher pass P7 (DECISIONS-P7 §1; T-55): Lucide "menu" — the tab bar's «المزيد» (it opens the drawer, as the menu button does; since PO4 the menu button draws this path too, DECISIONS-PO4 Appendix A, A-10). Backend: none — presentational.
   /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-7, A-8; owner Q358 (a)): plus and chevronDown, the school's paths (school.html ICONS,
      byte for byte; SC1 took them from the student's Lucide paths), for the nine buttons whose words began with U+FF0B and for the
      gradebook's current-weight toggle, which drew U+25B4 and U+25BE. Was: none */
@@ -9984,9 +9988,9 @@ function msgThreadArrive(){
   if(go===b) msgRove(b);
   if(go===head){ head.setAttribute('tabindex','-1'); head.addEventListener('blur',()=>head.removeAttribute('tabindex'),{once:true}); }
   go.focus({preventScroll:true}); }
-/* 2026-11-13 teacher pass P9 (DECISIONS-P9 §7.4; REPORT-P8 §10) — Messages reached (a tab, the drawer, a back or forward)
-   while a conversation still fills a phone's screen: both «الرسائل» headings and the menu button are hidden, so drawerArrive (the gated
-   §drawer block, only called) fell back to the conversation's «رجوع». The arrival goes on into the conversation as when
+/* 2026-11-13 teacher pass P9 (DECISIONS-P9 §7.4; REPORT-P8 §10) — Messages reached (from the menu, by a back or forward)
+   while a conversation still fills a phone's screen: both «الرسائل» headings are hidden, so drawerArrive (the gated
+   §doors block, only called) fell back to the conversation's «رجوع». The arrival goes on into the conversation as when
    it is opened (msgThreadArrive: the newest message). It acts only when «رجوع» is shown and holds focus (or nothing does),
    so a wide screen keeps the H1 «الرسائل» and a caller's own focus is never taken. Backend: none — per-device view. */
 function msgPhoneArrive(){ if(DB.view!=='messages') return;
@@ -10575,7 +10579,7 @@ function sendReset(){
 /* ===== SHARED UI KIT — chrome factory (each app supplies its APP config) ===== */
 const $app=()=>document.getElementById('app');
 window.DB=DB; window.Q=Q; window.A=A;
-/* APP is defined by each application bundle: role, roleWord, accent, nav, navLabel, activeMap, portal(), portalName(), sub(u), demo, hero*, points, resolve(handle), showNotifs */
+/* APP is defined by each application bundle: role, roleWord, accent, navLabel, activeMap, portal(), portalName(), sub(u), demo, hero*, points, resolve(handle), and what §doors reads (doors, doorHas, navBadge, themeWords and the rest) */
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-80, Q16 A) — a handle that does not sign in (unknown, not a teacher's, or an account not activated) leaves ONE
    persistent notice under the fields (AUTH_NOTE; role=alert): one wording for every such handle, naming no one (§5.4 uniform
    failures), with the next step and «فعّل حسابك» (showStaffActivate). It replaces the 2.6 s toast that said «هذا التطبيق
@@ -10763,112 +10767,40 @@ function pageHead(title,parts,act){ return `<div class="page-head"><div><h1>${es
    "Mr. Khaled Al-Enezi" in English. Was: the name as written in both languages. Backend: none — presentational. */
 /* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the top bar's search takes dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
 function appShell(body){
-  const u=me();
-  const unread = APP.showNotifs?Q.unreadNotifs(u.id):0;
-  /* 2026-11-12 teacher pass P4 (DECISIONS-P4 §4.8; T-54, Q14 yes A) — ONE badge expression per source, as student.html's
-     appShell: notifications (Q.unreadNotifs, above) and each view in APP.navBadge (messages → Q.teacherUnreadTotal of the
-     signed-in teacher). The sidebar link and the drawer (the same element) and the bell read it; capped «٩+», hidden at
-     zero; markup `.sidebar .sb-link > .pill`. (The phone tab bar is P7.) Backend: none — per-device view over the listed reads. */
-  const badgeFor=v=>(v==='notifications')?unread:((APP.navBadge&&APP.navBadge[v])?APP.navBadge[v]():0);
-  const badgeCap=n=>N(n>9?'9+':n);
-  /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-91, T-89; REPORT-P7 §9) — the lit link says so (aria-current="page", as the tab bar's lit tab); a link with
-     a badge is named with the count's word after its label («الرسائل — غير مقروءة: ٢», countName; the exact count, not «٩+»).
-     Backend: none — per-device view. */
-  /* 2026-12-23 FE stage 2 (DECISIONS-FE §5.2; Appendix C §2.2, T2-3): a head of department's menu ends with the group «القسم» (feNavGroups,
-     §fe). Its entries carry data-view and take their icon from FE_NAV; a student's page opened from one of them keeps that entry lit
-     (feLit). APP.nav keeps its eight rows, and everyone else's menu is drawn as before. Was: APP.navGroups alone. */
-  const navLink=v=>{
-    const ic=(APP.nav.find(n=>n[0]===v)||[])[1]||FE_NAV[v];
-    const bc=badgeFor(v), file=v==='myFile', badge=bc?`<span class="pill${file?' pill-n':''} num">${badgeCap(bc)}</span>`:''; // 2026-12-25 (DECISIONS-PRINCIPAL PR-T1): «ملفي» says how many wait for his signature, in the neutral form: the red one counts what is unread. Was: one form
-    const active=DB.view===v || (feLit()?feLit()===v:(APP.activeMap[v]||[]).includes(DB.view));
-    const label=APP.navLabel[v]?t(APP.navLabel[v]):t(v);
-    return `<button class="sb-link ${active?'on':''}"${FE_NAV[v]?` data-view="${v}"`:''}${DB.view===v?' aria-current="page"':active?' aria-current="true"':''}${bc?` aria-label="${esc(countName(label,bc,file?'fileWait':'unreadWord'))}"`:''} onclick="navTo('${v}')"><span class="ic">${icon(ic,{size:18})}</span>${label}${badge}</button>`;
-  };
-  const nav=feNavGroups(APP.navGroups||[{items:APP.nav.map(n=>n[0])}]).map(g=>
-    `${g.label?`<div class="sb-sec">${t(g.label)}</div>`:''}<div class="sb-grp">${g.items.map(navLink).join('')}</div>`).join('');
-  /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §1; T-55, Q13 A) — the phone tab bar (student.html's .btab; CSS shows it at
-     ≤860 px only). APP.bottomTabs rows [key, icon, label key, badge kind]. A tab is on as its sidebar link is (activeMap);
-     «التصحيح» is on while «الواجبات والامتحانات» shows its «التصحيح» pill. Taps: navTo (a fresh arrival); «التصحيح» first sets
-     the pill and every section (DB.ui.cwTab / cwSec, as the home's «للتصحيح»); «المزيد» opens the drawer (drawerToggle, as the menu button).
-     Badges through badgeFor / badgeCap, so no two badges disagree: «الرسائل» = the sidebar's unread pill (Q.teacherUnreadTotal,
-     red: .btab-unread); «التصحيح» = the to-mark count (APP.navBadge.grading — the «التصحيح» pill's count), a to-do count,
-     NEVER red (.btab-todo, owner). Ids only in the onclicks. Backend: none — per-device view over the listed reads. */
-  const tabOn=k=>k==='grading'?(DB.view==='coursework'&&DB.ui.cwTab==='grading'):k!=='more'&&(DB.view===k||(APP.activeMap[k]||[]).includes(DB.view));
-  const tabTap={grading:"DB.ui.cwTab='grading';DB.ui.cwSec=null;navTo('coursework')",more:'drawerToggle()'};
-  /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; REPORT-P7 §9) — «المزيد» says what it opens and whether it is open
-     (aria-controls="sidebar", aria-expanded, kept true to the drawer by moreSync); class btab-more. Its onclick is unchanged.
-     Backend: none — per-device view. */
-  if(!DB.ui.sbOpen) MORE.open=false;
-  /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; REPORT-P7 §9) — the tab bar is a named landmark («التنقّل السريع»); a tab with a badge is named with the
-     count's word after its label: «الرسائل — غير مقروءة: ٢», «التصحيح — للتصحيح: ٣» (countName). Backend: none — per-device view. */
-  const bottomTabs=APP.bottomTabs?`<nav class="btab" aria-label="${esc(t('tabBarA11y'))}">${APP.bottomTabs.map(([k,ic,lbl,kind])=>{
-    const bc=kind?badgeFor(k):0, on=tabOn(k), more=k==='more'?` aria-controls="sidebar" aria-expanded="${DB.ui.sbOpen?'true':'false'}"`:'';
-    const nm=bc?` aria-label="${esc(countName(t(lbl),bc,kind==='todo'?'todoWord':'unreadWord'))}"`:'';
-    return `<button type="button" class="btab-item${k==='more'?' btab-more':''}${on?' on':''}"${on?' aria-current="page"':''}${more}${nm} onclick="${tabTap[k]||`navTo('${k}')`}"><span class="btab-ic">${icon(ic,{size:20})}${bc?`<span class="btab-badge btab-${kind} num">${badgeCap(bc)}</span>`:''}</span><span>${t(lbl)}</span></button>`;
-  }).join('')}</nav>`:'';
+  const unread=Q.unreadNotifs(me().id);
+  /* 2026-12-28 NAV (DECISIONS-NAV §2): the side menu, the row of tabs, the bar at a phone's foot, the open door's name in the top bar and the account button with
+     its menu are drawn by the shared §doors block from this portal's list, DOORS. Was: a menu of groups, a drawer behind a menu button on a phone, a bar of its own list */
   /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-44, T-110, T-05) — the skip link is the shell's first Tab stop; the page is
      <main id="main" class="content"> (the landmark; the class every reader uses is kept); .still on a redraw of the same view;
      the modal is a dialog named by its title (#modalT), its ✕ «إغلاق» (t('close')). Backend: none — per-device view. */
-  /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-89, T-90, T-104) — the theme button names what a press does (light → dark → the device's setting → light);
-     the bell says how many are unread («الإشعارات — غير مقروءة: ١»); the language button carries the language of its own
-     words (lang); the sidebar's nav is named; ⏻ is the Lucide log-out icon (class .x kept). Backend: none — per-device view. */
-  const themeAct=t({light:'themeActionLight',dark:'themeActionDark',system:'themeActionSystem'}[nextTheme(DB.ui.theme,systemDark())]); // 2026-12-24 PO5 (PO5-D8): by the same rule as the press. Was: from system always light
-  /* 2026-12-17 PO4 (DECISIONS-PO4 Appendix A, A-10, A-39; owner Q279 (a), Q356 (a), Q358 (a)): the menu button draws icon('menu') at
-     size 20 and the dialog's close icon('x') at size 16, as the school draws its close marks; each button's box, name and handler
-     are unchanged. Was: the text glyphs U+2630 and U+2715 */
-  return `<div class="shell${APP.bottomTabs?' has-btab':''}${SHELL_STILL?' still':''}">
+  return `<div class="shell has-btab${SHELL_STILL?' still':''}">
     <a class="skip-link" href="#main" onclick="return skipToMain(event)">${t('skipToContent')}</a>
-    ${DB.ui.sbOpen?`<div class="scrim" onclick="drawerClose()"></div>`:''}
-    <aside id="sidebar" class="sidebar${DB.ui.sbOpen?' open':''}">
-      <div class="sb-brand"><div class="mark" aria-hidden="true">${brandMark()}</div><div><b>${t('appName')}</b><small>${esc(APP.portalName())}</small></div></div>
-      <nav class="sb-nav" aria-label="${esc(t('menuA11y'))}">${nav}</nav>
-      <div class="sb-foot"><div class="sb-user">
-        <span class="av" style="${avStyle(u.id)}">${esc(initials(personName(u)))}</span>
-        <div style="flex:1;min-width:0"><b>${esc(personName(u))}</b><small>${esc(APP.sub(u))}</small></div>
-        ${signOutBtn('bar')}
-      </div></div>
-    </aside>
+    ${DB.ui.acctMenu?`<div class="scrim transparent" onclick="acctClose()"></div>`:''}
+    ${doorAside()}
     <div class="main">
       <header class="topbar">
-        <button class="burger" aria-label="${esc(t('menuA11y'))}" aria-expanded="${DB.ui.sbOpen?'true':'false'}" aria-controls="sidebar" onclick="drawerToggle()">${icon('menu',{size:20})}</button>
-        <div style="flex:1"></div>
+        <div class="tb-door">${esc(doorTitle())}</div>
         <div class="topbar-actions">
-          <button class="icon-btn" title="${esc(themeAct)}" aria-label="${esc(themeAct)}" data-fk="top:theme" onclick="toggleTheme()">${DB.ui.theme==='light'?icon('sun',{size:18}):DB.ui.theme==='dark'?icon('moon',{size:18}):icon('monitor',{size:18})}</button>
-          ${APP.showNotifs?`<button class="icon-btn" title="${t('notifications')}"${unread?` aria-label="${esc(countName(t('notifications'),unread,'unreadWord'))}"`:''} onclick="setView('notifications')">${icon('bell',{size:18})}${unread?`<span class="cnt num">${badgeCap(unread)}</span>`:''}</button>`:''}
-          <button class="icon-btn" title="${t('langBtn')}" aria-label="${t('langBtn')}" lang="${DB.lang==='ar'?'en':'ar'}" data-fk="top:lang" onclick="toggleLang()" style="font-size:.8rem;font-weight:800">${DB.lang==='ar'?'EN':'ع'}</button>
+          <button class="icon-btn${DB.view==='notifications'?' on" aria-current="page':''}" title="${t('notifications')}"${unread?` aria-label="${esc(countName(t('notifications'),unread,'unreadWord'))}"`:''} data-fk="top:bell" onclick="setView('notifications')">${icon('bell',{size:18})}${unread?`<span class="cnt num">${N(unread>9?'9+':unread)}</span>`:''}</button>
+          ${acctMenuHtml()}
         </div>
       </header>
+      ${doorTabs()}
       <main id="main" class="content">${body}</main>
-      ${bottomTabs}
+      ${doorBar()}
     </div>
   </div>${AISCAN.open?aiScanOverlay():''}${AIVIEW?aiCardsOverlay():''}${MODAL?`<div class="modal-bg" onclick="if(event.target===this&&event.detail<2)closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalT"${MODAL.desc?` aria-describedby="${MODAL.desc}"`:''}>
     <div class="modal-h"><h3 id="modalT">${esc(MODAL.title)}</h3><button class="icon-btn" aria-label="${esc(t('close'))}" onclick="closeModal()">${icon('x',{size:16})}</button></div>
     <div class="modal-b">${MODAL.bodyHtml}</div>
   </div></div>`:''}`;
 }
-/* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; REPORT-P7 §9) — focus back on «المزيد» when the drawer it opened closes. The
-   §drawer block is only called, never edited: a click on «المزيد» (a tap, Enter or Space — capture phase, before its
-   drawerToggle) notes MORE.open. After every click and key press has been handled (moreAfter, a 0 ms timer — so it does not
-   depend on focus events, and runs after the drawer's own Escape, dim-layer and menu button handlers), «المزيد»'s aria-expanded is
-   made true to the drawer (moreSync, as drawerSet keeps the menu button's); and when the drawer it opened has closed with focus put on the menu button
-   (drawerSet's close), focus moves on to «المزيد». A render draws aria-expanded from DB.ui.sbOpen and clears the note when
-   the drawer is closed (a page chosen from it); crossing 860 px clears it too. Backend: none — per-device view. */
-const MORE={open:false};
-function moreBtn(){ return document.querySelector('nav.btab .btab-more'); }
-function moreSync(){ const m=moreBtn(); if(m) m.setAttribute('aria-expanded',DB.ui.sbOpen?'true':'false'); }
-function moreAfter(){ moreSync(); if(!MORE.open||DB.ui.sbOpen) return; MORE.open=false;
-  const a=document.activeElement, m=moreBtn();
-  if(m&&drawerVis(m)&&(a===document.body||(a&&a.matches&&a.matches('.topbar .burger')))) m.focus({preventScroll:true}); }
-document.addEventListener('click',e=>{ if(e.target&&e.target.closest&&e.target.closest('nav.btab .btab-more')) MORE.open=true; setTimeout(moreAfter,0); },true);
-document.addEventListener('keydown',()=>{ setTimeout(moreAfter,0); });
-if(DRAWER_MQ){ const w=()=>{ MORE.open=false; moreSync(); }; DRAWER_MQ.addEventListener?DRAWER_MQ.addEventListener('change',w):DRAWER_MQ.addListener(w); }
 /* 2026-11-10 teacher pass P2 (DECISIONS-P2 §3; T-03, T-48): render() keeps focus. Before #app is rebuilt, renderFocusKey()
    notes the focused control's key — its data-fk, else its id — the view on screen (RENDERED_VIEW: a click handler may have
    set DB.view already), and in a text field the caret / selection; after
    the rebuild renderFocusBack() focuses the control with the same key (preventScroll) and puts the caret back (text
    fields only). A data-fk control that is gone or cannot take focus (a marked row left «التصحيح») hands focus to the next
    keyed control that followed it, else to the list's first one, else (nothing keyed is left: the queue emptied) to the
-   nearest heading above it that is still there (tabindex −1 while it has focus, as the drawer's arrival does) — never
+   nearest heading above it that is still there (tabindex −1 while it has focus, as drawerArrive does) — never
    the page. Nothing changes when focus was on BODY
    or outside #app (a message menu, the + card, a picker layer), when the control has no key, or when the view changed
    (arriving on a page is not this: verify7 'arrive' still sees one render and the heading focus). The messaging blocks'
@@ -10986,6 +10918,33 @@ function boot(){ restoreLang(); DB.ui.theme=readTheme(); { const m=window.matchM
 
 
 /* ===== TEACHER APPLICATION ===== */
+/* 2026-12-28 NAV (DECISIONS-NAV §2, §3; the owner's lists): this portal's doors and their tabs, the ONE place that says where a page stands. Moving a page, changing
+   the order or a name is one line. S: the short name (a phone); In: the word in the small line under the door ('' leaves it out). What an account may
+   open is not said here: APP.doorHas asks the page's own rule. */
+const DOORS=[
+  {id:'home',icon:'dashboard',ar:'الرئيسية',en:'Home',pages:[
+    {v:'dashboard',ar:'اليوم',en:'Today'},
+    {v:'myWeek',ar:'جدولي',en:'My timetable',enS:'Timetable'}]},
+  {id:'classes',icon:'building',ar:'صفوفي',en:'My classes',enS:'Classes',pages:[
+    {v:'myClasses',ar:'الصفوف',en:'Classes',arIn:'',enIn:''},
+    {v:'takeAtt',ar:'تسجيل الحضور',en:'Take Attendance',arS:'الحضور',enS:'Attendance'},
+    {v:'reports',ar:'كشوف الدرجات',en:'Report Cards',arS:'الدرجات',enS:'Grades'},
+    {v:'subjects',ar:'المنهج والمواد',en:'Curriculum & Materials',arS:'المنهج',enS:'Curriculum'}]},
+  {id:'work',icon:'clipboard',ar:'الواجبات والامتحانات',en:'Assignments and exams',arS:'الواجبات',enS:'Assignments',pages:[
+    {v:'assignments',ar:'الواجبات',en:'Assignments'},
+    {v:'exams',ar:'الامتحانات',en:'Exams'},
+    {v:'grading',ar:'التصحيح',en:'Grading',arIn:'والتصحيح',enIn:'and grading'}]},
+  {id:'dept',icon:'users',ar:'قسمي',en:'My department',enS:'Department',pages:[
+    {v:'feDept',ar:'القسم والمعلّمون',en:'Department and teachers',arS:'المعلّمون',enS:'Teachers'},
+    {v:'feDeptSubject',ar:'المادة في المدرسة',en:'Subject across the school',arS:'المادة',enS:'Subject'},
+    {v:'feDeptVisits',ar:'الزيارات الصفّية',en:'Classroom visits',arS:'الزيارات',enS:'Visits'},
+    {v:'feDeptReport',ar:'التقرير السنوي للقسم',en:'Annual department report',arS:'التقرير',enS:'Report'}]},
+  {id:'messages',icon:'message',ar:'الرسائل',en:'Messages',pages:[
+    {v:'messages',ar:'الرسائل',en:'Messages'}]},
+  {id:'mine',foot:true,icon:'fileText',ar:'ملفي',en:'My file',pages:[
+    {v:'myFile',ar:'ملفي',en:'My file'},
+    {v:'feMyEval',icon:'gauge',ar:'تقييم الكفاءة',en:'Competence evaluation',enS:'Evaluation'}]},
+];
 const APP={
   role:'teacher', get roleWord(){ return t('teacher'); }, accent:'#6D28D9', artBg:'linear-gradient(150deg,#6D28D9 0%,#5B21B6 60%,#4C1D95 100%)', badgeIc:icon('graduation',{size:15}),
   /* §lang: GETTERS, not values — `const APP={…}` runs once at load, so a plain
@@ -10994,25 +10953,20 @@ const APP={
   get heroSub(){ return t('heroSub'); },
   get loginLead(){ return t('heroLead'); },
   get points(){ return [[icon('pencil',{size:18}),t('heroPt1')],[icon('calendar',{size:18}),t('heroPt2')],[icon('chart',{size:18}),t('heroPt3')]]; },
-  nav:[['dashboard','dashboard'],['myWeek','clock'],['myClasses','building'],['subjects','book'],['coursework','clipboard'],['takeAtt','calendar'],['messages','message'],['notifications','bell'],['reports','chart'],['myFile','fileText']], // 2026-12-25 (DECISIONS-PRINCIPAL PR-T1): «ملفي», in the menu's last group (feNavGroups, §fe). Was: ['myLeave','calendarOff'],['myMinutes','fileText'] (DECISIONS-LAST LV-2, MN-2)
-  navGroups:[
-    {label:'navTeaching',items:['dashboard','myWeek','takeAtt','coursework']}, // 2026-12-25 COVER (DECISIONS-COVER §7, T-3; owner: a new page «جدولي» in the menu). Was: without myWeek, here, in nav and in navLabel
-    {label:'navClasses',items:['myClasses','subjects','reports']},
-    {label:'navComms',items:['messages','notifications']},
-  ],
+  /* a head of department's four pages, and what every teacher's own file holds: the pages' own rules (feCan) */
+  doors:()=>DOORS, doorHas:v=>/^feDept/.test(v)?feCan('feDept'):v==='feMyEval'||v==='myFile'?feCan('feMyEval'):true,
+  viewPage:()=>DB.view==='coursework'?cwPart():'', doorOf:()=>feLit(),
+  navWord:{myFile:'fileWait',grading:'todoWord'}, navQuiet:['myFile','grading'],
+  themeWords:{light:'themeActionLight',dark:'themeActionDark',system:'themeActionSystem'},
   navLabel:{dashboard:'home',myWeek:'myWeek',myClasses:'myClasses',subjects:'curriculumMaterials',coursework:'courseworkGrading',takeAtt:'takeAtt',messages:'messages',notifications:'notifications',reports:'reports',studentsOverview:'studentSheet',
     feDept:'feNavMine',feDeptSubject:'feNavSubject',feDeptVisits:'feNavVisits',feDeptReport:'feNavReport', // 2026-12-23 FE stage 2 (Appendix C §2.2): a head's four pages, named in the menu, the tab's title and «العودة إلى …». Was: the nine above
     feEvalEnter:'feEvalNav',feMyEval:'feEvalNav',myFile:'myFile',myMinute:'myMinute',myVisit:'myVisit',groupList:'students'}, // 2026-12-25 (DECISIONS-PRINCIPAL PR-T1, PR-T3, PR-T7): «ملفي» in the place of its two lists, a visit's report, the students of a club or an event. Was: myLeave, myMinutes and myMinute. 2026-12-25 (DECISIONS-LAST LV-2, MN-2): + the last three. 2026-12-24 FE stage 3: an evaluation a head opens, and every teacher's own
   // 2026-11-12 teacher pass P4 (DECISIONS-P4 §5.3): navLabel.studentsOverview names the student sheet in every «العودة إلى …» (the gradebook and Messages opened from it) — not a sidebar entry. Backend: none — per-device view.
-  activeMap:{coursework:['assignment','gradebook','grading','examResults'],subjects:['subject'],reports:['studentsOverview'],myClasses:['announcements'],dashboard:['coverLesson'],feDept:['feEvalEnter'],myFile:['myMinute','myVisit']}, // 2026-12-25 (DECISIONS-PRINCIPAL PR-T1, PR-T3): open minutes and an open report keep «ملفي» lit. Was: myMinutes:['myMinute']. 2026-12-25 (DECISIONS-LAST MN-2): + myMinutes: open minutes keep «محاضر اجتماعاتي» lit. 2026-12-24 FE stage 3: an evaluation is opened from «قسمي», which stays lit. Was: the five before it
+  activeMap:{assignments:['assignment'],grading:['gradebook'],exams:['examResults'],subjects:['subject'],reports:['studentsOverview'],myClasses:['announcements'],dashboard:['coverLesson'],feDept:['feEvalEnter'],myFile:['myMinute','myVisit']}, // 2026-12-25 (DECISIONS-PRINCIPAL PR-T1, PR-T3): open minutes and an open report keep «ملفي» lit. Was: myMinutes:['myMinute']. 2026-12-25 (DECISIONS-LAST MN-2): + myMinutes: open minutes keep «محاضر اجتماعاتي» lit. 2026-12-24 FE stage 3: an evaluation is opened from «قسمي», which stays lit. Was: the five before it
   // 2026-11-12 teacher pass P6 (DECISIONS-P6 §3; owner): activeMap.dashboard — the cover lesson page is opened from the home's cover card, so «الرئيسية» stays lit there. Backend: none — per-device view.
-  /* 2026-11-12 teacher pass P4 (DECISIONS-P4 §4.8; T-54, Q14 yes A): per-view badge sources, read by appShell's badgeFor
-     (the notifications badge is Q.unreadNotifs inside appShell) — the «الرسائل» link shows the signed-in teacher's unread
-     messages (t1 ٢, t2 ١, t3 ٦, t4 none, t5 ٥). Backend: none — per-device view over Q.teacherUnreadTotal. */
+  /* the counts on the doors and the tabs (doorCount): the signed-in teacher's unread messages; what waits for the signature in «ملفي»; the grading work
+     (gradingQueue + Q.examsAwaitingMarks, one per piece: t1 ٣, t3 ٤, t5 none), neutral, never red. Backend: none — per-device view. */
   navBadge:{messages:()=>Q.teacherUnreadTotal(DB.currentUser.id),
-    /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §1; T-55): the to-mark count — the «التصحيح» pill's count (gradingQueue + Q.examsAwaitingMarks,
-       one per piece of grading work: t1 ٣, t3 ٤, t5 none) — read ONLY by the tab bar's «التصحيح» (no sidebar link is 'grading'), drawn
-       neutral (.btab-todo), never red. Backend: none — per-device view over gradingQueue and Q.examsAwaitingMarks. */
     myFile:()=>fileWaits(), // 2026-12-25 (DECISIONS-PRINCIPAL PR-T1): what waits for the signature. Was: none
     grading:()=>{ const u=me(); return u?gradingQueue(u).length+Q.examsAwaitingMarks(u.id).length:0; }},
   /* 2026-11-13 teacher pass P9 (DECISIONS-P9 §1a; T-78, Q20 A): the «رسالة جديدة» picker's group order in this portal —
@@ -11020,16 +10974,12 @@ const APP={
      msgPickRoles reads it at render time; a role not listed follows in MSG_ROLE_ORDER order). t1: s1–s12, p1–p10, t2–t11,
      the office; greyed rows drawn p6, p9, t6, t10, t11. Backend: none — presentational. */
   msgRoleOrder:['student','parent','teacher','admin'],
-  /* 2026-11-13 teacher pass P7 (DECISIONS-P7 §1; T-55, Q13 A): the phone tab bar — [key, icon, label key, badge kind]; key = the view
-     navTo opens, 'grading' = «الواجبات والامتحانات» on its «التصحيح» pill, 'more' = the drawer. Backend: none — per-device view. */
-  bottomTabs:[['dashboard','dashboard','btabHome'],['takeAtt','calendar','btabAtt'],['grading','clipboard','btabMark','todo'],['messages','message','btabMsgs','unread'],['more','menu','btabMore']],
   /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): the menu's pages (2026-12-27), the first page, a page's name in the way back, how it is reached */
-  pgMenu:()=>feNavGroups(APP.navGroups).flatMap(g=>g.items), pgFirst:()=>'dashboard', pgName:v=>backLabel(v), pgGo:v=>`navBack('${v}')`,
+  pgMenu:()=>doorViews().concat('coursework','notifications'), pgFirst:()=>'dashboard', pgName:v=>backLabel(v), pgGo:v=>`navBack('${v}')`,
   portal:()=>teacherPortal(), portalName:()=>t('teacherPortal'),
   sub:(u)=>feTchRole(u)||subjectName(Q.sub(u.subjectId)), // 2026-12-20 FE stage 1 (DECISIONS-FE §4.1, Q405 (a); Appendix C T1-2): a head's line under the name reads the role word (feTchRole, from posts); a plain teacher's stays the subject. Was: sub:(u)=>subjectName(Q.sub(u.subjectId)),
   demo:{id:'t1',email:'khaled@'+mailDomain(),get label(){ return t('teacher'); },ic:icon('graduation',{size:15})},
   resolve:(h)=>DB.teachers.find(s=>((s.username||'').toLowerCase()===h||s.id===h)&&SAMPLE.accounts.some(x=>x.personId===s.id&&x.state==='active')), // session B part B3 (X9): only a teacher whose account is active signs in
-  showNotifs:true,
 };
 
 
@@ -11300,7 +11250,7 @@ function tchTodayStrip(tt){
    strip may sit half a screen down on a phone). Backend: none — per-device view. */
 function tdGo(v){ setView(v); window.scrollTo(0,0); }
 /* 2026-11-11 teacher pass P3 (DECISIONS-P3 §3, §6): «للمتابعة» moves to a block on the same page (id) — scrolled under the
-   sticky top bar, its heading focused as a landing point (tabindex −1 while focused, as the drawer's arrival does).
+   sticky top bar, its heading focused as a landing point (tabindex −1 while focused, as drawerArrive does).
    Backend: none — per-device view. */
 function tdJump(id){
   const el=document.getElementById(id); if(!el) return;
@@ -11808,22 +11758,20 @@ function tchGradingBody(tt){
     +(exRows?`<section class="card"><div class="list">${exRows}</div></section>`
       :`<section class="card"><div class="card-pad">${emptyState(t('noExamsAwait'),icon('check',{size:34}))}</div></section>`);
 }
-/* MERGED «الواجبات والامتحانات» — THREE pills on one .seg: الواجبات (assignment list+create) ·
+/* «الواجبات والامتحانات»: one view in three parts, الواجبات (assignment list+create) ·
    الامتحانات (§exams: schedule/link/enter-marks) · التصحيح (BOTH grading workloads, two always-
-   visible sections). Reuses the existing cards + .seg + .mchip — no feature lost (gradebook +
-   assignment detail still reachable). CLASS chips serve all three pills; STATUS chips stay
+   visible sections). 2026-12-28 NAV: the three are the tabs of their door, above the page (cwPart); was: three pills on one .seg
+   in the page's head. CLASS chips serve all three; STATUS chips stay
    assignments-only (the exams surface's upcoming/held split IS its status). */
 /* 2026-11-12 teacher pass P4 (DECISIONS-P4 §2; T-64) — the chips count what the active pill lists: assignments (their
    tasks), exams (their exams), and on «التصحيح» the GRADING WORK with the home's «للتصحيح» rule (P3): one item per
    gradingQueue row (a submitted, unmarked homework) plus one per Q.examsAwaitingMarks exam, each in its section
    (t1 «كل الشُعب ٣ · ٥أ ٢ · ٥ب ٠ · ٩أ ١», t3 ٤ · ٣ · ٠ · ١, t5 ٠ · ٠ · ٠). The "all" chips read «كل الشُعب» (allSections)
-   and «كل الحالات» (anyStatus) — no two «الكل»; every count sits in its own neutral .mchip-n badge. The «التصحيح» pill
-   carries the same total grading work as a neutral .mchip-n count (t1 ٣, t3 ٤), none at 0. Backend: none — per-device view. */
+   and «كل الحالات» (anyStatus) — no two «الكل»; every count sits in its own neutral .mchip-n badge. The «التصحيح» tab
+   carries the same total grading work (APP.navBadge.grading; t1 ٣, t3 ٤), none at 0. Backend: none — per-device view. */
 function tchCourseworkGrading(tt){
-  const tab=DB.ui.cwTab==='grading'?'grading':DB.ui.cwTab==='exams'?'exams':'assignments';
+  const tab=cwPart();
   const gWork=gradingQueue(tt).map(q=>q.a.classId).concat(Q.examsAwaitingMarks(tt.id).map(e=>e.classId)); // T-64: one section id per piece of grading work
-  const seg=(k,lbl,n)=>`<button class="${tab===k?'on':''}" aria-pressed="${tab===k}" data-fk="cw:tab:${k}" onclick="DB.ui.cwTab='${k}';render()">${lbl}${n?` <span class="mchip-n num">${N(n)}</span>`:''}</button>`;
-  const toggle=`<div class="seg" role="group" aria-label="${esc(t('courseworkGrading'))}">${seg('assignments',t('assignments'))}${seg('exams',t('exams'))}${seg('grading',t('grading'),gWork.length)}</div>`;
   /* 2026-12-11 PO1 (DECISIONS-PO1 §3; emdash-polish §3; Q264): the three leads take «:» for the em dash. Was: « — ». */
   const sub=tab==='grading'
     ?(DB.lang==='ar'?'مهام التصحيح في شاشة واحدة: واجبات بانتظار الدرجة، ورصد درجات الامتحانات المنعقدة.':'All grading work on one screen: homework awaiting a grade, and marks entry for held exams.')
@@ -11833,7 +11781,7 @@ function tchCourseworkGrading(tt){
   const gbBtn=`<button class="btn btn-ghost btn-sm" onclick="goDeep('gradebook')">${icon('percent',{size:14})} ${t('gradebook')}</button>`;
   return `<div class="page-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap">
       <div><h1>${t('courseworkGrading')}</h1><p class="muted">${sub}</p></div>
-      <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">${toggle}${tab==='grading'?gbBtn:''}</div></div>
+      ${tab==='grading'?`<div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">${gbBtn}</div>`:''}</div>
     ${(()=>{ // filter bar — CLASS chips apply to all three pills (counts follow the pill's entity); STATUS chips only where statuses exist (assignments)
       const allAsg=DB.assignments.filter(a=>teacherOwns(tt.id,a.classId,a.subjectId));
       const pool=tab==='exams'?Q.teacherExams(tt.id).map(e=>e.classId):tab==='grading'?gWork:allAsg.map(a=>a.classId); // chip counts = what the active pill lists (section ids)
@@ -12035,10 +11983,9 @@ function submitNewAssignment(){
    Backend: none — per-device view. */
 function asgShowNew(id){
   const a=DB.assignments.find(x=>x.id===id); if(!a) return;
-  DB.ui.cwTab='assignments';
   if(DB.ui.cwSec&&DB.ui.cwSec!==a.classId) DB.ui.cwSec=null;
   if(DB.ui.cwStatus&&cwStatusFns[DB.ui.cwStatus]&&!cwStatusFns[DB.ui.cwStatus](a)) DB.ui.cwStatus=null;
-  if(DB.view==='coursework') render(); else setView('coursework');
+  if(DB.view==='coursework'&&cwPart()==='assignments') render(); else setView('assignments');
   const b=document.querySelector(`#app .cw-ti[onclick="openAssignment('${id}')"]`); if(!b) return;
   b.scrollIntoView({block:'center'}); b.focus({preventScroll:true});
 }
@@ -12652,7 +12599,7 @@ function attOpen(sectionId){ DB.ui.attClass=sectionId; DB.ui.attDate=TODAY; ATT_
 /* 2026-11-12 teacher pass P5 (DECISIONS-P5 §3; owner) — the label of a control that opens ONE section's register (attOpen):
    «تعديل الحضور» (attEditBtn) once that section's register of TODAY is taken (Q.attRegister(section, TODAY).recordedById —
    P3/P4's predicate, the one the «اليوم» strip and the lesson cards read), else «تسجيل الحضور» (takeAtt). The class cards
-   and the home's follow-up rows read it. The page's own name (sidebar / drawer, the register page's title) stays
+   and the home's follow-up rows read it. The page's own name (the tab, the register page's title) stays
    «تسجيل الحضور». A register the signed-in teacher can only view (t3's full-day absence) follows the same literal rule.
    Backend: none — per-device view (the read is Q.attRegister).
    2026-11-12 teacher pass P6 (DECISIONS-P6 §2; owner — replaces P5's literal rule for a view-only register) — three labels,
@@ -13474,17 +13421,9 @@ function feHeadSheet(r,back){
    teacher, «تقييم الكفاءة» in a last group with no label. Was: the four alone, for a head
    2026-12-25 (DECISIONS-LAST LV-2, MN-2): in that group, for every teacher, «إجازاتي» and «محاضر اجتماعاتي» too (their icons in APP.nav). Was: «تقييم الكفاءة» alone
    2026-12-25 (DECISIONS-PRINCIPAL PR-T1; owner, the principal's answers 6 and 7): «ملفي» in the place of those two; both lists stand on its page. Was: the two ---- */
-const FE_NAV={feDept:'users',feDeptSubject:'chart',feDeptVisits:'clipboard',feDeptReport:'book',feMyEval:'gauge'};
-/* on a laptop a head of department's menu is longer than a low window, and every render rebuilds it: menuTop reads its scroll before that, and
-   menuPut puts it back, then brings the lit entry inside the menu by the least move, as in the school and the district (2026-12-24 FE stage 3).
-   The narrow window's drawer keeps its own way (drawerSnap); a teacher who is no head has the menu as it was. Backend: none: per-device view. */
-/* 2026-12-24 PO5 (B-23; owner Q453): for every teacher; the test of a head of department is gone. Was: null for a teacher who is no head */
-function menuTop(){ const n=document.querySelector('#sidebar .sb-nav'); return n&&!drawerNarrow()?n.scrollTop:0; }
-function menuPut(y){ const n=document.querySelector('#sidebar .sb-nav'), on=n&&n.querySelector('.sb-link.on'); if(!n||drawerNarrow()) return; n.scrollTop=y;
-  if(on){ const a=n.getBoundingClientRect(), b=on.getBoundingClientRect(); if(b.top<a.top) n.scrollTop-=a.top-b.top+8; else if(b.bottom>a.bottom) n.scrollTop+=b.bottom-a.bottom+8; } }
-function feNavGroups(g){ return g.concat(feCan('feDept')?[{label:'feNavDept',items:Object.keys(FE_NAV).filter(v=>v!=='feMyEval')}]:[],feCan('feMyEval')?[{items:['feMyEval','myFile']}]:[]); }
+const FE_NAV={feDept:'users',feDeptSubject:'chart',feDeptVisits:'clipboard',feDeptReport:'book'}; // the head's four pages, and the icons of the buttons between them; their doors and tabs are DOORS' (2026-12-28 NAV)
 /* the department's entry a student's page was opened from, '' for every other page */
-function feLit(){ if(DB.view==='groupList') return (DB.ui.grp||{}).from||''; const f=DB.view==='studentsOverview'&&DB.ui.repStudent?DB.ui.repStudent.from:''; return FE_NAV[f]?f:''; } // 2026-12-25 (DECISIONS-PRINCIPAL PR-T7): and the page a list of students was opened from. Was: a student's page alone
+function feLit(){ if(DB.view==='coverLesson') return pgOrigin()==='myWeek'?'myWeek':''; /* 2026-12-29 NAV: a covered lesson opened from «جدولي» keeps «جدولي» lit. Was: «اليوم» always */ if(DB.view==='groupList') return 'myWeek'; /* 2026-12-29 NAV (the last fresh reader): the students of a club or an event are a part of «جدولي», from a notice too. Was: the page they were opened from, and nothing lit from «الإشعارات» */ const f=DB.view==='studentsOverview'&&DB.ui.repStudent?DB.ui.repStudent.from:''; return FE_NAV[f]||f==='myClasses'||f==='messages'?f:''; } // 2026-12-29 NAV (the second and the last fresh reader): a student opened from «صفوفي» keeps «الصفوف» lit, and one opened from a conversation «الرسائل». Was: «كشوف الدرجات». 2026-12-25 (DECISIONS-PRINCIPAL PR-T7): and the page a list of students was opened from. Was: a student's page alone
 
 /* ---- the designed dialog of the features pass (Q432 (a); Appendix C §2.8), one helper for its confirms and its forms ----
    feDlg(kind, …args) opens the row FE_DLG[kind]; the row's function answers, at every draw:
