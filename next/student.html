@@ -205,9 +205,10 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 @container page (max-width:15rem){
   .content .chat{flex-wrap:nowrap!important} /* a column with a height of its own: it would wrap into a second one */
   .content .chatx:not(.chatx-open){flex:none!important;height:auto!important}.content .chatx:not(.chatx-open) .thread-list{overflow:visible!important}
-  .content .wk-grid{flex-wrap:nowrap!important;max-width:none!important;min-width:86rem!important}.content .wk-grid *{overflow-wrap:normal!important}.content .wk-grid .wk-block{max-width:none!important} /* the week keeps one table and scrolls in its card */
+  .content .wk-grid{flex-wrap:nowrap!important;max-width:none!important}.content .wk-grid :is(.wk-block,.wk-break){max-width:none!important}.content .wk-grid .wk-hr{text-wrap-mode:nowrap!important} /* the week keeps one table and scrolls in its card, a day at a time (2026-12-29 WEEK). Was: a table of 86rem */
 }
 @media(min-width:1040px){@container page (max-width:42rem){
+  html[lang] .content .wk-scroll{--wk-m:.16rem}.content .wk-grid{min-width:43rem!important;max-width:none!important} /* 2026-12-29 WEEK: five days wide enough for their names; it slides, open at today. Was: squeezed into the page */
   .content :is(.td-row,.att-metric){flex-wrap:wrap!important}
   .content .chatx{overflow-y:auto!important}.content .chatx .chat{min-height:min-content!important}.content .chatx .chat-body{min-height:12rem!important}
 }}
@@ -962,7 +963,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .tt-subtag{display:inline-flex;align-items:center;gap:.25rem;padding:.06rem .45rem;border:1px solid var(--muted);border-radius:999px;background:transparent;color:var(--ink-2);font-size:.68rem;font-weight:700;line-height:1.35;white-space:nowrap;vertical-align:.05em}
 .tt-subtag .lic{width:1em;height:1em}
 .td-tch .tt-subtag{font-size:.6rem;padding:.02rem .38rem}
-.wk-tch .tt-subtag{font-size:.56rem;padding:0 .3rem;flex:none}
+.wk-room .tt-subtag{font-size:.56rem;padding:0 .3rem}
 .tts-now .tt-subtag{color:#fff;border-color:rgba(255,255,255,.85)}
 .tt-for{font-size:.76rem;font-weight:600;color:var(--muted)} .tt-for bdi{color:var(--ink-2)}
 /* D3 (review R-mark 3): on the current lesson's row (7% subject tint) --muted was 4.32:1 — the line takes the ink instead (9.4) */
@@ -978,16 +979,32 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .tt-subnote{font-size:.74rem;color:var(--ink-2);line-height:1.7;margin:.6rem .2rem 0}
 .tt-weekbtn{width:100%;margin-top:.4rem;padding:.9rem;border:1px dashed var(--line-2);background:var(--surface);border-radius:var(--r-lg);font-weight:700;color:var(--brand);cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:.5rem}
 .tt-weekbtn:hover{background:var(--surface-2);color:var(--brand-ink)} /* 2026-12-25 (CO-2): the ink while its ground is the tint. Was: the fill alone (--brand on it, 4.01:1) */
-/* week proportional grid */
-.wk-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.wk-grid{display:flex;gap:8px;min-width:640px;position:relative;--wk-gutter:72px} /* relative: the break row is placed against it */
-/* --wk-gutter = the time gutter's width — it holds the «الآن» pill (BUILD 9: 46px → 72px, sized to the pill) and sets
-   the break row's start offset below */
-.wk-axis{flex:none;width:var(--wk-gutter)}
-.wk-col{flex:1;min-width:96px}
+/* week proportional grid
+   2026-12-29 WEEK (DECISIONS-WEEK §2; owner: "Open «أسبوعي» with today's column beside the hours, and keep the hours in sight while the table slides sideways"): the hours stay at the table's start while it slides under them (sticky). Where the table is
+   as narrow as a phone's (.wk-box under 27rem, 418 px) two whole days stand beside the hours, the slide rests on a day, and a Thursday that is today takes the place of both, since no day follows it to slide to; wider, the five days share the width.
+   --wk-m is the height of one minute, --wk-head a day's head, --wk-gutter the hours' width (it holds the «الآن» mark): in rem, so words at double size keep their room. English names are longer than a narrow column, so a minute is taller there.
+   Was: all in px; the hours slid away with the days, 72 px of them, which cut the mark since it says ص or م. */
+.wk-box{container:wk/inline-size}
+.wk-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;--wk-gutter:5.6rem;--wk-head:3.613rem;--wk-m:.10968rem}
+.wk-grid{display:flex;gap:8px;min-width:43rem;position:relative;margin-block-end:.55rem} /* relative: the break row is placed against it; the margin: the foot of the last hour */
+.wk-axis{flex:none;width:var(--wk-gutter);position:sticky;inset-inline-start:0;z-index:7;background:var(--surface);box-shadow:0 0 0 2px var(--surface)} /* the shadow: no edge of a day that slid under it shows beside it */
+.wk-col{flex:1;min-width:6.2rem}
+@container wk (max-width:58rem){html[lang="en"] .wk-scroll{--wk-m:.16rem}}
+@container wk (max-width:17rem){html[lang="ar"] .wk-scroll{--wk-m:.125rem}} /* the narrowest phones, where a long subject takes two lines */
+@container wk (max-width:27rem){
+  .wk-scroll{--wk-gutter:3.62rem;--wk-all:calc(100cqi - var(--wk-gutter) - 8px);scroll-snap-type:x mandatory;scroll-padding-inline-start:calc(var(--wk-gutter) + 8px)}
+  .wk-grid{min-width:0;width:max-content}
+  .wk-col{flex:none;min-width:0;width:max((var(--wk-all) - 8px)/2,min(6.3rem,var(--wk-all)));scroll-snap-align:start}
+  .wk-col.today.last{width:var(--wk-all)}
+}
+@container wk (max-width:12rem){ /* a phone with words at double size: one day at a time, as wide as the card; the hours, which each lesson says too, slide away with the rest */
+  html[lang] .wk-scroll{--wk-all:100cqi;--wk-m:.18rem;scroll-padding-inline-start:0px}
+  .wk-axis{position:relative}
+  .wk-col{width:var(--wk-all)}
+}
 /* day header: name + date, and on today the «اليوم» pill — filled in the week view (BUILD 9): the portal's dark brand
    shade with white in light (6.1:1); in dark the brand mixed towards black, the strip's AA recipe */
-.wk-colh{height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;font-weight:800;font-size:.82rem;color:var(--ink-2);border-radius:10px 10px 0 0;line-height:1.2}
+.wk-colh{height:var(--wk-head);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;font-weight:800;font-size:.82rem;color:var(--ink-2);border-radius:10px 10px 0 0;line-height:1.2}
 .wk-colh small{font-size:.68rem;font-weight:700;color:var(--muted)}
 .wk-colh .tt-today-badge{font-size:.66rem;font-weight:800;line-height:1.3;padding:.12rem .6rem;margin-top:.15rem;background:var(--brand-d);color:#fff}
 [data-theme="dark"] .wk-colh .tt-today-badge{background:color-mix(in srgb,var(--brand) 62%,#000)}
@@ -996,39 +1013,48 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .wk-track{position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:0 0 10px 10px;padding:0 4px}
 .wk-col.today .wk-track{background:color-mix(in srgb,var(--brand) 5%,var(--surface));border-color:color-mix(in srgb,var(--brand) 25%,transparent)}
 .wk-axis .wk-track{background:transparent;border:0}
-.wk-block{position:absolute;left:4px;right:4px;border-radius:8px;padding:.35rem .45rem;overflow:hidden;background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 24%,transparent);border-inline-start:3px solid var(--c);display:flex;flex-direction:column;gap:.1rem;box-sizing:border-box}
-/* the lesson in progress: a thin ring in the portal accent, no dark fill — the now-line is the primary signal */
+.wk-block{position:absolute;left:4px;right:4px;border-radius:8px;padding:.35rem .45rem;overflow:hidden;--fill:color-mix(in srgb,var(--c) 12%,var(--surface));background:var(--fill);border:1px solid color-mix(in srgb,var(--c) 24%,transparent);border-inline-start:3px solid var(--c);display:flex;flex-direction:column;gap:.1rem;box-sizing:border-box}
+/* the lesson in progress: a thin ring in the portal accent, no dark fill: the now-line is the primary signal */
 .wk-block.now{box-shadow:0 0 0 2px var(--brand)}
-/* covered lesson: dashed border (the solid subject bar stays); the name + «بديل» tag sit on the teacher line
-   (D1: a lesson awaiting cover too, with «بانتظار التغطية» there — it fits the 78px line of a 390px-wide phone) */
+/* 2026-12-29 WEEK (owner: "The line goes behind the words"): in the lesson on now each line of words stands over the red line on the block's own fill, no wider than its words (.wk-w), so the line runs up to the words and goes on after them. Was: the
+   line over the words */
+.wk-block>*{align-self:flex-start;max-width:100%}
+[dir="rtl"] .wk-block>.wk-rng{align-self:flex-end}
+.wk-block.now>:not(.vh){position:relative;z-index:5}.wk-block.now>.wk-rng{z-index:4}.wk-block.now>.wk-tch{z-index:3}.wk-block.now>.wk-room{z-index:2} /* a line of words over the one after it, so the tail of a letter is never covered */
+.wk-w{background:var(--fill);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.1rem .14rem 0;margin-inline:-.14rem} /* the padding above: the ground meets the one of the words over it, so no sliver of the line shows between them */
+.wk-t{position:relative} /* the words stand over every ground of their own text, so a second line's ground never covers the foot of the first */
+.wk-block.now>.wk-sub{line-height:1.25}.wk-block.now>.wk-tch{margin-top:.1rem} /* room for the ground of the hours above a name's first letter */
+/* covered lesson: dashed border (the solid subject bar stays); the name stands on the teacher's line and «بديل» beside the room (D1: a lesson awaiting cover too, with «بانتظار التغطية» on the teacher's line)
+   2026-12-29 WEEK (owner: "the name is whole: «بديل» or «بديلة» can stand beside the room"): a subject and a name wrap, in every lesson. Was: one line each, cut with dots, and the marker beside the name */
 .wk-block.has-sub{border-style:dashed;border-inline-start-style:solid}
-.wk-sub{font-size:.74rem;font-weight:800;color:var(--c);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wk-rng{font-size:.64rem;font-weight:700;color:var(--ink-2)}
-.wk-tch{font-size:.66rem;font-weight:600;color:var(--ink-2);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* 2026-10-22 session D part D3 (review R-mark 1): a covered cell keeps its marker WHOLE and the name truncates instead — the
-   cell's ellipsis used to swallow the chip below 1280 px (the same text: agree CV1 holds) */
-.wk-tch.wk-tch-sub{display:flex;align-items:center;gap:.25rem}
-.wk-tch.wk-tch-sub>bdi{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wk-room{font-size:.64rem;color:var(--ink-2)}
+.wk-sub{font-size:.74rem;font-weight:800;color:var(--c);line-height:1.2;overflow-wrap:break-word}
+.wk-rng{font-size:.64rem;font-weight:700;color:var(--ink-2);line-height:1.35}.wk-hr{white-space:nowrap} /* an hour never breaks; two of them that do not fit one line («11:10 AM–12:00 PM») take two */
+.wk-tch{font-size:.66rem;font-weight:600;color:var(--ink-2);line-height:1.3;overflow-wrap:break-word}
+.wk-room{font-size:.64rem;color:var(--ink-2);line-height:1.35}
+.wk-off{margin:0;padding:1rem .4rem;text-align:center;font-size:.74rem;font-weight:700;color:var(--ink-2);line-height:1.5} /* a day without lessons: why */
 .wk-tick{position:absolute;inset-inline-end:2px;transform:translateY(-50%);font-size:.66rem;font-weight:700;color:var(--muted)}
 .wk-tick.hide{visibility:hidden} /* a gutter time the «الآن» pill would cover */
+@container wk (max-width:27rem){.wk-tick.near{visibility:hidden}} /* the mark on two lines covers a little more */
 /* the seed's break as a labelled row across the day columns (top/height from DB.periodMin in JS) */
 .wk-break{position:absolute;inset-inline-start:calc(var(--wk-gutter) + 8px);inset-inline-end:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+@container wk (max-width:27rem){.wk-break{justify-content:flex-start}.wk-break span{position:sticky;inset-inline-start:calc(var(--wk-gutter) + 8px + var(--wk-all)*.75);transform:translateX(-50%)}[dir="rtl"] .wk-break span{transform:translateX(50%)}} /* its word stays in sight, clear of the first day's line */
 .wk-break span{font-size:.68rem;font-weight:700;color:var(--ink-2);background:var(--gray-soft);border-radius:999px;padding:.1rem .7rem;line-height:1.5}
 /* ===== the now-line (BUILD 9, session 2 — matched to the design). The same red as before, twice as thick (4px),
    centred on the time, with a thin outline in --now-ring so it stands out on every subject tint: white in light;
    in dark the page's own surface, so the red reads as cut out of the blocks rather than edged in bright white.
-   Today's column only, z-index 3 = above every block. The end dot: solid red, a 2px ring, a soft red glow — static.
+   Today's column only, z-index 1 = above every block and behind its words (2, 2026-12-29 WEEK; was 3, over them). The end dot: solid red, a 2px ring, a soft red glow, static.
    The pill lives in the time gutter at the line's height, solid red with white bold «الآن ٩:٣٥» and a small white dot
    before the word; it crosses the 8px gap and at most 4px into the first column — the column's own border and
    padding, never a block or its text. In dark the pill's red is mixed towards black so white text stays AA (white
    on the dark theme's red is 2.77:1); the line and the dot keep the plain red. ===== */
 .wk-grid{--now-ring:#fff}
 [data-theme="dark"] .wk-grid{--now-ring:var(--surface)}
-.wk-nowline{position:absolute;left:0;right:0;height:4px;margin-top:-2px;background:var(--red);border-radius:2px;box-shadow:0 0 0 1px var(--now-ring);z-index:3;pointer-events:none}
+.wk-nowline{position:absolute;left:0;right:0;height:4px;margin-top:-2px;background:var(--red);border-radius:2px;box-shadow:0 0 0 1px var(--now-ring);z-index:1;pointer-events:none}
 .wk-enddot{position:absolute;inset-inline-end:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--now-ring),0 0 8px 2px color-mix(in srgb,var(--red) 45%,transparent)}
-.wk-nowpill{position:absolute;inset-inline-end:-12px;height:22px;margin-top:-11px;display:inline-flex;align-items:center;gap:.3rem;padding:0 .55rem;border-radius:999px;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;line-height:1;white-space:nowrap;z-index:4;pointer-events:none}
+.wk-col.last .wk-enddot{inset-inline-end:2px}.wk-col.last .wk-block.now{padding-inline-end:1rem} /* the words end before the dot; 2026-12-29 WEEK: whole on a Thursday too, the table's last day. Was: its half cut by the table's edge */
+.wk-nowpill{position:absolute;inset-inline-end:-12px;height:22px;margin-top:-11px;display:inline-flex;align-items:center;gap:.25rem;padding:0 .4rem;border-radius:999px;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;line-height:1;white-space:nowrap;z-index:4;pointer-events:none}
 [data-theme="dark"] .wk-nowpill{background:color-mix(in srgb,var(--red) 74%,#000)}
+@container wk (max-width:27rem){.wk-nowpill{height:auto;margin-top:0;transform:translateY(-50%);flex-wrap:wrap;justify-content:center;gap:0 .25rem;width:4rem;padding:.22rem .2rem;border-radius:.8rem;line-height:1.25}.wk-nowpill b{flex-basis:100%;text-align:center}} /* 2026-12-29 WEEK: on two lines, so the hours take less of a phone */
 /* 2026-11-14 teacher pass P10 (DECISIONS-P10 §4e; owner) — the week pill follows the strip's P5 rule: it breathes (its dot and its glow) only while
    a lesson is in progress (.live, state 'lesson'). In a break, or at the very end of the school day, it shows «الآن» and the
    time with a still mid glow (the reduced-motion base) and no dot. Backend: none — presentational. */
@@ -2080,6 +2106,7 @@ const T = {
   ttDayDone:{ar:'انتهت حصصك اليوم',en:'No more lessons today'},
   ttNoDay:{ar:'لا حصص اليوم',en:'No lessons today'},
   todayPill:{ar:'اليوم',en:'Today'},
+  wkTermOver:{ar:'بعد نهاية العام الدراسي',en:'After the end of the school year'}, // 2026-12-29 WEEK: the teacher's words. Was: none
   /* 2026-12-11 PO1 (DECISIONS-PO1 §5; countnoun §3.1; Q266 (a), PO1-D10): breakMinutes removed (freed: the break row draws through countNoun(…,'minute',true), ST-9). Was:
      breakMinutes:{ar:'دقيقة',en:'min'}. */
   viewFullWeek:{ar:'عرض الأسبوع كاملاً',en:'View full week'},
@@ -7366,13 +7393,13 @@ function setView(v,open){
   const next=navSnap();
   if(navKey(next)===navKey(leaving)){ render(); return; }
   if(DB.currentUser) navPush(leaving,next); // 2026-11-21 ST (DECISIONS-ST §1, stage 4): the entries carry pos (navPush, as the teacher's). Was: try{ history.replaceState(Object.assign(leaving,{depth:NAV.depth}),''); history.pushState(Object.assign(next,{scrollY:0,depth:NAV.depth+1}),''); NAV.depth++; }catch(e){}. Backend: none — per-device view.
-  render(); window.scrollTo(0,0);
+  render(); window.scrollTo(0,0); wkSee(); // 2026-12-29 WEEK: + wkSee. Was: none
 }
 /* «رجوع»: back to the screen this one was opened from (history), or to `fallback` when it was opened from nowhere */
 /* 2026-12-26 CLEAR (DECISIONS-CLEAR §5): back to `fallback`, the page the button names: the browser's own back when the entry just below is that page (navPush writes it into the new entry, below), else that page opened. Was: the browser's back whatever the entry
    below was, and `fallback` only when nothing lay below */
 function navBack(fallback){ pairOnce(); const s=history.state; if(NAV.depth>0&&s&&!s.guard&&s.below===fallback) history.back(); else { PG_HOW='back'; setView(fallback); } }
-function navTo(v){ pairOnce(); PG_HOW='menu'; setView(v); window.scrollTo(0,0); msgPhoneArrive(); } // NAV-TAB clicks — also back to the top when the tab is already open. 2026-11-21 ST (DECISIONS-ST §1, stage 2 (a); Q26): the menu's «الرسائل» with a conversation left open on a phone lands in it (msgPhoneArrive: the newest message, never «رجوع» or the page body); every other arrival is unchanged. Was: no msgPhoneArrive. Backend: none — per-device view.
+function navTo(v){ pairOnce(); PG_HOW='menu'; setView(v); window.scrollTo(0,0); wkSee(); msgPhoneArrive(); } // NAV-TAB clicks — also back to the top when the tab is already open. 2026-11-21 ST (DECISIONS-ST §1, stage 2 (a); Q26): the menu's «الرسائل» with a conversation left open on a phone lands in it (msgPhoneArrive: the newest message, never «رجوع» or the page body); every other arrival is unchanged. Was: no msgPhoneArrive. Backend: none — per-device view.
 /* ===== §doors: five doors, their tabs and the account menu (2026-12-28 NAV, DECISIONS-NAV §2; the same block in all five portals) =====
    An account has at most five doors: in the side menu on a laptop, in a bar at the foot of the screen at 860 px and below. The pages of the open
    door are tabs in one row above the page. What is opened rarely, the foot, stands at the foot of the side menu and inside the account menu.
@@ -8477,7 +8504,7 @@ function render(){
      (ntfAfterDraw → A.markRead) before the chrome (appShell) reads the counts, as the teacher's P4. Was: $app().innerHTML=appShell(APP.portal());
      with the mark inside notificationsView. Backend: none — per-device view. */
   const fk=focusNote(), body=pgBackPut(APP.portal()); ntfAfterDraw();
-  const my=menuTop(); $app().innerHTML=namesWhole(appShell(body)); menuPut(my); // 2026-12-24 PO5 (B-23): the menu keeps its place. Was: none
+  const my=menuTop(), wk=wkAt(); $app().innerHTML=namesWhole(appShell(body)); menuPut(my); wkPlace(wk); if(!wk) wkOpen(); // 2026-12-24 PO5 (B-23): the menu keeps its place. Was: none. 2026-12-29 WEEK: the week's table at today's column. Was: at Sunday
   if(typeof initLazy==='function') initLazy();
 
   if(DB.ui._focusEl){ const el=document.getElementById(DB.ui._focusEl); if(el){ el.focus(); if(el.setSelectionRange)try{el.setSelectionRange(el.value.length,el.value.length);}catch(e){} } DB.ui._focusEl=null; }
@@ -8824,7 +8851,7 @@ function stuDashboard(s){
 }
 
 /* current/next period for the app's fixed "now" (NOW_MIN on TODAY) — never the real clock.
-   Thin wrapper over Q.timetableNow so both views and the strip read ONE state (cur/next kept for the
+   Thin wrapper over Q.timetableNow so both views and the day's strip read ONE state (cur/next kept for the
    existing row/block loops; `q` is the full state object). */
 function ttNowInfo(s){
   const q=Q.timetableNow(s);
@@ -8839,8 +8866,11 @@ function stuCoverFor(date,sectionId,period){
 function stuAwaitFor(date,sectionId,period){
   return (DB.stuAwaitingCover||[]).find(c=>c.date===date&&c.sectionId===sectionId&&c.period===period)||null;
 }
-/* the date of weekday `day` (0 = Sunday) in TODAY's week — the week the timetable shows (ttWeekView's weekStart) */
+/* the date of weekday `day` (0 = Sunday) in TODAY's week */
 function ttDate(day){ return addDays(TODAY,day-new Date(TODAY+'T12:00:00').getDay()); }
+/* 2026-12-29 WEEK (owner: "On a Friday and a Saturday show the week that comes ... as the teacher's «جدولي» already does"): the Sunday of the week «أسبوعي» shows: today's, and on a Friday or a Saturday the next one, never after the term's last
+   (the teacher's wkNow). Was: today's week on every day (ttDate(0)). Backend: none, a per-device view */
+function ttWeekSun(){ const sun=d=>addDays(d,-kitWeekday(d)), s=sun(kitWeekday(TODAY)>4?addDays(TODAY,2):TODAY), last=sun(kitTermEnd(SAMPLE)); return s>last?last:s; }
 /* 2026-11-19 P11b (DECISIONS-P11b §1; plan §8 student, Helpers ttTeacher): the slot teacher's name as shown (personName), ''
    when the slot has no teacher. Was: the Arabic name in both languages. */
 function ttTeacher(s,subId){
@@ -8866,10 +8896,12 @@ function ttTeacher(s,subId){
 /* ONE switch for the marker's swap icon (owner D3 #1: word-only as shipped; both versions captured). A top-level `let`,
    so a capture can run `SUB_ICON=true;render()` on a fresh page — no URL flag, no UI. */
 let SUB_ICON=false;
-/* 2026-12-25 COVER: a lesson with no substitute waits for cover until its end, and then had no teacher. Was: waiting for ever. 2026-12-26 CLEAR: by the lesson's own date (Q.lesson). Was: `day`, this week's weekday */
-function ttWho(L){
+/* 2026-12-25 COVER: a lesson with no substitute waits for cover until its end, and then had no teacher. Was: waiting for ever. 2026-12-26 CLEAR: by the lesson's own date (Q.lesson). Was: `day`, this week's weekday
+   2026-12-29 WEEK: ttTag, the marker by itself: the week's table puts it beside the room (`bare`: the name alone). Was: inside ttWho, always after the name */
+function ttTag(L){ return L.substitute?`<span class="tt-subtag">${SUB_ICON?icon('swap',{size:11}):''}${t('ttSubTag',kitGenderOf(SAMPLE,L.substituteId))}</span>`:''; }
+function ttWho(L,bare){
   if(!L) return '';
-  if(L.substitute) return `<bdi>${esc(L.substitute)}</bdi> <span class="tt-subtag">${SUB_ICON?icon('swap',{size:11}):''}${t('ttSubTag',kitGenderOf(SAMPLE,L.substituteId))}</span>`;
+  if(L.substitute) return `<bdi>${esc(L.substitute)}</bdi>${bare?'':' '+ttTag(L)}`;
   if(L.pending){ const d=L.date||TODAY; return `<span class="tt-pending">${t(d<TODAY||(d===TODAY&&L.end<=NOW_MIN)?'ttNone':'ttPending')}</span>`; }
   return L.teacher?(DB.lang==='ar'?esc(L.teacher):`<bdi>${esc(L.teacher)}</bdi>`):'';   // 2026-11-19 P11b (DECISIONS-P11b §1; review F1): in <bdi> in English. Was: esc(L.teacher)
 }
@@ -8945,56 +8977,71 @@ function ttDayView(s){
     ${info.school?'':`<div class="tt-dayhead"><h2>${dayNear(date)}</h2></div>`}<div class="tl">${rows}</div>
     <button class="tt-weekbtn" onclick="DB.ui.ttView='week';render()">${t('viewFullWeek')} ${chevronInline()}</button>`;
 }
-/* WEEK view — proportional-duration timeline grid with the now-line on today */
+/* WEEK view: proportional-duration timeline grid with the now-line on today
+   2026-12-29 WEEK (DECISIONS-WEEK; owner): the table stands first, right under the switch, and the red line and the lit lesson are the only sign of the lesson on now. Was: the strip's three cards (ttNowStrip) above it, as in the day view. Heights
+   are minutes times --wk-m (CSS). Backend: none, a per-device view */
 function ttWeekView(s){
   const info=ttNowInfo(s), q=info.q, days=DB.lang==='ar'?AR_DAYS:EN_DAYS;
-  const pm=DB.periodMin, PX=1.7, T0=pm[0][0], T1=pm[pm.length-1][1], span=T1-T0, HEAD=56; // HEAD = .wk-colh height (CSS); +1 below = the track's top border
-  const weekStart=addDays(TODAY,-info.dow); // the Sunday of TODAY's week (getDay() 0 = Sunday = column 0)
-  /* BUILD 9 — nowY = the app clock on the grid; null on a weekend or outside the school day (no line then). The pill
-     sits in the time gutter at that height (+1px: a day column's track has a 1px top border, the gutter's has none),
-     and a gutter time it would cover is hidden — NOW_GUARD = half the pill (11) + half a time label (9) + 2px. */
-  const nowY=(info.school&&q.now>=T0&&q.now<=T1)?(q.now-T0)*PX:null, NOW_GUARD=22;
-  const tick=m=>`<div class="wk-tick num${nowY!=null&&Math.abs((m-T0)*PX-nowY)<NOW_GUARD?' hide':''}" style="top:${(m-T0)*PX}px" dir="ltr">${fmtMin(m)}</div>`;
+  const pm=DB.periodMin, T0=pm[0][0], T1=pm[pm.length-1][1], span=T1-T0, at=m=>`calc(var(--wk-m)*${m-T0})`, long=m=>`calc(var(--wk-m)*${m})`;
+  const weekStart=ttWeekSun();
+  /* BUILD 9: the app clock on the grid; no line on a weekend or outside the school day. The pill sits in the time gutter at that height (+1px: a day column's track has a 1px top border, the gutter's has none), and a gutter time it would cover is
+     hidden: 13 minutes are half the pill (11) + half a time label (9) + 2px, at 1.7px a minute; 17 where the pill stands on two lines (.near) */
+  const shut=x=>x>kitTermEnd(SAMPLE)?'wkTermOver':DB.holidayDays.includes(x)?'holidayDay':''; // 2026-12-29 WEEK: a day after the term's end, or a holiday, has no lessons and says so, as the teacher's «جدولي». Was: its weekday's lessons
+  const on=info.school&&!shut(TODAY)&&q.now>=T0&&q.now<=T1, off=m=>on?Math.abs(m-q.now):99;
+  const tick=m=>`<div class="wk-tick num${off(m)<13?' hide':off(m)<17?' near':''}" style="top:${at(m)}" dir="ltr">${fmtMin(m)}</div>`;
   const live=q.state==='lesson'; // 2026-11-14 teacher pass P10 (DECISIONS-P10 §4e; owner): the dot and the glow only during a lesson, as the strip's (P5)
-  const pill=nowY!=null?`<div class="wk-nowpill num${live?' live':''}" style="top:${nowY+1}px">${live?'<i class="np-dot" aria-hidden="true"></i>':''}${t('ttNow')} ${fmtMin(q.now)}</div>`:'';
-  const axis=`<div class="wk-axis"><div class="wk-colh"></div><div class="wk-track" style="height:${span*PX}px">
+  const pill=on?`<div class="wk-nowpill num${live?' live':''}" style="top:calc(var(--wk-m)*${q.now-T0} + 1px)">${live?'<i class="np-dot" aria-hidden="true"></i>':''}<span>${t('ttNow')}</span> <b>${fmtMin(q.now)}</b></div>`:'';
+  const axis=`<div class="wk-axis"><div class="wk-colh"></div><div class="wk-track" style="height:${long(span)}">
     ${pm.map(p=>tick(p[0])).join('')}
     ${tick(T1)}${pill}</div></div>`;
   const cols=[0,1,2,3,4].map(d=>{
-    const isToday=d===info.dow;
-    let blocks='';
-    for(let p=0;p<pm.length;p++){
-      const L=Q.lesson(s,d,p); if(!L) continue;
-      const sub=Q.sub(L.subjectId);
-      const top=(L.start-T0)*PX, h=(L.end-L.start)*PX, isNow=isToday&&info.cur===p;
-      blocks+=`<div class="wk-block ${isNow?'now':''} ${(L.substitute||L.pending)?'has-sub':''}" style="--c:${sub.color};top:${top}px;height:${h}px">
-        <b class="wk-sub subj-ink subj-ink-t">${esc(subjectName(sub))}</b><span class="wk-rng num" dir="ltr">${clockRange(L.start,L.end,'–')}</span><span class="wk-tch${L.substitute?' wk-tch-sub':''}">${ttWho(L)}</span><span class="wk-room">${esc(L.room)}</span></div>`;
+    const date=addDays(weekStart,d), isToday=date===TODAY;
+    let blocks=shut(date)?`<p class="wk-off">${t(shut(date))}</p>`:'';
+    for(let p=0;p<pm.length&&!shut(date);p++){
+      const L=Q.lesson(s,d,p,date); if(!L) continue;
+      const sub=Q.sub(L.subjectId), isNow=isToday&&info.cur===p, w=x=>isNow?`<span class="wk-w"><span class="wk-t">${x}</span></span>`:x;
+      blocks+=`<div class="wk-block ${isNow?'now':''} ${(L.substitute||L.pending)?'has-sub':''}" style="--c:${sub.color};top:${at(L.start)};height:${long(L.end-L.start)}">
+        ${isNow?`<span class="vh">${t('ttNow')}</span>`:''}<b class="wk-sub subj-ink subj-ink-t">${w(esc(subjectName(sub)))}</b><span class="wk-rng num" dir="ltr">${w(clockRange(L.start,L.end,'–').replace(/^(.+–)(.+)$/,'<span class="wk-hr">$1</span><wbr><span class="wk-hr">$2</span>'))}</span><span class="wk-tch">${w(ttWho(L,true))}</span><span class="wk-room">${w(esc(L.room)+(L.substitute?' '+ttTag(L):''))}</span></div>`;
       // 2026-10-22 session D part D3 (DECISIONS-D3 §2): the block keeps the name + the marker; no «بدلاً من» line (an 85-px block is full)
     }
-    /* now-line: across today's column only, above every block (z-index), centred on the time; its pill is in the
-       gutter (above) and its end dot at the column's end edge — as the design */
-    const nowline=(isToday&&nowY!=null)?`<div class="wk-nowline" style="top:${nowY}px"><i class="wk-enddot" aria-hidden="true"></i></div>`:'';
-    return `<div class="wk-col ${isToday?'today':''}"><div class="wk-colh"><span>${days[d]}</span><small class="num">${chartDay(addDays(weekStart,d))}</small>${isToday?`<span class="tt-today-badge">${t('todayPill')}</span>`:''}</div><div class="wk-track" style="height:${span*PX}px">${blocks}${nowline}</div></div>`;
+    /* now-line: across today's column only, above every block and behind its words (z-index), centred on the time; its pill is in the
+       gutter (above) and its end dot at the column's end edge, as the design */
+    const nowline=(isToday&&on)?`<div class="wk-nowline" style="top:${at(q.now)}"><i class="wk-enddot" aria-hidden="true"></i></div>`:'';
+    return `<div class="wk-col ${isToday?'today':''}${d===4?' last':''}"><div class="wk-colh"><span>${days[d]}</span><small class="num">${chartDay(date)}</small>${isToday?`<span class="tt-today-badge">${t('todayPill')}</span>`:''}</div><div class="wk-track" style="height:${long(span)}">${blocks}${nowline}</div></div>`;
   }).join('');
   /* the seed's break(s): each gap between consecutive periods (DB.periodMin) becomes one labelled row «الفرصة»
-     across the day columns — with the current seed that is the single 10:00–10:20 break */
+     across the day columns: with the current seed that is the single 10:00–10:20 break */
   const breaks=pm.slice(1).map((p,i)=>({from:pm[i][1],to:p[0]})).filter(g=>g.to>g.from)
-    .map(g=>`<div class="wk-break" style="top:${HEAD+1+(g.from-T0)*PX}px;height:${(g.to-g.from)*PX}px"><span>${esc(breakName())}</span></div>`).join('');
-  return `${ttNowStrip(s,q)}
-    <div class="card card-pad"><div class="wk-scroll"><div class="wk-grid">${axis}${cols}${breaks}</div></div></div>
+    .map(g=>`<div class="wk-break" style="top:calc(var(--wk-head) + 1px + var(--wk-m)*${g.from-T0});height:${long(g.to-g.from)}"><span>${esc(breakName())}</span></div>`).join('');
+  return `<div class="card card-pad"><div class="wk-box"><div class="wk-scroll"><div class="wk-grid">${axis}${cols}${breaks}</div></div></div></div>
     <button class="tt-weekbtn" onclick="DB.ui.ttView='day';render()">${backInline()} ${t('ttDay')}</button>`;
 }
+/* 2026-12-29 WEEK: where the week's table is wider than its card, it opens with today's column beside the hours (wkPlace, after the page is drawn, or at the table's start where the hours do not stay, and again when a turned phone changes its width); a redraw of the same page leaves it where the
+   student slid it (wkAt, before the draw). Was: always at Sunday. Backend: none, a per-device view */
+const wkBox=()=>document.querySelector('.wk-scroll');
+const wkKey=e=>[TODAY,e.clientWidth,getComputedStyle(e).direction].join();
+function wkAt(){ const e=wkBox(); return e&&DB.view==='timetable'?{x:e.scrollLeft,k:e.dataset.at}:null; }
+function wkPlace(was){ const e=wkBox(); if(!e) return; e.dataset.at=wkKey(e);
+  if(was&&was.k===e.dataset.at){ e.scrollLeft=was.x; return; }
+  const c=e.querySelector('.wk-col.today'); if(!c) return; const rtl=getComputedStyle(e).direction==='rtl', edge=(x,end)=>{ const r=x.getBoundingClientRect(); return rtl!==!!end?r.right:r.left; }, h=e.querySelector('.wk-axis'), gap=parseFloat(getComputedStyle(h.parentElement).columnGap)||0;
+  e.scrollLeft+=edge(c)-(getComputedStyle(h).position==='sticky'?edge(h,1)+(rtl?-gap:gap):edge(e)); }
+window.addEventListener('resize',()=>{ const e=wkBox(); if(e&&wkKey(e)!==e.dataset.at){ wkPlace(); wkSee(); } });
+/* 2026-12-29 WEEK (owner: "so they must be in sight and readable"): the week opens at the page's top, and where the lesson on now (or the line, in the break) would stand under a phone's bar or below the window, the page moves up by just that much (wkOpen when «أسبوعي» is
+   pressed, wkSee after an arrival's own move to the top); a redraw moves nothing. Was: none, so late in the day no sign of the lesson on now was in sight */
+function wkOpen(){ if(wkBox()){ window.scrollTo(0,0); wkSee(); } }
+function wkSee(){ const e=wkBox()&&(document.querySelector('.wk-block.now')||document.querySelector('.wk-nowline')), b=document.querySelector('.btab'); if(!e) return;
+  const foot=b&&b.getClientRects().length?b.getBoundingClientRect().top:window.innerHeight, y=e.getBoundingClientRect().bottom+10-foot; if(y>0) window.scrollBy(0,Math.ceil(y)); }
 /* 2026-10-22 session D part D3 (DECISIONS-D3 §2, owner D3 #1 — «once per card on the timetable»): ONE quiet «بيانات
    تجريبية» tag in the page head, beside «… · الجدول الأسبوعي», when the week holds a covered or awaiting lesson — the
    note's own condition (cov; the note stays). It speaks for the day header, the strip and the week grid: no row, strip
-   card or week block carries a tag. */
+   card or week block carries a tag. 2026-12-29 WEEK: in the week view, of the week it shows (ttWeekSun). Was: of today's week, on a Friday too. */
 function stuTimetable(s){
   const view=DB.ui.ttView==='week'?'week':'day';
   const toggle=`<div class="tt-toggle">
     <button class="${view==='day'?'on':''}" onclick="DB.ui.ttView='day';render()">${t('ttDay')}</button>
     <button class="${view==='week'?'on':''}" onclick="DB.ui.ttView='week';render()">${t('ttWeek')}</button></div>`;
-  const cov=(DB.stuCoverage||[]).concat(DB.stuAwaitingCover||[]).some(c=>c.sectionId===s.classId&&c.date>=ttDate(0)&&c.date<=ttDate(4)&&covOwn(c)); // 2026-12-25 COVER: + covOwn. Was: any row, a recorded one too
-  const told=view==='week'?connectCoverFoot(s.classId,ttDate(0),ttDate(4)):connectCoverFoot(s.classId,TODAY,TODAY); // the day view draws today alone, and its line speaks of today alone
+  const sun=view==='week'?ttWeekSun():ttDate(0), cov=(DB.stuCoverage||[]).concat(DB.stuAwaitingCover||[]).some(c=>c.sectionId===s.classId&&c.date>=sun&&c.date<=addDays(sun,4)&&covOwn(c)); // 2026-12-25 COVER: + covOwn. Was: any row, a recorded one too
+  const told=view==='week'?connectCoverFoot(s.classId,sun,addDays(sun,4)):connectCoverFoot(s.classId,TODAY,TODAY); // the day view draws today alone, and its line speaks of today alone
   return `<div class="page-head"><div><h1>${icon('clock',{size:24})} ${t('timetable')}</h1>
       <p class="muted">${esc(clsLabel(Q.cls(s.classId).name))} · ${t('weeklyTimetable')}${cov?` <span class="act-sample-chip">${t('sampleChip')}</span>`:''}</p></div>${toggle}</div>
     ${view==='week'?ttWeekView(s):ttDayView(s)}
