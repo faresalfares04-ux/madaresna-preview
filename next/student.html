@@ -205,7 +205,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 45%,tra
 @container page (max-width:15rem){
   .content .chat{flex-wrap:nowrap!important} /* a column with a height of its own: it would wrap into a second one */
   .content .chatx:not(.chatx-open){flex:none!important;height:auto!important}.content .chatx:not(.chatx-open) .thread-list{overflow:visible!important}
-  .content .wk-grid{flex-wrap:nowrap!important;max-width:none!important}.content .wk-grid :is(.wk-block,.wk-break){max-width:none!important}.content .wk-grid .wk-hr{text-wrap-mode:nowrap!important} /* the week keeps one table and scrolls in its card, a day at a time (2026-12-29 WEEK). Was: a table of 86rem */
+  .content :is(.wk-scroll,.wk-grid){max-width:none!important}.content .wk-grid{flex-wrap:nowrap!important}.content .wk-grid :is(.wk-block,.wk-break){max-width:none!important}.content .wk-grid .wk-hr{text-wrap-mode:nowrap!important} /* the week keeps one table and scrolls in its card, a day at a time (2026-12-29 WEEK). Was: a table of 86rem */
 }
 @media(min-width:1040px){@container page (max-width:42rem){
   html[lang] .content .wk-scroll{--wk-m:.16rem}.content .wk-grid{min-width:43rem!important;max-width:none!important} /* 2026-12-29 WEEK: five days wide enough for their names; it slides, open at today. Was: squeezed into the page */
@@ -981,7 +981,7 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 .tt-weekbtn:hover{background:var(--surface-2);color:var(--brand-ink)} /* 2026-12-25 (CO-2): the ink while its ground is the tint. Was: the fill alone (--brand on it, 4.01:1) */
 /* week proportional grid
    2026-12-29 WEEK (DECISIONS-WEEK §2; owner: "Open «أسبوعي» with today's column beside the hours, and keep the hours in sight while the table slides sideways"): the hours stay at the table's start while it slides under them (sticky). Where the table is
-   as narrow as a phone's (.wk-box under 27rem, 418 px) two whole days stand beside the hours, the slide rests on a day, and a Thursday that is today takes the place of both, since no day follows it to slide to; wider, the five days share the width.
+   as narrow as a phone's (.wk-box under 27rem, 418 px) two whole days stand beside the hours, the slide rests on a day, and a Thursday that is today takes the place of both, since no day follows it to slide to. There the table runs on to the card's edge (--wk-run), so a thin slice of the next day, its coloured side and no words, says that more days stand to the side (owner, 2026-12-29); wider, the five days share the width.
    --wk-m is the height of one minute, --wk-head a day's head, --wk-gutter the hours' width (it holds the «الآن» mark): in rem, so words at double size keep their room. English names are longer than a narrow column, so a minute is taller there.
    Was: all in px; the hours slid away with the days, 72 px of them, which cut the mark since it says ص or م. */
 .wk-box{container:wk/inline-size}
@@ -992,13 +992,16 @@ n-w{white-space:nowrap} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-5; owner Q454 (a)
 @container wk (max-width:58rem){html[lang="en"] .wk-scroll{--wk-m:.16rem}}
 @container wk (max-width:17rem){html[lang="ar"] .wk-scroll{--wk-m:.125rem}} /* the narrowest phones, where a long subject takes two lines */
 @container wk (max-width:27rem){
-  .wk-scroll{--wk-gutter:3.62rem;--wk-all:calc(100cqi - var(--wk-gutter) - 8px);scroll-snap-type:x mandatory;scroll-padding-inline-start:calc(var(--wk-gutter) + 8px)}
-  .wk-grid{min-width:0;width:max-content}
+  .wk-scroll{--wk-gutter:3.62rem;--wk-in:0px;--wk-run:min(1.3rem,16px + .4rem);margin-inline:calc(-1*var(--wk-in)) calc(-1*var(--wk-run));--wk-all:calc(100cqi + var(--wk-in) - var(--wk-gutter) - 8px);scroll-snap-type:x mandatory;scroll-padding-inline-start:calc(var(--wk-gutter) + 8px)}
+  .wk-grid{min-width:0;width:max-content;padding-inline-end:var(--wk-run)}
+  .wk-col .wk-off{padding-inline:.9rem} /* its words begin after the slice */
   .wk-col{flex:none;min-width:0;width:max((var(--wk-all) - 8px)/2,min(6.3rem,var(--wk-all)));scroll-snap-align:start}
   .wk-col.today.last{width:var(--wk-all)}
 }
+@media(max-width:30.6rem){.wk-scroll:focus-visible{outline:none}.card:has(>.wk-box>.wk-scroll:focus-visible){outline:2.5px solid var(--brand);outline-offset:2px}} /* the table runs on to the card's edge there, and the card would cut its ring: the card carries it */
+@container wk (max-width:17.3rem){.wk-scroll{--wk-in:1.1rem}} /* a phone of 320 px: the hours begin nearer the card's edge, which leaves the slice its room */
 @container wk (max-width:12rem){ /* a phone with words at double size: one day at a time, as wide as the card; the hours, which each lesson says too, slide away with the rest */
-  html[lang] .wk-scroll{--wk-all:100cqi;--wk-m:.18rem;scroll-padding-inline-start:0px}
+  html[lang] .wk-scroll{--wk-in:0px;--wk-all:100cqi;--wk-m:.18rem;scroll-padding-inline-start:0px}
   .wk-axis{position:relative}
   .wk-col{width:var(--wk-all)}
 }
