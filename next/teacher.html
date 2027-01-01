@@ -664,7 +664,7 @@ tbody tr:hover{background:var(--surface-2)}
 .chat-back:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .chat-back .lic{width:16px;height:16px}
 /* ===== الرسائل — 3-column blend (violet identity; reuses bubble-msg, chat, avatars) ===== */
-.msg3{display:grid;grid-template-columns:300px 1fr 280px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+.msg3{display:grid;grid-template-columns:320px 1fr 280px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
 .msg-col{display:flex;flex-direction:column;min-width:0;overflow:hidden}
 .msg-list{border-inline-end:1px solid var(--line)}
 .msg-ctx{border-inline-start:1px solid var(--line);background:var(--surface-2);overflow-y:auto}
@@ -702,7 +702,7 @@ input:not(.mpick-s input):not(.msg-edit-in)::placeholder,textarea:not(.mrep-ta):
 .mth-top b{font-size:.88rem;min-width:0;overflow-wrap:break-word} /* 2026-12-24 PO5 (DECISIONS-PO5 §3 A-35; owner Q371 (a)): a person's name wraps beside its tag. Was: one line, cut in English */
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-26) — the role tag on --gray-soft: --muted was 4.20:1 — --ink-2 */
 .mtag{font-size:.6rem;font-weight:800;color:var(--ink-2);background:var(--gray-soft);border-radius:999px;padding:.04rem .4rem;flex-shrink:0}
-.mth-sub{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mth-sub{font-size:.7rem;color:var(--muted);overflow-wrap:anywhere} /* 2027-01-01 CHAT: whole at any size, on a second line where it must. Was: one line, its end cut */
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-25) — the last line's preview was --faint (2.56:1) — --muted (4.76) */
 .mth-prev{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 2026-12-14 PO2 (DECISIONS-PO2 §3 form P, PO2-D6; owner Q269 (a), Q294 (a)): an own-message preview is two flex children of the
@@ -757,6 +757,8 @@ input:not(.mpick-s input):not(.msg-edit-in)::placeholder,textarea:not(.mrep-ta):
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-26) — an audience not chosen sits on the --gray-soft track: --ink-2 (was 4.20:1) */
 .mseg{padding:.3rem .6rem;border-radius:8px;font-size:.75rem;font-weight:700;color:var(--ink-2);transition:all var(--t)}
 .mseg.on{background:var(--surface);color:var(--brand);box-shadow:var(--sh-1)}
+/* 2027-01-01 CHAT (DECISIONS-CHAT §1.1): the second row under a class in the conversation list: the same bar, as wide as the list, on one line */
+.mwho{display:flex;flex-wrap:wrap;width:100%}.mwho .mseg{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:.3rem;padding-inline:.35rem;white-space:nowrap}
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-24) — the broadcast box's resting edge is --field-edge */
 .rc-textarea{width:100%;min-height:70px;padding:.6rem .8rem;border:1.5px solid var(--field-edge);border-radius:10px;background:var(--surface);font:inherit;resize:vertical}
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-24; P6 review) — the 2 px --brand focus ring (see .inp:focus) */
@@ -774,7 +776,7 @@ input:not(.mpick-s input):not(.msg-edit-in)::placeholder,textarea:not(.mrep-ta):
 /* 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.2; T-76): the announcements list — its section chips and one rule per row */
 .ann-filter{margin:0 0 .6rem}
 .rw.ann{align-items:flex-start;padding-inline:0}.ann-b{display:block;margin-block-start:.15rem;font-size:.92rem;color:var(--ink)} /* 2026-12-26 CLEAR (DECISIONS-CLEAR §6): an announcement is the shared row, its words under its facts */
-@media(max-width:1080px){.msg3{grid-template-columns:280px 1fr}.msg-ctx{display:none}}
+@media(max-width:1080px){.msg3{grid-template-columns:320px 1fr}.msg-ctx{display:none}}
 /* 760, not 720: the shell switched to the drawer at 760 when this was written, and a 41px band where the list
    sat beside the thread with no back button was a dead end. Since 2026-10-07 (§one navigation per width) the
    bar at the foot starts at 860; at 761–860 the page is full width and the list still sits beside the thread, so this
@@ -1346,6 +1348,7 @@ button.ctl:not([aria-disabled="true"]):hover{border-color:var(--brand);color:var
 .doc-opt:has(input:focus-visible){outline:2.5px solid var(--brand);outline-offset:2px}.doc-opt input:focus-visible{outline:none}
 .doc-aids{margin-top:1rem;border-top:1px solid var(--line)}.doc-aids>summary{display:flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700;font-size:.9rem;color:var(--ink-2);cursor:pointer;list-style:none}.doc-aids>summary::-webkit-details-marker{display:none}
 .doc-aids>summary .lic{flex:none;transition:transform var(--t)}.doc-aids[open]>summary .lic{transform:rotate(180deg)}
+.form-q .modal-actions{flex-wrap:wrap}.modal-b.asks>:not(.form-q),.modal:has(>.asks)>.modal-h .icon-btn{display:none} /* 2027-01-01 CHAT: the form's question stands in its place, with its two answers alone */
 .doc-q{margin:.6rem 0 .2rem;font-size:1.02rem;font-weight:700;line-height:1.8;color:var(--ink)}
 .ai-foot.doc-foot{flex-wrap:wrap}.doc-foot .btn-primary{flex:0 1 auto}
 .doc-paper{padding:1.6rem 1.4rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1B2433;line-height:2}.doc-paper h4{margin:0 0 .6rem;font-size:1.1rem;color:#1B2433}.doc-paper p{margin:0 0 .8rem}.doc-paper small{display:block;margin-bottom:.4rem;font-weight:700;color:#4A5568}
@@ -1665,6 +1668,10 @@ html[dir="rtl"] .gb-wrap>table.gb>thead>tr>th.gb-avg::before,html[dir="rtl"] .gb
    long title wraps between words. Backend: none — per-device view. */
 @media(max-width:760px){.msg3:not(.chatx-open)>.msg-thread{display:none}}
 .msg-list-top{flex-wrap:wrap;row-gap:.4rem}
+/* 2027-01-01 CHAT (DECISIONS-CHAT §1.3; the owner): in English the head was full to the pixel at 300 px and wrapped at 280: the list is 320 px at
+   every width where it stands beside a conversation, and the head's two buttons stand closer, so the title and both of them keep to one line with 30 px over (a Mac draws letters a little wider).
+   Was: 300 px (280 at 1080 and below), the buttons' own padding, a gap of .5rem */
+.msg-list-top{column-gap:.35rem}.msg-list-top .btn{padding-inline:.6rem}
 .chat-who{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .5rem}
 .chat-hl{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
 .chat-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2766,6 +2773,9 @@ const T = {
   docAsk:{ar:'لم يُضف المستند إلى الدرس. هل تريد الإغلاق دون إضافته؟',en:'The document is not in the lesson. Close without adding it?'},
   docKeep:{ar:'متابعة العمل',en:'Keep working'},
   docLeave:{ar:'إغلاق دون إضافة',en:'Close without adding'},
+  /* 2027-01-01 CHAT (DECISIONS-CHAT §1.6; the owner): the question before a form with something typed or attached in it closes; its two answers are docKeep and docLeave */
+  formAskHw:{ar:'لم يُحفظ الواجب. هل تريد الإغلاق دون إضافته؟',en:'The assignment is not saved. Close without adding it?'},
+  formAskEx:{ar:'لم يُحفظ الامتحان. هل تريد الإغلاق دون إضافته؟',en:'The exam is not saved. Close without adding it?'},
   docEdit:{ar:'تعديل المستند',en:'Edit document'},
   docSampleName:{ar:'ورقة جاهزة',en:'Sample page'},
   docHw:{ar:'إرفاق مستند',en:'Attach a document'},
@@ -3086,6 +3096,13 @@ const T = {
   phPwd:{ar:'٨ أحرف على الأقل',en:'At least 8 characters'},
   phPwd2:{ar:'أعد كتابة كلمة المرور',en:'Re-type the password'},
   convFilter:{ar:'تصفية المحادثات',en:'Filter conversations'},
+  /* 2027-01-01 CHAT (DECISIONS-CHAT §1.1; the owner): the row under a class in the conversation list, and its empty choices ({c}: the class, secShort) */
+  msgWho:{ar:'الطلبة أو أولياء الأمور',en:'Students or guardians'},
+  msgWhoAll:{ar:'الجميع',en:'Everyone'},
+  msgWhoSt:{ar:'الطلبة',en:'Students'},
+  msgWhoGd:{ar:'أولياء الأمور',en:'Guardians'},
+  msgNoneSt:{ar:'لا محادثات مع الطلبة في {c}',en:'No conversations with students in {c}'},
+  msgNoneGd:{ar:'لا محادثات مع أولياء الأمور في {c}',en:'No conversations with guardians in {c}'},
   listFilter:{ar:'تصفية القائمة',en:'Filter the list'},
   bcAudience:{ar:'المستلمون',en:'Recipients'},
   bcBody:{ar:'نص البثّ',en:'Broadcast text'},
@@ -5752,7 +5769,7 @@ const DB={
   lang:'ar',
   currentUser:null,
   view:'dashboard',
-  ui:{pgFrom:null,msgMenu:null,msgMenuConfirm:false,msgEdit:null,msgEditDrop:null,msgCompose:{},msgPick:false,msgPickQ:'',msgReport:null,role:'student',theme:'light',calMonth:TODAY.slice(0,7),calView:'month',openAssignment:null,openThread:null,notifReadAt:'2000-01-01',q:'',searchOpen:false,gbClass:null,gbSubject:null,attClass:null,attDate:TODAY,repStudent:null,annClass:null,hwClass:null,userTab:'students',gradeQueue:null,settingsTab:'general',cwTab:'assignments',attPulse:null,msgDraft:null,msgFilter:'all',msgNew:false,msgSection:null,msgAudience:'both',msgQ:'',backTo:null,dashSec:null,subjectFocus:null,cwSec:null,cwStatus:null,openExam:null,gbBreak:null,tdDone:false,tdPlan:{},tdFollowAll:false,msgBcDraft:'',msgFrom:null}, // 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6, §4.7): msgBcDraft (the broadcast draft) and msgFrom (msgOpenPersonFrom's origin) start here, so they exist before the first sign-in writes them. Backend: none — per-device view.
+  ui:{pgFrom:null,msgMenu:null,msgMenuConfirm:false,msgEdit:null,msgEditDrop:null,msgCompose:{},msgPick:false,msgPickQ:'',msgReport:null,role:'student',theme:'light',calMonth:TODAY.slice(0,7),calView:'month',openAssignment:null,openThread:null,notifReadAt:'2000-01-01',q:'',searchOpen:false,gbClass:null,gbSubject:null,attClass:null,attDate:TODAY,repStudent:null,annClass:null,hwClass:null,userTab:'students',gradeQueue:null,settingsTab:'general',cwTab:'assignments',attPulse:null,msgDraft:null,msgFilter:'all',msgWho:'all',msgNew:false,msgSection:null,msgAudience:'both',msgQ:'',backTo:null,dashSec:null,subjectFocus:null,cwSec:null,cwStatus:null,openExam:null,gbBreak:null,tdDone:false,tdPlan:{},tdFollowAll:false,msgBcDraft:'',msgFrom:null}, // 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6, §4.7): msgBcDraft (the broadcast draft) and msgFrom (msgOpenPersonFrom's origin) start here, so they exist before the first sign-in writes them. Backend: none — per-device view.
   /* the coursework and the exams come from the §sample loader (session C part C2a): these keys stay as empty
      placeholders so the store keeps its key order */
   assignments:[],
@@ -6616,7 +6633,13 @@ function setSession(role,id,kept){ // 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner
 
 /* 2026-12-27 PO5 (plan-PO5 6.2, J5; Q449 (a)): the portal's one sign-out control, in each form a page draws it. A sign-out is drawn here and nowhere else, so its icon has one place and one direction (tools/icondir.mjs counts them). Was: the markup typed at each place */
 function signOutBtn(form){ const n=t('logout'), [cls,at,size,words]={menu:['acct-item danger',' role="menuitem"',18,`<span>${n}</span>`],bar:['x',` title="${n}" aria-label="${n}"`,16,'']}[form]; return `<button class="${cls}"${at} onclick="logout()">${icon('logout',{size})}${words}</button>`; }
-function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ docReset(); if(NA&&NA.file) docFree(NA.file.doc); NA=null; MODAL=null; AIVIEW=null;/* 2026-12-31 DOC: a document not added yet leaves with the person, an open dialog too (a page brought back signs its teacher out with nobody pressing anything: the next one was shown the pages of an «أنا فقط» document), and the camera is off. Was: none */ msgComposeReset(); feSignOut(); DB.ui.msgBcDraft=''; DB.ui.msgFrom=null; Object.keys(SIGN_HERE).forEach(k=>{ delete SIGN_HERE[k]; }); DB.currentUser=null; Object.keys(ACK_HERE).forEach(k=>{ delete ACK_HERE[k]; }); connectApply(); DB.tchRead=[]; NTF.uid=null; NTF.ids=new Set(); Object.assign(DB.ui,{covRow:null,attClass:null,attDate:TODAY,wkSun:null,wkDay:null,wkView:null,mnOpen:null,mvOpen:null,grp:null});/* 2026-12-25 (DECISIONS-PRINCIPAL §5): + the visit and the students' list he had open; his signatures and his department's covers go with connectMine. 2026-12-25 (DECISIONS-LAST MN-2): + mnOpen, the minutes he had open; what the entry says of his leave goes with connectMine. 2026-12-25 COVER (T-4): his covers, duties and confirmations leave the page, with the marks kept in this browser, which of his notices he has read, and the lesson, the register and the week he had open. Was: none */ DB.view='dashboard'; DB.ui.pgFrom=null; DB.ui.acctMenu=false; navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // the drawer never survives a sign-out; 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6; T-07): nor a broadcast draft, nor (§4.7) msgOpenPersonFrom's origin. Backend: none — per-device view. 2026-11-13 teacher pass P7 (DECISIONS-P7 §2; owner: back never leaves the portal): navOut — inside the ⏻ tap the current entry becomes a signed-out guard with the sign-in screen above it (§nav). Backend: none — per-device view. 2026-12-23 FE stage 2: feSignOut: nor what a head typed on the department's pages (§fe)
+/* 2027-01-01 CHAT (DECISIONS-CHAT §1.5, CHAT-D5; the owner): the pages at their start for the next person on this device, as the school's, the parent's and the district's sign-outs leave them. The
+   messages: the list's filter, its second row and its search, the open conversation, the picker and its search, a conversation that was being started, the broadcast's class and audience. The other
+   pages had the same fault: «الواجبات», «الامتحانات» and «التصحيح» kept the class and the state he had chosen, the home its class and its folds. The theme stays: it is the device's. What a person
+   typed to somebody (msgComposeReset), a head's notes (feSignOut) and what he had open of his own file are put away by the lines beside this one. Backend: none, a per-device view. */
+function uiStart(){ Object.assign(DB.ui,{msgFilter:'all',msgWho:'all',msgQ:'',openThread:null,msgDraft:null,msgPick:false,msgPickQ:'',msgNew:false,msgSection:null,msgAudience:'both',msgReport:null,msgReportReason:'',msgReportNote:'',msgMenu:null,msgMenuConfirm:false,msgEdit:null,
+  cwTab:'assignments',cwSec:null,cwStatus:null,dashSec:null,tdDone:false,tdFollowAll:false,tdPlan:{},unitOpen:{},subject:null,subjectFocus:null,annClass:null,gbClass:null,gbSubject:null,gbBreak:null,repStudent:null,openExam:null,openAssignment:null,asgFocus:null,backTo:null}); }
+function logout(left){ pairOnce(); if(left!==true) signinClear();/* 2026-12-24 PO5 (DECISIONS-PO5 §4.1; owner Q460 (b)): the kept sign-in goes first, every portal's of this tab; not for a page brought back that nobody pressed anything on (navShow: left). Was: none kept */ docReset(); if(NA&&NA.file) docFree(NA.file.doc); NA=null; MODAL=null; AIVIEW=null;/* 2026-12-31 DOC: a document not added yet leaves with the person, an open dialog too (a page brought back signs its teacher out with nobody pressing anything: the next one was shown the pages of an «أنا فقط» document), and the camera is off. Was: none */ msgComposeReset(); uiStart();/* 2027-01-01 CHAT (DECISIONS-CHAT §1.5; the owner): what he had chosen, typed and opened on his pages goes back to the start. Was: it stayed: the next teacher found an empty list with no filter lit */ feSignOut(); DB.ui.msgBcDraft=''; DB.ui.msgFrom=null; Object.keys(SIGN_HERE).forEach(k=>{ delete SIGN_HERE[k]; }); DB.currentUser=null; Object.keys(ACK_HERE).forEach(k=>{ delete ACK_HERE[k]; }); connectApply(); DB.tchRead=[]; NTF.uid=null; NTF.ids=new Set(); Object.assign(DB.ui,{covRow:null,attClass:null,attDate:TODAY,wkSun:null,wkDay:null,wkView:null,mnOpen:null,mvOpen:null,grp:null});/* 2026-12-25 (DECISIONS-PRINCIPAL §5): + the visit and the students' list he had open; his signatures and his department's covers go with connectMine. 2026-12-25 (DECISIONS-LAST MN-2): + mnOpen, the minutes he had open; what the entry says of his leave goes with connectMine. 2026-12-25 COVER (T-4): his covers, duties and confirmations leave the page, with the marks kept in this browser, which of his notices he has read, and the lesson, the register and the week he had open. Was: none */ DB.view='dashboard'; DB.ui.pgFrom=null; DB.ui.acctMenu=false; navOut(); render(); { const f=document.getElementById('au_email'); if(f) f.focus(); }/* 2026-12-24 PO5 (B-2; owner Q287 (a)): the focus on the address field. Was: on nothing */ } // the drawer never survives a sign-out; 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6; T-07): nor a broadcast draft, nor (§4.7) msgOpenPersonFrom's origin. Backend: none — per-device view. 2026-11-13 teacher pass P7 (DECISIONS-P7 §2; owner: back never leaves the portal): navOut — inside the ⏻ tap the current entry becomes a signed-out guard with the sign-in screen above it (§nav). Backend: none — per-device view. 2026-12-23 FE stage 2: feSignOut: nor what a head typed on the department's pages (§fe)
 
 function me(){
   const cu=DB.currentUser; if(!cu)return null;
@@ -8089,7 +8112,7 @@ const A={
     const at=CLOCK.at(); // D2: ONE clock stamp for the message and the thread's `last` — never the date-only TODAY
     if(!th){ th={id:'th_n'+DB.threads.length,teacherId:cu.id,withRole,withId,studentId,last:at,sample:false}; DB.threads.push(th); DB.msgs[th.id]=[]; }
     DB.msgs[th.id].push(Object.assign({from:'me',text:v.trim(),at,pending:true},L.length?{att:L}:{}));
-    th.last=at; DB.ui.openThread=th.id; DB.ui.msgDraft=null; DB.ui.msgPick=false; render();
+    th.last=at; DB.ui.openThread=th.id; msgWhoShow(th.id);/* 2027-01-01 CHAT */ DB.ui.msgDraft=null; DB.ui.msgPick=false; render();
     return {ok:true,delivered:false,reason:'no-backend',threadId:th.id};
   },
   /* the uniform cross-portal name. A guardian record already knows its own student, so the
@@ -8308,7 +8331,7 @@ const A={
     const id=uid('a'), {file,...task}=o; let materials=[];
     if(file){ const v=docVet(file.doc), name=String(file.name||'').trim(); if(!v.ok||!name){ toast(v.ok?t('docNameErr'):docNotice(v.reason),'err'); return {ok:false,reason:'file'}; } materials=[{name,...docKeep(file.doc)}]; } // 2026-12-31 DOC (DECISIONS-DOC §1.6): a real file. Was: matName, a typed name
     DB.assignments.push({id,materials,...task});
-    closeModal(); toast(t('asgSavedLocal'));
+    closeModal(true); toast(t('asgSavedLocal')); // 2027-01-01 CHAT: saved, no question. Was: closeModal()
     return {ok:true,id};
   },
   /* 2026-11-12 teacher pass P4 (DECISIONS-P4 §2; T-47): the notice is asgDeleted «حُذف الواجب» (was «تم الحفظ بنجاح»); the
@@ -8352,7 +8375,7 @@ const A={
     }
     const id=uid('e');
     DB.exams.push({id,unitId:null,...o});
-    closeModal(); toast(t('saved'));
+    closeModal(true); toast(t('saved')); // 2027-01-01 CHAT: saved, no question. Was: closeModal()
     return {ok:true,id};
   },
   /* 2026-11-10 teacher pass P2 (DECISIONS-P2 §2; T-01, T-13, T-34; Q9 A, Q10 A): the same parse-first rules as
@@ -8783,7 +8806,28 @@ function openModal(title,bodyHtml,desc){ pairOnce(); MODAL={title,bodyHtml,desc:
 /* 2026-12-23 FE stage 2 (the fresh review of the parent's and the district's stage 2, finding 2): the backdrop closes a dialog on a single
    press alone (render()'s .modal-bg: event.detail<2). The second press of a quick pair on the button that opened a dialog fell on the
    backdrop and shut it unread. Was: any press on the backdrop */
-function closeModal(){ pairOnce(); const kind=MODAL&&MODAL.fe; MODAL=null; feDlgOff(kind); render(); }
+function closeModal(sure){ if(sure!==true&&formTyped()){ if(formAsked()) formKeep(); else formAsk(); return; } pairOnce(); const kind=MODAL&&MODAL.fe; MODAL=null; feDlgOff(kind); render(); } // 2027-01-01 CHAT: sure = the save, or the answer. Was: ()
+/* 2027-01-01 CHAT (DECISIONS-CHAT §1.6; the owner: "«واجب جديد» and «امتحان جديد» ask once before they close, when anything in them was typed or attached, with the same two choices as the
+   document's window"). MODAL.form = {kind 'hw' | 'ex', ids: the fields a person types in, was: what stood in them at first}; a homework's document counts too (NA.file). A class or a kind
+   chosen from a list alone is not typing. Every way a person closes the form comes here: the X, «إلغاء», Escape, a press outside (closeModal) and a back of the browser or the phone (formBack).
+   The question stands in the form's place, the form kept under it as it was, so «متابعة العمل» gives back every word, the place and the focus, or the field typed in last when the press outside took the focus (on a touch screen the title: no keyboard opens
+   by itself). While it stands, Escape, a press outside and a back mean «متابعة العمل» (a back leaves it standing), as in the document's window. Backend: none, a per-device view. */
+function formVal(id){ return String((document.getElementById(id)||{}).value||'').trim(); }
+function formHold(kind,ids,was){ if(MODAL) MODAL.form={kind,ids,was:was||ids.map(formVal)}; }
+function formTyped(){ const f=MODAL&&MODAL.form; return !!f&&(f.ids.some((id,i)=>document.getElementById(id)&&formVal(id)!==f.was[i])||(f.kind==='hw'&&!!(NA&&NA.file))); }
+function formAsked(){ return !!document.getElementById('formQ'); }
+function formAsk(){ const b=document.querySelector('.modal>.modal-b'), f=MODAL&&MODAL.form, a=document.activeElement; if(!b||!f||formAsked()) return; pairOnce();
+  f.at=a&&b.contains(a)?a:f.last; f.y=b.scrollTop; b.classList.add('asks');
+  b.insertAdjacentHTML('beforeend',`<div class="form-q"><p class="doc-q" id="formQ">${t(f.kind==='ex'?'formAskEx':'formAskHw')}</p>
+      <div class="modal-actions"><button class="btn btn-ghost" onclick="formLeave()">${t('docLeave')}</button><button class="btn btn-primary" id="formKeep" aria-describedby="formQ" onclick="formKeep()">${t('docKeep')}</button></div></div>`);
+  document.getElementById('formKeep').focus({preventScroll:true}); }
+function formKeep(){ const q=document.querySelector('.modal .form-q'), f=MODAL&&MODAL.form; if(!q||!f) return; pairOnce(); const b=q.parentElement, h=document.getElementById('modalT'); q.remove(); b.classList.remove('asks'); b.scrollTop=f.y||0;
+  const to=!docTouch()&&f.at&&f.at.isConnected?f.at:h; if(to===h&&h) h.setAttribute('tabindex','-1'); if(to) to.focus({preventScroll:true}); }
+function formLeave(){ if(NA&&NA.file) docFree(NA.file.doc); NA=null; closeModal(true); }
+function formBack(st){ const p=navSpot(st); if(AISCAN.open||!formTyped()||p===null) return false;
+  if(p!==NAV.pos){ try{ history.go(NAV.pos-p); }catch(x){} formAsk(); }
+  return true; }
+document.addEventListener('input',e=>{ if(MODAL&&MODAL.form&&e.target&&e.target.closest&&e.target.closest('.modal')){ MODAL.form.last=e.target; navRearm(); } }); // the guard stands under the page before a back can take the form (docHeld's way)
 
 /* ===== §dialog — 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-05, T-08) — ONE teacher dialog helper for the three dialog
    kinds: the modal (.modal — new task, new exam, announcement, weights, add / rename material, the AI viewers and chooser),
@@ -9006,7 +9050,7 @@ function navApply(st){
   const was=DB.view, at=doorAt(), ev=feOpenId(); navLayersClose(); // 2026-12-25 (DECISIONS-LAST MN-2). Was: ev=DB.ui.feEvalSel
   if(DB.view==='messages'&&DB.ui.msgFrom){ DB.ui.openThread=null; DB.ui.msgDraft=null; } // leaving a conversation opened from a page closes it (msgBackFrom)
   DB.view=st.view==='myLeave'||st.view==='myMinutes'?'myFile':st.view; NAV_UI.forEach(k=>{ if(k in st) DB.ui[k]=navClone(st[k]); }); NAV.depth=st.depth||0;
-  if(st.view==='messages'&&st.msgFrom&&('msgThread' in st)){ DB.ui.openThread=st.msgThread; DB.ui.msgDraft=navClone(st.msgTo); } // 2026-11-13 teacher pass P7 review (DECISIONS-P7 §2): the conversation opened from a page comes back with it. Backend: none — per-device view.
+  if(st.view==='messages'&&st.msgFrom&&('msgThread' in st)){ DB.ui.openThread=st.msgThread; msgWhoShow(st.msgThread);/* 2027-01-01 CHAT */ DB.ui.msgDraft=navClone(st.msgTo); if(DB.ui.msgDraft) msgWhoShow(null,DB.ui.msgDraft); } // 2026-11-13 teacher pass P7 review (DECISIONS-P7 §2): the conversation opened from a page comes back with it. Backend: none — per-device view.
   NAV.back=true; try{ render(); }finally{ NAV.back=false; }
   const y=st.scrollY||0; window.scrollTo(0,y); if(NAV.cur) NAV.cur.scrollY=y; if(NAV.stack[NAV.depth]) NAV.stack[NAV.depth].scrollY=y; // 2026-11-13 teacher pass P7 review: render's navDrawn took the scroll BEFORE this scrollTo — the entry keeps its own, so «رجوع» and the browser's back agree even when the next step comes within navSync's 150 ms. Backend: none — per-device view.
   if((was!==DB.view||at!==doorAt())&&DB.currentUser&&!drawerAbove()&&!feBackOn(was,ev)) drawerArrive(); // 2026-12-29 NAV: «الواجبات», «الامتحانات» and «التصحيح» are one view and three pages, so a back between them is an arrival too. Was: the view alone. 2026-12-24 FE stage 3 (the fresh review, W5): from an evaluation back to «قسمي», the focus is on that teacher's button (feBackOn). Was: the heading
@@ -9101,11 +9145,13 @@ function navDeadPop(s){ const pid=navPidOf(s), b=NAV.base;
   NAV.leaving=true; try{ history.go(s.pos>0?-s.pos:-1); }catch(e){} } // 2026-12-27 CLEAR (CL-D53): that life's first entry, then one step out from it. Was: out in one step, and 300 ms later its first entry when nothing had moved: a page below that opened slower than that was stepped past too
 /* 2026-12-31 DOC (DECISIONS-DOC DOC-D11): a back (a phone's back too) or a forward while a document stands in the window: the browser goes back to the entry it left, the page
    stays, and the window asks. True: the step was the window's. Backend: none, a per-device view. */
-function docBack(st){ if(!(AISCAN.open&&AISCAN.doc&&navLife(st))) return false;
-  if(st.pos!==NAV.pos){ try{ history.go(NAV.pos-st.pos); }catch(x){} AISCAN.ask=true; render(); }
+function navSpot(st){ const b=NAV.base; return navLife(st)?st.pos:navDeadOf(st)&&b&&navPidOf(b)===navPidOf(st)?st.pos-b.pos:null; } // 2027-01-01 CHAT: where an entry stands on this page's own count; one from before a refresh by its distance from the page's first (navFirst's way), so a jump past it asks too. Was: a jump to one left the portal with what was typed
+function docBack(st){ const p=navSpot(st); if(!(AISCAN.open&&p!==null)) return false;
+  if(!AISCAN.doc){ if(!(AISCAN.as==='hw'&&naTyped())) return false; if(p!==NAV.pos){ try{ history.go(NAV.pos-p); }catch(x){} aiScanClose(true); } return true; } // 2027-01-01 CHAT (DECISIONS-CHAT §1.6): over a homework with something typed in it, a back gives the form back. Was: the page was left, with what was typed
+  if(p!==NAV.pos){ try{ history.go(NAV.pos-p); }catch(x){} AISCAN.ask=true; render(); }
   return true; }
 function navPop(e){
-  if(docBack(e.state)) return;
+  if(docBack(e.state)||formBack(e.state)) return; // 2027-01-01 CHAT: formBack. Was: docBack alone
   navMarkFlush(); // 2026-11-13 teacher pass P8 review (DECISIONS-P8 §5): a typed mark counts before the back is read. Backend: none — per-device view.
   const st=e.state, life=navLife(st), back=life&&st.pos<NAV.pos; if(life){ NAV.pos=st.pos; NAV.deadAt=null; NAV.leaving=false; }
   if(navDeadOf(st)){ navDeadPop(st); return; } // 2026-11-13 teacher pass P8 coordinator: an entry of an earlier page life (above). Backend: none — per-device view.
@@ -10052,7 +10098,7 @@ function firstName(n){return stripHonorific(stripHonorific(n).replace(/^(?:(?:mr
    which clears it. Backend: none — per-device view. */
 function openAssignment(aId,sId){ DB.ui.backTo=DB.view; DB.ui.openAssignment=aId; DB.ui.asgFocus=sId||null; setView('assignment'); }
 
-function openThread(id){ A.markThreadRead(id); DB.ui.openThread=id; DB.ui.msgDraft=null; DB.ui.msgNew=false; setView('messages'); msgThreadArrive(); } // 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-44): focus goes into the conversation (msgThreadArrive). Backend: none — per-device view.
+function openThread(id){ A.markThreadRead(id); DB.ui.openThread=id; msgWhoShow(id);/* 2027-01-01 CHAT */ DB.ui.msgDraft=null; DB.ui.msgNew=false; setView('messages'); msgThreadArrive(); } // 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-44): focus goes into the conversation (msgThreadArrive). Backend: none — per-device view.
 /* 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-44) — an opened conversation takes focus: on a laptop the typing box; on a
    phone, where the conversation fills the screen (its «رجوع» is shown), the newest message (the conversation's one Tab stop, the
    newest that is not withdrawn — msgBubbles' own choice; msgRove —
@@ -10105,7 +10151,7 @@ function msgOpenPerson(withRole,withId,studentId){
   const tt=me(); const existing=Q.findThread(tt.id,withRole,withId), off=msgInactive(withRole,withId);
   if(existing){ openThread(existing.id); if(off) toast(t('msgReadOnly'),'info',6500); }
   else if(off){ toast(msgNoLoginNotice(off),'info',6500); }
-  else { DB.ui.openThread=null; DB.ui.msgDraft={withRole,withId,studentId}; DB.ui.msgNew=false; render(); msgThreadArrive(); } // 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-44): the new conversation's box takes focus. Backend: none — per-device view.
+  else { DB.ui.openThread=null; DB.ui.msgDraft={withRole,withId,studentId}; msgWhoShow(null,DB.ui.msgDraft);/* 2027-01-01 CHAT: a conversation not begun yet too */ DB.ui.msgNew=false; render(); msgThreadArrive(); } // 2026-11-13 teacher pass P8 (DECISIONS-P8 §1; T-44): the new conversation's box takes focus. Backend: none — per-device view.
 }
 /* the one per-portal half of the picker. A guardian already knows its own student, so the
    thread's studentId is derived here rather than carried through the shared picker. */
@@ -10167,7 +10213,17 @@ function msgSendNow(ck){
   if(r&&r.ok){ const a=document.activeElement, el=document.getElementById('msgInput'); if(el&&(!a||a===document.body)) el.focus({preventScroll:true}); } // 2026-11-13 teacher pass P8 review (DECISIONS-P8 §1; T-44): a message sent with «إرسال» puts focus back in the typing box (the render had dropped it to BODY). Backend: none — per-device view.
   return r;
 }
-function msgSetFilter(f){ DB.ui.msgFilter=f; render(); }
+function msgSetFilter(f){ if(f.indexOf('sec:')!==0) DB.ui.msgWho='all'; DB.ui.msgFilter=f; render(); } // 2027-01-01 CHAT (DECISIONS-CHAT §1.1): «الكل» and «غير مقروءة» put the second row back to «الجميع»; from a class to a class the choice stays. Was: DB.ui.msgFilter=f; render();
+/* 2027-01-01 CHAT (DECISIONS-CHAT §1.1, §1.2; the owner): the second row, under a class that is pressed: «الجميع», «الطلبة», «أولياء الأمور». DB.ui.msgWho = 'all', or the other person's role
+   ('student' | 'parent'). msgWhoSec: the class the row stands under, or null (no class pressed, or a class none of whose students holds an account: the row is not drawn and hides nobody).
+   msgWhoShow: a conversation opened that the choice hides puts the row back to «الجميع», so the open one is lit in the list; a choice pressed while a conversation is open leaves it open.
+   Backend: none, a per-device view. */
+function msgWhoSec(){ const f=DB.ui.msgFilter||'all', c=f.indexOf('sec:')===0?Q.cls(f.slice(4)):null; return c&&Q.classStudents(c.id).some(s=>kitActivated(SAMPLE,s.id))?c:null; }
+function msgSetWho(w){ DB.ui.msgWho=w; render(); }
+function msgWhoShow(id,to){ const w=DB.ui.msgWho||'all', c=msgWhoSec(), th=to?null:DB.threads.find(x=>x.id===id), o=to?{role:to.withRole}:Q.threadOther(th), s=to?Q.stu(to.studentId):Q.threadStudent(th);
+  if(w!=='all'&&c&&o&&s&&s.classId===c.id&&o.role!==w) DB.ui.msgWho='all'; }
+/* the child a guardian's conversation is about, in the head of the conversation and in its row in the list */
+function msgAbout(s){ return DB.lang==='ar'?`عن ${esc(s?s.name:'')}`:`re <bdi>${esc(personName(s))}</bdi>`; }
 /* 2026-11-12 teacher pass P4 (DECISIONS-P4 §3.6; T-07): closing the composer clears the broadcast draft (DB.ui.msgBcDraft).
    Backend: none — per-device view. */
 /* 2026-11-12 teacher pass P5 review fix (§0 R10) — opening the window puts focus inside it, on the chosen section's chip
@@ -10235,6 +10291,7 @@ function msgThreadRow(tt,th,openId){
     :other.role==='admin'?t('msgGrpAdmin'):t('roleStudent');
   /* a colleague or the office has no student and no section — show what they DO have */
   const sub=(other.role==='teacher'||other.role==='admin')?esc(other.sub||'')
+    :other.role==='parent'?`${msgAbout(student)}${cls?` · ${esc(secShort(cls))}`:''}` // 2027-01-01 CHAT (DECISIONS-CHAT §1.4; the owner): whose guardian. Was: the class and the subject
     :`${cls?esc(secShort(cls)):''} · ${esc(subjectName(subj))}`;
   /* 2026-12-11 PO1 (DECISIONS-PO1 §6; small-items §2; Q267 (a), PO1-D11 (2)): the list's last message shows its date for an older day, today keeps its time.
      2026-12-26 CLEAR (DECISIONS-CLEAR §4, CL-D32): with the word that says what the day is (msgWhen). Was: D(), or the hour, alone */
@@ -10258,6 +10315,7 @@ function msgThreadRow(tt,th,openId){
    unchanged. Was: o.name only; spaces only. */
 function msgListKey(s){ return msgNorm(s).replace(/[\s.'\u2019\u2010\u2011-]/g,''); }
 function msgListHit(th,o,k){ if(!k) return true; const m=DB.msgs[th.id]||[], last=m[m.length-1];
+  if(o.role==='parent'){ const s=Q.threadStudent(th); if(s&&msgListKey(kitNameHay(SAMPLE,s)).includes(k)) return true; } // 2027-01-01 CHAT (DECISIONS-CHAT §1.4; the owner): a guardian is found by the child's name too. Was: by their own alone
   return msgListKey(o.role==='admin'?o.name:kitNameHay(SAMPLE,o)).includes(k)||!!(last&&!last.deleted&&last.text&&msgListKey(last.text).includes(k)); }
 /* 2026-11-12 teacher pass P4 (DECISIONS-P4 §4.1; T-06) — the list search field: store DB.ui.msgQ and render; render()
    replaced the field being typed in, so the NEW .msg-search gets the focus and the caret back (the msgPickSearch
@@ -10277,8 +10335,10 @@ function msgListSearch(el){
 /* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the conversation list's search takes dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
 function msgListCol(tt,threads,openId,unreadTotal,sections,draft){
   const q=(DB.ui.msgQ||'').trim(), qk=msgListKey(q), flt=DB.ui.msgFilter||'all';
+  const sec=msgWhoSec(), who=sec?(DB.ui.msgWho||'all'):'all', of=role=>threads.filter(th=>{ const o=Q.threadOther(th), s=Q.threadStudent(th); return o&&o.role===role&&s&&s.classId===sec.id; }); // 2027-01-01 CHAT (DECISIONS-CHAT §1.1): the second row's class, its choice, and the class's conversations with its students or with their guardians. Was: none
   const list=threads.filter(th=>{ const o=Q.threadOther(th); if(!o)return false;
     if(!msgListHit(th,o,qk))return false;
+    if(who!=='all'&&o.role!==who)return false;
     if(flt==='unread')return Q.threadUnread(th.id)>0;
     if(flt.indexOf('sec:')===0){ const s=Q.threadStudent(th); return s&&s.classId===flt.slice(4); }
     return true; });
@@ -10287,12 +10347,16 @@ function msgListCol(tt,threads,openId,unreadTotal,sections,draft){
   const chips=`<div class="mchips" role="group" aria-label="${esc(t('convFilter'))}">${chip('all',DB.lang==='ar'?'الكل':'All')}
     ${chip('unread',(DB.lang==='ar'?'غير مقروءة':'Unread')+(unreadTotal?` <span class="mbadge num">${N(unreadTotal)}</span>`:''))}
     ${sections.map(c=>chip('sec:'+c.id,esc(secShort(c)))).join('')}</div>`;
-  const rows=list.map(th=>msgThreadRow(tt,th,openId)).join('')||`<div class="empty" style="padding:1.4rem;text-align:center">${DB.lang==='ar'?'لا محادثات مطابقة':'No matching conversations'}</div>`;
+  /* 2027-01-01 CHAT (DECISIONS-CHAT §1.1; the owner): the second row, the grey bar of the broadcast's audience (.mseg-group), on one line; the violet number is what is unread from them in this class */
+  const seg=(w,k)=>{ const n=w==='all'?0:of(w).reduce((x,th)=>x+Q.threadUnread(th.id),0); return `<button class="mseg ${who===w?'on':''}" aria-pressed="${who===w}"${n?` aria-label="${esc(countName(t(k),n,'unreadWord'))}"`:''} data-fk="msg:who:${w}" onclick="msgSetWho('${w}')">${t(k)}${n?` <span class="mbadge num" aria-hidden="true">${N(n)}</span>`:''}</button>`; };
+  const whoRow=sec?`<div class="mseg-group mwho" role="group" aria-label="${esc(t('msgWho'))}">${seg('all','msgWhoAll')}${seg('student','msgWhoSt')}${seg('parent','msgWhoGd')}</div>`:'';
+  const none=who!=='all'&&!of(who).length?t(who==='student'?'msgNoneSt':'msgNoneGd').replace('{c}',esc(secShort(sec))):DB.lang==='ar'?'لا محادثات مطابقة':'No matching conversations'; // an empty choice says which one; with a search over it, as before
+  const rows=list.map(th=>msgThreadRow(tt,th,openId)).join('')||`<div class="empty" style="padding:1.4rem;text-align:center">${none}</div>`;
   return `<div class="msg-col msg-list ${(openId||draft)?'hide-m':''}">
     <div class="msg-list-h">
       <div class="msg-list-top"><h2>${t('messages')}</h2><button class="btn btn-ghost btn-sm" onclick="msgNewToggle(true)">${DB.lang==='ar'?'بثّ للشعبة':'Broadcast'}</button>${msgPickBtn()}</div>
       <input class="msg-search" dir="auto" aria-label="${DB.lang==='ar'?'بحث في المحادثات':'Search conversations'}" placeholder="${DB.lang==='ar'?'بحث في المحادثات…':'Search conversations…'}" value="${esc(DB.ui.msgQ)}" oninput="msgListSearch(this)">
-      ${chips}
+      ${chips}${whoRow}
     </div><div class="msg-list-body">${rows}</div></div>`;
 }
 /* 2026-11-12 teacher pass P6 (DECISIONS-P6 §1; T-30) — the open thread's header and bubble avatar takes avStyle(id): its fill plus the readable ink (avInk). Backend: none — presentational. */
@@ -10328,7 +10392,7 @@ function msgThreadPane(tt,th,draft){
   const headSub=(role==='teacher'||role==='admin')
     ?esc(other.sub||roleWord)
     :role==='parent'
-    ?`${roleWord} · ${DB.lang==='ar'?`عن ${esc(student?student.name:'')}`:`re <bdi>${esc(personName(student))}</bdi>`}`
+    ?`${roleWord} · ${msgAbout(student)}`
     :`${roleWord} · ${cls?esc(secShort(cls)):''} · ${subj}`;
   const headLine=`<span class="chat-nm">${esc(onm)}</span> <span class="chat-sub">${headSub}</span>`;
   /* §attachments: one key per composer — the thread, or 'to:<role>:<id>' before the first send */
@@ -12023,7 +12087,8 @@ function dlgFocus(r,map){
    button that opens the document's window; the form steps aside for it and comes back with everything typed (NA, the draft: {pair, title, desc, due, max, cat, file:{name, doc}}).
    On a touch screen the title does not take the focus by itself. Was: a typed file name (matPlaceholder, materialDemoNote). Backend: none, a per-device view. */
 let NA=null;
-function naRead(){ const v=id=>(document.getElementById(id)||{}).value||''; NA={file:null,...NA,pair:v('na_pair'),title:v('na_title'),desc:v('na_desc'),due:v('na_due'),max:v('na_max'),cat:v('na_cat')}; }
+function naRead(){ const v=id=>(document.getElementById(id)||{}).value||''; NA={file:null,...NA,was:MODAL&&MODAL.form?MODAL.form.was:undefined,pair:v('na_pair'),title:v('na_title'),desc:v('na_desc'),due:v('na_due'),max:v('na_max'),cat:v('na_cat')}; }
+function naTyped(){ const w=NA&&NA.was; return !!NA&&(!!NA.file||!!w&&[NA.title,NA.desc,NA.due,NA.max].some((x,i)=>String(x).trim()!==w[i])); } // 2027-01-01 CHAT: what formTyped says, for a form that has stepped aside
 function naAttach(){ naRead(); MODAL=null; aiScanOpen(null,null,'hw'); }
 function naDetach(){ naRead(); if(NA.file) docFree(NA.file.doc); NA.file=null; modalNewAssignment(null,NA); }
 /* 2026-12-14 PO2 (DECISIONS-PO2 §4, PO2-D1, PO2-D9; the owner's addition): the new assignment's title, description and material name take dir="auto", so a typed text reads in its own order on the page's side. Was: no dir */
@@ -12048,6 +12113,7 @@ function modalNewAssignment(ctx,d){ // d: the draft, given back by the document'
       <button class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button class="btn btn-primary" onclick="submitNewAssignment()">${t('save')}</button></div>`);
   asgCatOptions(String(pi)); // §weights: category picker (default = the continuous slot)
+  formHold('hw',['na_title','na_desc','na_due','na_max'],d&&d.was); // 2027-01-01 CHAT: what it asks before it closes
   if(d){ const c=document.getElementById('na_cat'), b=document.getElementById('na_att'); if(c&&d.cat) c.value=d.cat; if(b) b.scrollIntoView({block:'nearest'}); return; }
   const f=document.getElementById('na_title'); if(f&&!docTouch()) f.focus();
 }
@@ -12317,6 +12383,7 @@ function modalNewExam(ctx){
       <button class="btn btn-primary" onclick="submitNewExam()">${t('save')}</button></div>`);
   examUnitOptions(String(pi)); // modal DOM exists after openModal's synchronous render
   examCatOptions(String(pi));  // §weights: category picker follows the pair; default follows the type
+  formHold('ex',['ne_title','ne_date','ne_dur','ne_max']); // 2027-01-01 CHAT: what it asks before it closes
   const f=document.getElementById('ne_title'); if(f) f.focus();
 }
 /* 2026-11-12 teacher pass P4 (DECISIONS-P4 §2; T-68): the dialog hands its fields to A.addExam, which checks them (cwCheck);
